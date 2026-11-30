@@ -105,3 +105,10 @@ tbody tr:nth-last-child(-n+2) .definition-tooltip { top: auto; bottom: 100%; }
 .methodology dl { margin: .85rem 0; }
 .methodology dt { font-weight: 700; margin-top: .4rem; }
 .methodology dd { margin: 0; color: var(--muted); }
+
+.subcategory-list { margin-top: .85rem; }
+.subcategory { padding: .8rem 0; border-top: 1px solid var(--line); }
+.subcategory-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; }
+.subcategory-heading h3 { font-size: .95rem; }
+.subcategory ul { margin-top: .35rem; }
+.subcategory-coverage { font-size: .85rem; }

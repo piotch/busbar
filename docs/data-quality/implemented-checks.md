@@ -40,7 +40,7 @@ La heatmap reprend les [mesures EQ 6.0](pilot-eq/report.json) et les [mesures EQ
 
 ## Attribution des couleurs
 
-Pour une mesure évaluée, le taux est le nombre d’éléments qui satisfont la règle sur le nombre évalué. Les seuils provisoires sont **vert à partir de 99 %**, **orange de 90 % à moins de 99 %** et **rouge en dessous de 90 %**. Pour la longueur des segments EQ, toute exception écarte le vert, même au-dessus du seuil de 99 %. Une catégorie prend la couleur la plus défavorable parmi ses contrôles évalués. Le détail indique aussi les contrôles non évalués et leur raison. Une catégorie sans contrôle évalué apparaît en gris.
+Pour une mesure évaluée, le taux est le nombre d’éléments qui satisfont la règle sur le nombre évalué. Les seuils provisoires sont **vert à partir de 99 %**, **orange de 90 % à moins de 99 %** et **rouge en dessous de 90 %**. Pour la longueur des segments EQ, toute exception écarte le vert, même au-dessus du seuil de 99 %. Le panneau de détail regroupe les tests en sous-catégories. Chaque sous-catégorie prend la couleur la plus défavorable parmi ses tests évalués. La catégorie prend la couleur la plus défavorable parmi ses sous-catégories évaluées. Une sous-catégorie sans résultat apparaît en gris. La conformité SHACL complète est affichée à part. Le détail indique aussi les contrôles non évalués et leur raison. Une catégorie sans contrôle évalué apparaît en gris.
 
 ## Diagnostics réalisés en complément
 

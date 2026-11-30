@@ -5,6 +5,29 @@ const categories = [
   ["Business validity", "Do values make sense for what they represent and how the data will be used?"],
   ["Consistency", "Do related values agree, and do references point to the expected objects or files?"],
 ];
+const subcategories = {
+  "Delivery conformance": [
+    ["Package contents", ["package"]],
+    ["Edition identification", ["profile"], "Area and scenario metadata are outside this check."],
+  ],
+  Completeness: [
+    ["Required associations", ["terminal-equipment", "terminal-node"]],
+    ["Required attributes", [], "No attribute completeness checks are included in this assessment."],
+  ],
+  "Technical validity": [
+    ["File readability", ["rdf-xml"]],
+    ["Value types and formats", ["voltage-number"]],
+  ],
+  "Business validity": [
+    ["Electrical and physical values", ["positive-line-length"]],
+    ["Equipment classifications", [], "Classification against the applicable vocabulary has not been assessed."],
+  ],
+  Consistency: [
+    ["References within EQ", ["local-equipment-target", "local-node-target"]],
+    ["Electrical assemblies", ["distinct-ac-line-ends", "transformer-terminal-owner"]],
+    ["Cross-profile consistency", ["case-dependencies"], "Object-level references across profiles have not been assessed."],
+  ],
+};
 const gradeLabels = { green: "Pass", amber: "Review", red: "Below threshold", neutral: "Not assessed" };
 const severity = ["neutral", "green", "amber", "red"];
 const format = new Intl.NumberFormat("en-GB");
@@ -25,6 +48,32 @@ function gradeOf(metrics) {
     severity.indexOf(metric.colour) > severity.indexOf(worst) ? metric.colour : worst, "neutral");
 }
 
+function groupsFor(report, key) {
+  const metrics = report.metrics.filter(metric => metric.category === key && metric.id !== "official-shacl");
+  return subcategories[key].map(([title, ids, coverage]) => ({
+    title,
+    coverage,
+    metrics: metrics.filter(metric => ids.includes(metric.id)),
+  }));
+}
+
+function categoryGrade(groups) {
+  return gradeOf(groups.map(group => ({ colour: gradeOf(group.metrics) })));
+}
+
+function resultList(metrics) {
+  const list = node("ul");
+  for (const metric of metrics) {
+    const item = node("li");
+    const measured = metric.colour && metric.colour !== "not-assessed" && metric.total;
+    const result = measured ? `${format.format(metric.passed)} / ${format.format(metric.total)}` : "Not assessed";
+    item.append(node("strong", result), document.createTextNode(` · ${metric.rule}`));
+    if (metric.reason) item.append(document.createTextNode(` ${metric.reason}`));
+    list.append(item);
+  }
+  return list;
+}
+
 function summary(metrics, key) {
   const lookup = Object.fromEntries(metrics.map(metric => [metric.id, metric]));
   if (key === "Business validity") {
@@ -43,8 +92,8 @@ function summary(metrics, key) {
 
 function showDetail() {
   const report = reports[edition.value];
-  const metrics = report.metrics.filter(metric => metric.category === activeCategory);
-  const grade = gradeOf(metrics);
+  const groups = groupsFor(report, activeCategory);
+  const grade = categoryGrade(groups);
   const heading = activeCategory;
   detail.replaceChildren(
     node("span", gradeLabels[grade], `status ${grade}`),
@@ -53,16 +102,22 @@ function showDetail() {
   if (activeCategory === "Business validity") {
     detail.append(node("p", "A route using a segment recorded as zero may understate distance. Check those segments before using the model for length-based analysis."));
   }
-  const list = node("ul");
-  for (const metric of metrics) {
-    const item = node("li");
-    const measured = metric.colour && metric.colour !== "not-assessed" && metric.total;
-    const result = measured ? `${format.format(metric.passed)} / ${format.format(metric.total)}` : "Not assessed";
-    item.append(node("strong", result), document.createTextNode(` · ${metric.rule}`));
-    if (metric.reason) item.append(document.createTextNode(` ${metric.reason}`));
-    list.append(item);
+  const groupedDetail = node("div", null, "subcategory-list");
+  for (const group of groups) {
+    const grade = gradeOf(group.metrics);
+    const section = node("section", null, "subcategory");
+    const header = node("div", null, "subcategory-heading");
+    header.append(node("h3", group.title), node("span", gradeLabels[grade], `status ${grade}`));
+    section.append(header);
+    if (group.metrics.length) section.append(resultList(group.metrics));
+    if (group.coverage) section.append(node("p", group.coverage, "subcategory-coverage"));
+    groupedDetail.append(section);
   }
-  detail.append(list);
+  detail.append(groupedDetail);
+  if (activeCategory === "Business validity") {
+    const official = report.metrics.find(metric => metric.id === "official-shacl");
+    if (official) detail.append(node("p", `Official EQ profile conformance (SHACL) · ${official.reason}`, "subcategory-coverage"));
+  }
   for (const button of matrix.querySelectorAll(".cell")) {
     button.setAttribute("aria-pressed", String(button.dataset.category === activeCategory));
   }
@@ -77,7 +132,7 @@ function draw() {
   matrix.replaceChildren();
   for (const [index, [key, definition]] of categories.entries()) {
     const metrics = report.metrics.filter(metric => metric.category === key);
-    const grade = gradeOf(metrics);
+    const grade = categoryGrade(groupsFor(report, key));
     const row = node("tr");
     const heading = node("th");
     heading.scope = "row";
