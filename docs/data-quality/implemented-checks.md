@@ -1,6 +1,6 @@
 # Contrôles implémentés dans le pilote qualité Busbar
 
-La [heatmap interactive](preview/index.html) compare les catégories de qualité des modèles LTDS Equipment (EQ). Elle permet de basculer entre les deux éditions évaluées de NGED East Midlands. L’ECR NGED a son propre [rapport de qualité](pilot/index.html). Les résultats portent sur des livraisons précises et les autres DNO sont affichés comme non évalués dans le pilote.
+La [heatmap interactive](preview/index.html) compare les catégories de qualité des modèles LTDS Equipment (EQ). Elle permet de basculer entre les deux éditions évaluées de NGED East Midlands. Les résultats portent sur des livraisons précises et les autres DNO sont affichés comme non évalués dans le pilote.
 
 ## Les cinq catégories
 
@@ -38,19 +38,6 @@ Les contrôles chiffrés qui passent entièrement sont verts. La longueur nulle 
 
 La heatmap reprend les [mesures EQ 6.0](pilot-eq/report.json) et les [mesures EQ 8.0](pilot-eq-2026/report.json). Les [détails des livraisons et la procédure de reproduction](eq-pilot.md) décrivent les fichiers d’entrée et leur identification.
 
-## Contrôles de l’ECR NGED d’août 2026
-
-| Catégorie | Contrôle et population évaluée | Résultat |
-| --- | --- | --- |
-| Conformité | Les en-têtes nécessaires au pilote apparaissent une seule fois et les lignes ont la largeur attendue. | 1 / 1 fichier |
-| Complétude | Parmi les lignes dont le statut est reconnu, la capacité enregistrée applicable au statut est renseignée. | 7 211 / 7 211 |
-| Validité technique | Les capacités applicables renseignées se lisent comme des nombres finis. | 7 211 / 7 211 |
-| Validité métier | Le statut est reconnu comme `connected` ou `accepted to connect`. | 7 211 / 7 211 |
-| Validité métier | Les capacités applicables et interprétables sont supérieures ou égales à zéro. | 7 211 / 7 211 |
-| Cohérence | Les dates d’acceptation et de raccordement d’un même raccordement sont dans l’ordre attendu. Le pilote vérifie d’abord la présence des deux dates. | Non évalué · aucune paire de dates renseignée |
-
-Les contrôles chiffrés de cette édition sont verts. Le détail des mesures figure dans le [rapport ECR](pilot/report.json).
-
 ## Attribution des couleurs
 
 Pour une mesure évaluée, le taux est le nombre d’éléments qui satisfont la règle sur le nombre évalué. Les seuils provisoires sont **vert à partir de 99 %**, **orange de 90 % à moins de 99 %** et **rouge en dessous de 90 %**. Pour la longueur des segments EQ, toute exception écarte le vert, même au-dessus du seuil de 99 %. Une catégorie prend la couleur la plus défavorable parmi ses contrôles évalués. Le détail indique aussi les contrôles non évalués et leur raison. Une catégorie sans contrôle évalué apparaît en gris.
@@ -61,4 +48,4 @@ Pour une mesure évaluée, le taux est le nombre d’éléments qui satisfont la
 - **Tour Intermediate** — huit contrôles Tour ont été exécutés sur les Parquet dérivés de l’EQ 8.0. Sept passent et un avertit que 215 postes sur 733 ont un libellé de type hors des trois catégories attendues par Tour. Ce constat porte sur la compatibilité avec Tour. [Contrôles Tour](eq-pilot.md#contrôles-tour-sur-le-cas-existant-de-mai-2026)
 - **Tour Primary** — le regroupement produit 477 groupes sur les sorties locales. L’enrichissement géographique et les tests de la sortie Primary complète restent à exécuter. [Contrôles Tour](eq-pilot.md#contrôles-tour-sur-le-cas-existant-de-mai-2026)
 
-Les [contrôles candidats](controls.md) et les [mesures exploratoires du journal](journal.md) donnent les pistes pour les prochaines itérations.
+Le [journal du pilote](journal.md) retrace les itérations et les vérifications restantes.

@@ -1,6 +1,6 @@
 # Pilote CIM EQ NGED East Midlands
 
-La question publique est de savoir si la livraison permet d’inventorier les équipements et de lire leurs liens dans le modèle publié. Le pilote applique la même grille que l’ECR à un artefact RDF/XML.
+La question publique est de savoir si la livraison permet d’inventorier les équipements et de lire leurs liens dans le modèle publié. Le pilote applique les cinq catégories de qualité à un modèle RDF/XML et aux archives qui le livrent.
 
 ## Livraison
 

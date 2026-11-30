@@ -8,12 +8,11 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 from pathlib import Path
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
 from collections import defaultdict
 
 from rdflib import Graph, Literal, Namespace, RDF, URIRef
 from rdflib.namespace import DCAT, DCTERMS, PROV, XSD
-
-from scripts.nged_quality import LABELS, RANK, colour, number
 
 CIM = Namespace("http://iec.ch/TC57/CIM100#")
 MD = Namespace("http://iec.ch/TC57/61970-552/ModelDescription/1#")
@@ -35,6 +34,28 @@ CASES = {
 }
 GROUPS = ("Delivery conformance", "Completeness", "Technical validity",
           "Business validity", "Consistency")
+
+
+LABELS = {"green": "Green", "amber": "Amber", "red": "Red", "not-assessed": "Not assessed"}
+RANK = {"green": 0, "amber": 1, "red": 2}
+
+
+def colour(passed, total):
+    if not total:
+        return "not-assessed"
+    if passed * 100 >= total * 99:
+        return "green"
+    if passed * 100 >= total * 90:
+        return "amber"
+    return "red"
+
+
+def number(value):
+    try:
+        parsed = Decimal(value)
+    except InvalidOperation:
+        return None
+    return parsed if parsed.is_finite() else None
 
 
 def metric(key, category, rule, passed=0, total=0, reason=None):

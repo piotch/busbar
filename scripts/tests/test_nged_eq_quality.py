@@ -2,7 +2,7 @@ import unittest
 
 from rdflib import Graph
 
-from scripts.nged_eq_quality import assess
+from scripts.nged_eq_quality import assess, colour
 
 
 class EQPilotTest(unittest.TestCase):
@@ -33,3 +33,8 @@ class EQPilotTest(unittest.TestCase):
         check = metrics["positive-line-length"]
         self.assertEqual((check["passed"], check["total"], check["colour"]), (0, 1, "red"))
         self.assertIsNone(metrics["official-shacl"]["colour"])
+
+    def test_thresholds_and_empty_population(self):
+        self.assertEqual([colour(n, 100) for n in (99, 98, 90, 89)],
+                         ["green", "amber", "amber", "red"])
+        self.assertEqual(colour(0, 0), "not-assessed")
