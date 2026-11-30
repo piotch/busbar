@@ -112,3 +112,31 @@ tbody tr:nth-last-child(-n+2) .definition-tooltip { top: auto; bottom: 100%; }
 .subcategory-heading h3 { font-size: .95rem; }
 .subcategory ul { margin-top: .35rem; }
 .subcategory-coverage { font-size: .85rem; }
+
+.category-heading { display: flex; align-items: center; gap: .35rem; }
+.subcategory-toggle {
+  flex: 0 0 1.45rem;
+  min-height: 1.55rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--accent);
+  background: #fff;
+  cursor: pointer;
+}
+.subcategory-toggle span { display: inline-block; line-height: 1; }
+.subcategory-toggle[aria-expanded="true"] span { transform: rotate(90deg); }
+.subcategory-row { background: #f5f8f6; }
+.subcategory-row th { padding-left: 3.2rem; font-size: .8rem; color: var(--muted); }
+.subcategory-status {
+  display: inline-block;
+  background: var(--tint);
+  color: var(--status);
+  padding: .2rem .5rem;
+  border-radius: 5px;
+  font-size: .76rem;
+  font-weight: 700;
+}
+@media (max-width: 620px) {
+  .subcategory-row th { background: #f5f8f6; }
+}

@@ -35,6 +35,7 @@ const edition = document.querySelector("#edition");
 const matrix = document.querySelector("#matrix");
 const detail = document.querySelector("#detail");
 let activeCategory = "Business validity";
+const expandedCategories = new Set([activeCategory]);
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -123,6 +124,21 @@ function showDetail() {
   }
 }
 
+function subgroupRows(groups, index) {
+  return groups.map((group, groupIndex) => {
+    const grade = gradeOf(group.metrics);
+    const row = node("tr", null, "subcategory-row");
+    row.id = `subcategory-${index}-${groupIndex}`;
+    const title = node("th", group.title);
+    title.scope = "row";
+    const cell = node("td");
+    cell.append(node("span", gradeLabels[grade], `subcategory-status ${grade}`));
+    row.append(title, cell);
+    for (let column = 0; column < 5; column++) row.append(node("td", "Not assessed", "unassessed"));
+    return row;
+  });
+}
+
 function draw() {
   const report = reports[edition.value];
   document.querySelector("#scope").textContent = "NGED East Midlands · Existing network · Pilot assessment";
@@ -132,7 +148,8 @@ function draw() {
   matrix.replaceChildren();
   for (const [index, [key, definition]] of categories.entries()) {
     const metrics = report.metrics.filter(metric => metric.category === key);
-    const grade = categoryGrade(groupsFor(report, key));
+    const groups = groupsFor(report, key);
+    const grade = categoryGrade(groups);
     const row = node("tr");
     const heading = node("th");
     heading.scope = "row";
@@ -157,7 +174,27 @@ function draw() {
     help.addEventListener("pointerleave", () => help.classList.remove("definition-dismissed"));
     trigger.addEventListener("blur", () => help.classList.remove("definition-dismissed"));
     help.append(trigger, tooltip);
-    heading.append(help);
+    const groupRows = subgroupRows(groups, index);
+    const toggle = node("button", null, "subcategory-toggle");
+    toggle.type = "button";
+    toggle.append(node("span", "›"));
+    toggle.firstChild.setAttribute("aria-hidden", "true");
+    toggle.setAttribute("aria-label", `${key} subcategories`);
+    toggle.setAttribute("aria-controls", groupRows.map(row => row.id).join(" "));
+    const syncExpansion = () => {
+      const open = expandedCategories.has(key);
+      toggle.setAttribute("aria-expanded", String(open));
+      for (const row of groupRows) row.hidden = !open;
+    };
+    toggle.addEventListener("click", () => {
+      if (expandedCategories.has(key)) expandedCategories.delete(key);
+      else expandedCategories.add(key);
+      syncExpansion();
+    });
+    syncExpansion();
+    const headingContent = node("div", null, "category-heading");
+    headingContent.append(toggle, help);
+    heading.append(headingContent);
     const cell = node("td");
     const button = node("button", null, `cell ${grade}`);
     button.type = "button";
@@ -171,7 +208,7 @@ function draw() {
     cell.append(button);
     row.append(heading, cell);
     for (let index = 0; index < 5; index++) row.append(node("td", "Not assessed", "unassessed"));
-    matrix.append(row);
+    matrix.append(row, ...groupRows);
   }
   showDetail();
 }
