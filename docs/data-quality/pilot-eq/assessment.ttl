@@ -1,7 +1,7 @@
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dqv: <http://www.w3.org/ns/dqv#> .
-@prefix eq: <https://busbar.example/id/nged.cim.emids/2025-09-18/quality/v2/> .
+@prefix eq: <https://busbar.example/id/nged.cim.emids/2025-09-18/quality/v4/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -39,6 +39,18 @@ eq:positive-line-length-result a dqv:QualityMeasurement ;
     dqv:value 9.973643e-01 ;
     prov:wasGeneratedBy eq:assessment .
 
+eq:positive-transformer-power-result a dqv:QualityMeasurement ;
+    dqv:computedOn eq:artifact ;
+    dqv:isMeasurementOf eq:positive-transformer-power ;
+    dqv:value 1e+00 ;
+    prov:wasGeneratedBy eq:assessment .
+
+eq:positive-transformer-voltage-result a dqv:QualityMeasurement ;
+    dqv:computedOn eq:artifact ;
+    dqv:isMeasurementOf eq:positive-transformer-voltage ;
+    dqv:value 1e+00 ;
+    prov:wasGeneratedBy eq:assessment .
+
 eq:profile-result a dqv:QualityMeasurement ;
     dqv:computedOn eq:artifact ;
     dqv:isMeasurementOf eq:profile ;
@@ -69,6 +81,12 @@ eq:transformer-terminal-owner-result a dqv:QualityMeasurement ;
     dqv:value 1e+00 ;
     prov:wasGeneratedBy eq:assessment .
 
+eq:transformer-voltage-order-result a dqv:QualityMeasurement ;
+    dqv:computedOn eq:artifact ;
+    dqv:isMeasurementOf eq:transformer-voltage-order ;
+    dqv:value 1e+00 ;
+    prov:wasGeneratedBy eq:assessment .
+
 eq:voltage-number-result a dqv:QualityMeasurement ;
     dqv:computedOn eq:artifact ;
     dqv:isMeasurementOf eq:voltage-number ;
@@ -91,6 +109,14 @@ eq:positive-line-length a dqv:Metric ;
     dcterms:description "Busbar distance analysis rule: AC line segment has exactly one finite positive length." ;
     dqv:inDimension eq:business-validity .
 
+eq:positive-transformer-power a dqv:Metric ;
+    dcterms:description "Each transformer end declares exactly one finite, strictly positive rated apparent power." ;
+    dqv:inDimension eq:business-validity .
+
+eq:positive-transformer-voltage a dqv:Metric ;
+    dcterms:description "Each transformer end declares exactly one finite, strictly positive rated voltage." ;
+    dqv:inDimension eq:business-validity .
+
 eq:profile a dqv:Metric ;
     dcterms:description "File declares the expected Equipment 6.0 profile." ;
     dqv:inDimension eq:delivery-conformance .
@@ -111,11 +137,13 @@ eq:transformer-terminal-owner a dqv:Metric ;
     dcterms:description "Transformer end and its terminal refer to the same power transformer." ;
     dqv:inDimension eq:consistency .
 
+eq:transformer-voltage-order a dqv:Metric ;
+    dcterms:description "End 1 rated voltage is at least as high as end 2 under the high-side-first interpretation." ;
+    dqv:inDimension eq:business-validity .
+
 eq:voltage-number a dqv:Metric ;
     dcterms:description "Supplied nominal voltages parse as finite numbers." ;
     dqv:inDimension eq:technical-validity .
-
-eq:business-validity a dqv:Dimension .
 
 eq:completeness a dqv:Dimension .
 
@@ -125,8 +153,10 @@ eq:technical-validity a dqv:Dimension .
 
 eq:consistency a dqv:Dimension .
 
+eq:business-validity a dqv:Dimension .
+
 eq:assessment a prov:Activity ;
-    prov:endedAtTime "2026-11-27T21:39:51+00:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-11-30T14:02:04+00:00"^^xsd:dateTime ;
     prov:used eq:artifact .
 
 eq:artifact a dcat:Distribution ;

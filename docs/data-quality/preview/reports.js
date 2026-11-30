@@ -24,9 +24,9 @@ const reports = {
       }
     ],
     "triples": 360038,
-    "source": "Tour inventory ZIP",
-    "method": "nged-eq-pilot-v3",
-    "assessed_at": "2026-11-30T09:17:32+00:00",
+    "source": "NGED delivery archive",
+    "method": "nged-eq-pilot-v4",
+    "assessed_at": "2026-11-30T14:02:03+00:00",
     "metrics": [
       {
         "id": "profile",
@@ -120,6 +120,34 @@ const reports = {
         "note": "8 segments report zero. Review before length-based analysis. Any exception prevents a green result for this use."
       },
       {
+        "id": "positive-transformer-voltage",
+        "category": "Business validity",
+        "rule": "Each transformer end declares exactly one finite, strictly positive rated voltage.",
+        "passed": 1874,
+        "total": 1874,
+        "colour": "green",
+        "reason": null
+      },
+      {
+        "id": "positive-transformer-power",
+        "category": "Business validity",
+        "rule": "Each transformer end declares exactly one finite, strictly positive rated apparent power.",
+        "passed": 1874,
+        "total": 1874,
+        "colour": "green",
+        "reason": null
+      },
+      {
+        "id": "transformer-voltage-order",
+        "category": "Business validity",
+        "rule": "End 1 rated voltage is at least as high as end 2 under the high-side-first interpretation.",
+        "passed": 936,
+        "total": 936,
+        "colour": "green",
+        "reason": null,
+        "note": "936 of 936 transformers have a unique, readable pair of ends 1 and 2."
+      },
+      {
         "id": "distinct-ac-line-ends",
         "category": "Consistency",
         "rule": "AC line segment has two terminals on distinct connectivity nodes.",
@@ -151,11 +179,14 @@ const reports = {
   "historical": {
     "edition": "https://busbar.example/id/nged.cim.emids/2025-09-18",
     "profile": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/6.0",
+    "scenario_date": "18 September 2025",
     "sha256": "aed35c41f7abc18619a5141b2181f2af1d5106b134443ff852ba75873bf641d2",
+    "archive_sha256": null,
+    "cases": [],
     "triples": 398567,
     "source": "Archived standalone EQ XML",
-    "method": "nged-eq-pilot-v2",
-    "assessed_at": "2026-11-27T21:39:51+00:00",
+    "method": "nged-eq-pilot-v4",
+    "assessed_at": "2026-11-30T14:02:04+00:00",
     "metrics": [
       {
         "id": "profile",
@@ -200,7 +231,7 @@ const reports = {
         "passed": 0,
         "total": 0,
         "colour": null,
-        "reason": "A compatible Equipment 6.0 shapes release has not been verified."
+        "reason": "A compatible SHACL shapes release has not been verified."
       },
       {
         "id": "terminal-equipment",
@@ -247,6 +278,34 @@ const reports = {
         "colour": "amber",
         "reason": null,
         "note": "5 segments report zero. Review before length-based analysis. Any exception prevents a green result for this use."
+      },
+      {
+        "id": "positive-transformer-voltage",
+        "category": "Business validity",
+        "rule": "Each transformer end declares exactly one finite, strictly positive rated voltage.",
+        "passed": 1886,
+        "total": 1886,
+        "colour": "green",
+        "reason": null
+      },
+      {
+        "id": "positive-transformer-power",
+        "category": "Business validity",
+        "rule": "Each transformer end declares exactly one finite, strictly positive rated apparent power.",
+        "passed": 1886,
+        "total": 1886,
+        "colour": "green",
+        "reason": null
+      },
+      {
+        "id": "transformer-voltage-order",
+        "category": "Business validity",
+        "rule": "End 1 rated voltage is at least as high as end 2 under the high-side-first interpretation.",
+        "passed": 942,
+        "total": 942,
+        "colour": "green",
+        "reason": null,
+        "note": "942 of 942 transformers have a unique, readable pair of ends 1 and 2."
       },
       {
         "id": "distinct-ac-line-ends",

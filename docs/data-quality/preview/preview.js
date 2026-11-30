@@ -19,7 +19,8 @@ const subcategories = {
     ["Value types and formats", ["voltage-number"]],
   ],
   "Business validity": [
-    ["Electrical and physical values", ["positive-line-length"]],
+    ["Line lengths", ["positive-line-length"]],
+    ["Transformer ratings", ["positive-transformer-voltage", "positive-transformer-power", "transformer-voltage-order"]],
     ["Equipment classifications", [], "Classification against the applicable vocabulary has not been assessed."],
   ],
   Consistency: [
@@ -70,6 +71,7 @@ function resultList(metrics) {
     const result = measured ? `${format.format(metric.passed)} / ${format.format(metric.total)}` : "Not assessed";
     item.append(node("strong", result), document.createTextNode(` · ${metric.rule}`));
     if (metric.reason) item.append(document.createTextNode(` ${metric.reason}`));
+    if (metric.note) item.append(document.createTextNode(` ${metric.note}`));
     list.append(item);
   }
   return list;

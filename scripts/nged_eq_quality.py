@@ -100,6 +100,48 @@ def assess(graph, profile=PROFILE):
     return results
 
 
+def transformer_rating_checks(graph, ends, transformers):
+    positive_voltages = 0
+    positive_powers = 0
+    voltages_by_end = defaultdict(lambda: defaultdict(list))
+    for end in ends:
+        ratings = list(graph.objects(end, CIM["PowerTransformerEnd.ratedU"]))
+        voltage = number(str(ratings[0])) if len(ratings) == 1 else None
+        powers = list(graph.objects(end, CIM["PowerTransformerEnd.ratedS"]))
+        power = number(str(powers[0])) if len(powers) == 1 else None
+        positive_voltages += voltage is not None and voltage > 0
+        positive_powers += power is not None and power > 0
+
+        owners = set(graph.objects(end, CIM["PowerTransformerEnd.PowerTransformer"]))
+        end_numbers = set(graph.objects(end, CIM["TransformerEnd.endNumber"]))
+        if len(owners) == 1 and owners <= transformers and len(end_numbers) == 1:
+            end_number = str(next(iter(end_numbers)))
+            if end_number in {"1", "2"}:
+                voltages_by_end[next(iter(owners))][end_number].append(voltage)
+
+    pairs = [
+        (by_end["1"][0], by_end["2"][0])
+        for by_end in voltages_by_end.values()
+        if len(by_end["1"]) == len(by_end["2"]) == 1
+        and by_end["1"][0] is not None and by_end["2"][0] is not None
+    ]
+    ordering = metric("transformer-voltage-order", GROUPS[3],
+                      "End 1 rated voltage is at least as high as end 2 under the high-side-first interpretation.",
+                      sum(high >= low for high, low in pairs), len(pairs))
+    ordering["note"] = (
+        f"{len(pairs):,} of {len(transformers):,} transformers have a unique, readable pair of ends 1 and 2."
+    )
+    return [
+        metric("positive-transformer-voltage", GROUPS[3],
+               "Each transformer end declares exactly one finite, strictly positive rated voltage.",
+               positive_voltages, len(ends)),
+        metric("positive-transformer-power", GROUPS[3],
+               "Each transformer end declares exactly one finite, strictly positive rated apparent power.",
+               positive_powers, len(ends)),
+        ordering,
+    ]
+
+
 def equipment_checks(graph, terminals):
     lines = set(graph.subjects(RDF.type, CIM.ACLineSegment))
     line_terminals = defaultdict(set)
@@ -150,6 +192,7 @@ def equipment_checks(graph, terminals):
     )
     return [
         length_check,
+        *transformer_rating_checks(graph, ends, transformers),
         metric("distinct-ac-line-ends", GROUPS[4],
                "AC line segment has two terminals on distinct connectivity nodes.",
                distinct_ends, len(lines)),
@@ -197,7 +240,7 @@ thead{{background:#e7edf3}} td{{min-width:5.5rem}} summary{{cursor:pointer;font-
 
 def rdf_report(report):
     dqv = Namespace("http://www.w3.org/ns/dqv#")
-    ids = Namespace(report["edition"] + "/quality/v3/")
+    ids = Namespace(report["edition"] + "/quality/v4/")
     graph = Graph()
     graph.bind("dqv", dqv)
     graph.bind("eq", ids)
@@ -311,8 +354,8 @@ def main():
                               sum(case["dependencies"] for case in cases), len(cases)))
     report = dict(edition=edition, profile=profile, scenario_date=scenario, sha256=digest,
                   archive_sha256=archive_digest, cases=cases, triples=len(graph),
-                  source="Tour inventory ZIP" if cases else "Archived standalone EQ XML",
-                  method="nged-eq-pilot-v3",
+                  source="NGED delivery archive" if cases else "Archived standalone EQ XML",
+                  method="nged-eq-pilot-v4",
                   assessed_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                   metrics=metrics)
     args.output.mkdir(parents=True, exist_ok=True)

@@ -87,3 +87,9 @@ L’extracteur CIM de Tour et les trois transformations `Intermediate` ont été
 - **Primary** — la fonction de regroupement de Tour, exécutée sur les sorties locales, forme 477 groupes (387 Primary, 76 BSP, 14 GSP). Le pipeline complet applique aussi des corrections et enrichit les coordonnées à partir d’une autre source. Les tests de la sortie Primary complète restent à exécuter.
 
 L’avertissement de classification est conservé comme résultat Tour sur sa sortie `Intermediate`. La heatmap de la livraison EQ reste fondée sur les contrôles explicitement appliqués au modèle source.
+
+## Contrôles complémentaires sur les caractéristiques assignées
+
+La sous-catégorie **Transformer ratings** vérifie séparément la tension et la puissance apparente assignées de chaque extrémité, ainsi que l’ordre des tensions entre les extrémités 1 et 2, selon la convention qui place le côté haute tension en premier. Les trois contrôles passent sur les deux éditions. L’écart observé entre une tension assignée de 11,5 kV et une tension de base de 11 kV reste descriptif jusqu’à la définition d’une tolérance justifiée.
+
+Le contrôle des puissances saisonnières de circuit reste un diagnostic de la donnée transformée. Tour relie les points de limite saisonniers aux équipements, retient le maximum en cas de valeurs multiples, remplace les valeurs manquantes par zéro et convertit les limites de courant en MVA à partir de la tension nominale. Un futur contrôle de la livraison devra établir la couverture des valeurs avant ces opérations. [Contrôles implémentés](implemented-checks.md)

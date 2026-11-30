@@ -27,6 +27,9 @@ La colonne historique ci-dessous correspond au rapport sur le fichier EQ autonom
 | Validité technique | Le fichier EQ peut être lu comme RDF/XML. | 1 / 1 | 1 / 1 |
 | Validité technique | Chaque tension nominale fournie se lit comme un nombre fini. | 6 / 6 | 5 / 5 |
 | Validité métier | Chaque segment AC possède une seule longueur, finie et strictement positive, pour une analyse de distance. | **Orange** · 1 892 / 1 897 · 5 zéros | **Orange** · 1 927 / 1 935 · 8 zéros |
+| Validité métier · caractéristiques des transformateurs | Chaque extrémité déclare une tension assignée finie et strictement positive. | 1 886 / 1 886 | 1 874 / 1 874 |
+| Validité métier · caractéristiques des transformateurs | Chaque extrémité déclare une puissance apparente assignée finie et strictement positive. | 1 886 / 1 886 | 1 874 / 1 874 |
+| Validité métier · caractéristiques des transformateurs | Pour chaque transformateur avec une paire unique et lisible d’extrémités 1 et 2, la tension de l’extrémité 1 est au moins égale à celle de l’extrémité 2. | 942 / 942 | 936 / 936 |
 | Validité métier | Conformité au jeu officiel SHACL de la version EQ déclarée. | Non évalué | Non évalué |
 | Cohérence | Parmi les terminaux dotés d’une référence d’équipement unique, cette référence se résout vers un objet typé dans EQ. | 24 276 / 24 276 | 22 544 / 22 544 |
 | Cohérence | Parmi les terminaux dotés d’une référence de nœud unique, cette référence se résout vers un nœud de connectivité dans EQ. | 24 276 / 24 276 | 22 544 / 22 544 |
@@ -34,7 +37,7 @@ La colonne historique ci-dessous correspond au rapport sur le fichier EQ autonom
 | Cohérence | Chaque extrémité de transformateur et son terminal désignent le même transformateur. | 1 886 / 1 886 | 1 874 / 1 874 |
 | Cohérence | Les identifiants de modèle sont présents et distincts dans chaque cas, et les dépendances déclarées dans les en-têtes se résolvent dans ce cas. | Non évalué dans le rapport historique | 3 / 3 |
 
-Les contrôles chiffrés qui passent entièrement sont verts. La longueur nulle déclenche une réserve pour le calcul des distances. Les liens entre objets d’EQ, SYSCAP, SC et SCR restent à contrôler.
+Les contrôles chiffrés qui passent entièrement sont verts. La longueur nulle déclenche une réserve pour le calcul des distances. Le contrôle de l’ordre des tensions teste la convention qui place le côté haute tension en premier. Les deux éditions couvrent tous leurs transformateurs pour ce contrôle. Les liens entre objets d’EQ, SYSCAP, SC et SCR restent à contrôler.
 
 La heatmap reprend les [mesures EQ 6.0](pilot-eq/report.json) et les [mesures EQ 8.0](pilot-eq-2026/report.json). Les [détails des livraisons et la procédure de reproduction](eq-pilot.md) décrivent les fichiers d’entrée et leur identification.
 

@@ -38,3 +38,27 @@ class EQPilotTest(unittest.TestCase):
         self.assertEqual([colour(n, 100) for n in (99, 98, 90, 89)],
                          ["green", "amber", "amber", "red"])
         self.assertEqual(colour(0, 0), "not-assessed")
+
+    def test_transformer_ratings_require_positive_values_and_ordered_ends(self):
+        graph = Graph().parse(data="""
+            @prefix cim: <http://iec.ch/TC57/CIM100#> .
+            @prefix ex: <https://example.org/> .
+            ex:t a cim:PowerTransformer .
+            ex:a a cim:PowerTransformerEnd ;
+                cim:PowerTransformerEnd.PowerTransformer ex:t ;
+                cim:TransformerEnd.endNumber 1 ;
+                cim:PowerTransformerEnd.ratedU 11 ;
+                cim:PowerTransformerEnd.ratedS 0 .
+            ex:b a cim:PowerTransformerEnd ;
+                cim:PowerTransformerEnd.PowerTransformer ex:t ;
+                cim:TransformerEnd.endNumber 2 ;
+                cim:PowerTransformerEnd.ratedU 33 ;
+                cim:PowerTransformerEnd.ratedS 10 .
+        """, format="turtle")
+        metrics = {metric["id"]: metric for metric in assess(graph)}
+        for key, counts in {
+            "positive-transformer-voltage": (2, 2),
+            "positive-transformer-power": (1, 2),
+            "transformer-voltage-order": (0, 1),
+        }.items():
+            self.assertEqual((metrics[key]["passed"], metrics[key]["total"]), counts)
