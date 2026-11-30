@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network data quality · Busbar</title>
+<link rel="stylesheet" href="style.css">
+<script src="reports.js" defer></script>
+<script src="preview.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="shell mast-inner"><span class="brand"><i aria-hidden="true"></i> Busbar</span><a href="#methodology">Methodology</a></div></header>
+<main class="shell">
+<section class="intro">
+<div class="label">LTDS · EQUIPMENT MODEL</div>
+<h1>Network data quality</h1>
+<p>See what published distribution network models support, and where the data needs a closer look.</p>
+</section>
+<section class="assessment" aria-labelledby="matrix-title">
+<div class="toolbar">
+<div><h2 id="matrix-title">Equipment quality by operator</h2><p id="scope"></p></div>
+<div class="edition"><label for="edition">Model snapshot</label><select id="edition"><option value="current">21 May 2026 · EQ 8.0</option><option value="historical">18 Sep 2025 · EQ 6.0</option></select></div>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Operator comparison">
+<table><thead><tr><th scope="col">Quality category</th><th class="selected-col" scope="col">NGED</th><th scope="col">ENWL</th><th scope="col">NPG</th><th scope="col">SPEN</th><th scope="col">SSEN</th><th scope="col">UKPN</th></tr></thead><tbody id="matrix"></tbody></table>
+</div>
+<div class="legend"><span class="green"><i></i>Pass</span><span class="amber"><i></i>Review</span><span class="red"><i></i>Below threshold</span><span class="neutral"><i></i>Not assessed</span></div>
+</section>
+<section class="detail" id="detail" aria-label="Selected assessment detail" aria-live="polite"></section>
+<section class="detail methodology" id="methodology" aria-labelledby="method-title">
+<h2 id="method-title">How we assess quality</h2>
+<p>Busbar uses the UK Government Data Quality Framework for the quality of dataset contents and draws on the EU portal’s Metadata Quality Assessment for delivery checks. We describe the results using the W3C Data Quality Vocabulary.</p>
+<dl>
+<dt>Delivery conformance</dt><dd>Does the package match the expected delivery? For example, each East Midlands case contains its expected profiles.</dd>
+<dt>Completeness</dt><dd>Is the required information present? For example, each terminal has one equipment reference and one connectivity node reference.</dd>
+<dt>Technical validity</dt><dd>Can the file and values be read? For example, the EQ file parses as RDF/XML and its nominal voltages are finite numbers.</dd>
+<dt>Business validity</dt><dd>Are the values admissible for the intended use? For example, line lengths must be positive for distance analysis.</dd>
+<dt>Consistency</dt><dd>Do related objects agree? For example, a terminal and its transformer end reference the same transformer.</dd>
+</dl>
+<p>For assessed checks, pass starts at 99%, review starts at 90%, and results below 90% are below threshold. The line-length check requires every assessed segment to have a positive length for a pass. Each category shows its lowest assessed result.</p>
+<p><a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework">UK Government Data Quality Framework</a> · <a href="https://data.europa.eu/mqa/methodology?locale=en">EU MQA methodology</a> · <a href="https://www.w3.org/TR/vocab-dqv/">W3C DQV</a></p>
+</section>
+<footer><span>Busbar · Data quality pilot</span><div><a id="json">JSON report ↗</a><a id="rdf">RDF export ↗</a></div></footer>
+</main>
+</body>
+</html>

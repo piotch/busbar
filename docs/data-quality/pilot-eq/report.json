@@ -1,0 +1,120 @@
+{
+  "edition": "https://busbar.example/id/nged.cim.emids/2025-09-18",
+  "profile": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/6.0",
+  "sha256": "aed35c41f7abc18619a5141b2181f2af1d5106b134443ff852ba75873bf641d2",
+  "triples": 398567,
+  "source": "Archived standalone EQ XML",
+  "method": "nged-eq-pilot-v2",
+  "assessed_at": "2026-11-27T21:39:51+00:00",
+  "metrics": [
+    {
+      "id": "profile",
+      "category": "Delivery conformance",
+      "rule": "File declares the expected Equipment 6.0 profile.",
+      "passed": 1,
+      "total": 1,
+      "colour": "green",
+      "reason": null
+    },
+    {
+      "id": "package",
+      "category": "Delivery conformance",
+      "rule": "Expected profiles are present in the delivery archive.",
+      "passed": 0,
+      "total": 0,
+      "colour": null,
+      "reason": "Only the archived EQ file was available."
+    },
+    {
+      "id": "rdf-xml",
+      "category": "Technical validity",
+      "rule": "The EQ file parses as RDF/XML.",
+      "passed": 1,
+      "total": 1,
+      "colour": "green",
+      "reason": null
+    },
+    {
+      "id": "voltage-number",
+      "category": "Technical validity",
+      "rule": "Supplied nominal voltages parse as finite numbers.",
+      "passed": 6,
+      "total": 6,
+      "colour": "green",
+      "reason": null
+    },
+    {
+      "id": "official-shacl",
+      "category": "Business validity",
+      "rule": "Conformance to the applicable LTDS EQ SHACL constraints.",
+      "passed": 0,
+      "total": 0,
+      "colour": null,
+      "reason": "A compatible Equipment 6.0 shapes release has not been verified."
+    },
+    {
+      "id": "terminal-equipment",
+      "category": "Completeness",
+      "rule": "Terminal has exactly one ConductingEquipment reference.",
+      "passed": 24276,
+      "total": 24276,
+      "colour": "green",
+      "reason": null
+    },
+    {
+      "id": "local-equipment-target",
+      "category": "Consistency",
+      "rule": "Single ConductingEquipment reference resolves in the EQ file.",
+      "passed": 24276,
+      "total": 24276,
+      "colour": "green",
+      "reason": null
+    },
+    {
+      "id": "terminal-node",
+      "category": "Completeness",
+      "rule": "Terminal has exactly one ConnectivityNode reference.",
+      "passed": 24276,
+      "total": 24276,
+      "colour": "green",
+      "reason": null
+    },
+    {
+      "id": "local-node-target",
+      "category": "Consistency",
+      "rule": "Single ConnectivityNode reference resolves in the EQ file.",
+      "passed": 24276,
+      "total": 24276,
+      "colour": "green",
+      "reason": null
+    },
+    {
+      "id": "positive-line-length",
+      "category": "Business validity",
+      "rule": "Busbar distance analysis rule: AC line segment has exactly one finite positive length.",
+      "passed": 1892,
+      "total": 1897,
+      "colour": "amber",
+      "reason": null,
+      "note": "5 segments report zero. Review before length-based analysis. Any exception prevents a green result for this use."
+    },
+    {
+      "id": "distinct-ac-line-ends",
+      "category": "Consistency",
+      "rule": "AC line segment has two terminals on distinct connectivity nodes.",
+      "passed": 1897,
+      "total": 1897,
+      "colour": "green",
+      "reason": null
+    },
+    {
+      "id": "transformer-terminal-owner",
+      "category": "Consistency",
+      "rule": "Transformer end and its terminal refer to the same power transformer.",
+      "passed": 1886,
+      "total": 1886,
+      "colour": "green",
+      "reason": null
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+const categories = [
+  ["Delivery conformance", "Does the delivery match what was announced, such as the expected files and profiles?"],
+  ["Completeness", "Are the expected values or references present where they apply?"],
+  ["Technical validity", "Can the file and its values be read in the expected format and type?"],
+  ["Business validity", "Do values make sense for what they represent and how the data will be used?"],
+  ["Consistency", "Do related values agree, and do references point to the expected objects or files?"],
+];
+const gradeLabels = { green: "Pass", amber: "Review", red: "Below threshold", neutral: "Not assessed" };
+const severity = ["neutral", "green", "amber", "red"];
+const format = new Intl.NumberFormat("en-GB");
+const edition = document.querySelector("#edition");
+const matrix = document.querySelector("#matrix");
+const detail = document.querySelector("#detail");
+let activeCategory = "Business validity";
+
+function node(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+function gradeOf(metrics) {
+  return metrics.reduce((worst, metric) =>
+    severity.indexOf(metric.colour) > severity.indexOf(worst) ? metric.colour : worst, "neutral");
+}
+
+function summary(metrics, key) {
+  const lookup = Object.fromEntries(metrics.map(metric => [metric.id, metric]));
+  if (key === "Business validity") {
+    const length = lookup["positive-line-length"];
+    const zero = length.note.match(/^([\d,]+)/)[1];
+    return `${zero} zero-length segments / ${format.format(length.total)}`;
+  }
+  const text = {
+    "Delivery conformance": lookup.package?.total ? `${lookup.package.passed} delivery cases verified` : "Expected EQ profile declared",
+    Completeness: `${format.format(lookup["terminal-equipment"]?.total)} terminals checked`,
+    "Technical validity": "RDF/XML readable",
+    Consistency: `${format.format((lookup["local-equipment-target"]?.passed ?? 0) + (lookup["local-node-target"]?.passed ?? 0))} terminal links resolved`,
+  };
+  return text[key];
+}
+
+function showDetail() {
+  const report = reports[edition.value];
+  const metrics = report.metrics.filter(metric => metric.category === activeCategory);
+  const grade = gradeOf(metrics);
+  const heading = activeCategory;
+  detail.replaceChildren(
+    node("span", gradeLabels[grade], `status ${grade}`),
+    node("h2", `${heading} · NGED East Midlands`),
+  );
+  if (activeCategory === "Business validity") {
+    detail.append(node("p", "A route using a segment recorded as zero may understate distance. Check those segments before using the model for length-based analysis."));
+  }
+  const list = node("ul");
+  for (const metric of metrics) {
+    const item = node("li");
+    const measured = metric.colour && metric.colour !== "not-assessed" && metric.total;
+    const result = measured ? `${format.format(metric.passed)} / ${format.format(metric.total)}` : "Not assessed";
+    item.append(node("strong", result), document.createTextNode(` · ${metric.rule}`));
+    if (metric.reason) item.append(document.createTextNode(` ${metric.reason}`));
+    list.append(item);
+  }
+  detail.append(list);
+  for (const button of matrix.querySelectorAll(".cell")) {
+    button.setAttribute("aria-pressed", String(button.dataset.category === activeCategory));
+  }
+}
+
+function draw() {
+  const report = reports[edition.value];
+  document.querySelector("#scope").textContent = "NGED East Midlands · Existing network · Pilot assessment";
+  const path = edition.value === "current" ? "../pilot-eq-2026/" : "../pilot-eq/";
+  document.querySelector("#json").href = path + "report.json";
+  document.querySelector("#rdf").href = path + "assessment.ttl";
+  matrix.replaceChildren();
+  for (const [index, [key, definition]] of categories.entries()) {
+    const metrics = report.metrics.filter(metric => metric.category === key);
+    const grade = gradeOf(metrics);
+    const row = node("tr");
+    const heading = node("th");
+    heading.scope = "row";
+    const help = node("span", null, "category-help");
+    const trigger = node("button", key, "definition-trigger");
+    trigger.type = "button";
+    const tooltip = node("span", definition, "definition-tooltip");
+    tooltip.id = `category-definition-${index}`;
+    tooltip.setAttribute("role", "tooltip");
+    trigger.setAttribute("aria-describedby", tooltip.id);
+    trigger.addEventListener("click", () => {
+      help.classList.remove("definition-dismissed");
+      help.classList.add("definition-open");
+    });
+    help.addEventListener("focusout", () => help.classList.remove("definition-open"));
+    help.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        help.classList.remove("definition-open");
+        help.classList.add("definition-dismissed");
+      }
+    });
+    help.addEventListener("pointerleave", () => help.classList.remove("definition-dismissed"));
+    trigger.addEventListener("blur", () => help.classList.remove("definition-dismissed"));
+    help.append(trigger, tooltip);
+    heading.append(help);
+    const cell = node("td");
+    const button = node("button", null, `cell ${grade}`);
+    button.type = "button";
+    button.dataset.category = key;
+    button.setAttribute("aria-controls", "detail");
+    button.append(node("strong", gradeLabels[grade]), node("small", summary(metrics, key)));
+    button.addEventListener("click", () => {
+      activeCategory = key;
+      showDetail();
+    });
+    cell.append(button);
+    row.append(heading, cell);
+    for (let index = 0; index < 5; index++) row.append(node("td", "Not assessed", "unassessed"));
+    matrix.append(row);
+  }
+  showDetail();
+}
+edition.addEventListener("change", draw);
+draw();

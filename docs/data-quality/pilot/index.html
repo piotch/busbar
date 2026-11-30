@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECR data quality pilot</title>
+<style>
+body{font:16px/1.55 system-ui,sans-serif;color:#192936;background:#f5f7fa;margin:0}
+main{max-width:70rem;margin:auto;padding:2rem 1rem}
+h1{line-height:1.15}.table{overflow:auto}table{border-collapse:collapse;background:white;width:100%}
+th,td{padding:.85rem;border:1px solid #d5dce3;text-align:left;vertical-align:top}
+thead{background:#e7edf3}tbody th{min-width:10rem}td{min-width:6rem}
+.green{background:#daefe2}.amber{background:#ffe9b5}.red{background:#f9d8d8}
+summary{cursor:pointer;font-weight:700}code{overflow-wrap:anywhere}
+</style></head><body><main>
+<h1>Embedded Capacity Register quality</h1>
+<p>NGED pilot · August 2026 delivery · 7,211 records</p>
+<p>Checks support an initial review of the records in the published register. Select an NGED result for the rule and counts.</p>
+<div class="table"><table><thead><tr><th scope="col">Quality category</th><th scope="col">NGED</th>
+<th scope="col">ENWL</th><th scope="col">NPG</th><th scope="col">SPEN</th><th scope="col">SSEN</th><th scope="col">UKPN</th>
+</tr></thead><tbody><tr><th scope="row">Delivery conformance</th><td class="green"><details><summary>Green</summary><ul><li>Expected headers occur exactly once and all records match the header width. <strong>1 / 1 (100.00%)</strong></li></ul></details></td><td>Not assessed</td><td>Not assessed</td><td>Not assessed</td><td>Not assessed</td><td>Not assessed</td></tr><tr><th scope="row">Completeness</th><td class="green"><details><summary>Green</summary><ul><li>Applicable registered capacity is supplied, among records with a recognised status. <strong>7,211 / 7,211 (100.00%)</strong></li></ul></details></td><td>Not assessed</td><td>Not assessed</td><td>Not assessed</td><td>Not assessed</td><td>Not assessed</td></tr><tr><th scope="row">Technical validity</th><td class="green"><details><summary>Green</summary><ul><li>Supplied applicable registered capacity parses as a finite number in MW. <strong>7,211 / 7,211 (100.00%)</strong></li></ul></details></td><td>Not assessed</td><td>Not assessed</td><td>Not assessed</td><td>Not assessed</td><td>Not assessed</td></tr><tr><th scope="row">Business validity</th><td class="green"><details><summary>Green</summary><ul><li>Status is recognised as connected or accepted to connect. <strong>7,211 / 7,211 (100.00%)</strong></li><li>Finite applicable registered capacity is zero or positive. <strong>7,211 / 7,211 (100.00%)</strong></li></ul></details></td><td>Not assessed</td><td>Not assessed</td><td>Not assessed</td><td>Not assessed</td><td>Not assessed</td></tr><tr><th scope="row">Consistency</th><td class="not-assessed"><details><summary>Not assessed</summary><ul><li>Acceptance precedes or coincides with connection where both dates describe the same connection event. <strong>0 records have both dates. A common connection event must be established before assessing their order.</strong></li></ul></details></td><td>Not assessed</td><td>Not assessed</td><td>Not assessed</td><td>Not assessed</td><td>Not assessed</td></tr></tbody></table></div>
+<p>Pilot thresholds are provisional. Green at 99% or above, amber from 90%, and red below 90%.
+Each row takes the lowest grade among its assessed checks.</p>
+<p><a href="report.json">Measurements and provenance (JSON)</a> · <a href="assessment.ttl">RDF assessment</a></p>
+<p><a href= + escape(SOURCE, quote=True) + >NGED source CSV</a></p></main></body></html>
