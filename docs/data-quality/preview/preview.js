@@ -35,7 +35,7 @@ const edition = document.querySelector("#edition");
 const matrix = document.querySelector("#matrix");
 const detail = document.querySelector("#detail");
 let activeCategory = "Business validity";
-const expandedCategories = new Set([activeCategory]);
+const expandedCategories = new Set(categories.map(([key]) => key));
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -150,7 +150,7 @@ function draw() {
     const metrics = report.metrics.filter(metric => metric.category === key);
     const groups = groupsFor(report, key);
     const grade = categoryGrade(groups);
-    const row = node("tr");
+    const row = node("tr", null, index === 0 ? "category-row" : "category-row tooltip-above");
     const heading = node("th");
     heading.scope = "row";
     const help = node("span", null, "category-help");
