@@ -48,5 +48,25 @@ class ShapeFixTest(unittest.TestCase):
         self.assertEqual(run.fix_shapes("untouched", "SC"), "untouched")
 
 
+class AssessmentTest(unittest.TestCase):
+    def test_measurement_uses_official_shape_and_file_hash(self):
+        from rdflib import Literal, Namespace, URIRef
+        from rdflib.namespace import PROV, SH, XSD
+        dqv = Namespace("http://www.w3.org/ns/dqv#")
+        shape = "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Switch.aggregate-trueRequired"
+        result = dict(profile="EQ", file="EQ.xml", sha256="ab" * 32,
+                      conforms_to="http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0",
+                      shapes=("x/LTDS_Complete_EQ_SHACL_v8.ttl", "cd" * 32), fixed=True,
+                      rows=[dict(severity="Violation", shape=shape, results=2971, objects=2971)])
+        graph = run.assessment_graph("case.zip", "ef" * 32, [result], [], "Apache Jena version 6.3.0",
+                                     "2026-12-01T00:00:00+00:00", "2026-12-01T00:01:00+00:00", "abc1234")
+        measurement = next(graph.subjects(dqv.isMeasurementOf, URIRef(shape)))
+        self.assertEqual(graph.value(measurement, dqv.value), Literal(2971, datatype=XSD.integer))
+        self.assertEqual(graph.value(measurement, dqv.computedOn), URIRef("urn:sha256:" + "ab" * 32))
+        self.assertEqual(graph.value(measurement, SH.resultSeverity), SH.Violation)
+        activity = graph.value(measurement, PROV.wasGeneratedBy)
+        self.assertIn((activity, PROV.used, URIRef("urn:sha256:" + "ef" * 32)), graph)
+
+
 if __name__ == "__main__":
     unittest.main()

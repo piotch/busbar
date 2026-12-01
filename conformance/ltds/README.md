@@ -26,7 +26,7 @@ The first two rules cover all 4,370 switches. A Warning also flags 4 connectivit
 
 Every other rule passes. This includes data types, value ranges, cardinalities, terminal numbering and transformer end ordering.
 
-Info results are not quality findings here. Most come from how the constraints are written. "AllowedProperties" shapes on abstract classes flag the properties of their subclasses. SC, SCR and SYSCAP are validated together with EQ, so the "AllowedClasses" shapes of those profiles flag every EQ class. The counts are in each `summary.json`.
+Info results are not quality findings here. Most come from how the constraints are written. "AllowedProperties" shapes on abstract classes flag the properties of their subclasses. SC, SCR and SYSCAP are validated together with EQ, so the "AllowedClasses" shapes of those profiles flag every EQ class. Their counts are in each `assessment.ttl`.
 
 ## How the validation is set up, and why
 
@@ -56,7 +56,32 @@ uv run --locked python conformance/ltds/run.py CASE.zip \
   --output conformance/ltds/results/OPERATOR-AREA-YYYY-MM/CASE
 ```
 
-`CASE.zip` is one case from a delivery, holding `EQ.xml` and any of `SC.xml`, `SCR.xml`, `SYSCAP.xml`. The script writes a `summary.json` and the full SHACL report for each profile. Only the summaries are committed. Each summary records the SHA-256 of the case and of each data file, the shape file used, any corrections applied and the engine version.
+`CASE.zip` is one case from a delivery, holding `EQ.xml` and any of `SC.xml`, `SCR.xml`, `SYSCAP.xml`. The script writes three kinds of file, all RDF in Turtle:
+
+| File | Content | Committed |
+| --- | --- | --- |
+| `PROFILE-findings.ttl` | The native SHACL validation report from Jena, filtered to Violations and Warnings. Each failing object is identified with the shape it fails. | Yes |
+| `assessment.ttl` | One DQV measurement per failing shape, with PROV-O provenance for the run. | Yes |
+| `PROFILE-report.ttl` | The full SHACL report, Info included. Tens of MB. | No |
+
+### How `assessment.ttl` is modelled
+
+It uses standard terms only:
+
+- **Metric:** each official SHACL shape IRI is a `dqv:Metric`. The same rule therefore has the same identifier for every operator and every edition.
+- **Measurement:** a `dqv:QualityMeasurement` whose `dqv:value` is the number of objects failing that shape. `sh:resultSeverity` carries the severity from the shape. A shape with no failing object has no measurement, so a pass is the absence of a measurement.
+- **Files:** each file is a `prov:Entity` named `urn:sha256:<hash>`. That covers the case ZIP, each profile file (with `dcterms:conformsTo` its declared profile), the shape files and the release files used. The identifier depends on content only, so a re-run on the same file refers to the same entity.
+- **Run:** a `prov:Activity` with start and end times, the files it used, and two `prov:SoftwareAgent`s: the Jena version and the commit of `run.py`.
+
+Example query: which rules does a delivery fail, and on how many objects?
+
+```sparql
+PREFIX dqv: <http://www.w3.org/ns/dqv#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT ?rule ?objects WHERE {
+  ?m dqv:isMeasurementOf ?rule ; dqv:value ?objects ; sh:resultSeverity sh:Violation .
+}
+```
 
 Unit tests:
 
@@ -74,4 +99,5 @@ uv run --locked python -m unittest conformance/ltds/test_run.py
 
 - Confirm whether `RegulatingControl-RegulatingEquipment` should apply to tap changer controls.
 - The Stage 2 Artefact Applicability note lists `LTDS_Complete_SCR_SHACL_v4.ttl` twice and omits `LTDS_Complete_SysCap_SHACL_v6.ttl`. The Publication Notes list SysCap v6, which is what this run uses.
-- Publish the results as DQV alongside the other quality measurements, linked to the delivery edition.
+- Record passes explicitly, so coverage (which rules applied to at least one object) is visible, not only failures.
+- Link each case entity to the delivery edition in the Busbar catalogue.

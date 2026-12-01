@@ -11,7 +11,6 @@ Requires Apache Jena (riot, shacl, arq) on PATH.
 """
 import argparse
 import hashlib
-import json
 import re
 import shutil
 import subprocess
@@ -155,7 +154,7 @@ def case_files(case, workdir):
 
 
 def validate(profile, files, release, mapping, workdir, output):
-    """Build the data graph for one profile, validate it, and write a summary."""
+    """Build the data graph for one profile, validate it, and keep the findings."""
     data_sources = [files[profile]]
     rdfs_sources = [release_file(release, RELEASE["header-rdfs"]),
                     release_file(release, PROFILES[profile]["rdfs"])]
@@ -172,30 +171,56 @@ def validate(profile, files, release, mapping, workdir, output):
     shapes.write_text(fix_shapes(release_file(release, PROFILES[profile]["shapes"])
                                  .read_text(encoding="utf-8"), profile), encoding="utf-8")
 
-    report = workdir / f"{profile}-report.ttl"
+    report = output / f"{profile}-report.ttl"  # full report: large, not committed
     with report.open("w", encoding="utf-8") as stream:
         jena("shacl", "validate", "--shapes", str(shapes), "--data", str(merged), stdout=stream)
-    conforms = "sh:conforms  true" in report.read_text(encoding="utf-8")[:2000]
 
-    query = workdir / "summary.rq"
-    query.write_text(SUMMARY_QUERY, encoding="utf-8")
-    table = jena("arq", "--query", str(query), "--data", str(report), "--data", str(shapes),
+    # The committed findings: the native SHACL report, Violations and Warnings only.
+    findings_query = workdir / "findings.rq"
+    findings_query.write_text(FINDINGS_QUERY, encoding="utf-8")
+    findings = jena("arq", "--query", str(findings_query), "--data", str(report),
+                    "--results", "ttl", stdout=subprocess.PIPE).stdout
+    (output / f"{profile}-findings.ttl").write_text(findings, encoding="utf-8")
+
+    summary_query = workdir / "summary.rq"
+    summary_query.write_text(SUMMARY_QUERY, encoding="utf-8")
+    table = jena("arq", "--query", str(summary_query), "--data", str(report), "--data", str(shapes),
                  "--results", "tsv", stdout=subprocess.PIPE).stdout
     rows = []
     for line in table.splitlines()[1:]:
         severity, shape, group, results, objects, message = (line.split("\t") + [""] * 6)[:6]
-        rows.append(dict(severity=local(severity), shape=local(shape), group=local(group),
-                         results=int(local(results)), objects=int(local(objects)),
-                         message=message.strip('"')))
-    shutil.copy(report, output / f"{profile}-report.ttl")
-    objects = {severity: sum(row["objects"] for row in rows if row["severity"] == severity)
-               for severity in ("Violation", "Warning", "Info")}
-    # sh:conforms is false as soon as any result exists, Info included. The release
-    # defines Violation as "must be fixed", so that is the verdict we report.
-    return dict(profile=profile, passes=objects["Violation"] == 0, sh_conforms=conforms,
-                objects_by_severity=objects,
-                data=sha256(files[profile]), shapes=PROFILES[profile]["shapes"][0].split("/")[-1],
+        rows.append(dict(severity=local(severity), shape=shape.strip("<>"),
+                         results=int(local(results)), objects=int(local(objects))))
+    return dict(profile=profile, file=files[profile].name, sha256=sha256(files[profile]),
+                conforms_to=declared_profile(files[profile]),
+                shapes=PROFILES[profile]["shapes"], fixed=bool(SHAPE_FIXES.get(profile)),
                 rows=rows)
+
+
+FINDINGS_QUERY = """
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+CONSTRUCT {
+  ?report a sh:ValidationReport ; sh:conforms ?conforms ; sh:result ?result .
+  ?result ?p ?o . ?node ?q ?v .
+}
+WHERE {
+  ?report a sh:ValidationReport ; sh:conforms ?conforms .
+  OPTIONAL {
+    ?report sh:result ?result .
+    ?result sh:resultSeverity ?severity .
+    FILTER (?severity IN (sh:Violation, sh:Warning))
+    { ?result ?p ?o }
+    UNION
+    { ?result (<urn:x:any>|!<urn:x:any>)+ ?node . FILTER (isBlank(?node)) ?node ?q ?v }
+  }
+}
+"""
+
+
+def declared_profile(path):
+    match = re.search(r"<md:Model\.profile>\s*([^<\s]+)\s*</md:Model\.profile>",
+                      Path(path).read_text(encoding="utf-8", errors="replace")[:20000])
+    return match.group(1) if match else None
 
 
 def local(term):
@@ -203,6 +228,69 @@ def local(term):
     if term.startswith("<"):
         return re.split(r"[#/]", term.strip("<>"))[-1]
     return term.split("^^")[0].strip('"')
+
+
+def assessment_graph(case, case_sha, results, release_files, engine, started, ended, commit=None):
+    """Describe the run in DQV and PROV-O, using only standard terms.
+
+    Each official SHACL shape is the DQV metric. Each measurement counts the
+    objects that fail that shape. A shape with no failing object has no
+    measurement. Files are identified by their SHA-256.
+    """
+    from rdflib import BNode, Graph, Literal, Namespace, URIRef
+    from rdflib.namespace import DCTERMS, PROV, RDF, RDFS, SH, XSD
+
+    dqv = Namespace("http://www.w3.org/ns/dqv#")
+    base = Namespace(f"https://busbar.example/id/quality/ltds/{case_sha[:16]}/")
+    graph = Graph()
+    for prefix, namespace in (("dqv", dqv), ("prov", PROV), ("dcterms", DCTERMS), ("sh", SH),
+                              ("run", base)):
+        graph.bind(prefix, namespace)
+
+    def entity(sha, title):
+        node = URIRef(f"urn:sha256:{sha}")
+        graph.add((node, RDF.type, PROV.Entity))
+        graph.add((node, DCTERMS.title, Literal(title)))
+        return node
+
+    activity = base.run
+    graph.add((activity, RDF.type, PROV.Activity))
+    graph.add((activity, RDFS.label, Literal(f"LTDS SHACL conformance check of {case}")))
+    graph.add((activity, PROV.startedAtTime, Literal(started, datatype=XSD.dateTime)))
+    graph.add((activity, PROV.endedAtTime, Literal(ended, datatype=XSD.dateTime)))
+    case_node = entity(case_sha, case)
+    graph.add((activity, PROV.used, case_node))
+    for title, sha in release_files:
+        graph.add((activity, PROV.used, entity(sha, title)))
+    for label in filter(None, (engine, f"conformance/ltds/run.py at commit {commit}" if commit else None)):
+        agent = BNode()
+        graph.add((agent, RDF.type, PROV.SoftwareAgent))
+        graph.add((agent, RDFS.label, Literal(label)))
+        graph.add((activity, PROV.wasAssociatedWith, agent))
+
+    for result in results:
+        data = entity(result["sha256"], result["file"])
+        graph.add((data, DCTERMS.isPartOf, case_node))
+        if result["conforms_to"]:
+            graph.add((data, DCTERMS.conformsTo, URIRef(result["conforms_to"])))
+        graph.add((activity, PROV.used, data))
+        shapes = entity(result["shapes"][1], result["shapes"][0].split("/")[-1])
+        if result["fixed"]:
+            graph.add((shapes, RDFS.comment, Literal(
+                "Used with the correction listed in conformance/ltds/README.md.")))
+        for row in result["rows"]:
+            metric = URIRef(row["shape"])
+            graph.add((metric, RDF.type, dqv.Metric))
+            graph.add((metric, DCTERMS.isPartOf, shapes))
+            name = re.split(r"[#/]", row["shape"])[-1]
+            measurement = base[f'{result["profile"]}/{name}']
+            graph.add((measurement, RDF.type, dqv.QualityMeasurement))
+            graph.add((measurement, dqv.isMeasurementOf, metric))
+            graph.add((measurement, dqv.computedOn, data))
+            graph.add((measurement, dqv.value, Literal(row["objects"], datatype=XSD.integer)))
+            graph.add((measurement, SH.resultSeverity, SH[row["severity"]]))
+            graph.add((measurement, PROV.wasGeneratedBy, activity))
+    return graph
 
 
 def main():
@@ -213,6 +301,7 @@ def main():
     args = parser.parse_args()
 
     args.output.mkdir(parents=True, exist_ok=True)
+    started = datetime.now(timezone.utc).isoformat(timespec="seconds")
     mapping = read_datatype_map(release_file(args.release, RELEASE["datatypes"]))
     with tempfile.TemporaryDirectory() as tmp:
         workdir = Path(tmp)
@@ -221,18 +310,27 @@ def main():
             raise SystemExit("The case has no EQ.xml.")
         results = [validate(profile, files, args.release, mapping, workdir, args.output)
                    for profile in PROFILES if profile in files]
+    ended = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     probe = jena("riot", "--version", stdout=subprocess.PIPE)
-    version = (probe.stdout + probe.stderr).strip().splitlines()[0].replace(" RIOT", "")
-    summary = dict(case=args.case.name, case_sha256=sha256(args.case) if args.case.is_file() else None,
-                   release="LTDS Grid Modelling v2-1-1", engine=version,
-                   validated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                   shape_fixes={key: [old for old, _ in fixes] for key, fixes in SHAPE_FIXES.items()},
-                   profiles=results)
-    (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    engine = (probe.stdout + probe.stderr).strip().splitlines()[0].replace(" RIOT", "")
+    commit = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short", "HEAD"],
+                            capture_output=True, text=True).stdout.strip() or None
+    case_sha = sha256(args.case) if args.case.is_file() else results[0]["sha256"]
+    release_files = [(path.split("/")[-1], sha) for path, sha in RELEASE.values()]
+    release_files += [(PROFILES[r["profile"]]["rdfs"][0].split("/")[-1], PROFILES[r["profile"]]["rdfs"][1])
+                      for r in results]
+    graph = assessment_graph(args.case.name, case_sha, results, release_files, engine, started, ended, commit)
+    graph.serialize(args.output / "assessment.ttl", format="turtle")
+
     for result in results:
-        print(f'{result["profile"]:<7} {"PASS" if result["passes"] else "FAIL"}  '
-              + "  ".join(f"{key}={value:,}" for key, value in result["objects_by_severity"].items()))
+        objects = {severity: sum(r["objects"] for r in result["rows"] if r["severity"] == severity)
+                   for severity in ("Violation", "Warning", "Info")}
+        # A profile passes when no object fails a Violation, which the release
+        # defines as "must be fixed". sh:conforms is false as soon as any result
+        # exists, Info included, so it is not used as the verdict.
+        print(f'{result["profile"]:<7} {"FAIL" if objects["Violation"] else "PASS"}  '
+              + "  ".join(f"{key}={value:,}" for key, value in objects.items()))
 
 
 if __name__ == "__main__":
