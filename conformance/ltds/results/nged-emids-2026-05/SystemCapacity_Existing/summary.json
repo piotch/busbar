@@ -1,0 +1,130 @@
+{
+  "case": "LTDS_EMIDS_2026-01_SystemCapacity_Existing_v1.0.zip",
+  "case_sha256": "7ff815f65ab29ac0c125cf7b823a88e4b85e77b0d5ad7bfb236787f19e6e7a1a",
+  "release": "LTDS Grid Modelling v2-1-1",
+  "engine": "Apache Jena version 6.3.0",
+  "validated_at": "2026-12-01T02:13:09+00:00",
+  "shape_fixes": {
+    "EQ": [
+      "GROUP BY $this ?typesall"
+    ]
+  },
+  "profiles": [
+    {
+      "profile": "EQ",
+      "passes": false,
+      "sh_conforms": false,
+      "objects_by_severity": {
+        "Violation": 5306,
+        "Warning": 4,
+        "Info": 27293
+      },
+      "data": "350ab806b99d1faf2f688b8b04c053566709e2ccfc3597b948a5b717c50b3c82",
+      "shapes": "LTDS_Complete_EQ_SHACL_v8.ttl",
+      "rows": [
+        {
+          "severity": "Info",
+          "shape": "ACDCTerminal-AllowedProperties",
+          "group": "ProfilePropertiesGroup",
+          "results": 45088,
+          "objects": 22544,
+          "message": "This property is not part of the profile to which this dataset conforms to."
+        },
+        {
+          "severity": "Info",
+          "shape": "OperationalLimit-AllowedProperties",
+          "group": "ProfilePropertiesGroup",
+          "results": 3811,
+          "objects": 3811,
+          "message": "This property is not part of the profile to which this dataset conforms to."
+        },
+        {
+          "severity": "Info",
+          "shape": "AllowedClasses-property",
+          "group": "ProfileClassesGroup",
+          "results": 856,
+          "objects": 856,
+          "message": "This class is not part of the profile to which this dataset conforms to."
+        },
+        {
+          "severity": "Info",
+          "shape": "GeneratingUnit-AllowedProperties",
+          "group": "ProfilePropertiesGroup",
+          "results": 77,
+          "objects": 77,
+          "message": "This property is not part of the profile to which this dataset conforms to."
+        },
+        {
+          "severity": "Info",
+          "shape": "PowerElectronicsUnit-AllowedProperties",
+          "group": "ProfilePropertiesGroup",
+          "results": 5,
+          "objects": 5,
+          "message": "This property is not part of the profile to which this dataset conforms to."
+        },
+        {
+          "severity": "Violation",
+          "shape": "Switch.aggregate-trueRequired",
+          "group": "LTDS.EQ-Group",
+          "results": 2971,
+          "objects": 2971,
+          "message": "Switch object must have Equipment.aggregate=true."
+        },
+        {
+          "severity": "Violation",
+          "shape": "Equipment.aggregate-required",
+          "group": "LTDS.EQ-Group",
+          "results": 1399,
+          "objects": 1399,
+          "message": "Required attribute is missing."
+        },
+        {
+          "severity": "Violation",
+          "shape": "RegulatingControl-RegulatingEquipment",
+          "group": "EQ452",
+          "results": 936,
+          "objects": 936,
+          "message": "The RegulatingControl is not associated with an Equpment via RegulatingCondEq.RegulatingControl."
+        },
+        {
+          "severity": "Warning",
+          "shape": "ConnectivityNode.ConnectivityNodeContainer-consistency",
+          "group": "LTDS.EQ-Group",
+          "results": 4,
+          "objects": 4,
+          "message": "ConnectivityNode containment is not consistent with the connected equipment."
+        }
+      ]
+    },
+    {
+      "profile": "SYSCAP",
+      "passes": true,
+      "sh_conforms": false,
+      "objects_by_severity": {
+        "Violation": 0,
+        "Warning": 0,
+        "Info": 62760
+      },
+      "data": "ba142cdcb5823d89c6a3c4a878319e55ba2894ceeb9f36b584d201f1fde9e175",
+      "shapes": "LTDS_Complete_SysCap_SHACL_v6.ttl",
+      "rows": [
+        {
+          "severity": "Info",
+          "shape": "AllowedClasses-property",
+          "group": "ProfileClassesGroup",
+          "results": 57108,
+          "objects": 57108,
+          "message": "This class is not part of the profile to which this dataset conforms to."
+        },
+        {
+          "severity": "Info",
+          "shape": "BusbarSection-AllowedProperties",
+          "group": "ProfilePropertiesGroup",
+          "results": 16956,
+          "objects": 5652,
+          "message": "This property is not part of the profile to which this dataset conforms to."
+        }
+      ]
+    }
+  ]
+}
