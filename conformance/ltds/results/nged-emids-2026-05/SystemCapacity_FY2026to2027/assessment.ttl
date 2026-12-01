@@ -1,0 +1,166 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix run: <https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/EQ/ACDCTerminal-AllowedProperties> a dqv:QualityMeasurement ;
+    dqv:computedOn <urn:sha256:70da1a9eb14284ff4ee06a3e39e778162f1a4e4ccc3af111c72777743d2efcd1> ;
+    dqv:isMeasurementOf <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#ACDCTerminal-AllowedProperties> ;
+    dqv:value 23170 ;
+    prov:wasGeneratedBy run:run ;
+    sh:resultSeverity sh:Info .
+
+<https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/EQ/AllowedClasses-property> a dqv:QualityMeasurement ;
+    dqv:computedOn <urn:sha256:70da1a9eb14284ff4ee06a3e39e778162f1a4e4ccc3af111c72777743d2efcd1> ;
+    dqv:isMeasurementOf <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#AllowedClasses-property> ;
+    dqv:value 856 ;
+    prov:wasGeneratedBy run:run ;
+    sh:resultSeverity sh:Info .
+
+<https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/EQ/ConnectivityNode.ConnectivityNodeContainer-consistency> a dqv:QualityMeasurement ;
+    dqv:computedOn <urn:sha256:70da1a9eb14284ff4ee06a3e39e778162f1a4e4ccc3af111c72777743d2efcd1> ;
+    dqv:isMeasurementOf <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#ConnectivityNode.ConnectivityNodeContainer-consistency> ;
+    dqv:value 7 ;
+    prov:wasGeneratedBy run:run ;
+    sh:resultSeverity sh:Warning .
+
+<https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/EQ/Equipment.aggregate-required> a dqv:QualityMeasurement ;
+    dqv:computedOn <urn:sha256:70da1a9eb14284ff4ee06a3e39e778162f1a4e4ccc3af111c72777743d2efcd1> ;
+    dqv:isMeasurementOf <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Equipment.aggregate-required> ;
+    dqv:value 1400 ;
+    prov:wasGeneratedBy run:run ;
+    sh:resultSeverity sh:Violation .
+
+<https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/EQ/GeneratingUnit-AllowedProperties> a dqv:QualityMeasurement ;
+    dqv:computedOn <urn:sha256:70da1a9eb14284ff4ee06a3e39e778162f1a4e4ccc3af111c72777743d2efcd1> ;
+    dqv:isMeasurementOf <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#GeneratingUnit-AllowedProperties> ;
+    dqv:value 77 ;
+    prov:wasGeneratedBy run:run ;
+    sh:resultSeverity sh:Info .
+
+<https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/EQ/OperationalLimit-AllowedProperties> a dqv:QualityMeasurement ;
+    dqv:computedOn <urn:sha256:70da1a9eb14284ff4ee06a3e39e778162f1a4e4ccc3af111c72777743d2efcd1> ;
+    dqv:isMeasurementOf <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#OperationalLimit-AllowedProperties> ;
+    dqv:value 3885 ;
+    prov:wasGeneratedBy run:run ;
+    sh:resultSeverity sh:Info .
+
+<https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/EQ/PowerElectronicsUnit-AllowedProperties> a dqv:QualityMeasurement ;
+    dqv:computedOn <urn:sha256:70da1a9eb14284ff4ee06a3e39e778162f1a4e4ccc3af111c72777743d2efcd1> ;
+    dqv:isMeasurementOf <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#PowerElectronicsUnit-AllowedProperties> ;
+    dqv:value 5 ;
+    prov:wasGeneratedBy run:run ;
+    sh:resultSeverity sh:Info .
+
+<https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/EQ/RegulatingControl-RegulatingEquipment> a dqv:QualityMeasurement ;
+    dqv:computedOn <urn:sha256:70da1a9eb14284ff4ee06a3e39e778162f1a4e4ccc3af111c72777743d2efcd1> ;
+    dqv:isMeasurementOf <http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0#RegulatingControl-RegulatingEquipment> ;
+    dqv:value 942 ;
+    prov:wasGeneratedBy run:run ;
+    sh:resultSeverity sh:Violation .
+
+<https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/EQ/Switch.aggregate-trueRequired> a dqv:QualityMeasurement ;
+    dqv:computedOn <urn:sha256:70da1a9eb14284ff4ee06a3e39e778162f1a4e4ccc3af111c72777743d2efcd1> ;
+    dqv:isMeasurementOf <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Switch.aggregate-trueRequired> ;
+    dqv:value 3066 ;
+    prov:wasGeneratedBy run:run ;
+    sh:resultSeverity sh:Violation .
+
+<https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/SYSCAP/AllowedClasses-property> a dqv:QualityMeasurement ;
+    dqv:computedOn <urn:sha256:06fb80b6afb74aba417b5e59af9d2bc316de19f958d8e7eea005fa9cbc717425> ;
+    dqv:isMeasurementOf <http://ofgem.gov.uk/ns/CIM/LTDS/SystemCapacity/Constraints#AllowedClasses-property> ;
+    dqv:value 58690 ;
+    prov:wasGeneratedBy run:run ;
+    sh:resultSeverity sh:Info .
+
+<https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/SYSCAP/BusbarSection-AllowedProperties> a dqv:QualityMeasurement ;
+    dqv:computedOn <urn:sha256:06fb80b6afb74aba417b5e59af9d2bc316de19f958d8e7eea005fa9cbc717425> ;
+    dqv:isMeasurementOf <http://ofgem.gov.uk/ns/CIM/LTDS/SystemCapacity/Constraints#BusbarSection-AllowedProperties> ;
+    dqv:value 5807 ;
+    prov:wasGeneratedBy run:run ;
+    sh:resultSeverity sh:Info .
+
+<http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0#RegulatingControl-RegulatingEquipment> a dqv:Metric ;
+    dcterms:isPartOf <urn:sha256:63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4> .
+
+<http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#ConnectivityNode.ConnectivityNodeContainer-consistency> a dqv:Metric ;
+    dcterms:isPartOf <urn:sha256:63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4> .
+
+<http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Equipment.aggregate-required> a dqv:Metric ;
+    dcterms:isPartOf <urn:sha256:63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4> .
+
+<http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Switch.aggregate-trueRequired> a dqv:Metric ;
+    dcterms:isPartOf <urn:sha256:63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4> .
+
+<http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#ACDCTerminal-AllowedProperties> a dqv:Metric ;
+    dcterms:isPartOf <urn:sha256:63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4> .
+
+<http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#AllowedClasses-property> a dqv:Metric ;
+    dcterms:isPartOf <urn:sha256:63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4> .
+
+<http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#GeneratingUnit-AllowedProperties> a dqv:Metric ;
+    dcterms:isPartOf <urn:sha256:63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4> .
+
+<http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#OperationalLimit-AllowedProperties> a dqv:Metric ;
+    dcterms:isPartOf <urn:sha256:63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4> .
+
+<http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#PowerElectronicsUnit-AllowedProperties> a dqv:Metric ;
+    dcterms:isPartOf <urn:sha256:63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4> .
+
+<http://ofgem.gov.uk/ns/CIM/LTDS/SystemCapacity/Constraints#AllowedClasses-property> a dqv:Metric ;
+    dcterms:isPartOf <urn:sha256:c336e92227e787db531939aeeea5b9e3cc5a8f325277055956b3070a05f474d1> .
+
+<http://ofgem.gov.uk/ns/CIM/LTDS/SystemCapacity/Constraints#BusbarSection-AllowedProperties> a dqv:Metric ;
+    dcterms:isPartOf <urn:sha256:c336e92227e787db531939aeeea5b9e3cc5a8f325277055956b3070a05f474d1> .
+
+<urn:sha256:1f13cb2c6db7e999e10eb6e963c9a6753818f3e78963b3249531f22b17b1cd5f> a prov:Entity ;
+    dcterms:title "LTDS_SYSCAP_RDFSv2020_v6-0-0.rdf" .
+
+<urn:sha256:3086384e299493ce55e31020d4dfd268e00ca8b340451ca7e21ae39ec93440b5> a prov:Entity ;
+    dcterms:title "LTDS_Merged_EQ_RDFSv2020_v8-0-0.rdf" .
+
+<urn:sha256:88764572bae27d2f4142191f2b222c359308ce829417ff026d486cb53b37e0d8> a prov:Entity ;
+    dcterms:title "LTDS_Header_RDFSv2020_v2.rdf" .
+
+<urn:sha256:a2a70b99eb3f66afb927d6293ee10cbffae625315874c9aff271fa8474f26092> a prov:Entity ;
+    dcterms:title "CompleteDatatypeMap.properties" .
+
+<urn:sha256:c336e92227e787db531939aeeea5b9e3cc5a8f325277055956b3070a05f474d1> a prov:Entity ;
+    dcterms:title "LTDS_Complete_SysCap_SHACL_v6.ttl" .
+
+<urn:sha256:06fb80b6afb74aba417b5e59af9d2bc316de19f958d8e7eea005fa9cbc717425> a prov:Entity ;
+    dcterms:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0> ;
+    dcterms:isPartOf <urn:sha256:67bab6b6ac25b2f5c161589f72385b51a4c2b5a17eb1cdcece7f5caf0885f1d3> ;
+    dcterms:title "SYSCAP.xml" .
+
+<urn:sha256:67bab6b6ac25b2f5c161589f72385b51a4c2b5a17eb1cdcece7f5caf0885f1d3> a prov:Entity ;
+    dcterms:title "LTDS_EMIDS_2026-01_SystemCapacity_FY2026to2027_v1.0.zip" .
+
+<urn:sha256:63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4> a prov:Entity ;
+    dcterms:title "LTDS_Complete_EQ_SHACL_v8.ttl" ;
+    rdfs:comment "Used with the correction listed in conformance/ltds/README.md." .
+
+<urn:sha256:70da1a9eb14284ff4ee06a3e39e778162f1a4e4ccc3af111c72777743d2efcd1> a prov:Entity ;
+    dcterms:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> ;
+    dcterms:isPartOf <urn:sha256:67bab6b6ac25b2f5c161589f72385b51a4c2b5a17eb1cdcece7f5caf0885f1d3> ;
+    dcterms:title "EQ.xml" .
+
+run:run a prov:Activity ;
+    rdfs:label "LTDS SHACL conformance check of LTDS_EMIDS_2026-01_SystemCapacity_FY2026to2027_v1.0.zip" ;
+    prov:endedAtTime "2026-12-01T02:31:24+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-01T02:29:55+00:00"^^xsd:dateTime ;
+    prov:used <urn:sha256:06fb80b6afb74aba417b5e59af9d2bc316de19f958d8e7eea005fa9cbc717425>,
+        <urn:sha256:1f13cb2c6db7e999e10eb6e963c9a6753818f3e78963b3249531f22b17b1cd5f>,
+        <urn:sha256:3086384e299493ce55e31020d4dfd268e00ca8b340451ca7e21ae39ec93440b5>,
+        <urn:sha256:67bab6b6ac25b2f5c161589f72385b51a4c2b5a17eb1cdcece7f5caf0885f1d3>,
+        <urn:sha256:70da1a9eb14284ff4ee06a3e39e778162f1a4e4ccc3af111c72777743d2efcd1>,
+        <urn:sha256:88764572bae27d2f4142191f2b222c359308ce829417ff026d486cb53b37e0d8>,
+        <urn:sha256:a2a70b99eb3f66afb927d6293ee10cbffae625315874c9aff271fa8474f26092> ;
+    prov:wasAssociatedWith [ a prov:SoftwareAgent ;
+            rdfs:label "conformance/ltds/run.py at commit efafe73" ],
+        [ a prov:SoftwareAgent ;
+            rdfs:label "Apache Jena version 6.3.0" ] .
+
