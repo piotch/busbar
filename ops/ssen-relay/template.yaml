@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
-Description: Private London SSEN catalogue relay for Busbar
+Description: Private London SSEN and NGED catalogue relay for Busbar
 Parameters:
   GitHubSubjectPrefix:
     Type: String

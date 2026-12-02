@@ -66,8 +66,8 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
-      - name: Authenticate to the optional London SSEN relay
-        if: vars.BUSBAR_SSEN_RELAY_FUNCTION != ''
+      - name: Authenticate to the optional London catalogue relay
+        if: vars.BUSBAR_SSEN_RELAY_FUNCTION != '' || vars.BUSBAR_NGED_RELAY_FUNCTION != ''
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.BUSBAR_SSEN_RELAY_ROLE_ARN }}
@@ -81,6 +81,7 @@ jobs:
         continue-on-error: true
         env:
           BUSBAR_SSEN_RELAY_FUNCTION: ${{ vars.BUSBAR_SSEN_RELAY_FUNCTION }}
+          BUSBAR_NGED_RELAY_FUNCTION: ${{ vars.BUSBAR_NGED_RELAY_FUNCTION }}
         run: >-
           uv run --locked --extra s3 busbar capture-all
           --storage-uri "s3://${BUCKET_NAME}/${BUCKET_PREFIX}"
