@@ -70,8 +70,10 @@ and dedicated bucket credentials. systemd reads this root-only file and passes
 the values to the service. Keep the archive prefix unchanged when preserving
 history. Never print or paste the populated file into public diagnostics.
 
-The optional SSEN relay needs **host-side AWS credentials** with permission to
-invoke the relay. GitHub's short-lived OIDC session is not available to later
+The optional SSEN/NGED relay needs **host-side AWS credentials** with permission to
+invoke the relay. Each source has its own opt-in variable,
+`BUSBAR_SSEN_RELAY_FUNCTION` or `BUSBAR_NGED_RELAY_FUNCTION`; both may point to the
+same existing London Lambda ARN. GitHub's short-lived OIDC session is not available to later
 timer runs. Configure a host role or a service-readable credentials file outside
 Git, with the necessary AWS environment settings in `catalogues.env`. Credentials
 must remain valid independently of a deployment job. See [relay setup](ssen-relay.md).

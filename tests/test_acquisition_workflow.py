@@ -27,6 +27,13 @@ class AcquisitionWorkflowTests(unittest.TestCase):
         self.assertIn("always() && steps.restore.outcome == 'success' && steps.capture.outcome != 'skipped'",
                       self.acquisition)
 
+    def test_either_catalogue_relay_enables_authentication(self):
+        self.assertIn("if: vars.BUSBAR_SSEN_RELAY_FUNCTION != '' || vars.BUSBAR_NGED_RELAY_FUNCTION != ''",
+                      self.acquisition)
+        for source in ("SSEN", "NGED"):
+            variable = "BUSBAR_" + source + "_RELAY_FUNCTION"
+            self.assertIn(variable + ": $" + "{{ vars." + variable + " }}", self.acquisition)
+
     def test_only_the_diagnostic_summary_is_attached(self):
         self.assertIn("path: build/capture-summary.json", self.acquisition)
         self.assertNotIn("build/observations.trig", self.acquisition)

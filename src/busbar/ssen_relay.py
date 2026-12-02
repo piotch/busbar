@@ -11,11 +11,17 @@ from .ssen_relay_handler import MAX_BYTES, validate_url
 
 
 def relay_for(url):
-    function = os.environ.get("BUSBAR_SSEN_RELAY_FUNCTION", "").strip()
-    if not function or urlsplit(url).hostname != "data-api.ssen.co.uk":
+    variable = {
+        "data-api.ssen.co.uk": "BUSBAR_SSEN_RELAY_FUNCTION",
+        "connecteddata.nationalgrid.co.uk": "BUSBAR_NGED_RELAY_FUNCTION",
+    }.get(urlsplit(url).hostname)
+    if variable is None:
+        return None
+    function = os.environ.get(variable, "").strip()
+    if not function:
         return None
     if not re.fullmatch(r"arn:aws:lambda:eu-west-2:[0-9]{12}:function:[A-Za-z0-9_-]+", function):
-        raise ValueError("BUSBAR_SSEN_RELAY_FUNCTION must be an unqualified London Lambda ARN")
+        raise ValueError(f"{variable} must be an unqualified London Lambda ARN")
     validate_url(url)
     return function
 
@@ -29,6 +35,7 @@ class RelayResponse(BytesIO):
 
 
 def fetch(url, function):
+    validate_url(url)
     import boto3
     from botocore.config import Config
 
@@ -45,19 +52,19 @@ def fetch(url, function):
     finally:
         stream.close()
     if result.get("FunctionError"):
-        raise RuntimeError("SSEN relay Lambda execution failed")
+        raise RuntimeError("Catalogue relay Lambda execution failed")
     if result.get("StatusCode") != 200 or len(raw) > 6 * 1024 * 1024:
-        raise ValueError("Invalid SSEN relay invocation response")
+        raise ValueError("Invalid catalogue relay invocation response")
     data = json.loads(raw)
     if data.get("schema_version") != 1:
-        raise ValueError("Unsupported SSEN relay response")
-    validate_url(data["final_url"])
+        raise ValueError("Unsupported catalogue relay response")
+    validate_url(data["final_url"], source=url)
     content = base64.b64decode(data["body_base64"], validate=True)
     if len(content) > MAX_BYTES:
-        raise ValueError("SSEN relay response exceeds 4 MiB")
+        raise ValueError("Catalogue relay response exceeds 4 MiB")
     if not isinstance(data["status"], int) or not 200 <= data["status"] <= 599:
-        raise ValueError("Invalid SSEN HTTP status")
+        raise ValueError("Invalid catalogue HTTP status")
     if not 200 <= data["status"] < 300:
-        raise HTTPError(url, data["status"], "SSEN relay upstream HTTP failure",
+        raise HTTPError(url, data["status"], "Catalogue relay upstream HTTP failure",
                         data["headers"], None)
     return RelayResponse(content, data)
