@@ -15,8 +15,9 @@ An export failure cannot discard evidence already archived or advance `latest.js
 - `/opt/busbar/releases/`: independent Git checkouts and uv-managed environments,
   owned by the deployment account and readable by group `busbar`.
 - `/opt/busbar/current`: atomic symlink to the deployed, CI-tested commit.
-- `/opt/busbar/python`: stable location for any uv-managed Python installation;
-  interpreters must not live under the runner's home or temporary workspace.
+- `/opt/busbar/python`: stable location for the required uv-managed Python 3.12;
+  deployment uses `--managed-python` so a Python on the runner's PATH cannot
+  bind the release to its home or temporary workspace.
 - `/var/lib/busbar/captures/`: persistent local archive and comparison state.
 - `/var/lib/busbar/build/<run-id>/`: per-run diagnostic summaries and exports,
   retained locally even when a run cannot publish. Existing S3 storage remains
@@ -52,8 +53,8 @@ sudo touch /var/lib/busbar/acquisition.lock
 sudo chown busbar:busbar /var/lib/busbar/acquisition.lock
 sudo chmod 0660 /var/lib/busbar/acquisition.lock
 sudo install -d -o root -g root -m 0700 /etc/busbar
-sudo install -o root -g root -m 0600 deploy/catalogues.env.example /etc/busbar/catalogues.env
-sudo install -o root -g root -m 0755 deploy/install-units.sh /usr/local/sbin/busbar-install-units
+sudo install -o root -g root -m 0600 ops/catalogues.env.example /etc/busbar/catalogues.env
+sudo install -o root -g root -m 0755 ops/install-units.sh /usr/local/sbin/busbar-install-units
 ```
 
 If the service account already exists, reuse it after checking its ownership and
@@ -81,6 +82,8 @@ DEPLOY_RUNNER_USER ALL=(root) NOPASSWD: /usr/local/sbin/busbar-install-units ""
 The helper installs the fixed service/timer definitions from the selected release
 and reloads systemd. It does not start the timer or restart a collection. Its
 root-owned bootstrap copy must be updated deliberately if the helper changes.
+When upgrading from the former `deploy/` layout, install the reviewed
+`ops/install-units.sh` bootstrap copy before deploying an `ops/` release.
 The deployer can change service definitions, so deployment is a privileged trust
 boundary: allow only reviewed commits from the trusted branch to reach it.
 
@@ -98,7 +101,7 @@ credentials. The new deployment job requires all of the following:
 Use this runner exclusively for trusted deployment jobs; do not schedule
 untrusted PR or fork code on it. Do not broaden workflow triggers or use
 `pull_request_target` to execute PR code. The job checks out the validated SHA,
-then calls `deploy/deploy.sh SOURCE_CHECKOUT TESTED_SHA` locally. It needs no
+then calls `ops/deploy.sh SOURCE_CHECKOUT TESTED_SHA` locally. It needs no
 runtime bucket secrets. Provision uv globally; `UV_BIN` can be set in the runner
 service environment when its path differs from the default.
 
@@ -144,6 +147,10 @@ This PR leaves the current GitHub acquisition operational by default. Deploying
 the units alone does not activate the VM timer. Before handover, check the host
 configuration, network access, credentials, available disk space and unit syntax.
 Make sure the service account can execute uv, the release and its interpreter.
+Check `readlink -e /opt/busbar/current/.venv/bin/python` points inside
+`/opt/busbar/python/`, and run
+`sudo -u busbar /opt/busbar/current/.venv/bin/python --version`.
+The trial service run below additionally checks the systemd sandbox.
 
 1. Deploy and inspect `systemctl cat busbar-catalogues.service` and the timer.
 2. Set repository variable `BUSBAR_VM_ACQUISITION_ENABLED=true` to suppress the

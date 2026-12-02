@@ -22,8 +22,10 @@ release=$(mktemp -d "$BUSBAR_ROOT/releases/$sha.XXXXXXXX")
 chmod 2750 "$release"
 git clone --quiet --no-local --no-checkout "$source_checkout" "$release"
 git -C "$release" checkout --quiet --detach "$sha"
+# Do not bind the release to a PATH interpreter in the runner's home:
+# ProtectHome hides that location from the collector service.
 export UV_PYTHON_INSTALL_DIR="$BUSBAR_ROOT/python"
-"$UV_BIN" sync --project "$release" --locked --extra s3 --python 3.12
+"$UV_BIN" sync --project "$release" --locked --extra s3 --python 3.12 --managed-python
 "$UV_BIN" run --project "$release" --locked --no-sync --extra s3 \
     busbar capture --validate-only
 

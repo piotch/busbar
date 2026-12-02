@@ -27,7 +27,7 @@ class ObserveTests(unittest.TestCase):
 
     def test_success_preserves_sequence_and_uses_persistent_paths(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             result, calls, events = self.run_pipeline(root)
             self.assertEqual(result, 0)
             self.assertEqual([name for name, _ in calls], [
@@ -39,6 +39,18 @@ class ObserveTests(unittest.TestCase):
             self.assertEqual(events[-1]["status"], "success")
             with self.assertRaises(FileExistsError):
                 self.run_pipeline(root)
+
+    def test_symlinked_state_directory_uses_resolved_paths(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            state = root / "state"
+            state.mkdir()
+            alias = root / "alias"
+            alias.symlink_to(state, target_is_directory=True)
+            result, calls, _ = self.run_pipeline(alias)
+            self.assertEqual(result, 0)
+            self.assertIn(str(state / "captures"), calls[1][1])
+            self.assertIn(str(state / "build/test-run/capture-summary.json"), calls[1][1])
 
     def test_failed_acquisition_still_archives_and_exports_but_never_publishes(self):
         with tempfile.TemporaryDirectory() as directory:

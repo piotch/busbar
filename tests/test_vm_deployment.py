@@ -7,10 +7,10 @@ import tempfile
 import time
 import unittest
 
-DEPLOY = Path(__file__).resolve().parents[1] / "deploy"
+OPS = Path(__file__).resolve().parents[1] / "ops"
 
 
-@unittest.skipUnless(os.name == "posix" and shutil.which("flock") and DEPLOY.is_dir(),
+@unittest.skipUnless(os.name == "posix" and shutil.which("flock") and OPS.is_dir(),
                      "Linux deployment tooling is required")
 class DeploymentTests(unittest.TestCase):
     def setUp(self):
@@ -24,7 +24,10 @@ class DeploymentTests(unittest.TestCase):
             path.mkdir(parents=True)
         (self.state / "acquisition.lock").touch()
         self.uv = self.bin / "uv"
-        self.uv.write_text('#!/bin/sh\nprintf "%s\\n" "$*" >> "$TEST_UV_LOG"\nexit "${TEST_UV_EXIT:-0}"\n')
+        self.uv.write_text('#!/bin/sh\n'
+                           'printf "%s\\n" "$*" >> "$TEST_UV_LOG"\n'
+                           'printf "%s" "$UV_PYTHON_INSTALL_DIR" > "$TEST_UV_LOG.python-dir"\n'
+                           'exit "${TEST_UV_EXIT:-0}"\n')
         self.uv.chmod(0o755)
         sudo = self.bin / "sudo"
         sudo.write_text('#!/bin/sh\nexit "${TEST_INSTALL_EXIT:-0}"\n')
@@ -48,13 +51,17 @@ class DeploymentTests(unittest.TestCase):
                               capture_output=True, text=True)
 
     def deploy(self, **env):
-        return subprocess.run(["bash", str(DEPLOY / "deploy.sh"), str(self.source), self.sha],
+        return subprocess.run(["bash", str(OPS / "deploy.sh"), str(self.source), self.sha],
                               env={**self.env, **env}, capture_output=True, text=True, timeout=15)
 
     def test_deploys_tested_sha_to_independent_checkout(self):
         result = self.deploy()
         self.assertEqual(result.returncode, 0, result.stderr)
         current = self.install / "current"
+        sync_args = (self.root / "uv.log").read_text().splitlines()[0].split()
+        self.assertEqual(sync_args[0], "sync")
+        self.assertIn("--managed-python", sync_args)
+        self.assertEqual((self.root / "uv.log.python-dir").read_text(), str(self.install / "python"))
         self.assertEqual((current / "version").read_text(), "tested")
         self.assertEqual(subprocess.check_output(["git", "-C", str(current), "rev-parse", "HEAD"],
                                                 text=True).strip(), self.sha)
@@ -77,7 +84,7 @@ class DeploymentTests(unittest.TestCase):
     def test_acquisition_does_not_run_during_deployment_or_other_acquisition(self):
         with (self.state / "acquisition.lock").open("r+") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            result = subprocess.run(["bash", str(DEPLOY / "run-catalogues.sh")], env=self.env,
+            result = subprocess.run(["bash", str(OPS / "run-catalogues.sh")], env=self.env,
                                     capture_output=True, text=True, timeout=5)
             self.assertEqual(result.returncode, 75)
             self.assertFalse((self.root / "uv.log").exists())
@@ -85,7 +92,7 @@ class DeploymentTests(unittest.TestCase):
     def test_deployment_waits_until_acquisition_releases_lock(self):
         with (self.state / "acquisition.lock").open("r+") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            process = subprocess.Popen(["bash", str(DEPLOY / "deploy.sh"), str(self.source), self.sha],
+            process = subprocess.Popen(["bash", str(OPS / "deploy.sh"), str(self.source), self.sha],
                                        env=self.env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             try:
                 time.sleep(0.2)
@@ -106,7 +113,7 @@ class DeploymentTests(unittest.TestCase):
         self.uv.write_text('#!/bin/sh\n'
                            'printf "%s" "$GIT_CONFIG_VALUE_0" > "$TEST_UV_LOG"\n'
                            'while [ ! -f "$BUSBAR_STATE/finish" ]; do sleep 0.05; done\n')
-        process = subprocess.Popen(["bash", str(DEPLOY / "run-catalogues.sh")], env=self.env,
+        process = subprocess.Popen(["bash", str(OPS / "run-catalogues.sh")], env=self.env,
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         try:
             deadline = time.monotonic() + 5

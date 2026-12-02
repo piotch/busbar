@@ -25,7 +25,10 @@ jobs:
       - name: Test (no network or bucket credentials)
         run: uv run --locked python -m unittest discover -s tests -v
       - name: Validate deployment script syntax
-        run: bash -n deploy/run-catalogues.sh deploy/deploy.sh deploy/install-units.sh
+        run: |
+          for script in ops/*.sh; do
+            bash -n "$script"
+          done
       - name: Build source distribution and wheel
         run: uv build
       - name: Test installed wheel outside the checkout
@@ -157,4 +160,4 @@ jobs:
             echo 'A newer main commit exists; skip this superseded deployment.'
             exit 0
           fi
-          bash deploy/deploy.sh "$GITHUB_WORKSPACE" "$TESTED_SHA"
+          bash ops/deploy.sh "$GITHUB_WORKSPACE" "$TESTED_SHA"
