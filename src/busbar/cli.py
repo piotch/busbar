@@ -3,7 +3,7 @@ import argparse
 from importlib import import_module
 
 COMMANDS = {
-    "observe": ("observe", "Run catalogue acquisition, durable archiving and export publication"),
+    "observe": ("observe", "Collect catalogues and durably archive observations (no derived exports)"),
     "capture": ("capture_catalogue", "Capture one source or validate declarations"),
     "capture-all": ("capture_all", "Capture all declared sources"),
     "capture-series": ("capture_series", "Archive a series' latest file and record new editions"),

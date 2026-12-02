@@ -88,31 +88,13 @@ jobs:
         id: archive
         if: always() && steps.restore.outcome == 'success' && steps.capture.outcome != 'skipped'
         run: uv run --locked --extra s3 busbar bucket push
-      - name: Build queryable history and viewer exports
-        id: export
-        if: always() && steps.archive.outcome == 'success'
-        continue-on-error: true
-        run: |
-          uv run --locked busbar build-observations
-          uv run --locked busbar build-ontology
-      - name: Publish exports only for a fully successful capture run
-        id: publish
-        if: >-
-          steps.capture.outcome == 'success' &&
-          steps.archive.outcome == 'success' &&
-          steps.export.outcome == 'success'
-        run: >-
-          uv run --locked --extra s3 busbar bucket publish
-          --run-id "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-      - name: Attach diagnostic summary and exports (not the permanent archive)
+      # Collection stops after durable archiving. Derived exports are manual only.
+      - name: Attach diagnostic summary (not the permanent archive)
         if: always() && steps.restore.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: catalogue-observations-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            build/capture-summary.json
-            build/observations.trig
-            build/news-catalogues.owl
+          path: build/capture-summary.json
           retention-days: 14
           if-no-files-found: warn
       - name: Report incomplete runs as failures
@@ -121,10 +103,8 @@ jobs:
           RESTORE: ${{ steps.restore.outcome }}
           CAPTURE: ${{ steps.capture.outcome }}
           ARCHIVE: ${{ steps.archive.outcome }}
-          EXPORT: ${{ steps.export.outcome }}
-          PUBLISH: ${{ steps.publish.outcome }}
         run: |
-          for outcome in "$RESTORE" "$CAPTURE" "$ARCHIVE" "$EXPORT" "$PUBLISH"; do
+          for outcome in "$RESTORE" "$CAPTURE" "$ARCHIVE"; do
             if [[ "$outcome" != "success" ]]; then
               echo "::error::Observation run incomplete; inspect the source summary and storage steps."
               exit 1

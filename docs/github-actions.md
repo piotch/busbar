@@ -46,6 +46,10 @@ the relay; Hetzner bucket authentication is unchanged.
 
 ## What a run does
 
+Acquisition is collection-only: combined RDF exports are deferred until their
+use case is clearer. See the [scope decision](collection-only-scope.md), which
+supersedes the automatic-export requirements originally proposed in issue #27.
+
 ```text
 Validate declarations and run offline tests
                 ↓
@@ -55,17 +59,18 @@ Capture every declared public source independently
                 ↓
 Persist original responses and observations (including acquisition failures)
                 ↓
-Build TriG history + OWL viewer
-                ↓
-If everything succeeded: publish versioned exports, then latest.json
+Report collection outcome and retain the per-source diagnostic summary
 ```
 
 An acquisition failure does not stop other DNOs being checked. The workflow still
 archives successful captures and failed acquisition records, but reports the run
-as failed and does not advance the latest-export index. Restore/storage failures
-also fail the job. A failed build cannot advance the index either. Raw history is
-persisted before derived exports are built, so an export failure does not discard
-new evidence. A later run can retry publishing without altering old observations.
+as failed. Restore/storage failures also fail the job. A successful run requires
+restoration, every source capture and durable archiving to succeed.
+
+The workflow does not build TriG/OWL exports or publish derived files. Existing
+exports are left untouched; `exports/latest.json` no longer advances automatically
+and is not an acquisition-health indicator. The manual builders and explicit
+publication command remain available, separately from collection.
 
 The workflow serializes observation jobs with `cancel-in-progress: false`. Run
 only one external writer per bucket prefix as well; the archive is not a distributed
@@ -78,18 +83,20 @@ guaranteed at exact intervals.
 s3://busbar/catalogue-history/
   objects/sha256/<hash>.rdf
   observations/<timestamp>-<uuid>.json
-  exports/<github-run-id>-<attempt>/
+  # Existing or explicitly published exports only; not written by acquisition:
+  exports/<run-id>/
     observations.trig
     news-catalogues.owl
     capture-summary.json
   exports/latest.json
 ```
 
-History files and versioned export files use conditional create-only writes and
-are never intentionally overwritten. Existing content must match before a write
-is skipped. The storage provider must support S3 `If-None-Match: *` conditional PUT;
-there is no unsafe overwrite fallback. Only `exports/latest.json` is a mutable
-pointer; it is updated after all three versioned export files are uploaded.
+History files use conditional create-only writes and are never intentionally
+overwritten. Existing content must match before a write is skipped. The storage
+provider must support S3 `If-None-Match: *` conditional PUT; there is no unsafe
+overwrite fallback. Manual publication retains the same create-only guarantees
+for versioned exports and updates the mutable `exports/latest.json` pointer only
+after all required files upload. Collection never invokes that publication path.
 
 Each new CI manifest records:
 
@@ -109,7 +116,8 @@ nonportable manifests rather than silently rewriting archived records. The first
 CI run starts from the history already in the configured bucket prefix, or starts
 a new archive if that prefix is empty.
 
-The workflow also uploads diagnostic build files as GitHub artifacts for 14 days.
+The workflow also uploads the per-source diagnostic summary as a GitHub artifact
+for 14 days. VM runs retain it in `build/<run-id>/capture-summary.json` instead.
 Those are convenience downloads, **not the durable archive**. The S3 bucket is the
 persistent store. Retention, backup, billing and access policy remain infrastructure
 responsibilities; no lifecycle policy is created by this workflow.
@@ -125,28 +133,39 @@ Read-only credential check (does not test write permission):
 uv run --extra s3 busbar bucket check
 ```
 
-Restore the shared archive and rebuild (no remote writes):
+Restore the shared archive and optionally build a selected history view (no
+remote writes). These builders are manual exploration tools, not acquisition
+stages. Full-history TriG generation is memory-intensive and is not covered by
+the collector service's resource budget:
 
 ```bash
 uv run --extra s3 busbar bucket pull --captures captures-shared
-uv run busbar build-observations --captures captures-shared
+# Replace SELECTED_OBSERVATION.json with an existing manifest filename.
+uv run busbar build-observations --observation captures-shared/observations/SELECTED_OBSERVATION.json
 uv run busbar build-ontology --captures captures-shared
 ```
 
 Use a clean restore directory, or an exact previous restore. Conflicting local
 files are rejected. `captures-shared/` should stay ignored like `captures/`.
 
-Capture and persist explicitly (these commands **do write to the bucket** at the
-push/publish steps):
+Capture and persist explicitly (`bucket push` **writes to the bucket**). Restore
+first, and run the push even if `capture-all` reports acquisition failures:
 
 ```bash
 uv run busbar capture-all --output captures-shared \
   --storage-uri s3://busbar/catalogue-history
 uv run --extra s3 busbar bucket push --captures captures-shared
-uv run busbar build-observations --captures captures-shared
-uv run busbar build-ontology --captures captures-shared
-uv run --extra s3 busbar bucket publish --run-id manual-unique-run-id
 ```
+
+Alternatively, with bucket settings already exported into the environment, run
+`uv run --extra s3 busbar observe --state-dir <runtime-directory>` for the complete
+restore/capture/archive sequence and failure propagation. `observe` does not load
+a `.env` itself; systemd supplies its environment from the root-owned file.
+
+Explicit `busbar bucket publish` is still available for manually prepared export
+sets. It requires a successful `capture-summary.json`, `observations.trig` and
+`news-catalogues.owl` together in its `--build` directory and a unique `--run-id`;
+it is not part of scheduled collection.
 
 `busbar capture-all` prints and writes a compact source summary with status, dataset
 counts and membership-change counts. Complete observation details remain in the
