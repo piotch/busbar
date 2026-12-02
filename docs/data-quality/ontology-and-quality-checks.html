@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Busbar ontology and quality checks · Busbar</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.reference section { margin-block: 1.35rem; }
+.reference p + p { margin-top: .65rem; }
+.reference li + li { margin-top: .45rem; }
+.reference .examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+.reference .example { padding: 1rem 1.15rem; }
+.reference .example h3 { margin-bottom: .5rem; }
+.reference code { overflow-wrap: anywhere; }
+.architecture { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; }
+.reference .architecture li { margin: 0; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.architecture h3 { font-size: 1rem; margin-bottom: .35rem; }
+.architecture p { color: var(--muted); font-size: .9rem; }
+.concept-path { color: var(--accent); font-weight: 650; margin-top: .9rem; }
+</style>
+</head>
+<body>
+<header class="mast"><div class="shell mast-inner"><span class="brand"><i aria-hidden="true"></i> Busbar</span><a href="ecr-preview/index.html#methodology">Quality assessment</a></div></header>
+<main class="shell reference">
+<section class="intro">
+<h1>The Busbar ontology and quality checks</h1>
+<p>Busbar helps data users make sense of electricity network publications from different organisations. Its open ontology gives common names and definitions to the things those publications describe, including operators, distribution areas, substations, circuits, nodes, transformers and projects connecting to the network. It also describes how those things are related, for example which nodes a circuit connects or which distribution area a project belongs to.</p>
+<p>The same kind of information can appear as a column in an ECR CSV, a relationship in CIM RDF/XML or a field in a prepared Parquet file. A mapping explains which Busbar concept the field or relationship represents, including the unit, scope and level of detail. That meaning lets a reader compare definitions across publishers while the checks run on the original or prepared files. <a href="../../busbar-ontology.ttl">Busbar ontology in Turtle</a></p>
+</section>
+<section class="detail" aria-labelledby="architecture">
+<h2 id="architecture">How Busbar describes the grid and its data</h2>
+<p>An ECR delivery describes projects connecting to a network. An EQ delivery describes equipment and its connections. Busbar gives readers a way to ask four different questions about either publication.</p>
+<ol class="architecture">
+<li><h3>Who publishes it?</h3><p>Shared organisation identities link operators to their portals and catalogues. A licence area describes the territory served.</p></li>
+<li><h3>Which delivery is it?</h3><p>The catalogue uses DCAT to identify a dataset series, a particular edition and the files through which that edition is distributed.</p></li>
+<li><h3>What does it describe?</h3><p>The grid ontology defines projects, substations, transformers, circuits and nodes. Relationships express facts such as a circuit connecting two nodes or a project belonging to a distribution area.</p></li>
+<li><h3>What was checked?</h3><p>An assessment identifies the rule, the artefact it ran on and the outcome. Where available, RDF results use DQV for the measurement and PROV-O for the assessment activity.</p></li>
+</ol>
+<p class="concept-path">Publisher → Dataset series → Edition → File → Quality result</p>
+<p>The catalogue term <code>busbar:describes</code> can point from a dataset description to the grid classes the dataset lists. For instance, an ECR describes distribution projects. The published status column can be interpreted using <code>busbar:connectionStatus</code>. In CIM, a circuit’s endpoints are expressed through terminal and connectivity-node objects. Mapping those links to Busbar’s circuit endpoints requires establishing which equipment and endpoint each terminal represents.</p>
+<p>This architecture lets a reader trace a result back to its file while understanding the object or relationship involved. Source mappings are reviewed field by field because definitions, units and granularity can vary across publishers and formats.</p>
+<p><a href="../../docs/shared-foundation.md">Shared identities and responsibilities</a> · <a href="../../docs/catalogues-and-archives.md">Catalogues and archives</a> · <a href="../../busbar-ontology.ttl">Ontology definitions</a></p>
+</section>
+<section class="detail" aria-labelledby="assertions">
+<h2 id="assertions">What an assertion checks</h2>
+<p><a href="check-register.html">Quality check register</a> lists the assertion IDs, rules and result links used in the ECR pilot.</p>
+<p>An <strong>assertion</strong> states an expectation in plain language. Its stable ID identifies the rule and its eligible population. The <strong>test</strong> is the executable code that evaluates it. A <strong>result</strong> records what happened when that test ran on a particular artefact.</p>
+<ul>
+<li><strong>File.</strong> Check the delivery itself, for example whether each CSV record has as many fields as the header. The relevant object is the dataset distribution.</li>
+<li><strong>Property.</strong> Check a value about an object, for example whether a published connection status is recognised.</li>
+<li><strong>Relationship.</strong> Check a link between objects, for example whether a connection point refers to a node that exists in the same model.</li>
+</ul>
+<p>Each result should identify the exact edition and artefact, the assessment stage, the test version, the outcome and the population evaluated. A file hash helps distinguish different copies with the same name. The ECR assessment links the source CSV and the prepared Parquet to their hashes and the workflow revision. <a href="ecr-preview/provenance.md">ECR provenance and reproduction</a></p>
+</section>
+<section aria-labelledby="examples">
+<h2 id="examples">Examples from the ECR pilot</h2>
+<div class="examples">
+<article class="assessment example">
+<h3>ECR delivery structure</h3>
+<p><strong>Assertion ID</strong> <code>nged-ecr-source-row-width</code></p>
+<p>The August 2026 NGED ECR check compares each record’s field count with the CSV header. All <strong>7,211</strong> records match.</p>
+<p><strong>Ontology correspondence</strong> The check is about the <code>dcat:Distribution</code>. It makes no claim about the project described by any row. <a href="ecr-preview/index.html#nged-ecr-source-row-width">ECR result</a></p>
+</article>
+<article class="assessment example">
+<h3>ECR connection status</h3>
+<p><strong>Assertion ID</strong> <code>nged-ecr-source-connection-status</code></p>
+<p>The check reads <code>connection_status</code> from the same CSV and trims and compares case-insensitively against <em>Connected</em> and <em>Accepted to connect</em>. All <strong>7,211</strong> values are recognised.</p>
+<p><strong>Ontology correspondence</strong> <code>busbar:connectionStatus</code> on <code>busbar:DistributionProject</code> uses these two labels. This check assesses the vocabulary used in the file. <a href="ecr-preview/index.html#nged-ecr-source-connection-status">ECR result</a></p>
+</article>
+</div>
+</section>
+<section class="detail" aria-labelledby="mapping">
+<h2 id="mapping">Mappings that need validation</h2>
+<p>Similar labels can hide differences in meaning or unit. The ECR assertion <code>nged-ecr-source-export-change</code> checks whether supplied values in <code>accepted_change_to_maximum_export_capacity(mva)</code> parse as numbers. The field describes a <em>change</em> in maximum export in <strong>MVA</strong>. Busbar’s <code>busbar:acceptedExportMW</code> describes accepted export capacity in <strong>MW</strong>. Using one as the other would require evidence about the capacity definition and an explicit conversion basis. <a href="ecr-preview/index.html#nged-ecr-source-export-change">ECR source-field result</a></p>
+<p>Likewise, <code>busbar:ecrProjectId</code> describes a publisher’s project identifier where one exists. NGED’s candidate <code>reference</code> field has no usable values in this edition, and its role remains unconfirmed. A generated identifier in the prepared file supports checks within that file. Tracking the same project across editions requires a verified matching rule. <a href="ecr-preview/index.html#nged-ecr-source-project-id">ECR tracking warning</a></p>
+</section>
+<footer><span>Busbar · Quality methodology</span><a href="ecr-preview/index.html#methodology">Back to the assessment</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data quality assessment · Busbar</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<script src="review.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="shell mast-inner"><span class="brand"><i aria-hidden="true"></i> Busbar</span><a href="#methodology">Methodology</a></div></header>
+<main class="shell">
+<section class="intro">
+<div class="label">DATA QUALITY</div>
+<h1>Data quality assessment</h1>
+<div class="intro-copy"><p>In Great Britain’s electricity market, distribution network operators (DNOs) publish open data on the local networks they operate and the projects connecting to them. We created Busbar from the perspective of a data user who needs to make sense of these publications together.</p><p>At its core is an open ontology that defines what the data describes and how the different objects relate to one another. We focus on substations, the circuits that connect them, projects listed in the Embedded Capacity Registers (ECRs), and renewable energy projects tracked in the Renewable Energy Planning Database (REPD). Our aim is to build a clear, coherent model that can support several uses, from understanding how a local network is configured to screening potential connection sites and analysing project pipelines.</p><p>This page shows the checks we run on the data as published and after we bring it into a common format, so readers can see where the sources agree, where gaps remain, and what they can use the data for.</p></div>
+</section>
+<div class="dataset-context"><h2>Embedded Capacity Register</h2><p>NGED · August 2026</p></div>
+<div class="filters">
+<label for="query">Search checks</label>
+<input id="query" type="search" placeholder="Date, identifier, rule…">
+<label class="review-filter"><input id="review" type="checkbox"> Needs review</label>
+<span id="filter-note" role="status"></span>
+</div>
+<div class="legend assessment" aria-label="Result statuses">
+<span class="green"><i></i>Passed</span><span class="blue"><i></i>Information</span><span class="amber"><i></i>Warning</span><span class="red"><i></i>Violation</span><span class="neutral"><i></i>Not assessed</span>
+</div>
+<div id="assessment-matrices"></div>
+<section class="detail" id="check-detail" aria-labelledby="check-title">
+<h2 id="check-title">Check details</h2>
+<p>Select an NGED check to see its rule and evidence.</p>
+<div id="check-evidence" aria-live="polite"></div>
+</section>
+<template id="assessment-content">
+<!-- published checks start -->
+<section class="assessment stage" aria-labelledby="published">
+<header><h2 id="published">As published</h2><p>We check the files and data supplied by the network operator.</p><p class="stage-count">Source CSV · 7,211 records</p></header>
+<details class="object">
+<summary><strong>Delivery format and readability</strong><span>The CSV is readable and the expected integration fields are present.</span></summary>
+<details class="assertion" id="nged-ecr-source-readable" data-status="pass">
+<summary><span class="status green">Passed</span> The entire file parses as CSV</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-readable</code></p>
+<p><strong>Rule</strong> Decode as UTF-8 (with or without BOM) and read the complete comma-separated file.</p>
+<p><strong>Basis</strong> NGED catalogue resource, declared as CSV.</p>
+<p><strong>Result</strong> 7,211 records and 60 columns were read.</p>
+</details>
+<details class="assertion" id="nged-ecr-source-row-width" data-status="pass">
+<summary><span class="status green">Passed</span> Each record has the same number of fields as the header</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-row-width</code></p>
+<p><strong>Rule</strong> Each data record has as many values as the header has fields.</p>
+<p><strong>Basis</strong> Busbar pilot rule for an initial review of the published register.</p>
+<p><strong>Result</strong> 7,211 of 7,211 data records match the header.</p>
+</details>
+<details class="assertion" id="nged-ecr-source-required-columns" data-status="pass">
+<summary><span class="status green">Passed</span> Each required integration column appears exactly once</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-required-columns</code></p>
+<p><strong>Rule</strong> Each source header used by the NGED input schema is present exactly once.</p>
+<p><strong>Basis</strong> Integration contract: the NGEDEcr input schema at revision 6c27fee.</p>
+<p><strong>Result</strong> 23 of 23 integration columns appear exactly once.</p>
+</details>
+</details>
+<details class="object">
+<summary><strong>Project identification and connection status</strong><span>0 of 7,211 records have a usable candidate reference.</span></summary>
+<details class="assertion" id="nged-ecr-source-connection-status" data-status="pass">
+<summary><span class="status green">Passed</span> Every record has a recognized connection status</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-connection-status</code></p>
+<p><strong>Rule</strong> After trimming and case normalization, the status is connected or accepted to connect.</p>
+<p><strong>Basis</strong> NGED describes the register as connected or accepted-to-connect resources.</p>
+<p><strong>Result</strong> 7,211 of 7,211 records have a recognized status.</p>
+</details>
+<details class="assertion" id="nged-ecr-source-project-id-present" data-status="warning">
+<summary><span class="status amber">Warning</span> The candidate project reference field is populated</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-project-id-present</code></p>
+<p><strong>Rule</strong> Check the availability of values in the candidate reference field for project matching.</p>
+<p><strong>Basis</strong> Busbar pilot rule for an initial review of the published register. This is an availability check for matching, not a publisher requirement.</p>
+<p><strong>Result</strong> 0 of 7,211 records have a supplied reference value. The field&#x27;s role as a project identifier is unconfirmed.</p>
+</details>
+<details class="assertion" id="nged-ecr-source-project-id" data-status="warning">
+<summary><span class="status amber">Warning</span> Project tracking across editions has an identifier to use</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-project-id</code></p>
+<p><strong>Rule</strong> Tracking a project across editions requires a stable identifier and a confirmed project-level matching rule.</p>
+<p><strong>Basis</strong> Busbar pilot requirement for tracking changes between register editions.</p>
+<p><strong>Result</strong> This edition supplies no values in the candidate reference field, so it cannot support identifier-based matching. Within-edition uniqueness and identifier stability across editions have not been verified.</p>
+</details>
+</details>
+<details class="object">
+<summary><strong>Customer and site information</strong><span>Coverage of names and postcodes, including masked values.</span></summary>
+<details class="assertion" id="nged-ecr-source-customer-name-coverage" data-status="info">
+<summary><span class="status blue">Information</span> Customer name coverage in the source</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-customer-name-coverage</code></p>
+<p><strong>Rule</strong> Count supplied, masked and other unavailable values in customer_name.</p>
+<p><strong>Basis</strong> Busbar pilot rule for an initial review of the published register.</p>
+<p><strong>Result</strong> 6,142 supplied · 1,048 masked · 21 blank or otherwise unavailable.</p>
+</details>
+<details class="assertion" id="nged-ecr-source-customer-site-coverage" data-status="info">
+<summary><span class="status blue">Information</span> Site name coverage in the source</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-customer-site-coverage</code></p>
+<p><strong>Rule</strong> Count supplied, masked and other unavailable values in customer_site.</p>
+<p><strong>Basis</strong> Busbar pilot rule for an initial review of the published register.</p>
+<p><strong>Result</strong> 5,991 supplied · 1,048 masked · 172 blank or otherwise unavailable.</p>
+</details>
+<details class="assertion" id="nged-ecr-source-postcode-coverage" data-status="info">
+<summary><span class="status blue">Information</span> Postcode coverage in the source</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-postcode-coverage</code></p>
+<p><strong>Rule</strong> Count supplied, masked and other unavailable values in postcode.</p>
+<p><strong>Basis</strong> Busbar pilot rule for an initial review of the published register.</p>
+<p><strong>Result</strong> 7,165 supplied · 0 masked · 46 blank or otherwise unavailable.</p>
+</details>
+</details>
+<details class="object">
+<summary><strong>Declared capacities</strong><span>Registered capacity coverage and readability by published field.</span></summary>
+<details class="assertion" id="nged-ecr-source-registered-connected" data-status="pass">
+<summary><span class="status green">Passed</span> Registered capacity, connected (MW) · supplied values parse as finite numbers</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-registered-connected</code></p>
+<p><strong>Rule</strong> Check populated values in already_connected_registered_capacity(mw). Accept a decimal point and optional sign or exponent. Currency, units, grouping separators and non-finite values are excluded.</p>
+<p><strong>Basis</strong> Integration contract: the NGEDEcr input schema at revision 6c27fee. Busbar pilot rule for an initial review of the published register.</p>
+<p><strong>Result</strong> 5,598 of 5,598 supplied values are readable. 1,613 records have no supplied value.</p>
+</details>
+<details class="assertion" id="nged-ecr-source-registered-accepted" data-status="pass">
+<summary><span class="status green">Passed</span> Registered capacity, accepted (MW) · supplied values parse as finite numbers</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-registered-accepted</code></p>
+<p><strong>Rule</strong> Check populated values in accepted_to_connect_registered_capacity(mw). Accept a decimal point and optional sign or exponent. Currency, units, grouping separators and non-finite values are excluded.</p>
+<p><strong>Basis</strong> Integration contract: the NGEDEcr input schema at revision 6c27fee. Busbar pilot rule for an initial review of the published register.</p>
+<p><strong>Result</strong> 1,613 of 1,613 supplied values are readable. 5,598 records have no supplied value.</p>
+</details>
+<details class="assertion" id="nged-ecr-source-export-connected" data-status="pass">
+<summary><span class="status green">Passed</span> Maximum export, connected (MVA) · supplied values parse as finite numbers</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-export-connected</code></p>
+<p><strong>Rule</strong> Check populated values in connected_maximum_export_capacity(mva). Accept a decimal point and optional sign or exponent. Currency, units, grouping separators and non-finite values are excluded.</p>
+<p><strong>Basis</strong> Integration contract: the NGEDEcr input schema at revision 6c27fee. Busbar pilot rule for an initial review of the published register.</p>
+<p><strong>Result</strong> 5,326 of 5,326 supplied values are readable. 1,885 records have no supplied value.</p>
+</details>
+<details class="assertion" id="nged-ecr-source-export-change" data-status="pass">
+<summary><span class="status green">Passed</span> Change in maximum export, accepted (MVA) · supplied values parse as finite numbers</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-export-change</code></p>
+<p><strong>Rule</strong> Check populated values in accepted_change_to_maximum_export_capacity(mva). Accept a decimal point and optional sign or exponent. Currency, units, grouping separators and non-finite values are excluded.</p>
+<p><strong>Basis</strong> Integration contract: the NGEDEcr input schema at revision 6c27fee. Busbar pilot rule for an initial review of the published register.</p>
+<p><strong>Result</strong> 1,613 of 1,613 supplied values are readable. 5,598 records have no supplied value.</p>
+</details>
+<details class="assertion" id="nged-ecr-source-import-change" data-status="pass">
+<summary><span class="status green">Passed</span> Change in maximum import, accepted (MVA) · supplied values parse as finite numbers</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-import-change</code></p>
+<p><strong>Rule</strong> Check populated values in accepted_change_to_maximum_import_capacity(mva). Accept a decimal point and optional sign or exponent. Currency, units, grouping separators and non-finite values are excluded.</p>
+<p><strong>Basis</strong> Integration contract: the NGEDEcr input schema at revision 6c27fee. Busbar pilot rule for an initial review of the published register.</p>
+<p><strong>Result</strong> 1,613 of 1,613 supplied values are readable. 5,598 records have no supplied value.</p>
+</details>
+<details class="assertion" id="nged-ecr-source-capacity-present-connected" data-status="pass">
+<summary><span class="status green">Passed</span> Registered capacity is supplied for records marked connected</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-capacity-present-connected</code></p>
+<p><strong>Rule</strong> Check presence in already_connected_registered_capacity(mw) for this status only.</p>
+<p><strong>Basis</strong> Busbar pilot rule for an initial review of the published register.</p>
+<p><strong>Result</strong> 5,598 of 5,598 applicable records supply the value.</p>
+</details>
+<details class="assertion" id="nged-ecr-source-capacity-present-accepted-to-connect" data-status="pass">
+<summary><span class="status green">Passed</span> Registered capacity is supplied for records marked accepted to connect</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-capacity-present-accepted-to-connect</code></p>
+<p><strong>Rule</strong> Check presence in accepted_to_connect_registered_capacity(mw) for this status only.</p>
+<p><strong>Basis</strong> Busbar pilot rule for an initial review of the published register.</p>
+<p><strong>Result</strong> 1,613 of 1,613 applicable records supply the value.</p>
+</details>
+</details>
+<details class="object">
+<summary><strong>Connection voltage and coordinates</strong><span>Readability of the supplied voltage and coordinate values.</span></summary>
+<details class="assertion" id="nged-ecr-source-voltage" data-status="pass">
+<summary><span class="status green">Passed</span> Connection voltage (kV) · supplied values parse as finite numbers</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-voltage</code></p>
+<p><strong>Rule</strong> Check populated values in point_of_connection(poc)_voltage(kv). Accept a decimal point and optional sign or exponent. Currency, units, grouping separators and non-finite values are excluded.</p>
+<p><strong>Basis</strong> Integration contract: the NGEDEcr input schema at revision 6c27fee. Busbar pilot rule for an initial review of the published register.</p>
+<p><strong>Result</strong> 6,925 of 6,925 supplied values are readable. 286 records have no supplied value.</p>
+</details>
+<details class="assertion" id="nged-ecr-source-latitude" data-status="pass">
+<summary><span class="status green">Passed</span> Latitude · supplied values parse as finite numbers</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-latitude</code></p>
+<p><strong>Rule</strong> Check populated values in lat. Accept a decimal point and optional sign or exponent. Currency, units, grouping separators and non-finite values are excluded.</p>
+<p><strong>Basis</strong> Integration contract: the NGEDEcr input schema at revision 6c27fee. Busbar pilot rule for an initial review of the published register.</p>
+<p><strong>Result</strong> 6,050 of 6,050 supplied values are readable. 1,161 records have no supplied value.</p>
+</details>
+<details class="assertion" id="nged-ecr-source-longitude" data-status="pass">
+<summary><span class="status green">Passed</span> Longitude · supplied values parse as finite numbers</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-longitude</code></p>
+<p><strong>Rule</strong> Check populated values in lon. Accept a decimal point and optional sign or exponent. Currency, units, grouping separators and non-finite values are excluded.</p>
+<p><strong>Basis</strong> Integration contract: the NGEDEcr input schema at revision 6c27fee. Busbar pilot rule for an initial review of the published register.</p>
+<p><strong>Result</strong> 6,050 of 6,050 supplied values are readable. 1,161 records have no supplied value.</p>
+</details>
+</details>
+<details class="object">
+<summary><strong>Acceptance and connection dates</strong><span>Date formats in the original delivery.</span></summary>
+<details class="assertion" id="nged-ecr-source-accepted-date" data-status="pass">
+<summary><span class="status green">Passed</span> Acceptance date · supplied values parse as dates</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-accepted-date</code></p>
+<p><strong>Rule</strong> Check populated values in date_accepted. Accept DD/MM/YYYY or DD/MM/YYYY HH:MM with a valid calendar date and time.</p>
+<p><strong>Basis</strong> Integration contract: the NGEDEcr input schema at revision 6c27fee. Busbar pilot rule for an initial review of the published register.</p>
+<p><strong>Result</strong> 1,613 of 1,613 supplied values are readable. 5,598 records have no supplied value.</p>
+<p><strong>Source example</strong> <code>18/11/2011 00:00</code></p>
+</details>
+<details class="assertion" id="nged-ecr-source-connected-date" data-status="pass">
+<summary><span class="status green">Passed</span> Connection date · supplied values parse as dates</summary>
+<p><strong>ID</strong> <code>nged-ecr-source-connected-date</code></p>
+<p><strong>Rule</strong> Check populated values in date_connected. Accept DD/MM/YYYY or DD/MM/YYYY HH:MM with a valid calendar date and time.</p>
+<p><strong>Basis</strong> Integration contract: the NGEDEcr input schema at revision 6c27fee. Busbar pilot rule for an initial review of the published register.</p>
+<p><strong>Result</strong> 5,546 of 5,546 supplied values are readable. 1,665 records have no supplied value.</p>
+</details>
+</details>
+</section>
+<!-- published checks end -->
+<!-- transformed checks start -->
+<section class="assessment stage" aria-labelledby="prepared">
+<header><h2 id="prepared">From source to a common format</h2><p>We check how values are carried across and whether the resulting data meets the expected rules.</p><p class="stage-count">Prepared Parquet · 2,011 records</p></header>
+<details class="object">
+<summary><strong>Schema and file production</strong><span>The source was accepted and the prepared file was produced.</span></summary>
+<details class="assertion" id="nged-ecr-transformed-input-contract" data-status="pass">
+<summary><span class="status green">Passed</span> The source CSV passes the input schema</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-input-contract</code></p>
+<p><strong>Rule</strong> Read the CSV and validate the source schema, including columns, types, allowed statuses and licence areas.</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> Input validation accepted 7,211 records.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-output-contract" data-status="pass">
+<summary><span class="status green">Passed</span> The prepared data passes the output schema and the Parquet can be read</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-output-contract</code></p>
+<p><strong>Rule</strong> Validate the prepared columns, types and nullability before writing the Parquet.</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> 2,011 records were written and read back. SHA-256 77a455426c9efc11cacb5a1325a39a1a0164557906242fcfccb37056d95561f4.</p>
+</details>
+</details>
+<details class="object">
+<summary><strong>Preservation during conversion</strong><span>1,613 acceptance dates lost during conversion.</span></summary>
+<details class="assertion" id="nged-ecr-transformed-registered-connected" data-status="pass">
+<summary><span class="status green">Passed</span> Registered capacity, connected (MW) · supplied values survive conversion</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-registered-connected</code></p>
+<p><strong>Rule</strong> Compare already_connected_registered_capacity(mw) before filtering with its converted value. Compare numeric values to a relative tolerance of 10⁻¹².</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> 5,598 retained · 0 lost · 0 changed · 1,613 already absent in the source.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-registered-accepted" data-status="pass">
+<summary><span class="status green">Passed</span> Registered capacity, accepted (MW) · supplied values survive conversion</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-registered-accepted</code></p>
+<p><strong>Rule</strong> Compare accepted_to_connect_registered_capacity(mw) before filtering with its converted value. Compare numeric values to a relative tolerance of 10⁻¹².</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> 1,613 retained · 0 lost · 0 changed · 5,598 already absent in the source.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-export-connected" data-status="pass">
+<summary><span class="status green">Passed</span> Maximum export, connected (MVA) · supplied values survive conversion</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-export-connected</code></p>
+<p><strong>Rule</strong> Compare connected_maximum_export_capacity(mva) before filtering with its converted value. Compare numeric values to a relative tolerance of 10⁻¹².</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> 5,326 retained · 0 lost · 0 changed · 1,885 already absent in the source.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-export-change" data-status="pass">
+<summary><span class="status green">Passed</span> Change in maximum export, accepted (MVA) · supplied values survive conversion</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-export-change</code></p>
+<p><strong>Rule</strong> Compare accepted_change_to_maximum_export_capacity(mva) before filtering with its converted value. Compare numeric values to a relative tolerance of 10⁻¹².</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> 1,613 retained · 0 lost · 0 changed · 5,598 already absent in the source.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-import-change" data-status="pass">
+<summary><span class="status green">Passed</span> Change in maximum import, accepted (MVA) · supplied values survive conversion</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-import-change</code></p>
+<p><strong>Rule</strong> Compare accepted_change_to_maximum_import_capacity(mva) before filtering with its converted value. Compare numeric values to a relative tolerance of 10⁻¹².</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> 1,613 retained · 0 lost · 0 changed · 5,598 already absent in the source.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-voltage" data-status="pass">
+<summary><span class="status green">Passed</span> Connection voltage (kV) · supplied values survive conversion</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-voltage</code></p>
+<p><strong>Rule</strong> Compare point_of_connection(poc)_voltage(kv) before filtering with its converted value. Compare numeric values to a relative tolerance of 10⁻¹².</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> 6,925 retained · 0 lost · 0 changed · 286 already absent in the source.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-latitude" data-status="pass">
+<summary><span class="status green">Passed</span> Latitude · supplied values survive conversion</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-latitude</code></p>
+<p><strong>Rule</strong> Compare lat before filtering with its converted value. Compare numeric values to a relative tolerance of 10⁻¹².</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> 6,050 retained · 0 lost · 0 changed · 1,161 already absent in the source.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-longitude" data-status="pass">
+<summary><span class="status green">Passed</span> Longitude · supplied values survive conversion</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-longitude</code></p>
+<p><strong>Rule</strong> Compare lon before filtering with its converted value. Compare numeric values to a relative tolerance of 10⁻¹².</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> 6,050 retained · 0 lost · 0 changed · 1,161 already absent in the source.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-accepted-date" data-status="warning">
+<summary><span class="status amber">Warning</span> Acceptance date · supplied values survive conversion</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-accepted-date</code></p>
+<p><strong>Rule</strong> Compare date_accepted before filtering with its converted value. Compare the calendar date; the output stores dates without times. Record values lost to null and values changed during conversion.</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> 0 retained · 1,613 lost · 0 changed · 5,598 already absent in the source.</p>
+<ul><li>CSV record 5,600, including header · <code>18/11/2011 00:00 → null</code></li><li>CSV record 5,601, including header · <code>06/03/2013 00:00 → null</code></li><li>CSV record 5,602, including header · <code>06/08/2013 00:00 → null</code></li><li>CSV record 5,603, including header · <code>07/10/2014 00:00 → null</code></li><li>CSV record 5,604, including header · <code>14/10/2014 00:00 → null</code></li></ul></details>
+<details class="assertion" id="nged-ecr-transformed-connected-date" data-status="pass">
+<summary><span class="status green">Passed</span> Connection date · supplied values survive conversion</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-connected-date</code></p>
+<p><strong>Rule</strong> Compare date_connected before filtering with its converted value. Compare the calendar date; the output stores dates without times. Record values lost to null and values changed during conversion.</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> 5,546 retained · 0 lost · 0 changed · 1,665 already absent in the source.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-status-standardization" data-status="info">
+<summary><span class="status blue">Information</span> Connection status labels changed during standardization</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-status-standardization</code></p>
+<p><strong>Rule</strong> Trim and lowercase source status labels.</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> 7,211 of 7,211 source labels changed representation.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-licence-mapping" data-status="info">
+<summary><span class="status blue">Information</span> Licence area labels changed during mapping</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-licence-mapping</code></p>
+<p><strong>Rule</strong> Map recognized licence-area names to short codes.</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> 7,211 of 7,211 source labels changed representation.</p>
+</details>
+</details>
+<details class="object">
+<summary><strong>Project coverage and dates</strong><span>2,011 records retained after the capacity filter.</span></summary>
+<details class="assertion" id="nged-ecr-transformed-capacity-scope" data-status="info">
+<summary><span class="status blue">Information</span> Records removed by the 1 MW registered-capacity filter</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-capacity-scope</code></p>
+<p><strong>Rule</strong> Exclude records whose highest registered capacity is below 1 MW. Keep records with no comparable registered capacity.</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> 5,200 records excluded; 2,011 retained.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-acceptance-date-output" data-status="info">
+<summary><span class="status blue">Information</span> Acceptance dates missing from retained accepted-to-connect records</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-acceptance-date-output</code></p>
+<p><strong>Rule</strong> Count prepared records marked accepted to connect with no acceptance date.</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> 800 of 800 records have no acceptance date.</p>
+</details>
+</details>
+<details class="object">
+<summary><strong>Project identifiers and sequence</strong><span>Generated identifiers and ordering within project groups.</span></summary>
+<details class="assertion" id="nged-ecr-transformed-identifier-present" data-status="pass">
+<summary><span class="status green">Passed</span> Prepared project identifiers are present</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-identifier-present</code></p>
+<p><strong>Rule</strong> Reject null, empty and zero identifiers.</p>
+<p><strong>Basis</strong> Validation checks applied to the generated Parquet.</p>
+<p><strong>Result</strong> 2,011 of 2,011 applicable records meet the rule.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-identifier-unique" data-status="pass">
+<summary><span class="status green">Passed</span> Prepared project identifiers are unique</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-identifier-unique</code></p>
+<p><strong>Rule</strong> Reject repeated non-null identifiers. Every row carrying a repeated ID is counted.</p>
+<p><strong>Basis</strong> Validation checks applied to the generated Parquet.</p>
+<p><strong>Result</strong> 2,011 of 2,011 applicable records meet the rule.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-group-counter" data-status="info">
+<summary><span class="status blue">Information</span> Prepared records with a sequence number</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-group-counter</code></p>
+<p><strong>Rule</strong> Assign a running count within source, site, postcode and licence area after sorting.</p>
+<p><strong>Basis</strong> The NGED preparation workflow and its input and output contracts.</p>
+<p><strong>Result</strong> 2,011 prepared records have a sequence number.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-sequence-order" data-status="pass">
+<summary><span class="status green">Passed</span> Sequence numbers match the stable sort within each project group</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-sequence-order</code></p>
+<p><strong>Rule</strong> Within each source, site, postcode and licence area, compare the sequence with the zero-based number after the stable project sort.</p>
+<p><strong>Basis</strong> Validation checks applied to the generated Parquet.</p>
+<p><strong>Result</strong> 2,011 of 2,011 applicable records meet the rule.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-sequence-ties" data-status="info">
+<summary><span class="status blue">Information</span> Records tied on every sequence sort key</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-sequence-ties</code></p>
+<p><strong>Rule</strong> Count all records that share a complete sort key with another record. Their relative order follows the input order.</p>
+<p><strong>Basis</strong> Busbar check of the prepared sequence convention.</p>
+<p><strong>Result</strong> 35 of 2,011 prepared records share all sort keys with another record.</p>
+</details>
+</details>
+<details class="object">
+<summary><strong>Customer and site information</strong><span>Preservation and coverage of names and postcodes.</span></summary>
+<details class="assertion" id="nged-ecr-transformed-customer-name-preservation" data-status="pass">
+<summary><span class="status green">Passed</span> Customer name · supplied values survive normalization on retained records</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-customer-name-preservation</code></p>
+<p><strong>Rule</strong> Compare supplied values on retained records after trimming and lowercasing.</p>
+<p><strong>Basis</strong> Validation checks applied to the generated Parquet.</p>
+<p><strong>Result</strong> 1,976 of 1,976 applicable records meet the rule.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-customer-name-coverage" data-status="info">
+<summary><span class="status blue">Information</span> Customer name coverage after preparation</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-customer-name-coverage</code></p>
+<p><strong>Rule</strong> Count masked values separately from blank or otherwise unavailable values.</p>
+<p><strong>Basis</strong> Busbar coverage check on the prepared Parquet.</p>
+<p><strong>Result</strong> 1,976 supplied · 35 masked as text · 0 blank or otherwise unavailable.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-customer-site-preservation" data-status="pass">
+<summary><span class="status green">Passed</span> Site name · supplied values survive normalization on retained records</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-customer-site-preservation</code></p>
+<p><strong>Rule</strong> Compare supplied values on retained records after trimming and lowercasing.</p>
+<p><strong>Basis</strong> Validation checks applied to the generated Parquet.</p>
+<p><strong>Result</strong> 1,912 of 1,912 applicable records meet the rule.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-customer-site-coverage" data-status="info">
+<summary><span class="status blue">Information</span> Site name coverage after preparation</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-customer-site-coverage</code></p>
+<p><strong>Rule</strong> Count masked values separately from blank or otherwise unavailable values.</p>
+<p><strong>Basis</strong> Busbar coverage check on the prepared Parquet.</p>
+<p><strong>Result</strong> 1,912 supplied · 35 masked as text · 64 blank or otherwise unavailable.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-postcode-preservation" data-status="pass">
+<summary><span class="status green">Passed</span> Postcode · supplied values survive normalization on retained records</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-postcode-preservation</code></p>
+<p><strong>Rule</strong> Compare supplied values on retained records after trimming and lowercasing.</p>
+<p><strong>Basis</strong> Validation checks applied to the generated Parquet.</p>
+<p><strong>Result</strong> 1,972 of 1,972 applicable records meet the rule.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-postcode-coverage" data-status="info">
+<summary><span class="status blue">Information</span> Postcode coverage after preparation</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-postcode-coverage</code></p>
+<p><strong>Rule</strong> Count masked values separately from blank or otherwise unavailable values.</p>
+<p><strong>Basis</strong> Busbar coverage check on the prepared Parquet.</p>
+<p><strong>Result</strong> 1,972 supplied · 0 masked as text · 39 blank or otherwise unavailable.</p>
+</details>
+</details>
+<details class="object">
+<summary><strong>Capacity signs</strong><span>Sign checks on the prepared export and import values.</span></summary>
+<details class="assertion" id="nged-ecr-transformed-accepted-export-sign" data-status="pass">
+<summary><span class="status green">Passed</span> Numeric accepted export capacity values are non-negative</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-accepted-export-sign</code></p>
+<p><strong>Rule</strong> Flag negative accepted_export after numeric conversion. Null values do not trigger this rule.</p>
+<p><strong>Basis</strong> Validation checks applied to the generated Parquet.</p>
+<p><strong>Result</strong> 800 of 800 applicable records meet the rule.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-accepted-import-sign" data-status="pass">
+<summary><span class="status green">Passed</span> Numeric accepted import capacity values are non-negative</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-accepted-import-sign</code></p>
+<p><strong>Rule</strong> Flag negative accepted_import after numeric conversion. Null values do not trigger this rule.</p>
+<p><strong>Basis</strong> Validation checks applied to the generated Parquet.</p>
+<p><strong>Result</strong> 800 of 800 applicable records meet the rule.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-connected-export-sign" data-status="pass">
+<summary><span class="status green">Passed</span> Numeric connected export capacity values are non-negative</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-connected-export-sign</code></p>
+<p><strong>Rule</strong> Flag negative connected_export after numeric conversion. Null values do not trigger this rule.</p>
+<p><strong>Basis</strong> Validation checks applied to the generated Parquet.</p>
+<p><strong>Result</strong> 1,203 of 1,203 applicable records meet the rule.</p>
+</details>
+</details>
+<details class="object">
+<summary><strong>Substation name standardization</strong><span>Coverage of standardized names at three network levels.</span></summary>
+<details class="assertion" id="nged-ecr-transformed-gsp-location" data-status="pass">
+<summary><span class="status green">Passed</span> Supplied GSP names have a standardized value</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-gsp-location</code></p>
+<p><strong>Rule</strong> A non-empty name in the prepared data must have a standardized name.</p>
+<p><strong>Basis</strong> Validation checks applied to the generated Parquet.</p>
+<p><strong>Result</strong> 1,987 of 1,987 applicable records meet the rule.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-bsp-location" data-status="pass">
+<summary><span class="status green">Passed</span> Supplied BSP names have a standardized value</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-bsp-location</code></p>
+<p><strong>Rule</strong> A non-empty name in the prepared data must have a standardized name.</p>
+<p><strong>Basis</strong> Validation checks applied to the generated Parquet.</p>
+<p><strong>Result</strong> 1,615 of 1,615 applicable records meet the rule.</p>
+</details>
+<details class="assertion" id="nged-ecr-transformed-primary-location" data-status="pass">
+<summary><span class="status green">Passed</span> Supplied Primary substation names have a standardized value</summary>
+<p><strong>ID</strong> <code>nged-ecr-transformed-primary-location</code></p>
+<p><strong>Rule</strong> A non-empty name in the prepared data must have a standardized name.</p>
+<p><strong>Basis</strong> Validation checks applied to the generated Parquet.</p>
+<p><strong>Result</strong> 810 of 810 applicable records meet the rule.</p>
+</details>
+</details>
+</section>
+<!-- transformed checks end -->
+</template>
+<section class="detail methodology" id="methodology">
+<h2>Methodology and provenance</h2>
+<p>The published-data checks assess the source CSV. The transformed-data checks cover input validation, conversions, filtering, and validation of the prepared Parquet.</p>
+<p>This assessment follows the NGED source CSV through to the prepared Parquet. Matching projects to a substation reference dataset takes place at a later stage.</p>
+<p><a href="https://connecteddata.nationalgrid.co.uk/dataset/embedded-capacity-register">NGED source</a> · <a href="provenance.md">Files, checks and reproduction</a> · <a href="../ontology-and-quality-checks.html">Ontology and quality checks</a> · <a href="../check-register.html">Quality check register</a></p>
+</section>
+<footer>Busbar · Data quality pilot</footer>
+</main>
+</body>
+</html>
