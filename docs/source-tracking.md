@@ -169,6 +169,8 @@ avoid comparing unlike scopes.
 - Standalone commands do not schedule themselves. The repository now includes an
   optional GitHub Actions workflow for daily/manual capture with durable bucket
   storage; see [workflow setup](github-actions.md).
+  VM scheduling with systemd and merge-triggered deployment is documented in
+  [VM acquisition](vm-acquisition.md); it preserves the same observation model.
 - Catalogue captures never download dataset contents. Files of the series you
   declare are archived separately by `busbar capture-series`; see
   [series and editions](series-and-editions.md).
@@ -186,6 +188,10 @@ avoid comparing unlike scopes.
   public export endpoint. Do not put secrets in Git declarations.
 
 ## Independent news/source viewer export
+
+This is a manual exploration command. Scheduled acquisition collects and archives
+catalogues only; it does not combine them into viewer or history exports. See the
+[collection-only scope decision](collection-only-scope.md).
 
 ```bash
 uv run busbar build-ontology
@@ -248,6 +254,11 @@ The older `build/busbar.owl` and `build/news-ukpn.owl`, if present, are stale
 exports. Open `build/news-catalogues.owl` instead. Generated files remain ignored by Git.
 
 ## TriG observation history
+
+This optional manual builder is not run by scheduled acquisition. It currently
+loads the full selected history and a validation copy into memory; large archives
+can require several GiB. Prefer explicit observation selection for exploration
+until a clearer history-export use case and bounded-memory implementation exist.
 
 ```bash
 uv run busbar build-observations
