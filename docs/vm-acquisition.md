@@ -3,12 +3,16 @@
 Issue #27 moves execution and scheduling, while retaining the existing capture,
 observation and archive model. No new observation database is introduced.
 
-`busbar observe` runs the existing commands in order: restore durable history,
-capture every source, archive observations (including failed acquisitions), build
-TriG/OWL exports, then publish only after every stage succeeds. A failure returns
-a non-zero status. The current per-source summary and immutable storage checks
-remain in use. Capture failure does not stop other sources being attempted.
-An export failure cannot discard evidence already archived or advance `latest.json`.
+`busbar observe` is collection-only: restore durable history, capture every
+source, then archive observations (including failed acquisitions). A failure
+returns a non-zero status. The current per-source summary and immutable storage
+checks remain in use. Capture failure does not stop other sources being attempted
+or prevent archiving the evidence already collected.
+
+Automatic TriG/OWL generation and export publication are deliberately deferred;
+see the [scope decision](collection-only-scope.md). Existing exports are not
+deleted or updated, and `exports/latest.json` is not a collection-health signal.
+Manual build/publication commands remain available outside this service.
 
 ## Layout and ownership
 
@@ -19,9 +23,9 @@ An export failure cannot discard evidence already archived or advance `latest.js
   deployment uses `--managed-python` so a Python on the runner's PATH cannot
   bind the release to its home or temporary workspace.
 - `/var/lib/busbar/captures/`: persistent local archive and comparison state.
-- `/var/lib/busbar/build/<run-id>/`: per-run diagnostic summaries and exports,
-  retained locally even when a run cannot publish. Existing S3 storage remains
-  the durable history store, including failed observation manifests.
+- `/var/lib/busbar/build/<run-id>/`: per-run diagnostic capture summaries,
+  retained locally even when collection or archiving fails. Existing S3 storage
+  remains the durable history store, including failed observation manifests.
 - `/var/lib/busbar/acquisition.lock`: shared lock for deployment and acquisition.
 - `/etc/busbar/catalogues.env`: local runtime credentials/configuration, outside Git.
 
@@ -129,8 +133,10 @@ automatic tight retry loop. The next scheduled run will try again.
 
 The service has a 30-minute runtime limit, an aggregate CPU allowance equivalent
 to one core, `MemoryHigh=1536M`, a hard `MemoryMax=2G`, and no swap allowance.
-These are starting limits to tune against observed workload. MemoryHigh applies
-reclaim pressure; it does not guarantee that peaks disappear. Exceeding the hard
+These are starting limits for collection only, to tune against observed workload;
+manual full-history export generation is not part of this resource budget.
+MemoryHigh applies reclaim pressure; it does not guarantee that peaks disappear.
+Exceeding the hard
 limit may terminate a process. A timeout/kill may leave a local-only observation;
 inspect the persistent archive and retry to push it before deleting local state.
 
@@ -157,8 +163,10 @@ The trial service run below additionally checks the systemd sandbox.
    old scheduled/manual acquisition job. Wait for any existing GitHub acquisition
    run to finish. Keep the VM timer disabled during this step.
 3. Run `sudo systemctl start busbar-catalogues.service` once. Check the exit status,
-   journal, six-source summary, persisted observation manifests and published
-   export index. Compare coverage and previous history with the existing archive.
+   journal, six-source summary and durably archived observation manifests and
+   artifacts. Compare coverage, previous history and successful comparison
+   baselines with the existing archive. Do not use the unchanged export index to
+   assess collection health.
 4. If successful, enable the timer with
    `sudo systemctl enable --now busbar-catalogues.timer`, and inspect
    `systemctl list-timers busbar-catalogues.timer`. A persistent timer may trigger
@@ -220,6 +228,7 @@ Validate using a disposable unit or a separate test archive prefix:
    exhausting resources on the production collector.
 5. Disable a test timer and verify whether an overdue successful acquisition is
    actually detected. An active timer or an online agent alone is insufficient.
+   Use observation manifests or run outcomes, not the now-manual export index.
 
 Record the versions and results for each scenario. The retained run summaries
 and observation manifests are the existing history; journal events add a run ID,

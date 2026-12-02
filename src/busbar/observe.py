@@ -1,4 +1,4 @@
-"""Run the existing catalogue acquisition/archive/export sequence outside CI.
+"""Collect catalogues and durably archive observations without building exports.
 
 Scheduling and the shared acquisition/deployment lock belong to the systemd
 launcher. Observation manifests and capture-summary.json remain authoritative.
@@ -28,7 +28,7 @@ def run(state, run_id, execute=None):
     state = Path(state).resolve()
     captures = state / "captures"
     build = state / "build" / run_id
-    # Never reuse stale exports or overwrite a previous run's diagnostics.
+    # Never overwrite a previous run's diagnostic summary.
     build.mkdir(parents=True, exist_ok=False)
     execute = execute or (lambda command: subprocess.run(command, cwd=state, check=False).returncode)
     started = time.monotonic()
@@ -51,14 +51,8 @@ def run(state, run_id, execute=None):
         stage("capture", "capture-all", "--output", captures,
               "--summary", build / "capture-summary.json", "--storage-uri", settings.uri)
         # Failed source acquisitions must still be archived, just as in CI.
-        if stage("archive", "bucket", "push", "--captures", captures):
-            history_ok = stage("history", "build-observations", "--captures", captures,
-                               "--output", build / "observations.trig")
-            viewer_ok = history_ok and stage("viewer", "build-ontology", "--captures", captures,
-                                             "--output", build / "news-catalogues.owl")
-            if outcomes["capture"] == 0 and viewer_ok:
-                stage("publish", "bucket", "publish", "--build", build, "--run-id", run_id)
-    success = (set(outcomes) == {"restore", "capture", "archive", "history", "viewer", "publish"}
+        stage("archive", "bucket", "push", "--captures", captures)
+    success = (set(outcomes) == {"restore", "capture", "archive"}
                and all(code == 0 for code in outcomes.values()))
     event(run_id, event="finished", status="success" if success else "failed",
           duration_seconds=round(time.monotonic() - started, 3), outcomes=outcomes,

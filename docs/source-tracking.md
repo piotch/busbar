@@ -189,6 +189,10 @@ avoid comparing unlike scopes.
 
 ## Independent news/source viewer export
 
+This is a manual exploration command. Scheduled acquisition collects and archives
+catalogues only; it does not combine them into viewer or history exports. See the
+[collection-only scope decision](collection-only-scope.md).
+
 ```bash
 uv run busbar build-ontology
 open -a "$HOME/Applications/Protégé.app" build/news-catalogues.owl
@@ -250,6 +254,11 @@ The older `build/busbar.owl` and `build/news-ukpn.owl`, if present, are stale
 exports. Open `build/news-catalogues.owl` instead. Generated files remain ignored by Git.
 
 ## TriG observation history
+
+This optional manual builder is not run by scheduled acquisition. It currently
+loads the full selected history and a validation copy into memory; large archives
+can require several GiB. Prefer explicit observation selection for exploration
+until a clearer history-export use case and bounded-memory implementation exist.
 
 ```bash
 uv run busbar build-observations
