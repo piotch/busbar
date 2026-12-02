@@ -74,6 +74,15 @@ OIDC parameter names; do not accidentally change IAM trust or replace shared
 resources merely to update this allowlist. Retain the previous code/template for
 rollback and record the deployed source commit and code checksum.
 
+If the change set includes an unwanted IAM update, discard it rather than
+executing it for a code-only change. A revision-guarded Lambda
+`update-function-code` can update the existing function with a ZIP containing
+`ssen_relay_handler.py` at its root. Back up the previous code first and verify
+the resulting `CodeSha256`. This does not update CloudFormation's code artifact
+reference: a later SAM deployment must package the updated handler, or it may
+restore older code. No source opt-in should be enabled before its relay and
+collector versions are compatible.
+
 ## Test before enabling GitHub
 
 Read the CloudFormation stack outputs:
