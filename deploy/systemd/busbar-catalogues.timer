@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily Busbar catalogue acquisition
+
+[Timer]
+OnCalendar=*-*-* 06:23:00 UTC
+Persistent=true
+Unit=busbar-catalogues.service
+
+[Install]
+WantedBy=timers.target

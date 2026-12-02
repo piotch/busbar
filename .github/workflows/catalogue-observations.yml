@@ -24,6 +24,8 @@ jobs:
         run: uv run --locked busbar capture --validate-only
       - name: Test (no network or bucket credentials)
         run: uv run --locked python -m unittest discover -s tests -v
+      - name: Validate deployment script syntax
+        run: bash -n deploy/run-catalogues.sh deploy/deploy.sh deploy/install-units.sh
       - name: Build source distribution and wheel
         run: uv build
       - name: Test installed wheel outside the checkout
@@ -36,7 +38,10 @@ jobs:
           /tmp/busbar-wheel/bin/python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -v
 
   observe:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # Keep the current schedule until an operator has verified VM acquisition.
+    if: >-
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') &&
+      vars.BUSBAR_VM_ACQUISITION_ENABLED != 'true'
     needs: validate
     permissions:
       contents: read
@@ -122,3 +127,34 @@ jobs:
               exit 1
             fi
           done
+
+  deploy:
+    # Never route PR code to the persistent deployment runner of this public repo.
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      vars.BUSBAR_VM_DEPLOY_ENABLED == 'true'
+    needs: validate
+    runs-on: [self-hosted, linux, busbar-deploy]
+    environment: busbar-vm
+    timeout-minutes: 150
+    concurrency:
+      group: busbar-vm-deployment
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Deploy the validated commit locally
+        env:
+          TESTED_SHA: ${{ github.sha }}
+        run: |
+          git fetch --no-tags origin main
+          if [[ "$(git rev-parse FETCH_HEAD)" != "$TESTED_SHA" ]]; then
+            echo 'A newer main commit exists; skip this superseded deployment.'
+            exit 0
+          fi
+          bash deploy/deploy.sh "$GITHUB_WORKSPACE" "$TESTED_SHA"

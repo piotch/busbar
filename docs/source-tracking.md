@@ -169,6 +169,8 @@ avoid comparing unlike scopes.
 - Standalone commands do not schedule themselves. The repository now includes an
   optional GitHub Actions workflow for daily/manual capture with durable bucket
   storage; see [workflow setup](github-actions.md).
+  VM scheduling with systemd and merge-triggered deployment is documented in
+  [VM acquisition](vm-acquisition.md); it preserves the same observation model.
 - Catalogue captures never download dataset contents. Files of the series you
   declare are archived separately by `busbar capture-series`; see
   [series and editions](series-and-editions.md).

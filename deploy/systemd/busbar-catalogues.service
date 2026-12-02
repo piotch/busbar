@@ -1,0 +1,31 @@
+[Unit]
+Description=Busbar catalogue acquisition and durable history
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=busbar
+Group=busbar
+WorkingDirectory=/var/lib/busbar
+EnvironmentFile=/etc/busbar/catalogues.env
+ExecStart=/opt/busbar/current/deploy/run-catalogues.sh
+StateDirectory=busbar
+StateDirectoryMode=0750
+UMask=0027
+TimeoutStartSec=30min
+CPUQuota=100%
+MemoryHigh=1536M
+MemoryMax=2G
+MemorySwapMax=0
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/busbar
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=busbar-catalogues
+
+[Install]
+# Enable the timer, not this service.

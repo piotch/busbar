@@ -1,5 +1,10 @@
 # Scheduled public catalogue observations
 
+For VM execution and merge-triggered deployment, see [VM acquisition](vm-acquisition.md).
+The legacy acquisition job remains enabled until the verified handover sets
+`BUSBAR_VM_ACQUISITION_ENABLED=true`. `BUSBAR_VM_DEPLOY_ENABLED=true` separately
+enables deployment to the trusted self-hosted runner after CI on `main`.
+
 `.github/workflows/catalogue-observations.yml` validates and tests changes on pull
 requests and pushes to `main`/`master`. Only scheduled and manually dispatched runs
 access storage or acquire public catalogues. The schedule is daily at **06:23 UTC**,
