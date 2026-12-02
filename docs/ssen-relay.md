@@ -22,9 +22,9 @@ then clone and check it out, or upload a source archive). From its root:
 ```bash
 aws sts get-caller-identity
 sam --version
-sam validate --template-file infra/ssen-relay/template.yaml --region eu-west-2
+sam validate --template-file ops/ssen-relay/template.yaml --region eu-west-2
 sam deploy --guided \
-  --template-file infra/ssen-relay/template.yaml \
+  --template-file ops/ssen-relay/template.yaml \
   --stack-name busbar-ssen-relay \
   --region eu-west-2 \
   --capabilities CAPABILITY_IAM
