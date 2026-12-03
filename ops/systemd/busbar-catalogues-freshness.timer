@@ -1,0 +1,12 @@
+[Unit]
+Description=Retry Busbar catalogue freshness checks
+
+[Timer]
+OnBootSec=2min
+OnCalendar=*-*-* *:00/15:00 UTC
+AccuracySec=1min
+Persistent=true
+Unit=busbar-catalogues-freshness.service
+
+[Install]
+WantedBy=timers.target

@@ -72,6 +72,7 @@ alignment. These are research directions, not release commitments.
 - [CIM/LTDS research and pending review](docs/cim-ltds-alignment.md)
 - [Installation, Python usage and development](docs/getting-started.md)
 - [VM catalogue acquisition and deployment](docs/vm-acquisition.md)
+- [Dashboard-only catalogue monitoring](docs/catalogue-monitoring.md)
 - [Collection-only scope: retain evidence, defer combined exports](docs/collection-only-scope.md)
 - [Interactive ontology atlas](visualisation/README.md)
 
