@@ -1,0 +1,31 @@
+[Unit]
+Description=Busbar catalogue freshness (dashboard health)
+After=systemd-journald.service
+
+[Service]
+# Unlike the acquisition oneshot, this observer stays active while healthy.
+# On failure it exits; the timer retries it without restarting collection.
+Type=simple
+User=beszel
+Group=beszel
+SupplementaryGroups=systemd-journal
+ExecStart=/usr/bin/python3 /usr/local/libexec/busbar/check-collection-freshness.py --watch --expected-time 06:23 --grace-minutes 60 --interval-seconds 900
+Restart=no
+TimeoutStopSec=10
+MemoryMax=64M
+CPUQuota=5%
+UMask=0077
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+PrivateTmp=true
+PrivateDevices=true
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+StandardOutput=journal
+StandardError=journal

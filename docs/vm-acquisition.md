@@ -210,31 +210,42 @@ or diagnostic evidence in this change. After interrupted acquisition, existing
 manifests and immutable objects remain the recovery source. Run the service again
 after resolving the cause; failed sources never replace their successful baseline.
 
-## Beszel evaluation — live validation pending
+## Dashboard monitoring and Beszel evaluation
 
-No target VM or Beszel instance was accessed to validate monitoring. Use the
-[current Beszel documentation](https://beszel.dev/guide/systemd) for the installed
-hub/agent versions. Service status/resource monitoring requires systemd access;
-the log panel requires the native agent and permission to read the journal.
-The official Docker agent image does not include the journal reader. Filter to
-the catalogue service using `SERVICE_PATTERNS` if appropriate. Do not expose
-credential-bearing environment dumps in logs; Beszel viewers may see service logs.
+See [dashboard-only monitoring](catalogue-monitoring.md) for the evaluated Beszel
+0.21.2 behavior, official native-agent configuration and optional local freshness
+observer. The native agent can read systemd and journal data as a restricted
+non-root account. The official Docker image lacks `journalctl`; the inspected
+container also lacked the host's D-Bus socket.
+
+Successful acquisition oneshots can be omitted by Beszel's active-time filter.
+Do not add `RemainAfterExit=yes` to the collector to work around that. The separate
+freshness observer stays active while healthy and fails on missing/failed runs,
+so it can supply a persistent dashboard indicator without changing acquisition.
+The actual signed-in dashboard display still needs operational verification.
+
+`SERVICE_PATTERNS` limits journal exposure to the intended services. Never log
+credential-bearing configuration. Dashboard-only monitoring has no configured
+email/webhook notification delivery; viewers must inspect the machine page.
 
 Validate using a disposable unit or a separate test archive prefix:
 
 1. Observe a running acquisition, CPU/memory readings and the source summaries.
 2. Complete a successful oneshot and verify whether it stays visible, with enough
    timestamps and logs to identify the latest result.
-3. Trigger a controlled failure and verify the failed state and notification.
+3. Trigger a controlled failure and verify the failed dashboard state. Test
+   notification delivery separately only if an alert destination is configured.
 4. Test timeout/resource termination using a disposable service, never by
    exhausting resources on the production collector.
-5. Disable a test timer and verify whether an overdue successful acquisition is
-   actually detected. An active timer or an online agent alone is insufficient.
-   Use observation manifests or run outcomes, not the now-manual export index.
+5. Use a simulated clock or a disposable test timer to verify that an overdue
+   successful acquisition is detected; do not disable the real collector to test
+   this. An active timer or online agent alone is insufficient. Use final run
+   outcomes, not the now-manual export index or a pre-archive capture summary.
 
 Record the versions and results for each scenario. The retained run summaries
 and observation manifests are the existing history; journal events add a run ID,
 stage outcome and total duration without creating another history database.
-If Beszel lacks overdue-run checks, add a small freshness check against the last
-successful observation or evaluate a heartbeat tool. If neither native alerting
-nor existing tooling covers it, document the gap before adding another service.
+Beszel's failed-service state alone does not establish acquisition freshness.
+The optional observer checks existing journal run outcomes and deadlines; no
+additional history store, public endpoint or external monitoring service is
+introduced. Its operator-installed files are separate from application deployment.
