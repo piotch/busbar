@@ -1,0 +1,337 @@
+"""Validate an LTDS CIM case against the official LTDS SHACL constraints.
+
+Tier 1, producer conformance: does a delivery meet the rules its producer
+published? Each step below is deliberate, and README.md explains why it is
+needed. The constraint files come from the LTDS Grid Modelling v2-1-1 release
+and are not redistributed here: pass the folder where you unpacked it.
+
+Requires Apache Jena (riot, shacl, arq) on PATH.
+
+    python conformance/ltds/run.py CASE_DIR_OR_ZIP --release RELEASE_DIR --output OUT_DIR
+"""
+import argparse
+import hashlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SHACL = "Grid Modelling Appendix 6 - Constraints in SHACL"
+RDFS = "Grid Modelling Appendix 3 - Profiles in RDFS"
+
+# Release v2-1-1 files that govern the May 2026 publication cycle
+# (Stage 2 Publication Notes v1, section 4.2), with their SHA-256.
+RELEASE = {
+    "datatypes": (f"{SHACL}/CompleteDatatypeMap.properties",
+                  "a2a70b99eb3f66afb927d6293ee10cbffae625315874c9aff271fa8474f26092"),
+    "header-rdfs": (f"{RDFS}/LTDS_Header_RDFSv2020_v2.rdf",
+                    "88764572bae27d2f4142191f2b222c359308ce829417ff026d486cb53b37e0d8"),
+}
+PROFILES = {
+    "EQ": {
+        "shapes": (f"{SHACL}/LTDS_Complete_EQ_SHACL_v8.ttl",
+                   "63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4"),
+        "rdfs": (f"{RDFS}/LTDS_Merged_EQ_RDFSv2020_v8-0-0.rdf",
+                 "3086384e299493ce55e31020d4dfd268e00ca8b340451ca7e21ae39ec93440b5"),
+    },
+    "SC": {
+        "shapes": (f"{SHACL}/LTDS_Complete_SC_SHACL_v4.ttl",
+                   "293b26cf4551958c41ce6241f548b520182a35a5f8bf62d566962d8590df6332"),
+        "rdfs": (f"{RDFS}/LTDS_Merged_SC_RDFSv2020_v4-0-0.rdf",
+                 "e6387f412e70c2442dd5266163c4c9820a903c7706b42ea8ee02cf8e0229c549"),
+    },
+    "SCR": {
+        "shapes": (f"{SHACL}/LTDS_Complete_SCR_SHACL_v4.ttl",
+                   "2f00be2715ff77b7c1c08bb02b05a8f8a33ccf0d17424d8a343a6441c4dad877"),
+        "rdfs": (f"{RDFS}/LTDS_SCR_RDFSv2020_v4-0-0.rdf",
+                 "d888156226798b6228e0f6af768ab0afd1b8c8110bebbcead60bf23604028b28"),
+    },
+    "SYSCAP": {
+        "shapes": (f"{SHACL}/LTDS_Complete_SysCap_SHACL_v6.ttl",
+                   "c336e92227e787db531939aeeea5b9e3cc5a8f325277055956b3070a05f474d1"),
+        "rdfs": (f"{RDFS}/LTDS_SYSCAP_RDFSv2020_v6-0-0.rdf",
+                 "1f13cb2c6db7e999e10eb6e963c9a6753818f3e78963b3249531f22b17b1cd5f"),
+    },
+}
+
+# Corrections to the published constraints, each needed for a standards-compliant
+# SHACL engine to load them. Listed in README.md.
+SHAPE_FIXES = {
+    "EQ": [(
+        "GROUP BY $this ?typesall",  # groups by its own aggregate alias: invalid SPARQL 1.1
+        "GROUP BY $this",
+    )],
+}
+
+# One base for every file in a case, so "#_id" references resolve to the same
+# object across profiles, as CIM XML intends.
+BASE = "urn:ltds-case:"
+
+SUMMARY_QUERY = """
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+SELECT ?severity ?shape ?group (COUNT(?result) AS ?results) (COUNT(DISTINCT ?focus) AS ?objects)
+       (SAMPLE(?text) AS ?message)
+WHERE {
+  ?result a sh:ValidationResult ; sh:resultSeverity ?severity ;
+          sh:sourceShape ?shape ; sh:focusNode ?focus .
+  OPTIONAL { ?result sh:resultMessage ?text }
+  OPTIONAL { ?shape sh:group ?group }
+}
+GROUP BY ?severity ?shape ?group
+ORDER BY ?severity DESC(?results)
+"""
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def release_file(release, entry):
+    relative, expected = entry
+    path = Path(release) / relative
+    if not path.exists():
+        raise SystemExit(f"Missing release file: {path}")
+    if sha256(path) != expected:
+        raise SystemExit(f"Unexpected SHA-256 for {path.name}; this script targets release v2-1-1.")
+    return path
+
+
+def read_datatype_map(path):
+    """Map each CIM property IRI to its XSD datatype IRI."""
+    mapping = {}
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        match = re.search(r"Datatype\[(\S+?)(?: ->|\])", value)
+        if match:
+            mapping[key.replace("\\", "")] = match.group(1).replace("\\", "")
+    return mapping
+
+
+PLAIN_LITERAL = re.compile(r'^(\S+) <([^>]+)> ("(?:[^"\\]|\\.)*") \.$')
+
+
+def type_literals(lines, mapping):
+    """CIM XML carries values as plain text. Give each mapped property its XSD type."""
+    for line in lines:
+        match = PLAIN_LITERAL.match(line.rstrip("\n"))
+        if match and match.group(2) in mapping:
+            subject, prop, literal = match.groups()
+            yield f"{subject} <{prop}> {literal}^^<{mapping[prop]}> .\n"
+        else:
+            yield line
+
+
+def fix_shapes(text, profile):
+    for old, new in SHAPE_FIXES.get(profile, []):
+        if text.count(old) != 1:
+            raise SystemExit(f"Shape fix for {profile} no longer applies; review SHAPE_FIXES.")
+        text = text.replace(old, new)
+    return text
+
+
+def jena(*args, stdout=None):
+    tool = shutil.which(args[0])
+    if not tool:
+        raise SystemExit(f"Apache Jena '{args[0]}' not found on PATH.")
+    return subprocess.run([tool, *args[1:]], check=True, stdout=stdout,
+                          stderr=subprocess.PIPE, text=True)
+
+
+def case_files(case, workdir):
+    case = Path(case)
+    if case.suffix.lower() == ".zip":
+        with zipfile.ZipFile(case) as archive:
+            archive.extractall(workdir / "case")
+        case = workdir / "case"
+    return {path.stem.upper(): path for path in case.glob("*.xml")}
+
+
+def validate(profile, files, release, mapping, workdir, output):
+    """Build the data graph for one profile, validate it, and keep the findings."""
+    data_sources = [files[profile]]
+    rdfs_sources = [release_file(release, RELEASE["header-rdfs"]),
+                    release_file(release, PROFILES[profile]["rdfs"])]
+    if profile != "EQ":  # other profiles reference equipment defined in EQ
+        data_sources.append(files["EQ"])
+        rdfs_sources.append(release_file(release, PROFILES["EQ"]["rdfs"]))
+
+    merged = workdir / f"{profile}-data.nt"
+    raw = jena("riot", f"--base={BASE}", "--output=nt", *map(str, data_sources + rdfs_sources),
+               stdout=subprocess.PIPE).stdout
+    merged.write_text("".join(type_literals(raw.splitlines(keepends=True), mapping)), encoding="utf-8")
+
+    shapes = workdir / f"{profile}-shapes.ttl"
+    shapes.write_text(fix_shapes(release_file(release, PROFILES[profile]["shapes"])
+                                 .read_text(encoding="utf-8"), profile), encoding="utf-8")
+
+    report = output / f"{profile}-report.ttl"  # full report: large, not committed
+    with report.open("w", encoding="utf-8") as stream:
+        jena("shacl", "validate", "--shapes", str(shapes), "--data", str(merged), stdout=stream)
+
+    # The committed findings: the native SHACL report, Violations and Warnings only.
+    findings_query = workdir / "findings.rq"
+    findings_query.write_text(FINDINGS_QUERY, encoding="utf-8")
+    findings = jena("arq", "--query", str(findings_query), "--data", str(report),
+                    "--results", "ttl", stdout=subprocess.PIPE).stdout
+    (output / f"{profile}-findings.ttl").write_text(findings, encoding="utf-8")
+
+    summary_query = workdir / "summary.rq"
+    summary_query.write_text(SUMMARY_QUERY, encoding="utf-8")
+    table = jena("arq", "--query", str(summary_query), "--data", str(report), "--data", str(shapes),
+                 "--results", "tsv", stdout=subprocess.PIPE).stdout
+    rows = []
+    for line in table.splitlines()[1:]:
+        severity, shape, group, results, objects, message = (line.split("\t") + [""] * 6)[:6]
+        rows.append(dict(severity=local(severity), shape=shape.strip("<>"),
+                         results=int(local(results)), objects=int(local(objects))))
+    return dict(profile=profile, file=files[profile].name, sha256=sha256(files[profile]),
+                conforms_to=declared_profile(files[profile]),
+                shapes=PROFILES[profile]["shapes"], fixed=bool(SHAPE_FIXES.get(profile)),
+                rows=rows)
+
+
+FINDINGS_QUERY = """
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+CONSTRUCT {
+  ?report a sh:ValidationReport ; sh:conforms ?conforms ; sh:result ?result .
+  ?result ?p ?o . ?node ?q ?v .
+}
+WHERE {
+  ?report a sh:ValidationReport ; sh:conforms ?conforms .
+  OPTIONAL {
+    ?report sh:result ?result .
+    ?result sh:resultSeverity ?severity .
+    FILTER (?severity IN (sh:Violation, sh:Warning))
+    { ?result ?p ?o }
+    UNION
+    { ?result (<urn:x:any>|!<urn:x:any>)+ ?node . FILTER (isBlank(?node)) ?node ?q ?v }
+  }
+}
+"""
+
+
+def declared_profile(path):
+    match = re.search(r"<md:Model\.profile>\s*([^<\s]+)\s*</md:Model\.profile>",
+                      Path(path).read_text(encoding="utf-8", errors="replace")[:20000])
+    return match.group(1) if match else None
+
+
+def local(term):
+    term = term.strip()
+    if term.startswith("<"):
+        return re.split(r"[#/]", term.strip("<>"))[-1]
+    return term.split("^^")[0].strip('"')
+
+
+def assessment_graph(case, case_sha, results, release_files, engine, started, ended, commit=None):
+    """Describe the run in DQV and PROV-O, using only standard terms.
+
+    Each official SHACL shape is the DQV metric. Each measurement counts the
+    objects that fail that shape. A shape with no failing object has no
+    measurement. Files are identified by their SHA-256.
+    """
+    from rdflib import BNode, Graph, Literal, Namespace, URIRef
+    from rdflib.namespace import DCTERMS, PROV, RDF, RDFS, SH, XSD
+
+    dqv = Namespace("http://www.w3.org/ns/dqv#")
+    base = Namespace(f"https://busbar.example/id/quality/ltds/{case_sha[:16]}/")
+    graph = Graph()
+    for prefix, namespace in (("dqv", dqv), ("prov", PROV), ("dcterms", DCTERMS), ("sh", SH),
+                              ("run", base)):
+        graph.bind(prefix, namespace)
+
+    def entity(sha, title):
+        node = URIRef(f"urn:sha256:{sha}")
+        graph.add((node, RDF.type, PROV.Entity))
+        graph.add((node, DCTERMS.title, Literal(title)))
+        return node
+
+    activity = base.run
+    graph.add((activity, RDF.type, PROV.Activity))
+    graph.add((activity, RDFS.label, Literal(f"LTDS SHACL conformance check of {case}")))
+    graph.add((activity, PROV.startedAtTime, Literal(started, datatype=XSD.dateTime)))
+    graph.add((activity, PROV.endedAtTime, Literal(ended, datatype=XSD.dateTime)))
+    case_node = entity(case_sha, case)
+    graph.add((activity, PROV.used, case_node))
+    for title, sha in release_files:
+        graph.add((activity, PROV.used, entity(sha, title)))
+    for label in filter(None, (engine, f"conformance/ltds/run.py at commit {commit}" if commit else None)):
+        agent = BNode()
+        graph.add((agent, RDF.type, PROV.SoftwareAgent))
+        graph.add((agent, RDFS.label, Literal(label)))
+        graph.add((activity, PROV.wasAssociatedWith, agent))
+
+    for result in results:
+        data = entity(result["sha256"], result["file"])
+        graph.add((data, DCTERMS.isPartOf, case_node))
+        if result["conforms_to"]:
+            graph.add((data, DCTERMS.conformsTo, URIRef(result["conforms_to"])))
+        graph.add((activity, PROV.used, data))
+        shapes = entity(result["shapes"][1], result["shapes"][0].split("/")[-1])
+        if result["fixed"]:
+            graph.add((shapes, RDFS.comment, Literal(
+                "Used with the correction listed in conformance/ltds/README.md.")))
+        for row in result["rows"]:
+            metric = URIRef(row["shape"])
+            graph.add((metric, RDF.type, dqv.Metric))
+            graph.add((metric, DCTERMS.isPartOf, shapes))
+            name = re.split(r"[#/]", row["shape"])[-1]
+            measurement = base[f'{result["profile"]}/{name}']
+            graph.add((measurement, RDF.type, dqv.QualityMeasurement))
+            graph.add((measurement, dqv.isMeasurementOf, metric))
+            graph.add((measurement, dqv.computedOn, data))
+            graph.add((measurement, dqv.value, Literal(row["objects"], datatype=XSD.integer)))
+            graph.add((measurement, SH.resultSeverity, SH[row["severity"]]))
+            graph.add((measurement, PROV.wasGeneratedBy, activity))
+    return graph
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("case", type=Path, help="folder or ZIP holding EQ.xml and other profile files")
+    parser.add_argument("--release", type=Path, required=True, help="unpacked LTDS Grid Modelling v2-1-1 folder")
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+
+    args.output.mkdir(parents=True, exist_ok=True)
+    started = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    mapping = read_datatype_map(release_file(args.release, RELEASE["datatypes"]))
+    with tempfile.TemporaryDirectory() as tmp:
+        workdir = Path(tmp)
+        files = case_files(args.case, workdir)
+        if "EQ" not in files:
+            raise SystemExit("The case has no EQ.xml.")
+        results = [validate(profile, files, args.release, mapping, workdir, args.output)
+                   for profile in PROFILES if profile in files]
+    ended = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+    probe = jena("riot", "--version", stdout=subprocess.PIPE)
+    engine = (probe.stdout + probe.stderr).strip().splitlines()[0].replace(" RIOT", "")
+    commit = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short", "HEAD"],
+                            capture_output=True, text=True).stdout.strip() or None
+    case_sha = sha256(args.case) if args.case.is_file() else results[0]["sha256"]
+    release_files = [(path.split("/")[-1], sha) for path, sha in RELEASE.values()]
+    release_files += [(PROFILES[r["profile"]]["rdfs"][0].split("/")[-1], PROFILES[r["profile"]]["rdfs"][1])
+                      for r in results]
+    graph = assessment_graph(args.case.name, case_sha, results, release_files, engine, started, ended, commit)
+    graph.serialize(args.output / "assessment.ttl", format="turtle")
+
+    for result in results:
+        objects = {severity: sum(r["objects"] for r in result["rows"] if r["severity"] == severity)
+                   for severity in ("Violation", "Warning", "Info")}
+        # A profile passes when no object fails a Violation, which the release
+        # defines as "must be fixed". sh:conforms is false as soon as any result
+        # exists, Info included, so it is not used as the verdict.
+        print(f'{result["profile"]:<7} {"FAIL" if objects["Violation"] else "PASS"}  '
+              + "  ".join(f"{key}={value:,}" for key, value in objects.items()))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
