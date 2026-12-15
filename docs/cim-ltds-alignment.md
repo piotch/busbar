@@ -77,3 +77,10 @@ OWL/RDFS axioms for classes and properties only when their semantics justify the
 Similar names alone are not evidence of equivalence.
 
 This backlog is separate from the scoped ECR crosswalk above.
+
+### Equipment review
+
+The [circuits and transformers crosswalk](cim-ltds-equipment-crosswalk.md)
+compares table rows, equipment containers, segments, switches, transformer
+ends and limits against the May 2026 LTDS EQ/SC definitions. It records
+conditional reuse and remaining uncertainties without asserting OWL mappings.
