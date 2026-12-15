@@ -1,0 +1,88 @@
+{
+  "edition": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh",
+  "distribution": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip",
+  "download_url": "https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78/resource/2ef4b5ac-3e57-4f84-a376-9014c146c1de/download/emids.zip",
+  "package": {
+    "artifact": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact",
+    "sha256": "b5462eece71f8c806e1b7f32f3a40b90ff1e47d2955c9fd8812ed22ae988eb65"
+  },
+  "case": {
+    "artifact": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip",
+    "sha256": "e48c8c1f0fa376b73de67f94420698c20ddb0a732b996fc5e2a5f6153a5a26a9",
+    "member_path": "EMIDS/LTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip"
+  },
+  "publisher_notes": {
+    "url": "https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78/resource/ffefe324-b081-4382-9378-aa884bbf3728/download/nged-ltds-cim-stage-2-supplementary-publication-notes-v2.pdf",
+    "sha256": "b1d7b3d7f3fb497dfe4a17bd45a7efe7ffc426c5f4b7895a2901a046da4183df",
+    "stated_schema": "LTDS CIM 2.1.1"
+  },
+  "candidate_release": {
+    "id": "LTDS Grid Modelling v2-1-1",
+    "datatype_map": {
+      "file": "CompleteDatatypeMap.properties",
+      "sha256": "a2a70b99eb3f66afb927d6293ee10cbffae625315874c9aff271fa8474f26092"
+    },
+    "header_rdfs": {
+      "file": "LTDS_Header_RDFSv2020_v2.rdf",
+      "sha256": "88764572bae27d2f4142191f2b222c359308ce829417ff026d486cb53b37e0d8"
+    }
+  },
+  "outcome": "not-validated",
+  "shacl_engine": null,
+  "profiles": {
+    "EQ": {
+      "artifact": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/EQ.xml",
+      "sha256": "cb52c8032250dcf18ccb5332e9c09a35f95afbaa1aac0987a9a2d2e67c0291c4",
+      "declared": [
+        "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/7.0"
+      ],
+      "expected": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0",
+      "error": "profile/version mismatch",
+      "outcome": "not-validated",
+      "candidate_shapes": {
+        "file": "LTDS_Complete_EQ_SHACL_v8.ttl",
+        "sha256": "63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4"
+      },
+      "candidate_rdfs": {
+        "file": "LTDS_Merged_EQ_RDFSv2020_v8-0-0.rdf",
+        "sha256": "3086384e299493ce55e31020d4dfd268e00ca8b340451ca7e21ae39ec93440b5"
+      }
+    },
+    "SC": {
+      "artifact": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/SC.xml",
+      "sha256": "f0b1a9400ad8add143a1c1a7adde0e76bd888033ae328b87f3958b0b6bc01157",
+      "declared": [
+        "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/3.0"
+      ],
+      "expected": "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/4.0",
+      "error": "profile/version mismatch",
+      "outcome": "not-validated",
+      "candidate_shapes": {
+        "file": "LTDS_Complete_SC_SHACL_v4.ttl",
+        "sha256": "293b26cf4551958c41ce6241f548b520182a35a5f8bf62d566962d8590df6332"
+      },
+      "candidate_rdfs": {
+        "file": "LTDS_Merged_SC_RDFSv2020_v4-0-0.rdf",
+        "sha256": "e6387f412e70c2442dd5266163c4c9820a903c7706b42ea8ee02cf8e0229c549"
+      }
+    },
+    "SCR": {
+      "artifact": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/SCR.xml",
+      "sha256": "273ed4a5e72d3125591820ade8774da59ee30bfb9c3d6ec22d3c909bf95813d9",
+      "declared": [
+        "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/3.0"
+      ],
+      "expected": "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/4.0",
+      "error": "profile/version mismatch",
+      "outcome": "not-validated",
+      "candidate_shapes": {
+        "file": "LTDS_Complete_SCR_SHACL_v4.ttl",
+        "sha256": "2f00be2715ff77b7c1c08bb02b05a8f8a33ccf0d17424d8a343a6441c4dad877"
+      },
+      "candidate_rdfs": {
+        "file": "LTDS_SCR_RDFSv2020_v4-0-0.rdf",
+        "sha256": "d888156226798b6228e0f6af768ab0afd1b8c8110bebbcead60bf23604028b28"
+      }
+    }
+  }
+}

@@ -105,3 +105,5 @@ regenerated for this change.
 - The Stage 2 Artefact Applicability note lists `LTDS_Complete_SCR_SHACL_v4.ttl` twice and omits `LTDS_Complete_SysCap_SHACL_v6.ttl`. The Publication Notes list SysCap v6, which is what this run uses.
 - Record passes explicitly, so coverage (which rules applied to at least one object) is visible, not only failures.
 - Link each case entity to the delivery edition in the Busbar catalogue.
+
+For the linked November edition, see the separate [November profile preflight](november-preflight.md).
