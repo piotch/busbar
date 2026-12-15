@@ -6,6 +6,21 @@ not the `grid:` ECR classifications reviewed in [#40](ecr-cim-alignment.md).
 The decisions below are about meaning, not record identity. This review changes
 no RDF axioms and does not convert or link records inside publications.
 
+## Summary
+
+No Busbar term in this area is equivalent to a CIM term, so this review asserts
+no OWL mapping.
+
+- **Reuse for CIM data:** `cim:ConnectivityNode` for an explicitly identified EQ node.
+- **Keep local:** `Site`, functional `Substation`, the `GridSupplyPoint` /
+  `BulkSupplyPoint` / `PrimarySubstation` roles, `hasRole`, `suppliedBy`, and
+  `Node` for tabular endpoints.
+- **Related only:** `cim:Substation` (an equipment container, not a site or a
+  function), `cim:Location`, the `GSP` / `BSP` / `Primary` type names, and
+  `cim:TopologicalNode`.
+- **Open:** how each DNO groups substation functions into containers, and
+  whether source node codes persist or match mRIDs.
+
 ## Evidence and version
 
 - **CIM/LTDS:** [LTDS Grid Modelling v2-1-1][release], Annex 1 *Grid Modelling
