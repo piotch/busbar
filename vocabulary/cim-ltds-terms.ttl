@@ -1,0 +1,54 @@
+# CIM/LTDS terms that Busbar refers to.
+#
+# Busbar uses native CIM/LTDS terms for objects exchanged in CIM models and keeps
+# busbar: terms for tabular records and for things that span sources
+# (docs/cim-ltds-alignment.md, "Decision: native CIM terms for CIM data").
+#
+# This file is NOT a copy of the CIM or of the LTDS profiles. It declares only the
+# terms that Busbar's own RDF points to (ranges of bridge properties and
+# rdfs:seeAlso references), so that viewers can show them. It asserts no
+# equivalence with busbar: terms. No owl:imports.
+#
+# rdfs:isDefinedBy gives the profile version whose RDFS was checked to define
+# the term: LTDS Grid Modelling v2-1-1, Appendix 3 (the May 2026 Stage 2 release).
+# It does not say that every later delivery uses that version.
+#
+# Add a term here only when Busbar's RDF refers to it.
+
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix cim:    <http://iec.ch/TC57/CIM100#> .
+@prefix lt:     <http://ofgem.gov.uk/ns/CIM/LTDS/Extensions#> .
+@prefix dm:     <http://iec.ch/TC57/61970-552/DifferenceModel/1#> .
+
+cim:ConnectivityNode
+    a owl:Class ;
+    rdfs:label "ConnectivityNode"@en ;
+    rdfs:comment "Busbar note: an explicitly identified CIM connectivity node. Target of busbar:plannedConnectionNode. Not a busbar:Node, which is a tabular endpoint identified by a source node code."@en ;
+    rdfs:isDefinedBy <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> ,
+        <http://ofgem.gov.uk/ns/CIM/LTDS/Topology/2.0> ,
+        <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/4.0> .
+
+cim:Substation
+    a owl:Class ;
+    rdfs:label "Substation"@en ;
+    rdfs:comment "Busbar note: an equipment container in a CIM model. Not a physical site (busbar:Site) or a single network function (busbar:Substation); how a publisher groups functions into containers is not known in general."@en ;
+    rdfs:isDefinedBy <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> .
+
+cim:PowerSystemResource.PSRType
+    a owl:ObjectProperty ;
+    rdfs:label "PowerSystemResource.PSRType"@en ;
+    rdfs:comment "Busbar note: classifies a CIM resource with a PSRType object; LTDS uses names such as GSP, BSP and Primary for substations. A type name is classification evidence, not a Busbar class or a supply relationship."@en ;
+    rdfs:isDefinedBy <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> .
+
+lt:GridSupplyPoint
+    a owl:Class ;
+    rdfs:label "GridSupplyPoint"@en ;
+    rdfs:comment "Busbar note: the LTDS transmission/distribution interface, grouping boundary points. Not the same as busbar:GridSupplyPoint, a substation function."@en ;
+    rdfs:isDefinedBy <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> .
+
+dm:DifferenceModel
+    a owl:Class ;
+    rdfs:label "DifferenceModel"@en ;
+    rdfs:comment "Busbar note: an IEC 61970-552 model header describing changes to a model. Target of busbar:representedByDifferenceModel. Ofgem's November 2026 decision removed the Stage 3 requirement to publish DifferenceModels."@en ;
+    rdfs:isDefinedBy <http://ofgem.gov.uk/ns/CIM/LTDS/Header/2.0> .
