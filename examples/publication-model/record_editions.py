@@ -65,7 +65,7 @@ def declared_profiles(content):
     raise ValueError("Missing or invalid FullModel profile declaration")
 
 
-def add_archive(graph, archive, content, depth=0):
+def add_archive(graph, archive, content, depth=0, selection=None):
     graph.add((archive, RDF.type, PUB.ArchiveArtifact))
     with ZipFile(BytesIO(content)) as package:
         files = [item for item in package.infolist() if not item.is_dir()]
@@ -75,6 +75,8 @@ def add_archive(graph, archive, content, depth=0):
             if path in seen or any(part in {"", ".", ".."} for part in path.split("/")) or "\\" in path:
                 raise ValueError(f"Ambiguous archive member path: {path}")
             seen.add(path)
+            if selection is not None and path not in selection:
+                continue
             kind = Path(path).suffix.lower()[1:]
             if kind not in {"zip", "xml"} or (kind == "zip" and depth != 0):
                 raise ValueError(f"Unexpected CIM package member: {path}")
@@ -84,10 +86,12 @@ def add_archive(graph, archive, content, depth=0):
             graph.add((member, PUB.memberPath, Literal(path)))
             add_artifact(graph, member, kind, data, archive)
             if kind == "zip":
-                add_archive(graph, member, data, depth + 1)
+                add_archive(graph, member, data, depth + 1, None if selection is None else selection[path])
             else:
                 for profile in declared_profiles(data):
                     graph.add((member, PUB.declaredProfile, URIRef(profile)))
+        if selection is not None and (missing := selection.keys() - seen):
+            raise ValueError(f"Missing archive member(s): {', '.join(sorted(missing))}")
 
 
 def record(group, downloads, declarations):
@@ -129,7 +133,7 @@ def record(group, downloads, declarations):
         graph.add((artifact, PROV.generatedAtTime, Literal(entry["retrieved"], datatype=XSD.dateTime)))
         add_artifact(graph, artifact, kind, content, distribution)
         if kind == "zip":
-            add_archive(graph, artifact, content)
+            add_archive(graph, artifact, content, selection=entry.get("archive_selection"))
         elif kind == "xlsx":
             with ZipFile(BytesIO(content)) as book:
                 metadata = ET.fromstring(book.read("xl/workbook.xml"))

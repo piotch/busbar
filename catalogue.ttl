@@ -7,8 +7,8 @@
 # Terms prefixed busbar: and the resources prefixed id: (publishers, areas, dataset types, standards)
 # are defined in busbar-ontology.ttl; shared organization and catalogue identities
 # are declared under definitions/.
-# The ENWL/NPG ECR and NGED East Midlands CIM entries point to their reviewed
-# series in definitions/ and recorded editions in editions/.
+# Reviewed ECR and LTDS CIM series are defined in definitions/ and have
+# recorded editions in editions/.
 
 @prefix busbar: <https://busbar.example/ns#> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
@@ -55,7 +55,7 @@
         id:nged.ltds.table-1,
         id:nged.ltds.table-2a,
         id:nged.ltds.table-3,
-        id:npg.cim.northeast,
+        <https://busbar.example/id/grid/uk/dno/npg/series/ltds-cim-northeast>,
         id:npg.cim.yorkshire,
         id:npg.dno-boundaries.all_dno_boundaries,
         <https://busbar.example/id/grid/uk/dno/npg/series/ecr>,
@@ -385,15 +385,6 @@
             busbar:localPath "nged/ltds/table-3-2026-06-19.csv" ] ;
     dcat:inSeries id:nged.ltds.table-3 ;
     dcat:prev <https://busbar.example/id/nged.ltds.table-3/2025-12-03> .
-
-<https://busbar.example/id/npg.cim.northeast/2026-05-28> a dcat:Dataset ;
-    dct:issued "2026-05-28" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:ZIP ;
-            dcat:mediaType "application/zip" ;
-            busbar:localPath "npg/cim/northeast/northeast-cim-2026-05-28.zip" ] ;
-    dcat:inSeries id:npg.cim.northeast ;
-    dcat:prev <https://busbar.example/id/npg.cim.northeast/2025-12-28> .
 
 <https://busbar.example/id/npg.cim.yorkshire/2026-05-28> a dcat:Dataset ;
     dct:issued "2026-05-28" ;
@@ -1654,14 +1645,6 @@ id:nged.ltds.table-2a a dcat:DatasetSeries ;
             busbar:localPath "nged/ltds/table-3-2023-11-01.csv" ] ;
     dcat:inSeries id:nged.ltds.table-3 .
 
-<https://busbar.example/id/npg.cim.northeast/2025-12-28> a dcat:Dataset ;
-    dct:issued "2025-12-28" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:ZIP ;
-            dcat:mediaType "application/zip" ;
-            busbar:localPath "npg/cim/northeast/northeast-cim-2025-12-28.zip" ] ;
-    dcat:inSeries id:npg.cim.northeast .
-
 <https://busbar.example/id/npg.cim.yorkshire/2025-12-28> a dcat:Dataset ;
     dct:issued "2025-12-28" ;
     dcat:distribution [ a dcat:Distribution ;
@@ -2783,22 +2766,6 @@ id:nged.cim.wmids a dcat:DatasetSeries ;
     dct:title "NGED CIM network model – wmids" ;
     dcat:first <https://busbar.example/id/nged.cim.wmids/2025-09-18> ;
     dcat:last <https://busbar.example/id/nged.cim.wmids/2026-05-28> ;
-    dcat:theme id:cim ;
-    busbar:describes busbar:BulkSupplyPoint,
-        busbar:Circuit,
-        busbar:GridSupplyPoint,
-        busbar:Node,
-        busbar:PrimarySubstation,
-        busbar:Transformer ;
-    busbar:temporalNature busbar:snapshot .
-
-id:npg.cim.northeast a dcat:DatasetSeries ;
-    dct:conformsTo id:iec-61970-cim ;
-    dct:publisher <https://busbar.example/id/grid/uk/dno/npg> ;
-    dct:spatial id:Northeast ;
-    dct:title "NPG CIM network model – northeast" ;
-    dcat:first <https://busbar.example/id/npg.cim.northeast/2025-12-28> ;
-    dcat:last <https://busbar.example/id/npg.cim.northeast/2026-05-28> ;
     dcat:theme id:cim ;
     busbar:describes busbar:BulkSupplyPoint,
         busbar:Circuit,

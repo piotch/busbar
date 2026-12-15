@@ -105,3 +105,11 @@ regenerated for this change.
 - The Stage 2 Artefact Applicability note lists `LTDS_Complete_SCR_SHACL_v4.ttl` twice and omits `LTDS_Complete_SysCap_SHACL_v6.ttl`. The Publication Notes list SysCap v6, which is what this run uses.
 - Record passes explicitly, so coverage (which rules applied to at least one object) is visible, not only failures.
 - Link each case entity to the delivery edition in the Busbar catalogue.
+
+## Recorded cross-DNO pilot
+
+The [Northern Powergrid Blyth pilot](../../docs/npg-blyth-ltds-conformance.md)
+uses a checksum-verified case from the November 2026 Northeast edition. It
+checks that EQ, SC and SCR are all present before SHACL. The runner's optional
+`--member-directory` selects the XML directory inside the original case ZIP,
+so the provenance still identifies the publisher's ZIP bytes.

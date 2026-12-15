@@ -61,7 +61,7 @@ class FoundationTests(unittest.TestCase):
 
     def test_curated_and_domain_graphs_reuse_the_shared_organization_ids(self):
         self.assertEqual(len(set(self.curated.objects(BUSBAR, DCAT.dataset))), 96)
-        self.assertEqual(len(set(self.curated.subjects(RDF.type, DCAT.Dataset))), 200)
+        self.assertEqual(len(set(self.curated.subjects(RDF.type, DCAT.Dataset))), 198)
         for old, dno in ((name.upper(), name) for name in ("ukpn", "npg", "spen", "ssen", "nged", "enwl")):
             organization = URIRef(BASE + "grid/uk/dno/" + dno)
             self.assertTrue(any(self.curated.subjects(DCT.publisher, organization)))
@@ -73,12 +73,13 @@ class FoundationTests(unittest.TestCase):
 
     def test_tracked_series_replace_their_catalogue_prototypes(self):
         editions = load_recorded_editions()
-        for suffix in ("enwl/series/ecr", "npg/series/ecr", "nged/series/ltds-cim-east-midlands"):
+        for suffix in ("enwl/series/ecr", "npg/series/ecr", "nged/series/ltds-cim-east-midlands",
+                       "npg/series/ltds-cim-northeast"):
             series = URIRef(BASE + "grid/uk/dno/" + suffix)
             self.assertIn((BUSBAR, DCAT.dataset, series), self.curated)
             self.assertIn((series, RDF.type, DCAT.DatasetSeries), self.definitions)
             self.assertIn((None, DCAT.inSeries, series), editions)
-        legacy = tuple(BASE + suffix for suffix in ("enwl.ecr", "npg.ecr", "nged.cim.emids"))
+        legacy = tuple(BASE + suffix for suffix in ("enwl.ecr", "npg.ecr", "nged.cim.emids", "npg.cim.northeast"))
         for graph in (self.curated, self.definitions, self.domain, editions):
             for term in graph.all_nodes():
                 if isinstance(term, URIRef):

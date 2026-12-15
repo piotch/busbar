@@ -1,0 +1,25 @@
+{
+  "series": "https://busbar.example/id/grid/uk/dno/npg/series/ltds-cim-northeast",
+  "kind": "zip",
+  "output": "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl",
+  "document": "https://busbar.example/id/references/npg/northeast-ltds/2026-11",
+  "case_download_url": "https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-cim-files/files/f0b9a2e3629f3405b53062e974699e1e",
+  "case_sha256": "78abacfa910d3f8e81e6f8ee76ab4ecfbc70d6035e57467b2323e7ceaad58b82",
+  "editions": [
+    {
+      "key": "2026-11",
+      "title": "Northern Powergrid Northeast LTDS CIM — November 2026",
+      "file": "northeast.zip",
+      "url": "https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-zips/alternative_exports/northern_powergrid_northeast_ltds_cim_novermber_2026_zip",
+      "retrieved": "2026-12-15T22:21:49+00:00",
+      "sha256": "a3dc79413defdc7f0bfb21edc5058b7dbea936698547bd89c938c4642edd38d0",
+      "archive_selection": {
+        "Northeast/Existing Fault Level Case/NPgN_Blyth Existing Fault level.zip": {
+          "NPgN_Blyth Existing Fault level/EQ.xml": null,
+          "NPgN_Blyth Existing Fault level/SC.xml": null,
+          "NPgN_Blyth Existing Fault level/SCR.xml": null
+        }
+      }
+    }
+  ]
+}

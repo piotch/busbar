@@ -17,10 +17,10 @@ test('series, editions and files share a publisher and parent-series family', ()
 });
 test('workbooks, CIM archives and nested members follow their series for layout', () => {
   const dnos = 'https://busbar.example/id/grid/uk/dno/';
-  for (const [dno, name] of [['npg', 'ecr'], ['nged', 'ltds-cim-east-midlands']]) {
+  for (const [dno, name] of [['npg', 'ecr'], ['nged', 'ltds-cim-east-midlands'], ['npg', 'ltds-cim-northeast']]) {
     const publisher = dnos + dno;
     const series = publisher + '/series/' + name;
-    const artifacts = data.nodes.filter(node => node.id.startsWith(publisher + '/editions/')
+    const artifacts = data.nodes.filter(node => node.id.startsWith(publisher + '/editions/' + name + '/')
       && node.types.includes('pub:FileArtifact'));
     assert.ok(artifacts.length > 0, dno);
     if (dno === 'nged') assert.ok(artifacts.some(node => node.id.includes('/members/EQ.xml')));
@@ -32,7 +32,7 @@ test('workbooks, CIM archives and nested members follow their series for layout'
   }
 });
 test('the atlas does not show the superseded series or their prototype editions', () => {
-  const legacy = ['enwl.ecr', 'npg.ecr', 'nged.cim.emids'].map(id => 'https://busbar.example/id/' + id);
+  const legacy = ['enwl.ecr', 'npg.ecr', 'nged.cim.emids', 'npg.cim.northeast'].map(id => 'https://busbar.example/id/' + id);
   for (const id of byId.keys()) {
     assert.ok(!legacy.some(old => id === old || id.startsWith(old + '/')), id);
   }
