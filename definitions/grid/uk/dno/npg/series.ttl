@@ -6,4 +6,5 @@
     a dcat:DatasetSeries ;
     dct:title "Embedded Capacity Register 1MW and Over"@en ;
     dct:publisher <https://busbar.example/id/grid/uk/dno/npg> ;
+    pub:worksheetSchema <https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1> ;
     pub:tracksSourceDataset <https://northernpowergrid.opendatasoft.com/explore/dataset/embedded-capacity-register/> .

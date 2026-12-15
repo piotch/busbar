@@ -23,10 +23,11 @@ to walk its physical package tree; members are not alternative distributions.
 `dct:issued` is for a publisher issuance date when known. It is not filled from
 a filename, a model header, an HTTP timestamp or our observation date. This
 pilot records the NGED resource `dct:modified` separately from retrieval and
-from the CIM scenario and model generation times. `dct:conformsTo` on an NPG
-workbook is limited to a local sheet-layout check. `pub:declaredProfile` on CIM
-XML points to the exact versioned IRI in its own `Model.profile` header; it is
-not a claim of independently verified conformance.
+from the CIM scenario and model generation times. Each verified NPG workbook
+has separate `dct:conformsTo` links for workbook layout and the selected
+worksheet columns. `pub:declaredProfile` on CIM XML points to the exact
+versioned IRI in its own `Model.profile` header; it is not a claim of
+independently verified conformance.
 
 The existing [ENWL rolling CSV model](series-and-editions.md) is still valid:
 its edition distribution carries the file metadata directly. Its existing
@@ -57,9 +58,29 @@ publisher downloads.
 
 Both direct download URLs, SHA-256 values, retrieval timestamps and the ordered
 sheet names are pinned in [editions.json](../examples/publication-model/editions.json).
-The generated [ECR editions](../editions/grid/uk/dno/npg/ecr.ttl) link to the local
-[v1 sheet layout](../definitions/grid/uk/dno/npg/schemas/ecr-workbook.ttl), not a
-claimed publisher schema version. No row or column quality checks are implied.
+The generated [ECR editions](../editions/grid/uk/dno/npg/ecr.ttl) link to two
+Busbar schema versions, not to a claimed publisher schema revision:
+
+- [Workbook layout v1](../definitions/grid/uk/dno/npg/schemas/ecr-workbook.ttl):
+  the ordered sheet names.
+- [Worksheet column schema v1](../definitions/grid/uk/dno/npg/schemas/ecr-register.ttl):
+  the `Register Part 1 - ≥1MW` sheet, with grouped headings in row 1, the actual
+  column titles in row 2, and data from row 3. It checks ten selected columns by
+  header name (in any order); other sheets and columns are not validated.
+  Dates and numbers must be native Excel cells. Blank cells and the observed
+  `Data Not Applicable` / `Data Not Available` markers count as missing, which
+  is permitted only for optional columns. Formula and Excel error cells in
+  checked columns fail the check; the reader does not evaluate formulas.
+
+Both pinned workbooks passed: September had **935 data rows**, October **934**.
+The check reports issue counts without cell values. A pass is not a data quality
+assessment or a claim that the workbook meets every DCUSA template rule.
+To check a workbook against this schema directly:
+
+```bash
+uv run --locked busbar check-edition captures/publication-examples/ecr_october_2026_xlsx.xlsx \
+  --schema https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1
+```
 
 ## NGED LTDS CIM: one multi-file edition
 
@@ -125,9 +146,11 @@ uv run --locked python examples/publication-model/record_editions.py
 uv run --locked busbar capture --validate-only
 ```
 
-Use `--write` to regenerate the Turtle explicitly. This reader is only for the
-pinned examples. It doesn't download or extract to disk, validate CIM payloads,
-run in acquisition jobs, or support historical corpus ingestion.
+Use `--write` to regenerate the Turtle explicitly. An NPG artifact records both
+conformance links only after the layout and the worksheet checks pass. The
+reproduction script only handles the pinned examples. It doesn't download or
+extract to disk, validate CIM payloads, run in acquisition jobs, or support
+historical corpus ingestion.
 
 ## Archived catalogue joins
 

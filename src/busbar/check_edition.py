@@ -9,9 +9,12 @@ change capitalisation between editions, the meaning stays the same. Declared
 columns are found by title wherever they are; the file's other columns are
 ignored, so a column the publisher adds goes unnoticed.
 
+XLSX files use a versioned worksheet schema with the same column rules and
+native cell types. XLSX reports contain issue counts, not cell-value samples.
+
 The check only reads the file. It changes nothing and records nothing; what to
 do with a file that does not conform is the pipeline's decision. Files can hold
-personal data, so the report shows sample values only for columns that failed a
+personal data, so the CSV report shows sample values only for columns that failed a
 datatype or allowed-value check.
 """
 import argparse
@@ -30,7 +33,7 @@ from rdflib import BNode, Namespace, RDF, URIRef
 from rdflib.collection import Collection
 from rdflib.namespace import DCTERMS, SH, SKOS, XSD
 
-from .capture_catalogue import load_declarations
+from .capture_catalogue import PUB, load_declarations
 
 CSVW = Namespace("http://www.w3.org/ns/csvw#")
 SAMPLES = 3
@@ -92,11 +95,21 @@ def column_name(graph, column):
 def load_schema(graph, schema):
     if (schema, RDF.type, CSVW.Schema) not in graph:
         raise ValueError(f"No CSVW schema declared as {schema}")
+    return load_column_rules(graph, schema)
+
+
+def load_column_rules(graph, schema, *, native=False):
+    """Load declarative column rules shared by the CSV and worksheet readers."""
     columns = []
     for column in Collection(graph, graph.value(schema, CSVW.column)):
         base, pattern = datatype(graph, column)
+        if base == "dateTime":
+            base = "datetime"
         if base in DEFAULT_DATE_FORMATS:
-            pattern = strptime_format(pattern or DEFAULT_DATE_FORMATS[base])
+            if native and pattern is not None:
+                raise ValueError(f"A text date format cannot be used for native cell types on {column}")
+            if not native:
+                pattern = strptime_format(pattern or DEFAULT_DATE_FORMATS[base])
         elif base != "string" and base not in NUMBERS:
             raise ValueError(f"Unsupported datatype {base} on {column}")
         minimum, maximum = bound(graph, column, SH.minInclusive), bound(graph, column, SH.maxInclusive)
@@ -151,6 +164,17 @@ def is_allowed(column, value):
     return key in column["allowed"]
 
 
+def constraint_problem(column, value):
+    """Check allowed values and range after the reader has checked the type."""
+    if not is_allowed(column, value):
+        return "not an allowed value"
+    if column["minimum"] is not None and Decimal(value) < column["minimum"]:
+        return f"below {column['minimum']}"
+    if column["maximum"] is not None and Decimal(value) > column["maximum"]:
+        return f"above {column['maximum']}"
+    return None
+
+
 def check(schema, content):
     try:
         text = content.decode("utf-8-sig")
@@ -182,14 +206,8 @@ def check(schema, content):
             if not valid_value(column, value):
                 counts[f"not a {column['base']}" + (f" ({column['format']})" if column["format"] else "")] += 1
                 samples[value] += 1
-            elif not is_allowed(column, value):
-                counts["not an allowed value"] += 1
-                samples[value] += 1
-            elif column["minimum"] is not None and Decimal(value) < column["minimum"]:
-                counts[f"below {column['minimum']}"] += 1
-                samples[value] += 1
-            elif column["maximum"] is not None and Decimal(value) > column["maximum"]:
-                counts[f"above {column['maximum']}"] += 1
+            elif problem := constraint_problem(column, value):
+                counts[problem] += 1
                 samples[value] += 1
         if counts:
             problems[column["name"]] = {
@@ -203,18 +221,24 @@ def check(schema, content):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("file", type=Path, help="The CSV file to check")
-    parser.add_argument("--schema", help="Schema version IRI (default: the only declared schema)")
+    parser.add_argument("file", type=Path, help="The CSV or XLSX file to check")
+    parser.add_argument("--schema", help="Schema version IRI (default: the only schema for the file format)")
     args = parser.parse_args(argv)
     graph, _ = load_declarations()
+    xlsx = args.file.suffix.lower() == ".xlsx"
     if args.schema:
         schema = URIRef(args.schema)
     else:
-        declared = sorted(graph.subjects(RDF.type, CSVW.Schema))
+        declared = set(graph.subjects(RDF.type, PUB.WorksheetSchema if xlsx else CSVW.Schema))
         if len(declared) != 1:
-            parser.error("Several schemas are declared; name one with --schema")
-        schema = declared[0]
-    report = check(load_schema(graph, schema), args.file.read_bytes())
+            parser.error("Expected one schema for this file format; name one with --schema")
+        schema, = declared
+    if xlsx:
+        from .check_worksheet import check_workbook, load_worksheet_schema
+
+        report = check_workbook(load_worksheet_schema(graph, schema), args.file.read_bytes())
+    else:
+        report = check(load_schema(graph, schema), args.file.read_bytes())
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return 0 if report["conforms"] else 1
 

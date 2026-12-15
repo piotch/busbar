@@ -117,6 +117,14 @@ ignoring case and repeated spaces in titles, null markers and values. It only
 reads, prints a JSON report and exits with 1 if the file does not conform; what
 to do then is the pipeline's decision.
 
+`check-edition` also accepts `.xlsx` files using a `pub:WorksheetSchema`. It
+selects a worksheet and header row from the schema and reuses the column title,
+type, required-value and null-marker rules. It checks native Excel cell types
+without converting numeric text, evaluating formulas or parsing textual dates.
+If there is more than one declared schema for the file format, pass
+`--schema <IRI>`. See the [NPG example](publication-model-examples.md#northern-powergrid-ecr-two-monthly-workbooks)
+for the separate workbook-layout and worksheet-column checks.
+
 A series names the schemas its files are checked against with `pub:fileSchema`
 in its declaration. At every run, `capture-series` checks each stored edition
 file of the series against those schemas only, and records

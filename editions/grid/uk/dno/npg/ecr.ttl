@@ -7,7 +7,8 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx/artifact> a pub:FileArtifact ;
-    dct:conformsTo <https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-workbook/v1> ;
+    dct:conformsTo <https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1>,
+        <https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-workbook/v1> ;
     dct:format <https://www.iana.org/assignments/media-types/application/vnd.openxmlformats-officedocument.spreadsheetml.sheet> ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
@@ -23,7 +24,8 @@
     dcat:prev <https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09> .
 
 <https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx/artifact> a pub:FileArtifact ;
-    dct:conformsTo <https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-workbook/v1> ;
+    dct:conformsTo <https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1>,
+        <https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-workbook/v1> ;
     dct:format <https://www.iana.org/assignments/media-types/application/vnd.openxmlformats-officedocument.spreadsheetml.sheet> ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;

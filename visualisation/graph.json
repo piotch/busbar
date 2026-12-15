@@ -6228,6 +6228,22 @@
       ]
     },
     {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1",
+      "short": "id:grid/uk/dno/npg/schemas/ecr-register/v1",
+      "label": "NPG ECR ≥1 MW worksheet column schema, Busbar v1",
+      "layer": "sources",
+      "types": [
+        "dct:Standard",
+        "pub:WorksheetSchema"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "Selected columns of the 1 MW and above worksheet as observed in the September and October 2026 workbooks. Checks header names and native cell types, not DCUSA compliance or data quality.",
+      "sources": [
+        "definitions/grid/uk/dno/npg/schemas/ecr-register.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-workbook/v1",
       "short": "id:grid/uk/dno/npg/schemas/ecr-workbook/v1",
       "label": "Observed NPG ECR workbook sheet layout, Busbar v1",
@@ -12824,6 +12840,21 @@
       ]
     },
     {
+      "id": "https://busbar.example/publishing#WorksheetSchema",
+      "short": "pub:WorksheetSchema",
+      "label": "Worksheet schema",
+      "layer": "publishing",
+      "types": [
+        "owl:Class"
+      ],
+      "kind": "class",
+      "detail": false,
+      "description": "Versioned rules for one spreadsheet worksheet and its selected columns. It reuses CSVW column descriptors without treating the workbook as CSV.",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/publishing#apiKeyVariable",
       "short": "pub:apiKeyVariable",
       "label": "API key variable",
@@ -12999,6 +13030,21 @@
       "kind": "property",
       "detail": false,
       "description": "A declared file layout the series' edition files are checked against. A file is only recorded as conforming to a schema of its own series.",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/publishing#headerRow",
+      "short": "pub:headerRow",
+      "label": "headerRow",
+      "layer": "publishing",
+      "types": [
+        "owl:DatatypeProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "One-based row number containing the column headers; data rows follow.",
       "sources": [
         "vocabulary/publishing.ttl"
       ]
@@ -13194,6 +13240,36 @@
       "kind": "property",
       "detail": false,
       "description": "The publisher's catalogue entry that a curated series follows; not an identity statement.",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/publishing#worksheet",
+      "short": "pub:worksheet",
+      "label": "worksheet",
+      "layer": "publishing",
+      "types": [
+        "owl:DatatypeProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "Exact workbook worksheet name.",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/publishing#worksheetSchema",
+      "short": "pub:worksheetSchema",
+      "label": "worksheetSchema",
+      "layer": "publishing",
+      "types": [
+        "owl:ObjectProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "A worksheet schema the series' workbooks can be checked against.",
       "sources": [
         "vocabulary/publishing.ttl"
       ]
@@ -20369,6 +20445,14 @@
     },
     {
       "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1",
+      "predicate": "dct:conformsTo",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx/artifact",
       "target": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-workbook/v1",
       "predicate": "dct:conformsTo",
       "sources": [
@@ -20441,6 +20525,14 @@
     },
     {
       "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1",
+      "predicate": "dct:conformsTo",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx/artifact",
       "target": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-workbook/v1",
       "predicate": "dct:conformsTo",
       "sources": [
@@ -20496,6 +20588,14 @@
       ]
     },
     {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1",
+      "target": "https://busbar.example/publishing#WorksheetSchema",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/grid/uk/dno/npg/schemas/ecr-register.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/id/grid/uk/dno/npg/series/ecr",
       "target": "https://busbar.example/id/grid/uk/dno/npg",
       "predicate": "dct:publisher",
@@ -20525,6 +20625,14 @@
       "predicate": "dcat:last",
       "sources": [
         "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1",
+      "predicate": "pub:worksheetSchema",
+      "sources": [
+        "definitions/grid/uk/dno/npg/series.ttl"
       ]
     },
     {
@@ -35070,6 +35178,14 @@
       ]
     },
     {
+      "source": "https://busbar.example/publishing#headerRow",
+      "target": "https://busbar.example/publishing#WorksheetSchema",
+      "predicate": "rdfs:domain",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/publishing#iriRepairCount",
       "target": "https://busbar.example/publishing#CatalogSnapshot",
       "predicate": "rdfs:domain",
@@ -35212,6 +35328,30 @@
       "sources": [
         "vocabulary/publishing.ttl"
       ]
+    },
+    {
+      "source": "https://busbar.example/publishing#worksheet",
+      "target": "https://busbar.example/publishing#WorksheetSchema",
+      "predicate": "rdfs:domain",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/publishing#worksheetSchema",
+      "target": "http://www.w3.org/ns/dcat#DatasetSeries",
+      "predicate": "rdfs:domain",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/publishing#worksheetSchema",
+      "target": "https://busbar.example/publishing#WorksheetSchema",
+      "predicate": "rdfs:range",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
     }
   ],
   "files": [
@@ -35235,6 +35375,7 @@
     "definitions/grid/uk/dno/npg/catalogue.ttl",
     "definitions/grid/uk/dno/npg/organization.ttl",
     "definitions/grid/uk/dno/npg/portal.ttl",
+    "definitions/grid/uk/dno/npg/schemas/ecr-register.ttl",
     "definitions/grid/uk/dno/npg/schemas/ecr-workbook.ttl",
     "definitions/grid/uk/dno/npg/series.ttl",
     "definitions/grid/uk/dno/spen/catalogue.ttl",
@@ -35279,7 +35420,7 @@
     },
     {
       "path": "vocabulary/publishing.ttl",
-      "sha256": "f9e7d4d07a9c140e41c292c7f8e9aa305f87c718616295e7ea54e594189cc8ec"
+      "sha256": "1d68b88d3e8f31d9bb03257981d07a53b17ca1c7edc470b549f0687c1f1f0c9d"
     },
     {
       "path": "definitions/grid/catalogues/busbar.ttl",
@@ -35334,12 +35475,16 @@
       "sha256": "3bc89734149045ac42cbc5716f7fdfdc7c7c242ef762238f65c461c547036ff8"
     },
     {
+      "path": "definitions/grid/uk/dno/npg/schemas/ecr-register.ttl",
+      "sha256": "167b4cec9a25f54057aae1594f65eb8bb85f641d169bfdb332efd20645785f89"
+    },
+    {
       "path": "definitions/grid/uk/dno/npg/schemas/ecr-workbook.ttl",
       "sha256": "cef8ebbdc63240dcc64446192404ea2fbb3ecd363dc813e8aa6fdc419fe32e1f"
     },
     {
       "path": "definitions/grid/uk/dno/npg/series.ttl",
-      "sha256": "9445f0fdefa6057358014e68af3757feb9cd8158dc098457271e6bcc9a503804"
+      "sha256": "f8080922379c73f77d626de2bf2767f1e961f751d7d4386a402ca5403984f587"
     },
     {
       "path": "definitions/grid/uk/dno/spen/catalogue.ttl",
@@ -35395,7 +35540,7 @@
     },
     {
       "path": "editions/grid/uk/dno/npg/ecr.ttl",
-      "sha256": "6ca988f5a07a1c7afac872542f9abdb50adf5421cd04f7b38ba66e1522f81768"
+      "sha256": "f03e5cbe4a3fc741b725fac7db774c5a47af95e1df8457e62f3af70924b07b01"
     }
   ]
 }

@@ -174,3 +174,23 @@ pub:byteSize a owl:DatatypeProperty ;
 pub:declaredProfile a owl:ObjectProperty ;
     rdfs:domain pub:FileArtifact ;
     rdfs:comment "A profile IRI declared in the file's metadata, not an assertion of independently validated conformance."@en .
+
+pub:WorksheetSchema a owl:Class ;
+    rdfs:subClassOf dct:Standard ;
+    rdfs:label "Worksheet schema"@en ;
+    rdfs:comment "Versioned rules for one spreadsheet worksheet and its selected columns. It reuses CSVW column descriptors without treating the workbook as CSV."@en .
+
+pub:worksheetSchema a owl:ObjectProperty ;
+    rdfs:domain dcat:DatasetSeries ;
+    rdfs:range pub:WorksheetSchema ;
+    rdfs:comment "A worksheet schema the series' workbooks can be checked against."@en .
+
+pub:worksheet a owl:DatatypeProperty ;
+    rdfs:domain pub:WorksheetSchema ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Exact workbook worksheet name."@en .
+
+pub:headerRow a owl:DatatypeProperty ;
+    rdfs:domain pub:WorksheetSchema ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "One-based row number containing the column headers; data rows follow."@en .

@@ -19,6 +19,7 @@ from rdflib.namespace import DCTERMS as DCT, PROV, XSD
 
 from busbar.build_observations import DCAT, PUB
 from busbar.capture_catalogue import load_declarations
+from busbar.check_worksheet import check_workbook, load_worksheet_schema
 from busbar.resources import load_graph
 
 HERE = Path(__file__).resolve().parent
@@ -89,13 +90,18 @@ def add_archive(graph, archive, content, depth=0):
                     graph.add((member, PUB.declaredProfile, URIRef(profile)))
 
 
-def record(group, downloads):
+def record(group, downloads, declarations):
     graph = Graph()
     for prefix, ns in (("dcat", DCAT), ("dct", DCT), ("pub", PUB), ("prov", PROV), ("spdx", SPDX)):
         graph.bind(prefix, ns)
     series = URIRef(group["series"])
     root, name = series.rsplit("/series/", 1)
     kind = group["kind"]
+    if kind == "xlsx":
+        worksheet = URIRef(group["worksheet_schema"])
+        if (series, PUB.worksheetSchema, worksheet) not in declarations:
+            raise ValueError(f"Worksheet schema {worksheet} is not declared for {series}")
+        rules = load_worksheet_schema(declarations, worksheet)
     previous = None
     for entry in group["editions"]:
         source = downloads / entry["file"]
@@ -131,6 +137,10 @@ def record(group, downloads):
             if names != group["sheets"]:
                 raise ValueError(f"Unexpected sheet layout in {source.name}")
             graph.add((artifact, DCT.conformsTo, URIRef(group["layout"])))
+            report = check_workbook(rules, content)
+            if not report["conforms"]:
+                raise ValueError(f"Worksheet schema check failed for {source.name}: {json.dumps(report)}")
+            graph.add((artifact, DCT.conformsTo, worksheet))
         else:
             raise ValueError(f"Unsupported pilot distribution kind: {kind}")
     if previous is None:
@@ -145,8 +155,8 @@ def main():
     parser.add_argument("--write", action="store_true", help="Write Turtle; otherwise compare with the checked-in graphs")
     args = parser.parse_args()
     groups = json.loads((HERE / "editions.json").read_text())
-    generated = [(ROOT / group["output"], record(group, args.downloads)) for group in groups]
     declarations, _ = load_declarations()
+    generated = [(ROOT / group["output"], record(group, args.downloads, declarations)) for group in groups]
     for _, graph in generated:
         declarations += graph
     conforms, _, report = validate(declarations, shacl_graph=load_graph("shapes/publication-artifacts.ttl"))

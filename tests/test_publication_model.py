@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from zipfile import ZipFile
 
+from openpyxl import Workbook
 from pyshacl import validate
 from rdflib import Dataset, Graph, Literal, RDF, URIRef
 from rdflib.namespace import DCTERMS as DCT, PROV
@@ -19,6 +20,7 @@ from busbar.resources import load_graph, load_recorded_editions
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples/publication-model"
 ID = "https://busbar.example/id/grid/uk/dno"
 NPG = URIRef(f"{ID}/npg/series/ecr")
+NPG_WORKSHEET = URIRef(f"{ID}/npg/schemas/ecr-register/v1")
 NGED = URIRef(f"{ID}/nged/series/ltds-cim-east-midlands")
 NGED_SLUG = URIRef("https://connecteddata.nationalgrid.co.uk/dataset/ltds-common-information-model")
 
@@ -53,7 +55,7 @@ class PublicationModelTests(unittest.TestCase):
         self.assertIn((URIRef(f"{ID}/enwl/editions/ecr/2026-10-20/csv"),
                        DCT.conformsTo, URIRef(f"{ID}/enwl/schemas/ecr/v1")), graph)
 
-    def test_workbooks_are_distinct_editions_with_one_shared_observed_layout(self):
+    def test_workbooks_have_distinct_editions_and_share_layout_and_column_schemas(self):
         graph = self.editions
         first, last = (graph.value(NPG, p) for p in (DCAT.first, DCAT.last))
         self.assertEqual({first, last}, set(graph.subjects(DCAT.inSeries, NPG)))
@@ -63,10 +65,27 @@ class PublicationModelTests(unittest.TestCase):
         artifacts = [graph.value(graph.value(edition, DCAT.distribution), PUB.artifact)
                      for edition in (first, last)]
         self.assertEqual(len({checksum(graph, file) for file in artifacts}), 2)
-        self.assertEqual({graph.value(file, DCT.conformsTo) for file in artifacts},
-                         {URIRef(f"{ID}/npg/schemas/ecr-workbook/v1")})
+        self.assertIn((NPG, PUB.worksheetSchema, NPG_WORKSHEET), self.declarations)
+        for file in artifacts:
+            self.assertEqual(set(graph.objects(file, DCT.conformsTo)),
+                             {URIRef(f"{ID}/npg/schemas/ecr-workbook/v1"), NPG_WORKSHEET})
         self.assertTrue(all((file, PUB.archiveMember, None) not in graph for file in artifacts))
         self.assertTrue(all((edition, DCT.issued, None) not in graph for edition in (first, last)))
+
+    def test_matching_workbook_layout_without_columns_cannot_generate_conformance(self):
+        group = json.loads((EXAMPLE / "editions.json").read_text())[0]
+        entry = group["editions"][0]
+        book = Workbook()
+        book.remove(book.active)
+        for title in group["sheets"]:
+            book.create_sheet(title)
+        with tempfile.TemporaryDirectory() as directory:
+            file = Path(directory) / entry["file"]
+            book.save(file)
+            entry["sha256"] = sha256(file.read_bytes()).hexdigest()
+            group["editions"] = [entry]
+            with self.assertRaisesRegex(ValueError, "Worksheet schema check failed"):
+                record_editions.record(group, file.parent, self.declarations)
 
     def test_cim_members_are_occurrences_not_alternative_distributions(self):
         graph = self.editions
@@ -121,9 +140,9 @@ class PublicationModelTests(unittest.TestCase):
                 "retrieved": "2026-01-01T00:00:00Z",
             }]}
             with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
-                record_editions.record(group, file.parent)
+                record_editions.record(group, file.parent, self.declarations)
             file.write_bytes(content)
-            graph = record_editions.record(group, file.parent)
+            graph = record_editions.record(group, file.parent, self.declarations)
         member, = graph.objects(None, PUB.archiveMember)
         self.assertIn((member, PUB.declaredProfile, profile), graph)
         self.assertEqual(str(checksum(graph, member)), sha256(xml).hexdigest())

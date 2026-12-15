@@ -4,6 +4,7 @@
     "output": "editions/grid/uk/dno/npg/ecr.ttl",
     "kind": "xlsx",
     "layout": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-workbook/v1",
+    "worksheet_schema": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1",
     "sheets": ["Contents", "Definitions Part 1", "Register Part 1 50kW - <1MW", "Register Part 1 - ≥1MW", "Definitions Part 2 (DSR)", "Register Part 2 (DSR)", "Lists"],
     "editions": [
       {
