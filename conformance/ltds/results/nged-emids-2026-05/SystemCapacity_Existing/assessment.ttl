@@ -1,3 +1,4 @@
+@prefix pub: <https://busbar.example/publishing#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dqv: <http://www.w3.org/ns/dqv#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -135,6 +136,7 @@
     dcterms:title "LTDS_EMIDS_2026-01_SystemCapacity_Existing_v1.0.zip" .
 
 <urn:sha256:ba142cdcb5823d89c6a3c4a878319e55ba2894ceeb9f36b584d201f1fde9e175> a prov:Entity ;
+    pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0> ;
     dcterms:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0> ;
     dcterms:isPartOf <urn:sha256:7ff815f65ab29ac0c125cf7b823a88e4b85e77b0d5ad7bfb236787f19e6e7a1a> ;
     dcterms:title "SYSCAP.xml" .
@@ -144,7 +146,7 @@
     rdfs:comment "Used with the correction listed in conformance/ltds/README.md." .
 
 <urn:sha256:350ab806b99d1faf2f688b8b04c053566709e2ccfc3597b948a5b717c50b3c82> a prov:Entity ;
-    dcterms:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> ;
+    pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> ;
     dcterms:isPartOf <urn:sha256:7ff815f65ab29ac0c125cf7b823a88e4b85e77b0d5ad7bfb236787f19e6e7a1a> ;
     dcterms:title "EQ.xml" .
 

@@ -1,3 +1,4 @@
+@prefix pub: <https://busbar.example/publishing#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dqv: <http://www.w3.org/ns/dqv#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -165,6 +166,7 @@
     dcterms:title "LTDS_Merged_SC_RDFSv2020_v4-0-0.rdf" .
 
 <urn:sha256:01d7233fb8285ea62334c206c711f0c70a04adb3f7b6cf22b9035f9db995bc03> a prov:Entity ;
+    pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/4.0> ;
     dcterms:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/4.0> ;
     dcterms:isPartOf <urn:sha256:31edde2919e101b5002c4c0834ab4bb1554f8f8d19b95e54961fe99bcbc7ad63> ;
     dcterms:title "SCR.xml" .
@@ -176,6 +178,7 @@
     dcterms:title "LTDS_EMIDS_2026-01_FaultLevel_Existing_v1.0.zip" .
 
 <urn:sha256:720ba131236724cdfa7ebcd49185f15ae44e0474afbb61a13347204d7458ea5a> a prov:Entity ;
+    pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/4.0> ;
     dcterms:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/4.0> ;
     dcterms:isPartOf <urn:sha256:31edde2919e101b5002c4c0834ab4bb1554f8f8d19b95e54961fe99bcbc7ad63> ;
     dcterms:title "SC.xml" .
@@ -185,7 +188,7 @@
     rdfs:comment "Used with the correction listed in conformance/ltds/README.md." .
 
 <urn:sha256:350ab806b99d1faf2f688b8b04c053566709e2ccfc3597b948a5b717c50b3c82> a prov:Entity ;
-    dcterms:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> ;
+    pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> ;
     dcterms:isPartOf <urn:sha256:31edde2919e101b5002c4c0834ab4bb1554f8f8d19b95e54961fe99bcbc7ad63> ;
     dcterms:title "EQ.xml" .
 

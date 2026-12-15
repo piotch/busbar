@@ -1,7 +1,11 @@
+from contextlib import redirect_stderr
 import importlib.util
+from io import StringIO
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location("ltds_run", Path(__file__).with_name("run.py"))
 run = importlib.util.module_from_spec(spec)
@@ -48,14 +52,55 @@ class ShapeFixTest(unittest.TestCase):
         self.assertEqual(run.fix_shapes("untouched", "SC"), "untouched")
 
 
+class PreflightTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+
+    def header(self, name, markup):
+        file = self.root / f"{name}.xml"
+        file.write_text(f'''<r:RDF xmlns:r="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+          xmlns:m="http://iec.ch/TC57/61970-552/ModelDescription/1#">
+          <m:FullModel>{markup}</m:FullModel></r:RDF>''', encoding="utf-8")
+        return file
+
+    def test_detects_profile_by_namespace_from_literal_and_resource(self):
+        expected = run.PROFILES["EQ"]["iri"]
+        for value in (f"<m:Model.profile>{expected}</m:Model.profile>",
+                      f'<m:Model.profile r:resource="{expected}"/>'):
+            checks = run.profile_preflight({"EQ": self.header("EQ", value)})
+            self.assertEqual(checks["EQ"], {"declared": [expected], "expected": expected, "error": None})
+
+    def test_missing_or_ambiguous_profile_is_not_matched(self):
+        for value in ("", f'<m:Model.profile>{run.PROFILES["EQ"]["iri"]}</m:Model.profile>'
+                          '<m:Model.profile>urn:example:another-profile</m:Model.profile>'):
+            checks = run.profile_preflight({"EQ": self.header("EQ", value)})
+            self.assertEqual(checks["EQ"]["error"], "profile/version mismatch")
+
+    def test_a_mismatch_in_a_companion_aborts_before_loading_the_release_or_running_jena(self):
+        expected = run.PROFILES["EQ"]["iri"]
+        self.header("EQ", f"<m:Model.profile>{expected}</m:Model.profile>")
+        self.header("SC", f"<m:Model.profile>{run.LTDS}ShortCircuit/3.0</m:Model.profile>")
+        output = self.root / "output"
+        args = ["run.py", str(self.root), "--release", str(self.root / "absent"), "--output", str(output)]
+        with patch.object(sys, "argv", args), patch.object(run, "jena") as jena, redirect_stderr(StringIO()) as stderr:
+            self.assertEqual(run.main(), 2)
+        jena.assert_not_called()
+        self.assertFalse(output.exists())
+        self.assertIn("NOT VALIDATED", stderr.getvalue())
+        self.assertIn("ShortCircuit/3.0", stderr.getvalue())
+        self.assertIn("ShortCircuit/4.0", stderr.getvalue())
+
+
 class AssessmentTest(unittest.TestCase):
     def test_measurement_uses_official_shape_and_file_hash(self):
         from rdflib import Literal, Namespace, URIRef
-        from rdflib.namespace import PROV, SH, XSD
+        from rdflib.namespace import DCTERMS, PROV, SH, XSD
         dqv = Namespace("http://www.w3.org/ns/dqv#")
         shape = "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Switch.aggregate-trueRequired"
         result = dict(profile="EQ", file="EQ.xml", sha256="ab" * 32,
-                      conforms_to="http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0",
+                      declared_profile=run.PROFILES["EQ"]["iri"],
                       shapes=("x/LTDS_Complete_EQ_SHACL_v8.ttl", "cd" * 32), fixed=True,
                       rows=[dict(severity="Violation", shape=shape, results=2971, objects=2971)])
         graph = run.assessment_graph("case.zip", "ef" * 32, [result], [], "Apache Jena version 6.3.0",
@@ -66,6 +111,16 @@ class AssessmentTest(unittest.TestCase):
         self.assertEqual(graph.value(measurement, SH.resultSeverity), SH.Violation)
         activity = graph.value(measurement, PROV.wasGeneratedBy)
         self.assertIn((activity, PROV.used, URIRef("urn:sha256:" + "ef" * 32)), graph)
+        entity = URIRef("urn:sha256:" + "ab" * 32)
+        pub = Namespace("https://busbar.example/publishing#")
+        profile = URIRef(result["declared_profile"])
+        self.assertIn((entity, pub.declaredProfile, profile), graph)
+        self.assertNotIn((entity, DCTERMS.conformsTo, profile), graph)
+        passed = dict(result, rows=[dict(result["rows"][0], severity="Warning")])
+        graph = run.assessment_graph("case.zip", "ef" * 32, [passed], [], "Jena",
+                                     "2026-12-01T00:00:00Z", "2026-12-01T00:01:00Z")
+        self.assertIn((entity, pub.declaredProfile, profile), graph)
+        self.assertIn((entity, DCTERMS.conformsTo, profile), graph)
 
 
 if __name__ == "__main__":

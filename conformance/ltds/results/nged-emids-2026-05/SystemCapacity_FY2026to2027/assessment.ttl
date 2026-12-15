@@ -1,3 +1,4 @@
+@prefix pub: <https://busbar.example/publishing#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dqv: <http://www.w3.org/ns/dqv#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -132,6 +133,7 @@
     dcterms:title "LTDS_Complete_SysCap_SHACL_v6.ttl" .
 
 <urn:sha256:06fb80b6afb74aba417b5e59af9d2bc316de19f958d8e7eea005fa9cbc717425> a prov:Entity ;
+    pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0> ;
     dcterms:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0> ;
     dcterms:isPartOf <urn:sha256:67bab6b6ac25b2f5c161589f72385b51a4c2b5a17eb1cdcece7f5caf0885f1d3> ;
     dcterms:title "SYSCAP.xml" .
@@ -144,7 +146,7 @@
     rdfs:comment "Used with the correction listed in conformance/ltds/README.md." .
 
 <urn:sha256:70da1a9eb14284ff4ee06a3e39e778162f1a4e4ccc3af111c72777743d2efcd1> a prov:Entity ;
-    dcterms:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> ;
+    pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> ;
     dcterms:isPartOf <urn:sha256:67bab6b6ac25b2f5c161589f72385b51a4c2b5a17eb1cdcece7f5caf0885f1d3> ;
     dcterms:title "EQ.xml" .
 

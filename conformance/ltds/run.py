@@ -19,10 +19,14 @@ import tempfile
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 SHACL = "Grid Modelling Appendix 6 - Constraints in SHACL"
 RDFS = "Grid Modelling Appendix 3 - Profiles in RDFS"
+LTDS = "http://ofgem.gov.uk/ns/CIM/LTDS/"
+HEADER = "{http://iec.ch/TC57/61970-552/ModelDescription/1#}"
+RDF_RESOURCE = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}resource"
 
 # Release v2-1-1 files that govern the May 2026 publication cycle
 # (Stage 2 Publication Notes v1, section 4.2), with their SHA-256.
@@ -34,24 +38,28 @@ RELEASE = {
 }
 PROFILES = {
     "EQ": {
+        "iri": LTDS + "Equipment/8.0",
         "shapes": (f"{SHACL}/LTDS_Complete_EQ_SHACL_v8.ttl",
                    "63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4"),
         "rdfs": (f"{RDFS}/LTDS_Merged_EQ_RDFSv2020_v8-0-0.rdf",
                  "3086384e299493ce55e31020d4dfd268e00ca8b340451ca7e21ae39ec93440b5"),
     },
     "SC": {
+        "iri": LTDS + "ShortCircuit/4.0",
         "shapes": (f"{SHACL}/LTDS_Complete_SC_SHACL_v4.ttl",
                    "293b26cf4551958c41ce6241f548b520182a35a5f8bf62d566962d8590df6332"),
         "rdfs": (f"{RDFS}/LTDS_Merged_SC_RDFSv2020_v4-0-0.rdf",
                  "e6387f412e70c2442dd5266163c4c9820a903c7706b42ea8ee02cf8e0229c549"),
     },
     "SCR": {
+        "iri": LTDS + "ShortCircuitResult/4.0",
         "shapes": (f"{SHACL}/LTDS_Complete_SCR_SHACL_v4.ttl",
                    "2f00be2715ff77b7c1c08bb02b05a8f8a33ccf0d17424d8a343a6441c4dad877"),
         "rdfs": (f"{RDFS}/LTDS_SCR_RDFSv2020_v4-0-0.rdf",
                  "d888156226798b6228e0f6af768ab0afd1b8c8110bebbcead60bf23604028b28"),
     },
     "SYSCAP": {
+        "iri": LTDS + "SYSCAP/6.0",
         "shapes": (f"{SHACL}/LTDS_Complete_SysCap_SHACL_v6.ttl",
                    "c336e92227e787db531939aeeea5b9e3cc5a8f325277055956b3070a05f474d1"),
         "rdfs": (f"{RDFS}/LTDS_SYSCAP_RDFSv2020_v6-0-0.rdf",
@@ -153,7 +161,7 @@ def case_files(case, workdir):
     return {path.stem.upper(): path for path in case.glob("*.xml")}
 
 
-def validate(profile, files, release, mapping, workdir, output):
+def validate(profile, declaration, files, release, mapping, workdir, output):
     """Build the data graph for one profile, validate it, and keep the findings."""
     data_sources = [files[profile]]
     rdfs_sources = [release_file(release, RELEASE["header-rdfs"]),
@@ -192,7 +200,7 @@ def validate(profile, files, release, mapping, workdir, output):
         rows.append(dict(severity=local(severity), shape=shape.strip("<>"),
                          results=int(local(results)), objects=int(local(objects))))
     return dict(profile=profile, file=files[profile].name, sha256=sha256(files[profile]),
-                conforms_to=declared_profile(files[profile]),
+                declared_profile=declaration,
                 shapes=PROFILES[profile]["shapes"], fixed=bool(SHAPE_FIXES.get(profile)),
                 rows=rows)
 
@@ -217,10 +225,41 @@ WHERE {
 """
 
 
-def declared_profile(path):
-    match = re.search(r"<md:Model\.profile>\s*([^<\s]+)\s*</md:Model\.profile>",
-                      Path(path).read_text(encoding="utf-8", errors="replace")[:20000])
-    return match.group(1) if match else None
+def declared_profiles(path):
+    """Read declarations from the leading CIM FullModel without loading the payload."""
+    rdf = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF"
+    with Path(path).open("rb") as source:
+        events = ET.iterparse(source, events=("start", "end"))
+        root = next(events)[1]
+        if root.tag != rdf or next(events)[1].tag != HEADER + "FullModel":
+            return set()
+        for event, element in events:
+            if event == "end" and element.tag == HEADER + "FullModel":
+                return {value for node in element.findall(HEADER + "Model.profile")
+                        if (value := (node.get(RDF_RESOURCE) or node.text or "").strip())}
+    return set()
+
+
+def profile_preflight(files):
+    """A missing, ambiguous or incompatible declaration is not a SHACL failure."""
+    checks = {}
+    for profile, config in PROFILES.items():
+        if profile not in files:
+            continue
+        expected = config["iri"]
+        try:
+            declared = sorted(declared_profiles(files[profile]))
+        except ET.ParseError:
+            checks[profile] = {"declared": [], "expected": expected, "error": "unreadable CIM XML header"}
+            continue
+        checks[profile] = {"declared": declared, "expected": expected,
+                           "error": None if declared == [expected] else "profile/version mismatch"}
+    return checks
+
+
+def profile_passes(result):
+    """The LTDS release treats only Violation results as must-fix."""
+    return not any(row["severity"] == "Violation" for row in result["rows"])
 
 
 def local(term):
@@ -241,10 +280,11 @@ def assessment_graph(case, case_sha, results, release_files, engine, started, en
     from rdflib.namespace import DCTERMS, PROV, RDF, RDFS, SH, XSD
 
     dqv = Namespace("http://www.w3.org/ns/dqv#")
+    pub = Namespace("https://busbar.example/publishing#")
     base = Namespace(f"https://busbar.example/id/quality/ltds/{case_sha[:16]}/")
     graph = Graph()
     for prefix, namespace in (("dqv", dqv), ("prov", PROV), ("dcterms", DCTERMS), ("sh", SH),
-                              ("run", base)):
+                              ("run", base), ("pub", pub)):
         graph.bind(prefix, namespace)
 
     def entity(sha, title):
@@ -271,8 +311,10 @@ def assessment_graph(case, case_sha, results, release_files, engine, started, en
     for result in results:
         data = entity(result["sha256"], result["file"])
         graph.add((data, DCTERMS.isPartOf, case_node))
-        if result["conforms_to"]:
-            graph.add((data, DCTERMS.conformsTo, URIRef(result["conforms_to"])))
+        declaration = URIRef(result["declared_profile"])
+        graph.add((data, pub.declaredProfile, declaration))
+        if profile_passes(result):
+            graph.add((data, DCTERMS.conformsTo, declaration))
         graph.add((activity, PROV.used, data))
         shapes = entity(result["shapes"][1], result["shapes"][0].split("/")[-1])
         if result["fixed"]:
@@ -300,16 +342,23 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
-    args.output.mkdir(parents=True, exist_ok=True)
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    mapping = read_datatype_map(release_file(args.release, RELEASE["datatypes"]))
     with tempfile.TemporaryDirectory() as tmp:
         workdir = Path(tmp)
         files = case_files(args.case, workdir)
         if "EQ" not in files:
             raise SystemExit("The case has no EQ.xml.")
-        results = [validate(profile, files, args.release, mapping, workdir, args.output)
-                   for profile in PROFILES if profile in files]
+        checks = profile_preflight(files)
+        errors = [f"{profile}: {check['error']}; expected {check['expected']}; "
+                  f"declared {', '.join(check['declared']) or '(none)'}"
+                  for profile, check in checks.items() if check["error"]]
+        if errors:
+            print("NOT VALIDATED:\n" + "\n".join(errors), file=sys.stderr)
+            return 2
+        mapping = read_datatype_map(release_file(args.release, RELEASE["datatypes"]))
+        args.output.mkdir(parents=True, exist_ok=True)
+        results = [validate(profile, check["declared"][0], files, args.release, mapping, workdir, args.output)
+                   for profile, check in checks.items()]
     ended = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     probe = jena("riot", "--version", stdout=subprocess.PIPE)
@@ -329,7 +378,7 @@ def main():
         # A profile passes when no object fails a Violation, which the release
         # defines as "must be fixed". sh:conforms is false as soon as any result
         # exists, Info included, so it is not used as the verdict.
-        print(f'{result["profile"]:<7} {"FAIL" if objects["Violation"] else "PASS"}  '
+        print(f'{result["profile"]:<7} {"PASS" if profile_passes(result) else "FAIL"}  '
               + "  ".join(f"{key}={value:,}" for key, value in objects.items()))
 
 

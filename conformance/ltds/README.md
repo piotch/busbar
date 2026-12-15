@@ -56,7 +56,7 @@ uv run --locked python conformance/ltds/run.py CASE.zip \
   --output conformance/ltds/results/OPERATOR-AREA-YYYY-MM/CASE
 ```
 
-`CASE.zip` is one case from a delivery, holding `EQ.xml` and any of `SC.xml`, `SCR.xml`, `SYSCAP.xml`. The script writes three kinds of file, all RDF in Turtle:
+`CASE.zip` is one case from a delivery, holding `EQ.xml` and any of `SC.xml`, `SCR.xml`, `SYSCAP.xml`. Before calling Jena, the runner checks the profile IRI in each delivered file against the version expected by the pinned shapes. Missing, ambiguous or different versions leave the case **not validated** (exit 2, no new results), not failed. The script writes three kinds of file, all RDF in Turtle, when the case is run:
 
 | File | Content | Committed |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ It uses standard terms only:
 
 - **Metric:** each official SHACL shape IRI is a `dqv:Metric`. The same rule therefore has the same identifier for every operator and every edition.
 - **Measurement:** a `dqv:QualityMeasurement` whose `dqv:value` is the number of objects failing that shape. `sh:resultSeverity` carries the severity from the shape. A shape with no failing object has no measurement, so a pass is the absence of a measurement.
-- **Files:** each file is a `prov:Entity` named `urn:sha256:<hash>`. That covers the case ZIP, each profile file (with `dcterms:conformsTo` its declared profile), the shape files and the release files used. The identifier depends on content only, so a re-run on the same file refers to the same entity.
+- **Files:** each file is a `prov:Entity` named `urn:sha256:<hash>`. That covers the case ZIP, each profile file (with the publisher's `pub:declaredProfile` and `dcterms:conformsTo` only after a run with no LTDS Violations), the shape files and the release files used. The identifier depends on content only, so a re-run on the same file refers to the same entity.
 - **Run:** a `prov:Activity` with start and end times, the files it used, and two `prov:SoftwareAgent`s: the Jena version and the commit of `run.py`.
 
 Example query: which rules does a delivery fail, and on how many objects?
@@ -88,6 +88,10 @@ Unit tests:
 ```bash
 uv run --locked python -m unittest conformance/ltds/test_run.py
 ```
+
+The committed May assessment RDF was updated to make the same distinction
+from its existing SHACL results. The May engine outputs and findings were not
+regenerated for this change.
 
 ## Inputs for the results above
 
