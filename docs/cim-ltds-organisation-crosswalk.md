@@ -5,6 +5,25 @@ It compares the [Busbar domain model](../busbar-ontology.ttl) and [shared
 organisation classifications](shared-foundation.md) with the wider CIM and the
 terms an LTDS publisher actually exchanges. It changes no RDF assertions.
 
+## Summary
+
+No Busbar term in this area is equivalent to a CIM term, so this review asserts
+no OWL or SKOS mapping.
+
+- **Reuse for LTDS models:** Header `lt:Model.licenceArea` to say which
+  distribution licence area a model represents, and EQ `cim:GeographicalRegion`
+  for the licence-area container in that model.
+- **Keep local:** `busbar:Organisation` / `org:Organization` identities, the
+  `grid:DistributionNetworkOperator` classification, `busbar:NetworkOperator`,
+  `busbar:SystemOperator`, `owns` / `operates`, and the area classes.
+- **Related only:** the IEC `Organisation`, `OrganisationRole`, `Ownership` and
+  `AssetOwner` classes, and the European `DistributionSystemOperator` role.
+  None of them is exchanged in the May 2026 LTDS profiles.
+- **Never infer:** licence holding, ownership or operation from a Header code,
+  a model region, a boundary point or who publishes the data.
+- **Open:** the local exactly-one-owner/operator rules, which belong to the
+  constraints review.
+
 ## Evidence and version
 
 - [LTDS Grid Modelling v2-1-1][release], the May 2026 Stage 2 baseline. Appendix
