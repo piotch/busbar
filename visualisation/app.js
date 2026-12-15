@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { allowsLink, fitBounds, relatedLayers } from './view-utils.js';
+import { allowsLink, defaultFocus, fitBounds, relatedLayers } from './view-utils.js';
 import { buildCatalogueLayout } from './atlas-layout.js';
 import { buildGridLayout } from './grid-layout.js';
 
@@ -645,7 +645,8 @@ function resize() {
 }
 window.addEventListener('resize', () => { resize(); if (selected) fitSelection(); });
 resize(); rebuild();
-if (activeLayers.includes('editions')) focusLayer(layerIndex.get('editions'));
+const startLayer = defaultFocus(activeLayers);
+if (startLayer) focusLayer(layerIndex.get(startLayer));
 else reset();
 initialView = false;
 $('notice').hidden = true;
