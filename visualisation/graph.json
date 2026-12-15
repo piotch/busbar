@@ -12284,6 +12284,21 @@
       ]
     },
     {
+      "id": "https://busbar.example/ns#reportedFor",
+      "short": "busbar:reportedFor",
+      "label": "reported for",
+      "layer": "grid",
+      "types": [
+        "owl:ObjectProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "The network resource a record reports on: a substation, an LTDS demand group, a terminal or a circuit. No range, so the target is not typed by this property.",
+      "sources": [
+        "busbar-ontology.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/ns#representedByDifferenceModel",
       "short": "busbar:representedByDifferenceModel",
       "label": "represented by DifferenceModel",
@@ -12454,12 +12469,27 @@
       "label": "supplied by",
       "layer": "grid",
       "types": [
+        "owl:ObjectProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "Next substation upstream (primary -> BSP -> GSP). Not transitive: use suppliedByTransitive for any upstream substation.",
+      "sources": [
+        "busbar-ontology.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/ns#suppliedByTransitive",
+      "short": "busbar:suppliedByTransitive",
+      "label": "supplied by (transitive)",
+      "layer": "grid",
+      "types": [
         "owl:ObjectProperty",
         "owl:TransitiveProperty"
       ],
       "kind": "property",
       "detail": false,
-      "description": "Next substation upstream (primary -> BSP -> GSP).",
+      "description": "Any substation upstream, directly or through intermediate substations. Inferred from suppliedBy; assert suppliedBy instead.",
       "sources": [
         "busbar-ontology.ttl"
       ]
@@ -33994,6 +34024,14 @@
       ]
     },
     {
+      "source": "https://busbar.example/ns#atSubstation",
+      "target": "https://busbar.example/ns#reportedFor",
+      "predicate": "rdfs:subPropertyOf",
+      "sources": [
+        "busbar-ontology.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/ns#bspSubstation",
       "target": "https://busbar.example/ns#DistributionProject",
       "predicate": "rdfs:domain",
@@ -34890,6 +34928,30 @@
       ]
     },
     {
+      "source": "https://busbar.example/ns#suppliedBy",
+      "target": "https://busbar.example/ns#suppliedByTransitive",
+      "predicate": "rdfs:subPropertyOf",
+      "sources": [
+        "busbar-ontology.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/ns#suppliedByTransitive",
+      "target": "https://busbar.example/ns#Substation",
+      "predicate": "rdfs:domain",
+      "sources": [
+        "busbar-ontology.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/ns#suppliedByTransitive",
+      "target": "https://busbar.example/ns#Substation",
+      "predicate": "rdfs:range",
+      "sources": [
+        "busbar-ontology.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/ns#technology",
       "target": "https://busbar.example/ns#Project",
       "predicate": "rdfs:domain",
@@ -35396,7 +35458,7 @@
   "inputs": [
     {
       "path": "busbar-ontology.ttl",
-      "sha256": "65de0e7d498414fb467c3ec2ea37f707a88d4606b2459d907f28d5752425e4e4"
+      "sha256": "306f05915bb5855485c9a3091693d03d0ddd78f265c470580042be758862cd23"
     },
     {
       "path": "catalogue.ttl",

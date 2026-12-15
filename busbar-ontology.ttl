@@ -485,7 +485,7 @@ busbar:DemandForecast
 busbar:FlowObservation
     a owl:Class ;
     rdfs:subClassOf
-        [ a owl:Restriction ; owl:onProperty busbar:atSubstation ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+        [ a owl:Restriction ; owl:onProperty busbar:reportedFor ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:label "Flow observation"@en ;
     rdfs:comment "A time-stamped power-flow measurement at a substation or network group."@en .
 
@@ -542,9 +542,17 @@ busbar:inTransmissionArea
     rdfs:range busbar:TransmissionArea .
 
 busbar:suppliedBy
-    a owl:ObjectProperty , owl:TransitiveProperty ;
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf busbar:suppliedByTransitive ;
     rdfs:label "supplied by"@en ;
-    rdfs:comment "Next substation upstream (primary -> BSP -> GSP)."@en ;
+    rdfs:comment "Next substation upstream (primary -> BSP -> GSP). Not transitive: use suppliedByTransitive for any upstream substation."@en ;
+    rdfs:domain busbar:Substation ;
+    rdfs:range busbar:Substation .
+
+busbar:suppliedByTransitive
+    a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "supplied by (transitive)"@en ;
+    rdfs:comment "Any substation upstream, directly or through intermediate substations. Inferred from suppliedBy; assert suppliedBy instead."@en ;
     rdfs:domain busbar:Substation ;
     rdfs:range busbar:Substation .
 
@@ -663,8 +671,14 @@ busbar:hostTransmissionOwner
     rdfs:domain busbar:TransmissionProject ;
     rdfs:range busbar:TransmissionOwner .
 
+busbar:reportedFor
+    a owl:ObjectProperty ;
+    rdfs:label "reported for"@en ;
+    rdfs:comment "The network resource a record reports on: a substation, an LTDS demand group, a terminal or a circuit. No range, so the target is not typed by this property."@en .
+
 busbar:atSubstation
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf busbar:reportedFor ;
     rdfs:label "at substation"@en ;
     rdfs:domain [ owl:unionOf ( busbar:CapacityAssessment busbar:SubstationLoad busbar:FlowObservation ) ] ;
     rdfs:range busbar:Substation .

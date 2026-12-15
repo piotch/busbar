@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fitBounds, allowsLink, relatedLayers } from './view-utils.js';
+import { readFileSync } from 'node:fs';
+import { fitBounds, allowsLink, relatedLayers, defaultFocus, DEFAULT_LAYER } from './view-utils.js';
 
 test('layer summaries count unique neighbours while preserving every assertion and direction', () => {
   const links = [
@@ -75,4 +76,14 @@ test('predicate and cross-layer filters compose without changing graph assertion
   assert.equal(allowsLink(link, '', false, layerOf), false);
   assert.equal(allowsLink(link, 'dct:publisher', false, () => 'same'), true);
   assert.deepEqual(link, { source:'a', target:'b', predicate:'dct:publisher' });
+});
+test('the atlas opens on recorded editions when present, else falls back to the overview', () => {
+  assert.equal(defaultFocus(['catalogue', 'editions']), 'editions');
+  assert.equal(defaultFocus(['catalogue', 'grid']), null);
+  assert.equal(defaultFocus([]), null);
+});
+test('the exported graph still carries the layer the atlas opens on', () => {
+  const data = JSON.parse(readFileSync(new URL('./graph.json', import.meta.url)));
+  assert.ok(data.layers.some(layer => layer.id === DEFAULT_LAYER),
+    `graph.json has no '${DEFAULT_LAYER}' layer: export_graph.py and DEFAULT_LAYER disagree`);
 });

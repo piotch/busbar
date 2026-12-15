@@ -44,23 +44,41 @@ The [ECR crosswalk and relationship design](ecr-cim-alignment.md) record the
 version-specific evidence from CIM/LTDS, including the 2026 Ofgem decision
 on DifferenceModels. This review does not align the wider grid-domain ontology.
 
-## Pending: review the original grid-domain ontology
+## Completed: review the original grid-domain ontology
 
-`busbar-ontology.ttl` is a grid-domain model hosted by the catalogue project.
-Its substations, projects and capacity concepts are not merely catalogue metadata.
-They need a separate, concept-by-concept review before claiming CIM/LTDS alignment.
+[#9](https://github.com/piotch/busbar/issues/9) reviewed the grid-domain model
+in `busbar-ontology.ttl`, not publication metadata. None of the five reviews
+asserts an OWL or SKOS mapping.
 
-| Area to review | Questions to resolve |
+- [Sites, substations and topology](cim-ltds-grid-crosswalk.md): separates
+  containers from places and boundaries, and connectivity junctions from
+  topology-dependent buses.
+- [Circuits and transformers](cim-ltds-equipment-crosswalk.md): compares table
+  rows with equipment containers, segments, switches, transformer ends and
+  limits in the May 2026 EQ/SC definitions, and records conditional reuse.
+- [Capacity, load and forecasts](cim-ltds-capacity-crosswalk.md): keeps Table 3
+  load records, SYSCAP results, heatmap assessments, ratings and telemetry as
+  distinct kinds of record.
+- [Organisations, roles and areas](cim-ltds-organisation-crosswalk.md): keeps the
+  DNO classification and shared organisation identities local.
+- [Identifiers and OWL constraints](cim-ltds-identity-constraints.md): separates
+  object, model and publication identifiers, and OWL entailments from source
+  validation.
+
+Candidate quality checks drawn from the reviews are listed in
+[#49](https://github.com/piotch/busbar/issues/49).
+
+| Follow-up | What remains |
 |---|---|
-| Sites and substations | Does Busbar's distinction between a physical site and a functional substation match the intended CIM/LTDS constructs? |
-| GSP, BSP and primary roles | Are these local operational classifications, containers, or actual specializations of a CIM class? Do meanings differ by DNO? |
-| Nodes and connectivity | Do Busbar nodes represent CIM connectivity nodes, topological nodes, or a source-specific abstraction? |
-| Circuits and transformers | What is the resource granularity: a source row, circuit, equipment object, winding or terminal? |
-| Projects | Distinguish connection-register projects from planned grid changes and LTDS Difference Models. These are not automatically equivalent. |
-| Capacity and forecasts | Compare quantity, units, assessment basis, season, scenario and time coverage, not just matching field names. |
-| Identifiers | Establish uniqueness and persistence scope across source datasets, publication cycles and CIM models. Do not join on a similarly named mRID without evidence. |
-| Ownership and operation | Keep organizations, roles, asset ownership and operational participation distinct. |
-| OWL constraints | Check whether cardinalities and domain/range declarations are domain truths or assumptions inherited from particular source tables. |
+| Native CIM terms vs local model | Decide whether CIM data uses native CIM terms throughout, with local terms kept for tabular sources only. |
+| Heatmaps v2 | Field-level mappings remain unverified until the release is accessible. |
+| Identity persistence | Whether mRIDs persist across cycles and DNOs is unresolved. May 2026 evidence covers most objects within one DNO's cycle only. |
+
+Resolved since the reviews: `suppliedBy` is now the direct link only, and the new transitive `suppliedByTransitive` covers any upstream substation. `FlowObservation` now requires one `busbar:reportedFor`, which has no range; `atSubstation` is its sub-property and is still required on `SubstationLoad` and `CapacityAssessment`.
+
+The ECR project vocabulary and optional relationships are covered by #40. A
+wider network development or planning-model alignment, if needed, should not
+equate those connection projects with planned grid changes or model artefacts.
 
 For each reviewed term, record:
 
