@@ -51,10 +51,13 @@ in `busbar-ontology.ttl`, not publication metadata. The first
 [grid crosswalk](cim-ltds-grid-crosswalk.md) covers sites, substation functions,
 and topology. It distinguishes containers from places and boundaries, and
 connectivity junctions from topology-dependent buses; it asserts no OWL mappings.
+The [equipment crosswalk](cim-ltds-equipment-crosswalk.md) compares table rows,
+equipment containers, segments, switches, transformer ends and limits against
+the May 2026 LTDS EQ/SC definitions. It records conditional reuse and remaining
+uncertainties, again without asserting OWL mappings.
 
 | Further review | Questions to resolve |
 |---|---|
-| Circuits and transformers | What is the resource granularity: a source row, circuit, equipment object, winding or terminal? |
 | Capacity and forecasts | Compare quantity, units, assessment basis, season, scenario and time coverage, not just matching field names. |
 | Ownership, operation and areas | Keep organisations, roles, asset ownership, operational participation and licence areas distinct. |
 | Identifiers | Establish uniqueness and persistence across source datasets, cycles and models. The first review distinguishes node codes from mRIDs; wider persistence and identity still need review. |
@@ -77,10 +80,3 @@ OWL/RDFS axioms for classes and properties only when their semantics justify the
 Similar names alone are not evidence of equivalence.
 
 This backlog is separate from the scoped ECR crosswalk above.
-
-### Equipment review
-
-The [circuits and transformers crosswalk](cim-ltds-equipment-crosswalk.md)
-compares table rows, equipment containers, segments, switches, transformer
-ends and limits against the May 2026 LTDS EQ/SC definitions. It records
-conditional reuse and remaining uncertainties without asserting OWL mappings.

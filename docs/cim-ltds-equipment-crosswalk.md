@@ -1,10 +1,27 @@
 # Busbar–CIM crosswalk: circuits and transformers
 
 Equipment review under [#9](https://github.com/piotch/busbar/issues/9), following
-[the sites and topology review (PR #44)][topology]. This compares
+[the sites and topology review][topology]. This compares
 [`busbar-ontology.ttl`](../busbar-ontology.ttl) with LTDS exchange semantics.
 It is a crosswalk, not an RDF mapping, a conversion specification, or a claim
 that a particular DNO's table rows correspond to particular CIM objects.
+
+## Summary
+
+No Busbar term in this area is equivalent to a CIM term, so this review asserts
+no OWL mapping.
+
+- **Reuse for identified CIM objects:** the profiled equipment classes
+  (`cim:ACLineSegment`, `cim:Breaker`, `cim:Disconnector`, `cim:PowerTransformer`
+  and others), `cim:Switch.normalOpen` for a switch's normal position,
+  `cim:Conductor.length` for one segment's length, and
+  `cim:PowerTransformerEnd.ratedU` for a known winding's rated voltage.
+- **Keep local:** `Circuit` (a row can span several segments), transformer-level
+  ratings, the `vectorGroup` text and the two/three-end layout.
+- **Never substitute:** tabular percentage impedances for segment or end values,
+  or circuit MVA ratings for terminal current limits in A.
+- **Open:** which CIM objects a DNO's table rows correspond to, and how source
+  tables order transformer ends.
 
 ## Evidence and profile scope
 
@@ -69,6 +86,6 @@ especially the distinction between equipment ratings and operational limits.
 Representative source documentation and corresponding model views would be
 needed before proposing normative mappings for real published records.
 
-[topology]: https://github.com/piotch/busbar/pull/44
+[topology]: cim-ltds-grid-crosswalk.md
 [release]: https://cim.bsigroup.com/releases/ltds/ltds-grid-modelling-v2-1-1-r15/
 [form]: https://www.ofgem.gov.uk/sites/default/files/2024-04/Form%20of%20Long%20Term%20Development%20Statement%20300424.pdf#page=10
