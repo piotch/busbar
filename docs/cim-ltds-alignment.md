@@ -71,10 +71,10 @@ Candidate quality checks drawn from the reviews are listed in
 | Follow-up | What remains |
 |---|---|
 | Native CIM terms vs local model | Decide whether CIM data uses native CIM terms throughout, with local terms kept for tabular sources only. |
-| `suppliedBy` | The property is transitive but its comment says “next substation upstream”. Audit consumers, then clarify the comment or split an immediate relation from a transitive one. |
-| `atSubstation` | Required on `CapacityAssessment`, `SubstationLoad` and `FlowObservation`, with range `Substation`. Demand groups and measurement points are not necessarily substations. |
 | Heatmaps v2 | Field-level mappings remain unverified until the release is accessible. |
 | Identity persistence | Whether mRIDs persist across cycles and DNOs is unresolved. May 2026 evidence covers most objects within one DNO's cycle only. |
+
+Resolved since the reviews: `suppliedBy` is now the direct link only, and the new transitive `suppliedByTransitive` covers any upstream substation. `FlowObservation` now requires one `busbar:reportedFor`, which has no range; `atSubstation` is its sub-property and is still required on `SubstationLoad` and `CapacityAssessment`.
 
 The ECR project vocabulary and optional relationships are covered by #40. A
 wider network development or planning-model alignment, if needed, should not
