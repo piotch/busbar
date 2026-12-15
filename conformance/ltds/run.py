@@ -18,7 +18,7 @@ import sys
 import tempfile
 import zipfile
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
@@ -152,12 +152,17 @@ def jena(*args, stdout=None):
                           stderr=subprocess.PIPE, text=True)
 
 
-def case_files(case, workdir):
+def case_files(case, workdir, member_directory=None):
     case = Path(case)
     if case.suffix.lower() == ".zip":
         with zipfile.ZipFile(case) as archive:
             archive.extractall(workdir / "case")
         case = workdir / "case"
+    if member_directory is not None:
+        relative = PurePosixPath(member_directory)
+        if relative.is_absolute() or ".." in relative.parts or "\\" in member_directory:
+            raise ValueError("Expected a relative case member directory")
+        case = case.joinpath(*relative.parts)
     return {path.stem.upper(): path for path in case.glob("*.xml")}
 
 
@@ -340,12 +345,13 @@ def main():
     parser.add_argument("case", type=Path, help="folder or ZIP holding EQ.xml and other profile files")
     parser.add_argument("--release", type=Path, required=True, help="unpacked LTDS Grid Modelling v2-1-1 folder")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--member-directory", help="Relative directory holding the profiles")
     args = parser.parse_args()
 
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with tempfile.TemporaryDirectory() as tmp:
         workdir = Path(tmp)
-        files = case_files(args.case, workdir)
+        files = case_files(args.case, workdir, args.member_directory)
         if "EQ" not in files:
             raise SystemExit("The case has no EQ.xml.")
         checks = profile_preflight(files)
