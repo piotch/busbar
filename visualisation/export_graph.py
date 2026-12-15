@@ -22,6 +22,11 @@ PREFIXES = {
     'org': str(ORG), 'skos': str(SKOS), 'owl': str(OWL), 'rdf': str(RDF),
     'rdfs': str(RDFS), 'dct': str(DCTERMS), 'foaf': str(FOAF),
     'prov': 'http://www.w3.org/ns/prov#',
+    # CIM/LTDS terms declared in vocabulary/cim-ltds-terms.ttl.
+    'cim': 'http://iec.ch/TC57/CIM100#',
+    'lt': 'http://ofgem.gov.uk/ns/CIM/LTDS/Extensions#',
+    'md': 'http://iec.ch/TC57/61970-552/ModelDescription/1#',
+    'dm': 'http://iec.ch/TC57/61970-552/DifferenceModel/1#',
 }
 LAYERS = [
     {'id': 'standards', 'title': 'Shared standards', 'subtitle': 'Local declarations · not complete external ontologies', 'color': '#939182'},

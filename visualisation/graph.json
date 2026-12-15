@@ -3345,6 +3345,81 @@
       ]
     },
     {
+      "id": "http://iec.ch/TC57/61970-552/DifferenceModel/1#DifferenceModel",
+      "short": "dm:DifferenceModel",
+      "label": "DifferenceModel",
+      "layer": "standards",
+      "types": [
+        "owl:Class"
+      ],
+      "kind": "class",
+      "detail": false,
+      "description": "Busbar note: an IEC 61970-552 model header describing changes to a model. Target of busbar:representedByDifferenceModel. Ofgem's November 2026 decision removed the Stage 3 requirement to publish DifferenceModels.",
+      "sources": [
+        "vocabulary/cim-ltds-terms.ttl"
+      ]
+    },
+    {
+      "id": "http://iec.ch/TC57/CIM100#ConnectivityNode",
+      "short": "cim:ConnectivityNode",
+      "label": "ConnectivityNode",
+      "layer": "standards",
+      "types": [
+        "owl:Class"
+      ],
+      "kind": "class",
+      "detail": false,
+      "description": "Busbar note: an explicitly identified CIM connectivity node. Target of busbar:plannedConnectionNode. Not a busbar:Node, which is a tabular endpoint identified by a source node code.",
+      "sources": [
+        "vocabulary/cim-ltds-terms.ttl"
+      ]
+    },
+    {
+      "id": "http://iec.ch/TC57/CIM100#PowerSystemResource.PSRType",
+      "short": "cim:PowerSystemResource.PSRType",
+      "label": "PowerSystemResource.PSRType",
+      "layer": "standards",
+      "types": [
+        "owl:ObjectProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "Busbar note: classifies a CIM resource with a PSRType object; LTDS uses names such as GSP, BSP and Primary for substations. A type name is classification evidence, not a Busbar class or a supply relationship.",
+      "sources": [
+        "vocabulary/cim-ltds-terms.ttl"
+      ]
+    },
+    {
+      "id": "http://iec.ch/TC57/CIM100#Substation",
+      "short": "cim:Substation",
+      "label": "Substation",
+      "layer": "standards",
+      "types": [
+        "owl:Class"
+      ],
+      "kind": "class",
+      "detail": false,
+      "description": "Busbar note: an equipment container in a CIM model. Not a physical site (busbar:Site) or a single network function (busbar:Substation); how a publisher groups functions into containers is not known in general.",
+      "sources": [
+        "vocabulary/cim-ltds-terms.ttl"
+      ]
+    },
+    {
+      "id": "http://ofgem.gov.uk/ns/CIM/LTDS/Extensions#GridSupplyPoint",
+      "short": "lt:GridSupplyPoint",
+      "label": "GridSupplyPoint",
+      "layer": "standards",
+      "types": [
+        "owl:Class"
+      ],
+      "kind": "class",
+      "detail": false,
+      "description": "Busbar note: the LTDS transmission/distribution interface, grouping boundary points. Not the same as busbar:GridSupplyPoint, a substation function.",
+      "sources": [
+        "vocabulary/cim-ltds-terms.ttl"
+      ]
+    },
+    {
       "id": "http://purl.org/dc/terms/description",
       "short": "dct:description",
       "label": "description",
@@ -10936,7 +11011,7 @@
       ],
       "kind": "class",
       "detail": false,
-      "description": "A line, cable or switch between two nodes.",
+      "description": "A line, cable or switch between two nodes, as described by one row of a source circuit table (LTDS Table 1). A row can span several CIM line segments, so it is neither a cim:Line nor a cim:ACLineSegment. For CIM data use the native equipment classes.",
       "sources": [
         "busbar-ontology.ttl"
       ]
@@ -10966,7 +11041,7 @@
       ],
       "kind": "class",
       "detail": false,
-      "description": "Forecast peak demand at a substation for one future year.",
+      "description": "Forecast peak demand at a substation for one future year, from a source table (LTDS Table 3). For SYSCAP future cases use lt:MaxNonCoincidentLoad, with the year taken from the model header's scenario time.",
       "sources": [
         "busbar-ontology.ttl"
       ]
@@ -11071,7 +11146,7 @@
       ],
       "kind": "class",
       "detail": false,
-      "description": "An electrical connection point within a substation, identified by an LTDS node code. Tees and project ends belong to no substation.",
+      "description": "An electrical connection point within a substation, identified by a node code in a source table (LTDS Tables 1–2). Tees and project ends belong to no substation. Not a CIM connectivity or topological node: for CIM data use cim:ConnectivityNode.",
       "sources": [
         "busbar-ontology.ttl"
       ]
@@ -11146,7 +11221,7 @@
       ],
       "kind": "class",
       "detail": false,
-      "description": "The rating of a circuit in one season.",
+      "description": "The MVA rating of a tabular circuit in one season. Not a CIM operational limit, which is a current in A on a terminal: for CIM data use cim:CurrentLimit or lt:CurrentLimitSeries.",
       "sources": [
         "busbar-ontology.ttl"
       ]
@@ -11206,7 +11281,7 @@
       ],
       "kind": "class",
       "detail": false,
-      "description": "Observed peak demand at a BSP or primary substation for one year, with the DNO's 5-year forecast and the firm capacity it is compared against (LTDS Table 3).",
+      "description": "Observed peak demand at a BSP or primary substation for one year, with the DNO's 5-year forecast and the firm capacity it is compared against (LTDS Table 3). One table row, not an lt:DemandGroup: for SYSCAP data use the native lt:MaxNonCoincidentLoad and lt:FirmCapacity objects.",
       "sources": [
         "busbar-ontology.ttl"
       ]
@@ -11266,7 +11341,7 @@
       ],
       "kind": "class",
       "detail": false,
-      "description": "Transforms voltage between an HV node and an LV node.",
+      "description": "Transforms voltage between an HV node and an LV node, as described by one row of a source transformer table (LTDS Table 2). The numbered ends and ratings follow the table layout. For CIM data use cim:PowerTransformer and its cim:PowerTransformerEnd objects.",
       "sources": [
         "busbar-ontology.ttl"
       ]
@@ -15317,6 +15392,14 @@
     },
     {
       "source": "https://busbar.example/grid#BulkSupplyPoint",
+      "target": "http://iec.ch/TC57/CIM100#PowerSystemResource.PSRType",
+      "predicate": "rdfs:seeAlso",
+      "sources": [
+        "vocabulary/grid-concepts.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/grid#BulkSupplyPoint",
       "target": "https://busbar.example/grid#Substation",
       "predicate": "skos:broader",
       "sources": [
@@ -15669,6 +15752,22 @@
     },
     {
       "source": "https://busbar.example/grid#GridSupplyPoint",
+      "target": "http://iec.ch/TC57/CIM100#PowerSystemResource.PSRType",
+      "predicate": "rdfs:seeAlso",
+      "sources": [
+        "vocabulary/grid-concepts.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/grid#GridSupplyPoint",
+      "target": "http://ofgem.gov.uk/ns/CIM/LTDS/Extensions#GridSupplyPoint",
+      "predicate": "rdfs:seeAlso",
+      "sources": [
+        "vocabulary/grid-concepts.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/grid#GridSupplyPoint",
       "target": "https://busbar.example/grid#Substation",
       "predicate": "skos:broader",
       "sources": [
@@ -15741,6 +15840,14 @@
     },
     {
       "source": "https://busbar.example/grid#PrimarySubstation",
+      "target": "http://iec.ch/TC57/CIM100#PowerSystemResource.PSRType",
+      "predicate": "rdfs:seeAlso",
+      "sources": [
+        "vocabulary/grid-concepts.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/grid#PrimarySubstation",
       "target": "https://busbar.example/grid#Substation",
       "predicate": "skos:broader",
       "sources": [
@@ -15783,6 +15890,14 @@
       "source": "https://busbar.example/grid#Substation",
       "target": "http://www.w3.org/2004/02/skos/core#Concept",
       "predicate": "rdf:type",
+      "sources": [
+        "vocabulary/grid-concepts.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/grid#Substation",
+      "target": "http://iec.ch/TC57/CIM100#Substation",
+      "predicate": "rdfs:seeAlso",
       "sources": [
         "vocabulary/grid-concepts.ttl"
       ]
@@ -35345,6 +35460,14 @@
       ]
     },
     {
+      "source": "https://busbar.example/ns#plannedConnectionNode",
+      "target": "http://iec.ch/TC57/CIM100#ConnectivityNode",
+      "predicate": "rdfs:range",
+      "sources": [
+        "busbar-ontology.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/ns#plantType",
       "target": "https://busbar.example/ns#TransmissionProject",
       "predicate": "rdfs:domain",
@@ -35444,6 +35567,14 @@
       "source": "https://busbar.example/ns#representedByDifferenceModel",
       "target": "https://busbar.example/ns#NetworkDevelopmentProject",
       "predicate": "rdfs:domain",
+      "sources": [
+        "busbar-ontology.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/ns#representedByDifferenceModel",
+      "target": "http://iec.ch/TC57/61970-552/DifferenceModel/1#DifferenceModel",
+      "predicate": "rdfs:range",
       "sources": [
         "busbar-ontology.ttl"
       ]
@@ -35949,6 +36080,7 @@
     "busbar-ontology.ttl",
     "catalogue.ttl",
     "vocabulary/catalogue-view.ttl",
+    "vocabulary/cim-ltds-terms.ttl",
     "vocabulary/grid-attributes/project.ttl",
     "vocabulary/grid-concepts.ttl",
     "vocabulary/grid-roles.ttl",
@@ -35981,7 +36113,7 @@
   "inputs": [
     {
       "path": "busbar-ontology.ttl",
-      "sha256": "306f05915bb5855485c9a3091693d03d0ddd78f265c470580042be758862cd23"
+      "sha256": "d7e8c031d46f8c98a0ffa1d7cdbb40e40bdb40d1df5f4a4ee1e17bcbb32f12d3"
     },
     {
       "path": "catalogue.ttl",
@@ -35990,6 +36122,10 @@
     {
       "path": "vocabulary/catalogue-view.ttl",
       "sha256": "c04f2589969c9728415d0b0dbb5fe9612604f844cce87a75c39d34caf3f2f493"
+    },
+    {
+      "path": "vocabulary/cim-ltds-terms.ttl",
+      "sha256": "499012c9b2904f90a63f4a2f979e0a86550af116715d72b30d10a6017d16ec97"
     },
     {
       "path": "vocabulary/grid-attributes/project.ttl",
