@@ -38,6 +38,12 @@ The supplied release was inspected for organization, role and ownership concepts
 
 No `owl:equivalentClass`, `owl:sameAs` or `skos:exactMatch` mapping is asserted.
 
+## Completed: the ENWL ECR vocabulary review
+
+The [ECR crosswalk and relationship design](ecr-cim-alignment.md) record the
+version-specific evidence from CIM/LTDS, including the 2026 Ofgem decision
+on DifferenceModels. This review does not align the wider grid-domain ontology.
+
 ## Pending: review the original grid-domain ontology
 
 `busbar-ontology.ttl` is a grid-domain model hosted by the catalogue project.
@@ -68,5 +74,4 @@ Use mappings appropriate to the resource types: SKOS mappings for concepts,
 OWL/RDFS axioms for classes and properties only when their semantics justify them.
 Similar names alone are not evidence of equivalence.
 
-This is a review backlog, not a completed crosswalk. No substation, project or
-capacity mapping is introduced by documenting it.
+This backlog is separate from the scoped ECR crosswalk above.

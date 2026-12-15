@@ -34,4 +34,4 @@ packages = ["src/busbar"]
 "queries" = "busbar/data/queries"
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/definitions", "/editions", "/vocabulary", "/shapes", "/queries", "/*.ttl", "/pyproject.toml", "/uv.lock", "/README.md", "/LICENSE"]
+include = ["/src", "/tests", "/docs/examples/ecr-cim.ttl", "/definitions", "/editions", "/vocabulary", "/shapes", "/queries", "/*.ttl", "/pyproject.toml", "/uv.lock", "/README.md", "/LICENSE"]
