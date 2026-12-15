@@ -5,6 +5,22 @@ Capacity review under [#9](https://github.com/piotch/busbar/issues/9), following
 in [`busbar-ontology.ttl`](../busbar-ontology.ttl), not record matching, new
 metrics, or a change to the ontology or validation rules.
 
+## Summary
+
+No Busbar term in this area is equivalent to a CIM term, so this review asserts
+no OWL mapping.
+
+- **Reuse for SYSCAP data:** `lt:DemandGroup`, `lt:MaxNonCoincidentLoad` for
+  outturn and forecast peaks (MVA), and `lt:FirmCapacity`.
+- **Keep local:** the `SubstationLoad` bundle, `minimumLoadScalingFactorPercent`,
+  `CapacityAssessment` (heatmap and DFES), `FlowObservation` (telemetry) and ECR
+  contracted capacity.
+- **Never equate:** MW with MVA, firm capacity with headroom or equipment
+  ratings, model flows with telemetry, or contracted capacity with network
+  capacity.
+- **Open:** Heatmaps v2 fields (the release was not accessible), and how each
+  publisher's demand groups correspond to substations.
+
 ## Evidence and version
 
 - [LTDS Grid Modelling v2-1-1][release], Annex 1 *Grid Modelling Guidelines* v7
@@ -68,7 +84,7 @@ season, case and forecast vintage, and calculation basis**. Field-level v2
 heatmap mappings and any publisher-specific group correspondences remain open
 until the versioned definitions or source evidence are available.
 
-[equipment]: https://github.com/piotch/busbar/pull/45
+[equipment]: cim-ltds-equipment-crosswalk.md
 [release]: https://cim.bsigroup.com/releases/ltds/ltds-grid-modelling-v2-1-1-r15/
 [fos]: https://www.ofgem.gov.uk/sites/default/files/2024-04/Form%20of%20Long%20Term%20Development%20Statement%20300424.pdf#page=12
 [may]: https://www.ofgem.gov.uk/sites/default/files/2026-05/LTDS-CIM-Stage-2-and-3-Extension-Derogation-Letter.pdf
