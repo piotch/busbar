@@ -1,0 +1,26 @@
+[
+  {
+    "series": "https://busbar.example/id/grid/uk/dno/enwl/series/ecr",
+    "catalogue": "https://busbar.example/id/grid/uk/dno/enwl/catalogue",
+    "id": "abf495a0-6bb8-40fa-972c-d3c055f1917d",
+    "content_hash": "sha256:1fbf154d38cb7cada08398a5929819d29e1e4bacb1176fe25503c6a3800a6650"
+  },
+  {
+    "series": "https://busbar.example/id/grid/uk/dno/npg/series/ecr",
+    "catalogue": "https://busbar.example/id/grid/uk/dno/npg/catalogue",
+    "id": "59758962-1ae7-449a-b81e-077721f1b874",
+    "content_hash": "sha256:8e00b1f0d9e70d43eca9e9bba6f4bf36149877f407e243f135414a8231e50075"
+  },
+  {
+    "series": "https://busbar.example/id/grid/uk/dno/nged/series/ltds-cim-east-midlands",
+    "catalogue": "https://busbar.example/id/grid/uk/dno/nged/catalogue",
+    "id": "a8b7725b-3f9e-4493-be31-7925fca32bf5",
+    "content_hash": "sha256:d806633fa0f645ab395dc0727458ecc708020c4efbbe7b998e29ba5bcbb985f8"
+  },
+  {
+    "series": "https://busbar.example/id/grid/uk/dno/nged/series/ltds-cim-east-midlands",
+    "catalogue": "https://busbar.example/id/grid/uk/dno/nged/catalogue",
+    "id": "bd0cf2e5-c3c5-423b-aea4-5fddf02f4942",
+    "content_hash": "sha256:cf14684f983367edbbba9c474f64c7d7a37ce58912c413db3755fbfeadf103c3"
+  }
+]

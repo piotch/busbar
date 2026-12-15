@@ -1,0 +1,13 @@
+@prefix pub: <https://busbar.example/publishing#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<https://busbar.example/id/grid/uk/dno/nged/series/ltds-cim-east-midlands>
+    a dcat:DatasetSeries ;
+    dct:title "LTDS Common Information Model — East Midlands"@en ;
+    dct:publisher <https://busbar.example/id/grid/uk/dno/nged> ;
+    pub:tracksSourceDataset <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78> .
+
+# The portal's package_show resolves this human-facing slug to the UUID above.
+<https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78>
+    dcat:landingPage <https://connecteddata.nationalgrid.co.uk/dataset/ltds-common-information-model> .

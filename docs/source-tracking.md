@@ -334,7 +334,13 @@ rows = history.query(
 )
 ```
 
-Reverse the bindings to find datasets no longer listed. The query requires
+To check whether a tracked series links to an actual dataset IRI in a selected
+snapshot, run `queries/tracked-series-in-observation.rq` with `series`,
+`expectedCatalogue` and `observation` bound as IRIs. See the
+[publication model pilot](publication-model-examples.md#archived-catalogue-joins)
+for archive IDs, a runnable example and status meanings.
+
+Reverse the `before` and `after` bindings to find datasets no longer listed. The query requires
 successful observations of the same catalogue and capture specification. This is
 a membership comparison, not a full semantic diff of descriptions or blank-node
 subgraphs; RDF-aware graph comparison is needed for that next step.

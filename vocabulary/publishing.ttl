@@ -137,3 +137,40 @@ pub:OpenDataSoft a pub:Platform ;
     rdfs:label "OpenDataSoft"@en .
 pub:CKAN a pub:Platform ;
     rdfs:label "CKAN"@en .
+
+pub:rollingCsvCapture a owl:DatatypeProperty ;
+    rdfs:domain dcat:DatasetSeries ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "Opt in to the rolling OpenDataSoft CSV collector. Tracking a catalogue entry alone does not opt in."@en .
+
+pub:FileArtifact a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:comment "A recorded occurrence of file bytes, fetched as a distribution or found at a path inside a package. Checksums describe the bytes, not the edition or occurrence identity."@en .
+
+pub:ArchiveArtifact a owl:Class ;
+    rdfs:subClassOf pub:FileArtifact ;
+    rdfs:comment "A file artifact whose constituent file occurrences are recorded, possibly including other archives."@en .
+
+pub:artifact a owl:ObjectProperty ;
+    rdfs:domain dcat:Distribution ;
+    rdfs:range pub:FileArtifact ;
+    rdfs:comment "The physical file recorded for a distribution's download."@en .
+
+pub:archiveMember a owl:ObjectProperty ;
+    rdfs:domain pub:ArchiveArtifact ;
+    rdfs:range pub:FileArtifact ;
+    rdfs:comment "An immediate constituent file occurrence of this archive, not a separately offered distribution."@en .
+
+pub:memberPath a owl:DatatypeProperty ;
+    rdfs:domain pub:FileArtifact ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The file's relative path inside its immediate containing archive, not a download URL."@en .
+
+pub:byteSize a owl:DatatypeProperty ;
+    rdfs:domain pub:FileArtifact ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment "The size of the file occurrence's bytes, after reading it out of its immediate archive if applicable."@en .
+
+pub:declaredProfile a owl:ObjectProperty ;
+    rdfs:domain pub:FileArtifact ;
+    rdfs:comment "A profile IRI declared in the file's metadata, not an assertion of independently validated conformance."@en .

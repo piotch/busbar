@@ -69,6 +69,7 @@ alignment. These are research directions, not release commitments.
 - [Architecture: catalogues, observations and archives](docs/catalogues-and-archives.md)
 - [Shared identities and ontology boundaries](docs/shared-foundation.md)
 - [Source tracking](docs/source-tracking.md) and [series and editions](docs/series-and-editions.md)
+- [Publication model pilot: periodic workbooks and multi-file CIM](docs/publication-model-examples.md)
 - [CIM/LTDS research and pending review](docs/cim-ltds-alignment.md)
 - [Installation, Python usage and development](docs/getting-started.md)
 - [VM catalogue acquisition and deployment](docs/vm-acquisition.md)
