@@ -44,23 +44,25 @@ The [ECR crosswalk and relationship design](ecr-cim-alignment.md) record the
 version-specific evidence from CIM/LTDS, including the 2026 Ofgem decision
 on DifferenceModels. This review does not align the wider grid-domain ontology.
 
-## Pending: review the original grid-domain ontology
+## In progress: review the original grid-domain ontology
 
-`busbar-ontology.ttl` is a grid-domain model hosted by the catalogue project.
-Its substations, projects and capacity concepts are not merely catalogue metadata.
-They need a separate, concept-by-concept review before claiming CIM/LTDS alignment.
+[#9](https://github.com/piotch/busbar/issues/9) reviews the grid-domain model
+in `busbar-ontology.ttl`, not publication metadata. The first
+[grid crosswalk](cim-ltds-grid-crosswalk.md) covers sites, substation functions,
+and topology. It distinguishes containers from places and boundaries, and
+connectivity junctions from topology-dependent buses; it asserts no OWL mappings.
 
-| Area to review | Questions to resolve |
+| Further review | Questions to resolve |
 |---|---|
-| Sites and substations | Does Busbar's distinction between a physical site and a functional substation match the intended CIM/LTDS constructs? |
-| GSP, BSP and primary roles | Are these local operational classifications, containers, or actual specializations of a CIM class? Do meanings differ by DNO? |
-| Nodes and connectivity | Do Busbar nodes represent CIM connectivity nodes, topological nodes, or a source-specific abstraction? |
 | Circuits and transformers | What is the resource granularity: a source row, circuit, equipment object, winding or terminal? |
-| Projects | Distinguish connection-register projects from planned grid changes and LTDS Difference Models. These are not automatically equivalent. |
 | Capacity and forecasts | Compare quantity, units, assessment basis, season, scenario and time coverage, not just matching field names. |
-| Identifiers | Establish uniqueness and persistence scope across source datasets, publication cycles and CIM models. Do not join on a similarly named mRID without evidence. |
-| Ownership and operation | Keep organizations, roles, asset ownership and operational participation distinct. |
+| Ownership, operation and areas | Keep organisations, roles, asset ownership, operational participation and licence areas distinct. |
+| Identifiers | Establish uniqueness and persistence across source datasets, cycles and models. The first review distinguishes node codes from mRIDs; wider persistence and identity still need review. |
 | OWL constraints | Check whether cardinalities and domain/range declarations are domain truths or assumptions inherited from particular source tables. |
+
+The ECR project vocabulary and optional relationships are covered by #40. A
+wider network development or planning-model alignment, if needed, should not
+equate those connection projects with planned grid changes or model artefacts.
 
 For each reviewed term, record:
 
