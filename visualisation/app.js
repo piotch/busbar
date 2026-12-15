@@ -51,6 +51,7 @@ let drawing = new THREE.Group();
 scene.add(drawing);
 let positions = new Map(), meshes = [], nodeLabels = [], groupLabels = [], planes = [], lineSets = [];
 let selected = null, focused = null, travel = null, gap = 6, dirty = true;
+let initialView = true;
 let edgeLabels = [], hoveredLink = null;
 let layerConnections = new Map();
 const hoverElement = document.createElement('div');
@@ -424,7 +425,7 @@ function setHoveredLink(link) {
   dirty = true;
 }
 function moveTo(position, target) {
-  if (reducedMotion) {
+  if (initialView || reducedMotion) {
     camera.position.copy(position); controls.target.copy(target); controls.update();
   } else travel = { from: camera.position.clone(), to: position, startTarget: controls.target.clone(), target, start: performance.now() };
 }
@@ -643,7 +644,10 @@ function resize() {
   renderer.setSize(innerWidth, innerHeight); labels.setSize(innerWidth, innerHeight); dirty = true;
 }
 window.addEventListener('resize', () => { resize(); if (selected) fitSelection(); });
-resize(); rebuild(); reset();
+resize(); rebuild();
+if (activeLayers.includes('editions')) focusLayer(layerIndex.get('editions'));
+else reset();
+initialView = false;
 $('notice').hidden = true;
 function animate(now) {
   requestAnimationFrame(animate);
