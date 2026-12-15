@@ -1,0 +1,47 @@
+[Unit]
+Description=Beszel monitoring agent (native, restricted account)
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+User=beszel
+Group=beszel
+SupplementaryGroups=systemd-journal
+EnvironmentFile=/etc/beszel-agent/agent.env
+BindReadOnlyPaths=/etc/beszel-agent/hosts:/etc/hosts
+WorkingDirectory=/var/lib/beszel-agent
+StateDirectory=beszel-agent
+StateDirectoryMode=0700
+UMask=0077
+ExecStartPre=/usr/bin/curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 2 --max-time 3 http://127.0.0.1:2375/_ping
+ExecStart=/usr/local/bin/beszel-agent
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+MemoryHigh=192M
+MemoryMax=384M
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectClock=true
+ProtectHostname=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallArchitectures=native
+LockPersonality=true
+InaccessiblePaths=-/run/docker.sock -/var/run/docker.sock
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
