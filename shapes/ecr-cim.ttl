@@ -1,0 +1,29 @@
+@prefix busbar: <https://busbar.example/ns#> .
+@prefix cim: <http://iec.ch/TC57/CIM100#> .
+@prefix dm: <http://iec.ch/TC57/61970-552/DifferenceModel/1#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# For asserted domain links only. Not applied to CSVs or publishing metadata.
+busbar:ECRConnectionShape a sh:NodeShape ;
+    sh:targetClass busbar:DistributionProject ;
+    sh:targetSubjectsOf busbar:plannedConnectionNode, busbar:dependsOnDevelopmentProject ;
+    sh:class busbar:DistributionProject ;
+    sh:property [
+        sh:path busbar:plannedConnectionNode ;
+        sh:nodeKind sh:IRI ;
+        sh:class cim:ConnectivityNode
+    ] , [
+        sh:path busbar:dependsOnDevelopmentProject ;
+        sh:nodeKind sh:IRI ;
+        sh:class busbar:NetworkDevelopmentProject
+    ] .
+
+busbar:DevelopmentProjectModelShape a sh:NodeShape ;
+    sh:targetClass busbar:NetworkDevelopmentProject ;
+    sh:targetSubjectsOf busbar:representedByDifferenceModel ;
+    sh:class busbar:NetworkDevelopmentProject ;
+    sh:property [
+        sh:path busbar:representedByDifferenceModel ;
+        sh:nodeKind sh:IRI ;
+        sh:class dm:DifferenceModel
+    ] .

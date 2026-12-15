@@ -21,6 +21,8 @@
 @prefix foaf:     <http://xmlns.com/foaf/0.1/> .
 @prefix org:      <http://www.w3.org/ns/org#> .
 @prefix grid:     <https://busbar.example/grid#> .
+@prefix cim:      <http://iec.ch/TC57/CIM100#> .
+@prefix dm:       <http://iec.ch/TC57/61970-552/DifferenceModel/1#> .
 @prefix freq:     <http://publications.europa.eu/resource/authority/frequency/> .
 
 <https://busbar.example/ns>
@@ -415,7 +417,35 @@ busbar:DistributionProject
         [ a owl:Restriction ; owl:onProperty busbar:primarySubstation ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:label "Distribution project"@en ;
     skos:altLabel "ECR project"@en ;
-    rdfs:comment "A project connected to a distribution network; one row of a DNO's Embedded Capacity Register."@en .
+    rdfs:comment "A project connected to a distribution network or accepted to connect. An ECR entry describes the project; it is not the project itself."@en .
+
+busbar:NetworkDevelopmentProject
+    a owl:Class ;
+    rdfs:label "Network development project"@en ;
+    rdfs:comment "A planned development or reinforcement of a licensee's grid. This is the network work itself, not a customer connection project or a model describing the work."@en .
+
+busbar:plannedConnectionNode
+    a owl:ObjectProperty ;
+    rdfs:label "planned connection node"@en ;
+    rdfs:domain busbar:DistributionProject ;
+    rdfs:range cim:ConnectivityNode ;
+    rdfs:comment "The CIM connectivity node at which the distribution project is planned to connect. Assert only with evidence identifying that node in the relevant exchange context; a substation name or an unscoped mRID is not sufficient."@en ;
+    dct:source <https://www.ofgem.gov.uk/sites/default/files/2024-04/LTDS%20Grid%20Modelling%20Annex%202%20-%20Data%20Exchange%20Specifications.pdf#page=62> .
+
+busbar:dependsOnDevelopmentProject
+    a owl:ObjectProperty ;
+    rdfs:label "depends on development project"@en ;
+    rdfs:domain busbar:DistributionProject ;
+    rdfs:range busbar:NetworkDevelopmentProject ;
+    rdfs:comment "Network works on which the planned connection depends. This links projects, not CIM model headers. Assert only for an evidenced dependency."@en ;
+    dct:source <https://www.ofgem.gov.uk/sites/default/files/2024-04/LTDS%20Grid%20Modelling%20Annex%202%20-%20Data%20Exchange%20Specifications.pdf#page=62> .
+
+busbar:representedByDifferenceModel
+    a owl:ObjectProperty ;
+    rdfs:label "represented by DifferenceModel"@en ;
+    rdfs:domain busbar:NetworkDevelopmentProject ;
+    rdfs:range dm:DifferenceModel ;
+    rdfs:comment "A CIM DifferenceModel documenting changes attributable to these works. Use only where such a model is supplied and identified; a project can have several models or none. Not a link to a future-year Full Model."@en .
 
 busbar:TransmissionProject
     a owl:Class ;

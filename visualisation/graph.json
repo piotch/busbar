@@ -3999,7 +3999,7 @@
       ],
       "kind": "concept",
       "detail": false,
-      "description": "A project connected to a distribution network; one row of a DNO's Embedded Capacity Register.",
+      "description": "A project connected to a distribution network or accepted to connect, as described in a DNO's Embedded Capacity Register.",
       "sources": [
         "vocabulary/grid-concepts.ttl"
       ]
@@ -10996,7 +10996,7 @@
       ],
       "kind": "class",
       "detail": false,
-      "description": "A project connected to a distribution network; one row of a DNO's Embedded Capacity Register.",
+      "description": "A project connected to a distribution network or accepted to connect. An ECR entry describes the project; it is not the project itself.",
       "sources": [
         "busbar-ontology.ttl"
       ]
@@ -11027,6 +11027,21 @@
       "kind": "class",
       "detail": false,
       "description": "Where the distribution network takes power from the transmission network. It sits in one transmission area and in one or more distribution areas. Its transmission side (400 kV or 275 kV, plus 132 kV in Scotland) is owned by a transmission owner, and large projects in the TEC register connect there.",
+      "sources": [
+        "busbar-ontology.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/ns#NetworkDevelopmentProject",
+      "short": "busbar:NetworkDevelopmentProject",
+      "label": "Network development project",
+      "layer": "grid",
+      "types": [
+        "owl:Class"
+      ],
+      "kind": "class",
+      "detail": false,
+      "description": "A planned development or reinforcement of a licensee's grid. This is the network work itself, not a customer connection project or a model describing the work.",
       "sources": [
         "busbar-ontology.ttl"
       ]
@@ -11612,6 +11627,21 @@
       "kind": "property",
       "detail": false,
       "description": "",
+      "sources": [
+        "busbar-ontology.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/ns#dependsOnDevelopmentProject",
+      "short": "busbar:dependsOnDevelopmentProject",
+      "label": "depends on development project",
+      "layer": "grid",
+      "types": [
+        "owl:ObjectProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "Network works on which the planned connection depends. This links projects, not CIM model headers. Assert only for an evidenced dependency.",
       "sources": [
         "busbar-ontology.ttl"
       ]
@@ -12367,6 +12397,21 @@
       ]
     },
     {
+      "id": "https://busbar.example/ns#plannedConnectionNode",
+      "short": "busbar:plannedConnectionNode",
+      "label": "planned connection node",
+      "layer": "grid",
+      "types": [
+        "owl:ObjectProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "The CIM connectivity node at which the distribution project is planned to connect. Assert only with evidence identifying that node in the relevant exchange context; a substation name or an unscoped mRID is not sufficient.",
+      "sources": [
+        "busbar-ontology.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/ns#plantType",
       "short": "busbar:plantType",
       "label": "plant type",
@@ -12527,6 +12572,21 @@
       "kind": "property",
       "detail": false,
       "description": "",
+      "sources": [
+        "busbar-ontology.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/ns#representedByDifferenceModel",
+      "short": "busbar:representedByDifferenceModel",
+      "label": "represented by DifferenceModel",
+      "layer": "grid",
+      "types": [
+        "owl:ObjectProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "A CIM DifferenceModel documenting changes attributable to these works. Use only where such a model is supplied and identified; a project can have several models or none. Not a link to a future-year Full Model.",
       "sources": [
         "busbar-ontology.ttl"
       ]
@@ -34711,6 +34771,22 @@
       ]
     },
     {
+      "source": "https://busbar.example/ns#dependsOnDevelopmentProject",
+      "target": "https://busbar.example/ns#DistributionProject",
+      "predicate": "rdfs:domain",
+      "sources": [
+        "busbar-ontology.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/ns#dependsOnDevelopmentProject",
+      "target": "https://busbar.example/ns#NetworkDevelopmentProject",
+      "predicate": "rdfs:range",
+      "sources": [
+        "busbar-ontology.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/ns#describes",
       "target": "http://www.w3.org/ns/dcat#DatasetSeries",
       "predicate": "rdfs:domain",
@@ -35223,6 +35299,14 @@
       ]
     },
     {
+      "source": "https://busbar.example/ns#plannedConnectionNode",
+      "target": "https://busbar.example/ns#DistributionProject",
+      "predicate": "rdfs:domain",
+      "sources": [
+        "busbar-ontology.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/ns#plantType",
       "target": "https://busbar.example/ns#TransmissionProject",
       "predicate": "rdfs:domain",
@@ -35313,6 +35397,14 @@
     {
       "source": "https://busbar.example/ns#registeredCapacityMW",
       "target": "https://busbar.example/ns#Project",
+      "predicate": "rdfs:domain",
+      "sources": [
+        "busbar-ontology.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/ns#representedByDifferenceModel",
+      "target": "https://busbar.example/ns#NetworkDevelopmentProject",
       "predicate": "rdfs:domain",
       "sources": [
         "busbar-ontology.ttl"
@@ -35827,7 +35919,7 @@
   "inputs": [
     {
       "path": "busbar-ontology.ttl",
-      "sha256": "f5341191a9a5405490f79cd8d70dde77c7709f49f39cc42ba1f7312c3a1dfd07"
+      "sha256": "65de0e7d498414fb467c3ec2ea37f707a88d4606b2459d907f28d5752425e4e4"
     },
     {
       "path": "catalogue.ttl",
@@ -35843,7 +35935,7 @@
     },
     {
       "path": "vocabulary/grid-concepts.ttl",
-      "sha256": "f18563fbcc7c0f55e17da39d8dd1818e55a7b0481b31ccf7aaf4deae4a181f2f"
+      "sha256": "e194de40cb16f5e3a809abac56f4c73bb7b6f244f4e905b022c4732ec162819f"
     },
     {
       "path": "vocabulary/grid-roles.ttl",

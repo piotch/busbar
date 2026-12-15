@@ -46,8 +46,9 @@ Project
 └─ Transmission project ("TEC project")
 ```
 
-Definitions come from `busbar-ontology.ttl`. These are local concepts: no CIM or
-LTDS equivalence is asserted yet.
+These are local SKOS concepts, distinct from the domain classes in
+`busbar-ontology.ttl`. The [ECR/CIM review](ecr-cim-alignment.md) describes why
+no equivalence is asserted and how optional domain links differ from CSVW fields.
 
 From the dataset page the capture derives:
 

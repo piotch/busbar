@@ -10,7 +10,7 @@ export const GRID_GROUPS = [
   ] },
   { id: 'projects', title: 'Projects & connections', color: '#8b8760', seeds: [
     'busbar:Project', 'busbar:DistributionProject', 'busbar:TransmissionProject',
-    'busbar:REPDProject', 'grid:project-types', 'grid:project-attributes', 'id:cusc', 'id:ena-ecr',
+    'busbar:REPDProject', 'busbar:NetworkDevelopmentProject', 'grid:project-types', 'grid:project-attributes', 'id:cusc', 'id:ena-ecr',
   ] },
   { id: 'capacity', title: 'Capacity & observations', color: '#66878b', seeds: [
     'busbar:CapacityAssessment', 'busbar:DemandForecast', 'busbar:FlowObservation',
