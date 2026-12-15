@@ -1,0 +1,24 @@
+PREFIX all600:  <http://iec.ch/TC57/ns/CIM/All-EU/constraints/IEC61970-600-1/3.0#>
+PREFIX allc:    <http://ofgem.gov.uk/ns/CIM/LTDS/AllProfiles/Complex/Constraints#>
+PREFIX cc:      <https://common-constraints.eu/>
+PREFIX cim:     <http://iec.ch/TC57/CIM100#>
+PREFIX dcat:    <http://www.w3.org/ns/dcat#>
+PREFIX dct:     <http://purl.org/dc/terms/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX dh:      <http://ofgem.gov.uk/ns/CIM/LTDS/Header/Constraints#>
+PREFIX dm:      <http://iec.ch/TC57/61970-552/DifferenceModel/1#>
+PREFIX gb:      <http://ofgem.gov.uk/ns/CIM/LTDS/Extensions#>
+PREFIX headc:   <http://ofgem.gov.uk/ns/CIM/LTDS/Header/Complex/Constraints#>
+PREFIX ido:     <http://iec.ch/TC57/ns/CIM/IdentifiedObject/constraints/3.0#>
+PREFIX md:      <http://iec.ch/TC57/61970-552/ModelDescription/1#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX scc:     <http://ofgem.gov.uk/ns/CIM/LTDS/SystemCapacity/Complex/Manual/Constraints#>
+PREFIX sh:      <http://www.w3.org/ns/shacl#>
+PREFIX syscap:  <http://ofgem.gov.uk/ns/CIM/LTDS/SystemCapacity/Constraints#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+[ rdf:type     sh:ValidationReport;
+  sh:conforms  false
+] .
