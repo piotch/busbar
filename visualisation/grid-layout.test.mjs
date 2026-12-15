@@ -31,6 +31,14 @@ test('properties follow asserted domains before ranges, with explicit shared exc
   assert.equal(layout.membership.get(id('busbar:connectedToCircuit')),'projects');
   assert.equal(layout.placement.get(id('busbar:connectedToCircuit')).owner,id('busbar:Project'));
   assert.equal(layout.placement.get(id('busbar:connectedToCircuit')).rule,'asserted domain');
+  for(const [property,owner] of [
+    ['busbar:plannedConnectionNode','busbar:DistributionProject'],
+    ['busbar:dependsOnDevelopmentProject','busbar:DistributionProject'],
+    ['busbar:representedByDifferenceModel','busbar:NetworkDevelopmentProject'],
+  ]){
+    assert.equal(layout.membership.get(id(property)),'projects');
+    assert.equal(layout.placement.get(id(property)).owner,id(owner));
+  }
   assert.equal(layout.membership.get(id('busbar:firmCapacity')),'capacity');
   assert.equal(layout.membership.get(id('busbar:hasTransformer')),'network');
   assert.equal(layout.membership.get(id('busbar:timestamp')),'shared');
