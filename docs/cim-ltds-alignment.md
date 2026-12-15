@@ -55,10 +55,14 @@ The [equipment crosswalk](cim-ltds-equipment-crosswalk.md) compares table rows,
 equipment containers, segments, switches, transformer ends and limits against
 the May 2026 LTDS EQ/SC definitions. It records conditional reuse and remaining
 uncertainties, again without asserting OWL mappings.
+The [capacity crosswalk](cim-ltds-capacity-crosswalk.md) compares Table 3 load
+records, forecasts, heatmap assessments, ratings and telemetry against SYSCAP
+and related profiles. It keeps these as distinct kinds of record; Heatmaps v2
+field-level mappings remain unverified. Candidate quality checks drawn from
+the three reviews are listed in [#49](https://github.com/piotch/busbar/issues/49).
 
 | Further review | Questions to resolve |
 |---|---|
-| Capacity and forecasts | Compare quantity, units, assessment basis, season, scenario and time coverage, not just matching field names. |
 | Ownership, operation and areas | Keep organisations, roles, asset ownership, operational participation and licence areas distinct. |
 | Identifiers | Establish uniqueness and persistence across source datasets, cycles and models. The first review distinguishes node codes from mRIDs; wider persistence and identity still need review. |
 | OWL constraints | Check whether cardinalities and domain/range declarations are domain truths or assumptions inherited from particular source tables. |
