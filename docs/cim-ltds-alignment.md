@@ -44,31 +44,37 @@ The [ECR crosswalk and relationship design](ecr-cim-alignment.md) record the
 version-specific evidence from CIM/LTDS, including the 2026 Ofgem decision
 on DifferenceModels. This review does not align the wider grid-domain ontology.
 
-## In progress: review the original grid-domain ontology
+## Completed: review the original grid-domain ontology
 
-[#9](https://github.com/piotch/busbar/issues/9) reviews the grid-domain model
-in `busbar-ontology.ttl`, not publication metadata. The first
-[grid crosswalk](cim-ltds-grid-crosswalk.md) covers sites, substation functions,
-and topology. It distinguishes containers from places and boundaries, and
-connectivity junctions from topology-dependent buses; it asserts no OWL mappings.
-The [equipment crosswalk](cim-ltds-equipment-crosswalk.md) compares table rows,
-equipment containers, segments, switches, transformer ends and limits against
-the May 2026 LTDS EQ/SC definitions. It records conditional reuse and remaining
-uncertainties, again without asserting OWL mappings.
-The [capacity crosswalk](cim-ltds-capacity-crosswalk.md) compares Table 3 load
-records, forecasts, heatmap assessments, ratings and telemetry against SYSCAP
-and related profiles. It keeps these as distinct kinds of record; Heatmaps v2
-field-level mappings remain unverified. The
-[organisation crosswalk](cim-ltds-organisation-crosswalk.md) compares
-organisations, roles, ownership and licence areas with the wider CIM UML and
-the LTDS Header and EQ terms. It keeps the DNO classification and shared
-organisation identities local. Candidate quality checks drawn from the
-capacity, equipment and topology reviews are listed in [#49](https://github.com/piotch/busbar/issues/49).
+[#9](https://github.com/piotch/busbar/issues/9) reviewed the grid-domain model
+in `busbar-ontology.ttl`, not publication metadata. None of the five reviews
+asserts an OWL or SKOS mapping.
 
-| Further review | Questions to resolve |
+- [Sites, substations and topology](cim-ltds-grid-crosswalk.md): separates
+  containers from places and boundaries, and connectivity junctions from
+  topology-dependent buses.
+- [Circuits and transformers](cim-ltds-equipment-crosswalk.md): compares table
+  rows with equipment containers, segments, switches, transformer ends and
+  limits in the May 2026 EQ/SC definitions, and records conditional reuse.
+- [Capacity, load and forecasts](cim-ltds-capacity-crosswalk.md): keeps Table 3
+  load records, SYSCAP results, heatmap assessments, ratings and telemetry as
+  distinct kinds of record.
+- [Organisations, roles and areas](cim-ltds-organisation-crosswalk.md): keeps the
+  DNO classification and shared organisation identities local.
+- [Identifiers and OWL constraints](cim-ltds-identity-constraints.md): separates
+  object, model and publication identifiers, and OWL entailments from source
+  validation.
+
+Candidate quality checks drawn from the reviews are listed in
+[#49](https://github.com/piotch/busbar/issues/49).
+
+| Follow-up | What remains |
 |---|---|
-| Identifiers | Establish uniqueness and persistence across source datasets, cycles and models. The first review distinguishes node codes from mRIDs; wider persistence and identity still need review. |
-| OWL constraints | Check whether cardinalities and domain/range declarations are domain truths or assumptions inherited from particular source tables, including the exactly-one owner and operator rules on areas. |
+| Native CIM terms vs local model | Decide whether CIM data uses native CIM terms throughout, with local terms kept for tabular sources only. |
+| `suppliedBy` | The property is transitive but its comment says “next substation upstream”. Audit consumers, then clarify the comment or split an immediate relation from a transitive one. |
+| `atSubstation` | Required on `CapacityAssessment`, `SubstationLoad` and `FlowObservation`, with range `Substation`. Demand groups and measurement points are not necessarily substations. |
+| Heatmaps v2 | Field-level mappings remain unverified until the release is accessible. |
+| Identity persistence | Whether mRIDs persist across cycles and DNOs is unresolved. May 2026 evidence covers most objects within one DNO's cycle only. |
 
 The ECR project vocabulary and optional relationships are covered by #40. A
 wider network development or planning-model alignment, if needed, should not
