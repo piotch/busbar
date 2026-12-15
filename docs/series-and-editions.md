@@ -1,8 +1,10 @@
 # Series and editions
 
 A **series** is a publisher dataset we choose to follow over time, such as ENWL's
-Embedded Capacity Register. An **edition** is one version of its file that we
-hold. Only ENWL's ECR (part 2, 1 MW and above) is followed so far.
+Embedded Capacity Register. An **edition** is one release or observed version
+of a series. The rolling CSV workflow below follows ENWL's ECR (part 2, 1 MW
+and above). See the [publication model pilot](publication-model-examples.md) for
+periodic workbooks and multi-file editions, which are recorded separately.
 
 ## Who writes what
 
@@ -15,11 +17,12 @@ flowchart LR
     C -->|stores| S[("captures/series/<br/>files and run records<br/>local, never in Git")]
 ```
 
-- `definitions/` holds only decisions: which dataset page a series follows
-  (`pub:tracksSourceDataset`). A `dct:title` may be added there to override the
+- `definitions/` holds decisions: which publisher catalogue dataset a series follows
+  (`pub:tracksSourceDataset`) and whether to use the rolling collector (`pub:rollingCsvCapture true`).
+  A `dct:title` may be added there to override the
   publisher's, but none is needed. Nothing there is
   rewritten by a program.
-- `editions/` mirrors the `definitions/` tree and is written only by Busbar
+- For the rolling CSV workflow, `editions/` mirrors the `definitions/` tree and is written only by Busbar
   commands. Hand edits are lost at the next capture. Each file reads in order:
   the series and its latest-file address, then its editions from oldest to newest,
   each followed by its file.
@@ -31,6 +34,7 @@ flowchart LR
 ```turtle
 <https://busbar.example/id/grid/uk/dno/enwl/series/ecr>
     a dcat:DatasetSeries ;
+    pub:rollingCsvCapture true ;
     pub:tracksSourceDataset <https://electricitynorthwest.opendatasoft.com/explore/dataset/enwl-embedded-capacity-register-2-1mw-and-above/> ;
     dcat:theme grid:DistributionProject1MWAndAbove .
 ```
@@ -60,7 +64,9 @@ From the dataset page the capture derives:
   `…/<id>/exports/csv?use_labels=true`.
 
 The key is only sent over HTTPS to a declared portal, and redirects are refused.
-Only OpenDataSoft dataset pages are understood so far.
+Only OpenDataSoft dataset pages are understood by this command. Tracking a source
+does not enable collection by itself: add `pub:rollingCsvCapture true` to any
+rolling CSV series previously relying on implicit selection.
 
 ## What a capture does
 
@@ -111,6 +117,14 @@ ignoring case and repeated spaces in titles, null markers and values. It only
 reads, prints a JSON report and exits with 1 if the file does not conform; what
 to do then is the pipeline's decision.
 
+`check-edition` also accepts `.xlsx` files using a `pub:WorksheetSchema`. It
+selects a worksheet and header row from the schema and reuses the column title,
+type, required-value and null-marker rules. It checks native Excel cell types
+without converting numeric text, evaluating formulas or parsing textual dates.
+If there is more than one declared schema for the file format, pass
+`--schema <IRI>`. See the [NPG example](publication-model-examples.md#northern-powergrid-ecr-two-monthly-workbooks)
+for the separate workbook-layout and worksheet-column checks.
+
 A series names the schemas its files are checked against with `pub:fileSchema`
 in its declaration. At every run, `capture-series` checks each stored edition
 file of the series against those schemas only, and records
@@ -133,4 +147,4 @@ Join it to the definitions graph through the series URI.
 
 - Recording the publisher's update date that was last seen, so that a new date
   with unchanged content does not trigger a download at every run.
-- Portals other than OpenDataSoft, and publishers listing one file per month (NPG).
+- Automated edition collection for other publication patterns, such as NPG monthly downloads and CIM ZIPs.

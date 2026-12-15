@@ -1,0 +1,27 @@
+# Supply ?series, ?expectedCatalogue and ?observation as IRI initBindings
+# (or add a VALUES row). One requested observation per series; no URL rewrites.
+PREFIX pub: <https://busbar.example/publishing#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+
+SELECT ?series ?source ?observation ?expectedCatalogue ?result
+WHERE {
+  GRAPH <https://busbar.example/graphs/current-definitions> {
+    ?series a dcat:DatasetSeries ; pub:tracksSourceDataset ?source .
+  }
+  OPTIONAL {
+    GRAPH <https://busbar.example/graphs/observations> {
+      ?observation a pub:ObservationRecord ;
+                   pub:observedCatalog ?catalogue ; pub:status ?status .
+    }
+  }
+  BIND(IF(!BOUND(?status), "missing-observation",
+       IF(?catalogue != ?expectedCatalogue, "wrong-catalogue",
+       IF(?status != "success", "failed-observation",
+       IF(!EXISTS { GRAPH ?observation { ?snapshotCatalogue a dcat:Catalog } }, "missing-snapshot-catalogue",
+       IF(EXISTS {
+         GRAPH ?observation {
+           ?publisherCatalogue a dcat:Catalog ; dcat:dataset ?source .
+           ?source a dcat:Dataset .
+         }
+       }, "matched", "unresolved-dataset"))))) AS ?result)
+}

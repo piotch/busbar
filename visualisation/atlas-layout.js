@@ -5,11 +5,13 @@ export function buildCatalogueLayout(nodes, links) {
   const members = nodes.filter(node => ['catalogue', 'editions'].includes(node.layer) && node.kind === 'entity');
   const memberIds = new Set(members.map(node => node.id));
   const parents = new Map(), publishers = new Map();
+  const childLinks = new Set(['dcat:distribution', 'pub:artifact', 'pub:archiveMember']);
   const add = (map, key, value) => { if (!map.has(key)) map.set(key, []); map.get(key).push(value); };
   for (const link of links) {
     if (link.predicate === 'dct:publisher') add(publishers, link.source, link.target);
-    if (link.predicate === 'dcat:inSeries' && memberIds.has(link.source) && memberIds.has(link.target)) add(parents, link.source, link.target);
-    if (link.predicate === 'dcat:distribution' && memberIds.has(link.source) && memberIds.has(link.target)) add(parents, link.target, link.source);
+    if (!memberIds.has(link.source) || !memberIds.has(link.target)) continue;
+    if (link.predicate === 'dcat:inSeries') add(parents, link.source, link.target);
+    if (childLinks.has(link.predicate)) add(parents, link.target, link.source);
   }
   for (const map of [parents, publishers]) for (const values of map.values()) values.sort();
   const rootOf = id => {

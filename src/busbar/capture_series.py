@@ -1,6 +1,6 @@
 """Archive the latest CSV of declared OpenDataSoft series and record new editions.
 
-A declared series only names the publisher's dataset page it tracks. The
+An opted-in series follows a rolling OpenDataSoft dataset page. The
 publisher's title and the download address are read at capture time and written
 with the editions, never into the declarations. The key
 named on the publisher's portal is sent to that portal only. Every run leaves an
@@ -64,7 +64,8 @@ def read_limited(url, key):
 
 def capturable_series(graph):
     return sorted(series for series in graph.subjects(RDF.type, DCAT.DatasetSeries)
-                  if (series, PUB.tracksSourceDataset, None) in graph)
+                  if (series, PUB.tracksSourceDataset, None) in graph
+                  and (series, PUB.rollingCsvCapture, Literal(True)) in graph)
 
 
 def series_parameters(graph, series):
@@ -354,7 +355,7 @@ def capture(graph, hashes, series, output, editions, env_file):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--series", help="Capture one series IRI (default: every series tracking a source dataset)")
+    parser.add_argument("--series", help="Capture one opted-in rolling CSV series IRI (default: all such series)")
     parser.add_argument("--output", type=Path, default=Path.cwd() / "captures" / "series")
     parser.add_argument("--editions", type=Path, default=Path.cwd() / "editions")
     parser.add_argument("--env-file", type=Path, default=Path.cwd() / ".env")
@@ -363,7 +364,7 @@ def main(argv=None):
     declared = capturable_series(graph)
     selected = [URIRef(args.series)] if args.series else declared
     if not selected or not set(selected) <= set(declared):
-        parser.error("No matching series tracking a source dataset is declared")
+        parser.error("No matching series opted in to rolling CSV capture")
     succeeded = True
     for series in selected:
         record, destination = capture(graph, hashes, series, args.output, args.editions, args.env_file)

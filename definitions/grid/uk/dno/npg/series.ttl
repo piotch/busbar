@@ -1,0 +1,10 @@
+@prefix pub: <https://busbar.example/publishing#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<https://busbar.example/id/grid/uk/dno/npg/series/ecr>
+    a dcat:DatasetSeries ;
+    dct:title "Embedded Capacity Register 1MW and Over"@en ;
+    dct:publisher <https://busbar.example/id/grid/uk/dno/npg> ;
+    pub:worksheetSchema <https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1> ;
+    pub:tracksSourceDataset <https://northernpowergrid.opendatasoft.com/explore/dataset/embedded-capacity-register/> .

@@ -345,36 +345,6 @@
       ]
     },
     {
-      "id": "cb11bc5970ab38dfd9817b7d54a31f0e9c65d08cd999ded38c74f36aef57ee951b5",
-      "short": "cb11bc5970ab38dfd9817b7d54a31f0e9c65d08cd999ded38c74f36aef57ee951b5",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "cb11c520e425eb697af7c3a827ed97740e35cb925755547649a87de2afbf9c0109f",
-      "short": "cb11c520e425eb697af7c3a827ed97740e35cb925755547649a87de2afbf9c0109f",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "id": "cb11e2cd47451bc46692309ac7a16bc082a37ecf2f4fd3f4d8c214b73c41b3c736d",
       "short": "cb11e2cd47451bc46692309ac7a16bc082a37ecf2f4fd3f4d8c214b73c41b3c736d",
       "label": "Distribution",
@@ -467,21 +437,6 @@
     {
       "id": "cb127fdbfbfbe4f622960ea622c8015def5f45b9db61e588e47f9bc30cb2d6969f9",
       "short": "cb127fdbfbfbe4f622960ea622c8015def5f45b9db61e588e47f9bc30cb2d6969f9",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "cb1298b59c9fbff9c8d4598fc69b77e39843f608a1e6b094328f0e818cee6e72a82",
-      "short": "cb1298b59c9fbff9c8d4598fc69b77e39843f608a1e6b094328f0e818cee6e72a82",
       "label": "Distribution",
       "layer": "catalogue",
       "types": [
@@ -810,21 +765,6 @@
       ]
     },
     {
-      "id": "cb13cf086e1c65356a82a2e7d3cbb49a3d102b1c6dd69a2230217d27c3a93524853",
-      "short": "cb13cf086e1c65356a82a2e7d3cbb49a3d102b1c6dd69a2230217d27c3a93524853",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "id": "cb13d063c2a10727d0b0eeb282937a47f04627622a72a9b4fb0c5ba9cbc772de51f",
       "short": "cb13d063c2a10727d0b0eeb282937a47f04627622a72a9b4fb0c5ba9cbc772de51f",
       "label": "Distribution",
@@ -872,21 +812,6 @@
     {
       "id": "cb140aaa3f8aa3abb9d42375a5f48d5f2e2e9d2dfaa74ed3fe9e0e9fe61e726a2ac",
       "short": "cb140aaa3f8aa3abb9d42375a5f48d5f2e2e9d2dfaa74ed3fe9e0e9fe61e726a2ac",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "cb141f3e4cde22dde4c0bf4444af4e8e898741528dfa86e651ae75c39490a7394f7",
-      "short": "cb141f3e4cde22dde4c0bf4444af4e8e898741528dfa86e651ae75c39490a7394f7",
       "label": "Distribution",
       "layer": "catalogue",
       "types": [
@@ -962,21 +887,6 @@
     {
       "id": "cb144f2d08368d189189beca98e062a3f8ee2dec8ba8f2a21f999b4f1b6043a837f",
       "short": "cb144f2d08368d189189beca98e062a3f8ee2dec8ba8f2a21f999b4f1b6043a837f",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "cb145481323283de85d522c3cf3077adc480d16487fae95780a3851bb7fb4643ca0",
-      "short": "cb145481323283de85d522c3cf3077adc480d16487fae95780a3851bb7fb4643ca0",
       "label": "Distribution",
       "layer": "catalogue",
       "types": [
@@ -1217,21 +1127,6 @@
     {
       "id": "cb152f4870e5c0ab5f72d2c3e9356f64d88b2deeeac7b02de0bbe3560de4b843f93",
       "short": "cb152f4870e5c0ab5f72d2c3e9356f64d88b2deeeac7b02de0bbe3560de4b843f93",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "cb153b2bc87f8fe4a3a554086378c088f39a565ba50f02de59b40e7f035b1bffd6a",
-      "short": "cb153b2bc87f8fe4a3a554086378c088f39a565ba50f02de59b40e7f035b1bffd6a",
       "label": "Distribution",
       "layer": "catalogue",
       "types": [
@@ -1500,38 +1395,8 @@
       ]
     },
     {
-      "id": "cb16a42f1a5107369627c365c60c3f6b81f024d537e9552348659bb22dfefba1d57",
-      "short": "cb16a42f1a5107369627c365c60c3f6b81f024d537e9552348659bb22dfefba1d57",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "id": "cb16a4ef145e5d91d20557ce2cd8862085358b96eebf50434d8e6a7ee2f55f24a16",
       "short": "cb16a4ef145e5d91d20557ce2cd8862085358b96eebf50434d8e6a7ee2f55f24a16",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "cb16a9d97831905001d191fdbeb6cefdacea37a2ab4ba486e57225947c1ecdbec98",
-      "short": "cb16a9d97831905001d191fdbeb6cefdacea37a2ab4ba486e57225947c1ecdbec98",
       "label": "Distribution",
       "layer": "catalogue",
       "types": [
@@ -1697,21 +1562,6 @@
     {
       "id": "cb17622d5a6c912b9ea1f5ce00ae33cd83a535ae6eb5353e6d7cfb9cbdb6a0b1e53",
       "short": "cb17622d5a6c912b9ea1f5ce00ae33cd83a535ae6eb5353e6d7cfb9cbdb6a0b1e53",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "cb179190763b677b5bdb152c33a78277e7d344a51172b99e3748996d4eef6b3bfc3",
-      "short": "cb179190763b677b5bdb152c33a78277e7d344a51172b99e3748996d4eef6b3bfc3",
       "label": "Distribution",
       "layer": "catalogue",
       "types": [
@@ -2025,36 +1875,6 @@
       ]
     },
     {
-      "id": "cb7df72b9f5d09a85cd73f6915552c8bc7afa6055350ba7fcb7c35f115e5fef693",
-      "short": "cb7df72b9f5d09a85cd73f6915552c8bc7afa6055350ba7fcb7c35f115e5fef693",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "cb803ea7dc04f150e46578ff21e4fd5af53fd3533c9c8f5dacbda6bcecd42cc5b9",
-      "short": "cb803ea7dc04f150e46578ff21e4fd5af53fd3533c9c8f5dacbda6bcecd42cc5b9",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "id": "cb8060500bcc47434501253654d6ce9353b6269ccd81e1d3fb361a9fcc3f0139ae",
       "short": "cb8060500bcc47434501253654d6ce9353b6269ccd81e1d3fb361a9fcc3f0139ae",
       "label": "Distribution",
@@ -2072,21 +1892,6 @@
     {
       "id": "cb838a256280d0c08c98b7f7e9235c3baef28bec5964f9a35ffc40a004e0599663",
       "short": "cb838a256280d0c08c98b7f7e9235c3baef28bec5964f9a35ffc40a004e0599663",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "cb85e98fe72e47eb03952857a688054d3507e252738fa7ab04cde1e73b4b347d07",
-      "short": "cb85e98fe72e47eb03952857a688054d3507e252738fa7ab04cde1e73b4b347d07",
       "label": "Distribution",
       "layer": "catalogue",
       "types": [
@@ -2160,21 +1965,6 @@
       ]
     },
     {
-      "id": "cb8fa191a31d3e664cd09e862dc19134d1621e06d28927462bf3238ffcef0e786a",
-      "short": "cb8fa191a31d3e664cd09e862dc19134d1621e06d28927462bf3238ffcef0e786a",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "id": "cb901144ccc8bd1719629457b39acbfaff729b8119e476990b38db97b689bfa9de",
       "short": "cb901144ccc8bd1719629457b39acbfaff729b8119e476990b38db97b689bfa9de",
       "label": "Distribution",
@@ -2205,21 +1995,6 @@
       ]
     },
     {
-      "id": "cb92d625bcf8ca5d6e835a8d7a9ec95baaa25eb397d52531ac5f4746fd911448fa",
-      "short": "cb92d625bcf8ca5d6e835a8d7a9ec95baaa25eb397d52531ac5f4746fd911448fa",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "id": "cb95e7f1a71a9c9cd888e614ff538df86469b4a235c4dcf6064a1a4ec78279ca5b",
       "short": "cb95e7f1a71a9c9cd888e614ff538df86469b4a235c4dcf6064a1a4ec78279ca5b",
       "label": "Distribution",
@@ -2237,21 +2012,6 @@
     {
       "id": "cb9a14aad2baccb87deb4a558bfef874989045524bafa661858b02dbe9f841d92e",
       "short": "cb9a14aad2baccb87deb4a558bfef874989045524bafa661858b02dbe9f841d92e",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "cb9c144f259975c32701a7b24ebeeafec1ffd1be192022735d3f05318aea999584",
-      "short": "cb9c144f259975c32701a7b24ebeeafec1ffd1be192022735d3f05318aea999584",
       "label": "Distribution",
       "layer": "catalogue",
       "types": [
@@ -2535,21 +2295,6 @@
       ]
     },
     {
-      "id": "cbba295a953181f7f59d633f3130bd531dde472804dfa9ee616a02531d3a0567d8",
-      "short": "cbba295a953181f7f59d633f3130bd531dde472804dfa9ee616a02531d3a0567d8",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "id": "cbbb9f6457d50a29f808563629115512bacd8cb738316244050246230409c26ec7",
       "short": "cbbb9f6457d50a29f808563629115512bacd8cb738316244050246230409c26ec7",
       "label": "Distribution",
@@ -2730,21 +2475,6 @@
       ]
     },
     {
-      "id": "cbd2ffa4a94c6e64987e20843c27decfb8ad36b90d9e323e8c9256ec29e14e1c5c",
-      "short": "cbd2ffa4a94c6e64987e20843c27decfb8ad36b90d9e323e8c9256ec29e14e1c5c",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "id": "cbd3b13d659c06c40dd9eb42a247f3df8a73bbba4b0ec0590f27d9f4d6774802a8",
       "short": "cbd3b13d659c06c40dd9eb42a247f3df8a73bbba4b0ec0590f27d9f4d6774802a8",
       "label": "Distribution",
@@ -2867,21 +2597,6 @@
     {
       "id": "cbdbd75d142a7c13a768e75b1ccf8018b492f9431cd508ae19617a942c5c7784f0",
       "short": "cbdbd75d142a7c13a768e75b1ccf8018b492f9431cd508ae19617a942c5c7784f0",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "cbe26eec09baf11ce313a696c77478fa0631bc2cfbd0a33744981c61bbe6894d01",
-      "short": "cbe26eec09baf11ce313a696c77478fa0631bc2cfbd0a33744981c61bbe6894d01",
       "label": "Distribution",
       "layer": "catalogue",
       "types": [
@@ -3272,21 +2987,6 @@
     {
       "id": "cbfcbaff115430f6f400fcc2240fcf16ef2dc1ca67a320f1f61cbb6858ffba26f4",
       "short": "cbfcbaff115430f6f400fcc2240fcf16ef2dc1ca67a320f1f61cbb6858ffba26f4",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "cbfccf83bb8d43f77d5a9a48d08e76667e168bd152a9bd45d98263902b8f6a7ccc",
-      "short": "cbfccf83bb8d43f77d5a9a48d08e76667e168bd152a9bd45d98263902b8f6a7ccc",
       "label": "Distribution",
       "layer": "catalogue",
       "types": [
@@ -5040,126 +4740,6 @@
       ]
     },
     {
-      "id": "https://busbar.example/id/enwl.ecr",
-      "short": "id:enwl.ecr",
-      "label": "ENWL Embedded Capacity Register",
-      "layer": "catalogue",
-      "types": [
-        "dcat:DatasetSeries"
-      ],
-      "kind": "entity",
-      "detail": false,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/enwl.ecr/2024-06-14",
-      "short": "id:enwl.ecr/2024-06-14",
-      "label": "enwl.ecr/2024-06-14",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/enwl.ecr/2025-01-15",
-      "short": "id:enwl.ecr/2025-01-15",
-      "label": "enwl.ecr/2025-01-15",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/enwl.ecr/2026-01-15",
-      "short": "id:enwl.ecr/2026-01-15",
-      "label": "enwl.ecr/2026-01-15",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/enwl.ecr/2026-03-01",
-      "short": "id:enwl.ecr/2026-03-01",
-      "label": "enwl.ecr/2026-03-01",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/enwl.ecr/2026-04-17",
-      "short": "id:enwl.ecr/2026-04-17",
-      "label": "enwl.ecr/2026-04-17",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/enwl.ecr/2026-06-23",
-      "short": "id:enwl.ecr/2026-06-23",
-      "label": "enwl.ecr/2026-06-23",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/enwl.ecr/2026-07-13",
-      "short": "id:enwl.ecr/2026-07-13",
-      "label": "enwl.ecr/2026-07-13",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "id": "https://busbar.example/id/enwl.ltds.table-1---circuit-data",
       "short": "id:enwl.ltds.table-1---circuit-data",
       "label": "ENWL LTDS – table 1 circuit data",
@@ -6265,6 +5845,205 @@
       ]
     },
     {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh",
+      "short": "id:grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh",
+      "label": "NGED East Midlands LTDS CIM — November 2026 refresh",
+      "layer": "editions",
+      "types": [
+        "dcat:Dataset"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip",
+      "short": "id:grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip",
+      "label": "grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip",
+      "layer": "editions",
+      "types": [
+        "dcat:Distribution"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact",
+      "short": "id:grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact",
+      "label": "grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact",
+      "layer": "editions",
+      "types": [
+        "pub:ArchiveArtifact",
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip",
+      "short": "id:grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip",
+      "label": "grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip",
+      "layer": "editions",
+      "types": [
+        "pub:ArchiveArtifact",
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/EQ.xml",
+      "short": "id:grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/EQ.xml",
+      "label": "grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/EQ.xml",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/SC.xml",
+      "short": "id:grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/SC.xml",
+      "label": "grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/SC.xml",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/SCR.xml",
+      "short": "id:grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/SCR.xml",
+      "label": "grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/SCR.xml",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip",
+      "short": "id:grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip",
+      "label": "grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip",
+      "layer": "editions",
+      "types": [
+        "pub:ArchiveArtifact",
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip/members/EQ.xml",
+      "short": "id:grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip/members/EQ.xml",
+      "label": "grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip/members/EQ.xml",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip/members/SYSCAP.xml",
+      "short": "id:grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip/members/SYSCAP.xml",
+      "label": "grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip/members/SYSCAP.xml",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip",
+      "short": "id:grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip",
+      "label": "grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip",
+      "layer": "editions",
+      "types": [
+        "pub:ArchiveArtifact",
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip/members/EQ.xml",
+      "short": "id:grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip/members/EQ.xml",
+      "label": "grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip/members/EQ.xml",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip/members/SYSCAP.xml",
+      "short": "id:grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip/members/SYSCAP.xml",
+      "label": "grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip/members/SYSCAP.xml",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/id/grid/uk/dno/nged/portal",
       "short": "id:grid/uk/dno/nged/portal",
       "label": "National Grid Electricity Distribution Open Data Portal",
@@ -6277,6 +6056,22 @@
       "description": "",
       "sources": [
         "definitions/grid/uk/dno/nged/portal.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/series/ltds-cim-east-midlands",
+      "short": "id:grid/uk/dno/nged/series/ltds-cim-east-midlands",
+      "label": "LTDS Common Information Model — East Midlands",
+      "layer": "catalogue",
+      "types": [
+        "dcat:DatasetSeries"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/nged/series.ttl",
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
       ]
     },
     {
@@ -6328,6 +6123,96 @@
       ]
     },
     {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09",
+      "short": "id:grid/uk/dno/npg/editions/ecr/2026-09",
+      "label": "Northern Powergrid ECR workbook — September 2026",
+      "layer": "editions",
+      "types": [
+        "dcat:Dataset"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx",
+      "short": "id:grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx",
+      "label": "grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx",
+      "layer": "editions",
+      "types": [
+        "dcat:Distribution"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx/artifact",
+      "short": "id:grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx/artifact",
+      "label": "grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx/artifact",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10",
+      "short": "id:grid/uk/dno/npg/editions/ecr/2026-10",
+      "label": "Northern Powergrid ECR workbook — October 2026",
+      "layer": "editions",
+      "types": [
+        "dcat:Dataset"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx",
+      "short": "id:grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx",
+      "label": "grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx",
+      "layer": "editions",
+      "types": [
+        "dcat:Distribution"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx/artifact",
+      "short": "id:grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx/artifact",
+      "label": "grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx/artifact",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/id/grid/uk/dno/npg/portal",
       "short": "id:grid/uk/dno/npg/portal",
       "label": "Northern Powergrid Open Data Portal",
@@ -6340,6 +6225,53 @@
       "description": "",
       "sources": [
         "definitions/grid/uk/dno/npg/portal.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1",
+      "short": "id:grid/uk/dno/npg/schemas/ecr-register/v1",
+      "label": "NPG ECR ≥1 MW worksheet column schema, Busbar v1",
+      "layer": "sources",
+      "types": [
+        "dct:Standard",
+        "pub:WorksheetSchema"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "Selected columns of the 1 MW and above worksheet as observed in the September and October 2026 workbooks. Checks header names and native cell types, not DCUSA compliance or data quality.",
+      "sources": [
+        "definitions/grid/uk/dno/npg/schemas/ecr-register.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-workbook/v1",
+      "short": "id:grid/uk/dno/npg/schemas/ecr-workbook/v1",
+      "label": "Observed NPG ECR workbook sheet layout, Busbar v1",
+      "layer": "sources",
+      "types": [
+        "dct:Standard"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "Ordered sheet names observed in the September and October 2026 workbooks. A local structural check only, not a publisher schema version or a check of rows, columns or DCUSA conformance.",
+      "sources": [
+        "definitions/grid/uk/dno/npg/schemas/ecr-workbook.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/series/ecr",
+      "short": "id:grid/uk/dno/npg/series/ecr",
+      "label": "Embedded Capacity Register 1MW and Over",
+      "layer": "catalogue",
+      "types": [
+        "dcat:DatasetSeries"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/npg/series.ttl",
+        "editions/grid/uk/dno/npg/ecr.ttl"
       ]
     },
     {
@@ -6709,51 +6641,6 @@
       "description": "Assets and topology of the network: substations, nodes, circuits, transformers.",
       "sources": [
         "busbar-ontology.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/nged.cim.emids",
-      "short": "id:nged.cim.emids",
-      "label": "NGED CIM network model – emids",
-      "layer": "catalogue",
-      "types": [
-        "dcat:DatasetSeries"
-      ],
-      "kind": "entity",
-      "detail": false,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/nged.cim.emids/2025-09-18",
-      "short": "id:nged.cim.emids/2025-09-18",
-      "label": "nged.cim.emids/2025-09-18",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/nged.cim.emids/2026-05-28",
-      "short": "id:nged.cim.emids/2026-05-28",
-      "label": "nged.cim.emids/2026-05-28",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
       ]
     },
     {
@@ -7660,186 +7547,6 @@
       "id": "https://busbar.example/id/npg.dno-boundaries.all_dno_boundaries/2025-05-06",
       "short": "id:npg.dno-boundaries.all_dno_boundaries/2025-05-06",
       "label": "npg.dno-boundaries.all_dno_boundaries/2025-05-06",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/npg.ecr",
-      "short": "id:npg.ecr",
-      "label": "NPG Embedded Capacity Register",
-      "layer": "catalogue",
-      "types": [
-        "dcat:DatasetSeries"
-      ],
-      "kind": "entity",
-      "detail": false,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/npg.ecr/2024-06-14",
-      "short": "id:npg.ecr/2024-06-14",
-      "label": "npg.ecr/2024-06-14",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/npg.ecr/2024-12-09",
-      "short": "id:npg.ecr/2024-12-09",
-      "label": "npg.ecr/2024-12-09",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/npg.ecr/2026-01-20",
-      "short": "id:npg.ecr/2026-01-20",
-      "label": "npg.ecr/2026-01-20",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/npg.ecr/2026-02-01",
-      "short": "id:npg.ecr/2026-02-01",
-      "label": "npg.ecr/2026-02-01",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/npg.ecr/2026-03-01",
-      "short": "id:npg.ecr/2026-03-01",
-      "label": "npg.ecr/2026-03-01",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/npg.ecr/2026-04-01",
-      "short": "id:npg.ecr/2026-04-01",
-      "label": "npg.ecr/2026-04-01",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/npg.ecr/2026-05-01",
-      "short": "id:npg.ecr/2026-05-01",
-      "label": "npg.ecr/2026-05-01",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/npg.ecr/2026-06-01",
-      "short": "id:npg.ecr/2026-06-01",
-      "label": "npg.ecr/2026-06-01",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/npg.ecr/2026-07-01",
-      "short": "id:npg.ecr/2026-07-01",
-      "label": "npg.ecr/2026-07-01",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/npg.ecr/2026-08-01",
-      "short": "id:npg.ecr/2026-08-01",
-      "label": "npg.ecr/2026-08-01",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/npg.ecr/2026-09-01",
-      "short": "id:npg.ecr/2026-09-01",
-      "label": "npg.ecr/2026-09-01",
       "layer": "catalogue",
       "types": [
         "dcat:Dataset"
@@ -12998,6 +12705,21 @@
       ]
     },
     {
+      "id": "https://busbar.example/publishing#ArchiveArtifact",
+      "short": "pub:ArchiveArtifact",
+      "label": "ArchiveArtifact",
+      "layer": "publishing",
+      "types": [
+        "owl:Class"
+      ],
+      "kind": "class",
+      "detail": false,
+      "description": "A file artifact whose constituent file occurrences are recorded, possibly including other archives.",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/publishing#CKAN",
       "short": "pub:CKAN",
       "label": "CKAN",
@@ -13053,6 +12775,21 @@
       "kind": "class",
       "detail": false,
       "description": "A catalogue whose selection, descriptions and publication history are maintained by a curator, distinct from observed source catalogues.",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/publishing#FileArtifact",
+      "short": "pub:FileArtifact",
+      "label": "FileArtifact",
+      "layer": "publishing",
+      "types": [
+        "owl:Class"
+      ],
+      "kind": "class",
+      "detail": false,
+      "description": "A recorded occurrence of file bytes, fetched as a distribution or found at a path inside a package. Checksums describe the bytes, not the edition or occurrence identity.",
       "sources": [
         "vocabulary/publishing.ttl"
       ]
@@ -13133,6 +12870,21 @@
       ]
     },
     {
+      "id": "https://busbar.example/publishing#WorksheetSchema",
+      "short": "pub:WorksheetSchema",
+      "label": "Worksheet schema",
+      "layer": "publishing",
+      "types": [
+        "owl:Class"
+      ],
+      "kind": "class",
+      "detail": false,
+      "description": "Versioned rules for one spreadsheet worksheet and its selected columns. It reuses CSVW column descriptors without treating the workbook as CSV.",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/publishing#apiKeyVariable",
       "short": "pub:apiKeyVariable",
       "label": "API key variable",
@@ -13143,6 +12895,51 @@
       "kind": "property",
       "detail": false,
       "description": "Name of the environment variable holding the portal's API key. Never the key itself.",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/publishing#archiveMember",
+      "short": "pub:archiveMember",
+      "label": "archiveMember",
+      "layer": "publishing",
+      "types": [
+        "owl:ObjectProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "An immediate constituent file occurrence of this archive, not a separately offered distribution.",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/publishing#artifact",
+      "short": "pub:artifact",
+      "label": "artifact",
+      "layer": "publishing",
+      "types": [
+        "owl:ObjectProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "The physical file recorded for a distribution's download.",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/publishing#byteSize",
+      "short": "pub:byteSize",
+      "label": "byteSize",
+      "layer": "publishing",
+      "types": [
+        "owl:DatatypeProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "The size of the file occurrence's bytes, after reading it out of its immediate archive if applicable.",
       "sources": [
         "vocabulary/publishing.ttl"
       ]
@@ -13188,6 +12985,21 @@
       "kind": "property",
       "detail": false,
       "description": "",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/publishing#declaredProfile",
+      "short": "pub:declaredProfile",
+      "label": "declaredProfile",
+      "layer": "publishing",
+      "types": [
+        "owl:ObjectProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "A profile IRI declared in the file's metadata, not an assertion of independently validated conformance.",
       "sources": [
         "vocabulary/publishing.ttl"
       ]
@@ -13253,6 +13065,21 @@
       ]
     },
     {
+      "id": "https://busbar.example/publishing#headerRow",
+      "short": "pub:headerRow",
+      "label": "headerRow",
+      "layer": "publishing",
+      "types": [
+        "owl:DatatypeProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "One-based row number containing the column headers; data rows follow.",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/publishing#iriRepairCount",
       "short": "pub:iriRepairCount",
       "label": "iriRepairCount",
@@ -13298,6 +13125,21 @@
       ]
     },
     {
+      "id": "https://busbar.example/publishing#memberPath",
+      "short": "pub:memberPath",
+      "label": "memberPath",
+      "layer": "publishing",
+      "types": [
+        "owl:DatatypeProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "The file's relative path inside its immediate containing archive, not a download URL.",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/publishing#observedCatalog",
       "short": "pub:observedCatalog",
       "label": "observed catalogue",
@@ -13338,6 +13180,21 @@
       "kind": "property",
       "detail": false,
       "description": "Organization responsible for the publishing portal.",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/publishing#rollingCsvCapture",
+      "short": "pub:rollingCsvCapture",
+      "label": "rollingCsvCapture",
+      "layer": "publishing",
+      "types": [
+        "owl:DatatypeProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "Opt in to the rolling OpenDataSoft CSV collector. Tracking a catalogue entry alone does not opt in.",
       "sources": [
         "vocabulary/publishing.ttl"
       ]
@@ -13413,6 +13270,36 @@
       "kind": "property",
       "detail": false,
       "description": "The publisher's catalogue entry that a curated series follows; not an identity statement.",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/publishing#worksheet",
+      "short": "pub:worksheet",
+      "label": "worksheet",
+      "layer": "publishing",
+      "types": [
+        "owl:DatatypeProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "Exact workbook worksheet name.",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/publishing#worksheetSchema",
+      "short": "pub:worksheetSchema",
+      "label": "worksheetSchema",
+      "layer": "publishing",
+      "types": [
+        "owl:ObjectProperty"
+      ],
+      "kind": "property",
+      "detail": false,
+      "description": "A worksheet schema the series' workbooks can be checked against.",
       "sources": [
         "vocabulary/publishing.ttl"
       ]
@@ -13580,22 +13467,6 @@
       ]
     },
     {
-      "source": "cb11bc5970ab38dfd9817b7d54a31f0e9c65d08cd999ded38c74f36aef57ee951b5",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "cb11c520e425eb697af7c3a827ed97740e35cb925755547649a87de2afbf9c0109f",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "source": "cb11e2cd47451bc46692309ac7a16bc082a37ecf2f4fd3f4d8c214b73c41b3c736d",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
@@ -13645,14 +13516,6 @@
     },
     {
       "source": "cb127fdbfbfbe4f622960ea622c8015def5f45b9db61e588e47f9bc30cb2d6969f9",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "cb1298b59c9fbff9c8d4598fc69b77e39843f608a1e6b094328f0e818cee6e72a82",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
       "sources": [
@@ -13828,14 +13691,6 @@
       ]
     },
     {
-      "source": "cb13cf086e1c65356a82a2e7d3cbb49a3d102b1c6dd69a2230217d27c3a93524853",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "source": "cb13d063c2a10727d0b0eeb282937a47f04627622a72a9b4fb0c5ba9cbc772de51f",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
@@ -13861,14 +13716,6 @@
     },
     {
       "source": "cb140aaa3f8aa3abb9d42375a5f48d5f2e2e9d2dfaa74ed3fe9e0e9fe61e726a2ac",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "cb141f3e4cde22dde4c0bf4444af4e8e898741528dfa86e651ae75c39490a7394f7",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
       "sources": [
@@ -13909,14 +13756,6 @@
     },
     {
       "source": "cb144f2d08368d189189beca98e062a3f8ee2dec8ba8f2a21f999b4f1b6043a837f",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "cb145481323283de85d522c3cf3077adc480d16487fae95780a3851bb7fb4643ca0",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
       "sources": [
@@ -14045,14 +13884,6 @@
     },
     {
       "source": "cb152f4870e5c0ab5f72d2c3e9356f64d88b2deeeac7b02de0bbe3560de4b843f93",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "cb153b2bc87f8fe4a3a554086378c088f39a565ba50f02de59b40e7f035b1bffd6a",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
       "sources": [
@@ -14196,23 +14027,7 @@
       ]
     },
     {
-      "source": "cb16a42f1a5107369627c365c60c3f6b81f024d537e9552348659bb22dfefba1d57",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "source": "cb16a4ef145e5d91d20557ce2cd8862085358b96eebf50434d8e6a7ee2f55f24a16",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "cb16a9d97831905001d191fdbeb6cefdacea37a2ab4ba486e57225947c1ecdbec98",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
       "sources": [
@@ -14301,14 +14116,6 @@
     },
     {
       "source": "cb17622d5a6c912b9ea1f5ce00ae33cd83a535ae6eb5353e6d7cfb9cbdb6a0b1e53",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "cb179190763b677b5bdb152c33a78277e7d344a51172b99e3748996d4eef6b3bfc3",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
       "sources": [
@@ -14476,22 +14283,6 @@
       ]
     },
     {
-      "source": "cb7df72b9f5d09a85cd73f6915552c8bc7afa6055350ba7fcb7c35f115e5fef693",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "cb803ea7dc04f150e46578ff21e4fd5af53fd3533c9c8f5dacbda6bcecd42cc5b9",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "source": "cb8060500bcc47434501253654d6ce9353b6269ccd81e1d3fb361a9fcc3f0139ae",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
@@ -14501,14 +14292,6 @@
     },
     {
       "source": "cb838a256280d0c08c98b7f7e9235c3baef28bec5964f9a35ffc40a004e0599663",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "cb85e98fe72e47eb03952857a688054d3507e252738fa7ab04cde1e73b4b347d07",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
       "sources": [
@@ -14548,14 +14331,6 @@
       ]
     },
     {
-      "source": "cb8fa191a31d3e664cd09e862dc19134d1621e06d28927462bf3238ffcef0e786a",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "source": "cb901144ccc8bd1719629457b39acbfaff729b8119e476990b38db97b689bfa9de",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
@@ -14572,14 +14347,6 @@
       ]
     },
     {
-      "source": "cb92d625bcf8ca5d6e835a8d7a9ec95baaa25eb397d52531ac5f4746fd911448fa",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "source": "cb95e7f1a71a9c9cd888e614ff538df86469b4a235c4dcf6064a1a4ec78279ca5b",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
@@ -14589,14 +14356,6 @@
     },
     {
       "source": "cb9a14aad2baccb87deb4a558bfef874989045524bafa661858b02dbe9f841d92e",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "cb9c144f259975c32701a7b24ebeeafec1ffd1be192022735d3f05318aea999584",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
       "sources": [
@@ -14748,14 +14507,6 @@
       ]
     },
     {
-      "source": "cbba295a953181f7f59d633f3130bd531dde472804dfa9ee616a02531d3a0567d8",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "source": "cbbb9f6457d50a29f808563629115512bacd8cb738316244050246230409c26ec7",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
@@ -14852,14 +14603,6 @@
       ]
     },
     {
-      "source": "cbd2ffa4a94c6e64987e20843c27decfb8ad36b90d9e323e8c9256ec29e14e1c5c",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "source": "cbd3b13d659c06c40dd9eb42a247f3df8a73bbba4b0ec0590f27d9f4d6774802a8",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
@@ -14925,14 +14668,6 @@
     },
     {
       "source": "cbdbd75d142a7c13a768e75b1ccf8018b492f9431cd508ae19617a942c5c7784f0",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "cbe26eec09baf11ce313a696c77478fa0631bc2cfbd0a33744981c61bbe6894d01",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
       "sources": [
@@ -15141,14 +14876,6 @@
     },
     {
       "source": "cbfcbaff115430f6f400fcc2240fcf16ef2dc1ca67a320f1f61cbb6858ffba26f4",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "cbfccf83bb8d43f77d5a9a48d08e76667e168bd152a9bd45d98263902b8f6a7ccc",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
       "sources": [
@@ -17308,318 +17035,6 @@
       ]
     },
     {
-      "source": "https://busbar.example/id/enwl.ecr",
-      "target": "https://busbar.example/id/ena-ecr",
-      "predicate": "dct:conformsTo",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr",
-      "target": "https://busbar.example/id/grid/uk/dno/enwl",
-      "predicate": "dct:publisher",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr",
-      "target": "https://busbar.example/id/NorthWest",
-      "predicate": "dct:spatial",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr",
-      "target": "http://www.w3.org/ns/dcat#DatasetSeries",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr",
-      "target": "https://busbar.example/id/enwl.ecr/2024-06-14",
-      "predicate": "dcat:first",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr",
-      "target": "https://busbar.example/id/enwl.ecr/2026-07-13",
-      "predicate": "dcat:last",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr",
-      "target": "https://busbar.example/id/ecr",
-      "predicate": "dcat:theme",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr",
-      "target": "https://busbar.example/ns#BulkSupplyPoint",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr",
-      "target": "https://busbar.example/ns#DistributionProject",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr",
-      "target": "https://busbar.example/ns#GridSupplyPoint",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr",
-      "target": "https://busbar.example/ns#PrimarySubstation",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr",
-      "target": "https://busbar.example/ns#snapshot",
-      "predicate": "busbar:temporalNature",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2024-06-14",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2024-06-14",
-      "target": "cb11bc5970ab38dfd9817b7d54a31f0e9c65d08cd999ded38c74f36aef57ee951b5",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2024-06-14",
-      "target": "https://busbar.example/id/enwl.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2025-01-15",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2025-01-15",
-      "target": "cb16a42f1a5107369627c365c60c3f6b81f024d537e9552348659bb22dfefba1d57",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2025-01-15",
-      "target": "https://busbar.example/id/enwl.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2025-01-15",
-      "target": "https://busbar.example/id/enwl.ecr/2024-06-14",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-01-15",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-01-15",
-      "target": "cb9c144f259975c32701a7b24ebeeafec1ffd1be192022735d3f05318aea999584",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-01-15",
-      "target": "https://busbar.example/id/enwl.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-01-15",
-      "target": "https://busbar.example/id/enwl.ecr/2025-01-15",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-03-01",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-03-01",
-      "target": "cbd2ffa4a94c6e64987e20843c27decfb8ad36b90d9e323e8c9256ec29e14e1c5c",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-03-01",
-      "target": "https://busbar.example/id/enwl.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-03-01",
-      "target": "https://busbar.example/id/enwl.ecr/2026-01-15",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-04-17",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-04-17",
-      "target": "cb153b2bc87f8fe4a3a554086378c088f39a565ba50f02de59b40e7f035b1bffd6a",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-04-17",
-      "target": "https://busbar.example/id/enwl.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-04-17",
-      "target": "https://busbar.example/id/enwl.ecr/2026-03-01",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-06-23",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-06-23",
-      "target": "cb1298b59c9fbff9c8d4598fc69b77e39843f608a1e6b094328f0e818cee6e72a82",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-06-23",
-      "target": "https://busbar.example/id/enwl.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-06-23",
-      "target": "https://busbar.example/id/enwl.ecr/2026-04-17",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-07-13",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-07-13",
-      "target": "cb85e98fe72e47eb03952857a688054d3507e252738fa7ab04cde1e73b4b347d07",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-07-13",
-      "target": "https://busbar.example/id/enwl.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/enwl.ecr/2026-07-13",
-      "target": "https://busbar.example/id/enwl.ecr/2026-06-23",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "source": "https://busbar.example/id/enwl.ltds.table-1---circuit-data",
       "target": "https://busbar.example/id/ofgem-ltds",
       "predicate": "dct:conformsTo",
@@ -19326,14 +18741,6 @@
     },
     {
       "source": "https://busbar.example/id/grid/catalogues/busbar",
-      "target": "https://busbar.example/id/enwl.ecr",
-      "predicate": "dcat:dataset",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/grid/catalogues/busbar",
       "target": "https://busbar.example/id/enwl.ltds.table-1---circuit-data",
       "predicate": "dcat:dataset",
       "sources": [
@@ -19414,7 +18821,23 @@
     },
     {
       "source": "https://busbar.example/id/grid/catalogues/busbar",
-      "target": "https://busbar.example/id/nged.cim.emids",
+      "target": "https://busbar.example/id/grid/uk/dno/enwl/series/ecr",
+      "predicate": "dcat:dataset",
+      "sources": [
+        "catalogue.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/catalogues/busbar",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/series/ltds-cim-east-midlands",
+      "predicate": "dcat:dataset",
+      "sources": [
+        "catalogue.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/catalogues/busbar",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/series/ecr",
       "predicate": "dcat:dataset",
       "sources": [
         "catalogue.ttl"
@@ -19599,14 +19022,6 @@
     {
       "source": "https://busbar.example/id/grid/catalogues/busbar",
       "target": "https://busbar.example/id/npg.dno-boundaries.all_dno_boundaries",
-      "predicate": "dcat:dataset",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/grid/catalogues/busbar",
-      "target": "https://busbar.example/id/npg.ecr",
       "predicate": "dcat:dataset",
       "sources": [
         "catalogue.ttl"
@@ -20545,6 +19960,334 @@
       ]
     },
     {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh",
+      "target": "http://www.w3.org/ns/dcat#Dataset",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip",
+      "predicate": "dcat:distribution",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/series/ltds-cim-east-midlands",
+      "predicate": "dcat:inSeries",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip",
+      "target": "http://www.w3.org/ns/dcat#Distribution",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact",
+      "predicate": "pub:artifact",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact",
+      "target": "https://busbar.example/publishing#ArchiveArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip",
+      "target": "https://busbar.example/publishing#ArchiveArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/EQ.xml",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/SC.xml",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/SCR.xml",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/EQ.xml",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/EQ.xml",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/SC.xml",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/SC.xml",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/SCR.xml",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip/members/SCR.xml",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip",
+      "target": "https://busbar.example/publishing#ArchiveArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip/members/EQ.xml",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip/members/SYSCAP.xml",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip/members/EQ.xml",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip/members/EQ.xml",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip/members/SYSCAP.xml",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip/members/SYSCAP.xml",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip",
+      "target": "https://busbar.example/publishing#ArchiveArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip/members/EQ.xml",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip/members/SYSCAP.xml",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip/members/EQ.xml",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip/members/EQ.xml",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip/members/SYSCAP.xml",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip/members/SYSCAP.xml",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh/distribution/zip/artifact/members/EMIDS%2FLTDS_EMIDS_2026-02_SystemCapacity_FY2026to2027_v1.0.zip",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/id/grid/uk/dno/nged/portal",
       "target": "https://busbar.example/publishing#Portal",
       "predicate": "rdf:type",
@@ -20574,6 +20317,38 @@
       "predicate": "pub:portalOperator",
       "sources": [
         "definitions/grid/uk/dno/nged/portal.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/series/ltds-cim-east-midlands",
+      "target": "https://busbar.example/id/grid/uk/dno/nged",
+      "predicate": "dct:publisher",
+      "sources": [
+        "definitions/grid/uk/dno/nged/series.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/series/ltds-cim-east-midlands",
+      "target": "http://www.w3.org/ns/dcat#DatasetSeries",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/grid/uk/dno/nged/series.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/series/ltds-cim-east-midlands",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh",
+      "predicate": "dcat:first",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/series/ltds-cim-east-midlands",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh",
+      "predicate": "dcat:last",
+      "sources": [
+        "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl"
       ]
     },
     {
@@ -20659,6 +20434,158 @@
       ]
     },
     {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09",
+      "target": "http://www.w3.org/ns/dcat#Dataset",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx",
+      "predicate": "dcat:distribution",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/series/ecr",
+      "predicate": "dcat:inSeries",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx",
+      "target": "http://www.w3.org/ns/dcat#Distribution",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx/artifact",
+      "predicate": "pub:artifact",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1",
+      "predicate": "dct:conformsTo",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-workbook/v1",
+      "predicate": "dct:conformsTo",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx/artifact",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09/distribution/xlsx",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10",
+      "target": "http://www.w3.org/ns/dcat#Dataset",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx",
+      "predicate": "dcat:distribution",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/series/ecr",
+      "predicate": "dcat:inSeries",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09",
+      "predicate": "dcat:prev",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx",
+      "target": "http://www.w3.org/ns/dcat#Distribution",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx/artifact",
+      "predicate": "pub:artifact",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1",
+      "predicate": "dct:conformsTo",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-workbook/v1",
+      "predicate": "dct:conformsTo",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx/artifact",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10/distribution/xlsx",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/id/grid/uk/dno/npg/portal",
       "target": "https://busbar.example/publishing#Portal",
       "predicate": "rdf:type",
@@ -20688,6 +20615,54 @@
       "predicate": "pub:portalOperator",
       "sources": [
         "definitions/grid/uk/dno/npg/portal.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1",
+      "target": "https://busbar.example/publishing#WorksheetSchema",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/grid/uk/dno/npg/schemas/ecr-register.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/npg",
+      "predicate": "dct:publisher",
+      "sources": [
+        "definitions/grid/uk/dno/npg/series.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/series/ecr",
+      "target": "http://www.w3.org/ns/dcat#DatasetSeries",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/grid/uk/dno/npg/series.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-09",
+      "predicate": "dcat:first",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ecr/2026-10",
+      "predicate": "dcat:last",
+      "sources": [
+        "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1",
+      "predicate": "pub:worksheetSchema",
+      "sources": [
+        "definitions/grid/uk/dno/npg/series.ttl"
       ]
     },
     {
@@ -21606,174 +21581,6 @@
       "predicate": "skos:topConceptOf",
       "sources": [
         "busbar-ontology.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids",
-      "target": "https://busbar.example/id/iec-61970-cim",
-      "predicate": "dct:conformsTo",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids",
-      "target": "https://busbar.example/id/grid/uk/dno/nged",
-      "predicate": "dct:publisher",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids",
-      "target": "https://busbar.example/id/EMids",
-      "predicate": "dct:spatial",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids",
-      "target": "http://www.w3.org/ns/dcat#DatasetSeries",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids",
-      "target": "https://busbar.example/id/nged.cim.emids/2025-09-18",
-      "predicate": "dcat:first",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids",
-      "target": "https://busbar.example/id/nged.cim.emids/2026-05-28",
-      "predicate": "dcat:last",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids",
-      "target": "https://busbar.example/id/cim",
-      "predicate": "dcat:theme",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids",
-      "target": "https://busbar.example/ns#BulkSupplyPoint",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids",
-      "target": "https://busbar.example/ns#Circuit",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids",
-      "target": "https://busbar.example/ns#GridSupplyPoint",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids",
-      "target": "https://busbar.example/ns#Node",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids",
-      "target": "https://busbar.example/ns#PrimarySubstation",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids",
-      "target": "https://busbar.example/ns#Transformer",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids",
-      "target": "https://busbar.example/ns#snapshot",
-      "predicate": "busbar:temporalNature",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids/2025-09-18",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids/2025-09-18",
-      "target": "cb141f3e4cde22dde4c0bf4444af4e8e898741528dfa86e651ae75c39490a7394f7",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids/2025-09-18",
-      "target": "https://busbar.example/id/nged.cim.emids",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids/2026-05-28",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids/2026-05-28",
-      "target": "cb11c520e425eb697af7c3a827ed97740e35cb925755547649a87de2afbf9c0109f",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids/2026-05-28",
-      "target": "https://busbar.example/id/nged.cim.emids",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/nged.cim.emids/2026-05-28",
-      "target": "https://busbar.example/id/nged.cim.emids/2025-09-18",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
       ]
     },
     {
@@ -24843,454 +24650,6 @@
     {
       "source": "https://busbar.example/id/npg.dno-boundaries.all_dno_boundaries/2025-05-06",
       "target": "https://busbar.example/id/npg.dno-boundaries.all_dno_boundaries/2024-01-04",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr",
-      "target": "https://busbar.example/id/ena-ecr",
-      "predicate": "dct:conformsTo",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr",
-      "target": "https://busbar.example/id/grid/uk/dno/npg",
-      "predicate": "dct:publisher",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr",
-      "target": "https://busbar.example/id/Northeast",
-      "predicate": "dct:spatial",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr",
-      "target": "https://busbar.example/id/Yorkshire",
-      "predicate": "dct:spatial",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr",
-      "target": "http://www.w3.org/ns/dcat#DatasetSeries",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr",
-      "target": "https://busbar.example/id/npg.ecr/2024-06-14",
-      "predicate": "dcat:first",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr",
-      "target": "https://busbar.example/id/npg.ecr/2026-09-01",
-      "predicate": "dcat:last",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr",
-      "target": "https://busbar.example/id/ecr",
-      "predicate": "dcat:theme",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr",
-      "target": "https://busbar.example/ns#BulkSupplyPoint",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr",
-      "target": "https://busbar.example/ns#DistributionProject",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr",
-      "target": "https://busbar.example/ns#GridSupplyPoint",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr",
-      "target": "https://busbar.example/ns#PrimarySubstation",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr",
-      "target": "https://busbar.example/ns#snapshot",
-      "predicate": "busbar:temporalNature",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2024-06-14",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2024-06-14",
-      "target": "cbe26eec09baf11ce313a696c77478fa0631bc2cfbd0a33744981c61bbe6894d01",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2024-06-14",
-      "target": "https://busbar.example/id/npg.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2024-12-09",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2024-12-09",
-      "target": "cbfccf83bb8d43f77d5a9a48d08e76667e168bd152a9bd45d98263902b8f6a7ccc",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2024-12-09",
-      "target": "https://busbar.example/id/npg.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2024-12-09",
-      "target": "https://busbar.example/id/npg.ecr/2024-06-14",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-01-20",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-01-20",
-      "target": "cb8fa191a31d3e664cd09e862dc19134d1621e06d28927462bf3238ffcef0e786a",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-01-20",
-      "target": "https://busbar.example/id/npg.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-01-20",
-      "target": "https://busbar.example/id/npg.ecr/2024-12-09",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-02-01",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-02-01",
-      "target": "cb803ea7dc04f150e46578ff21e4fd5af53fd3533c9c8f5dacbda6bcecd42cc5b9",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-02-01",
-      "target": "https://busbar.example/id/npg.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-02-01",
-      "target": "https://busbar.example/id/npg.ecr/2026-01-20",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-03-01",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-03-01",
-      "target": "cb7df72b9f5d09a85cd73f6915552c8bc7afa6055350ba7fcb7c35f115e5fef693",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-03-01",
-      "target": "https://busbar.example/id/npg.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-03-01",
-      "target": "https://busbar.example/id/npg.ecr/2026-02-01",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-04-01",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-04-01",
-      "target": "cb16a9d97831905001d191fdbeb6cefdacea37a2ab4ba486e57225947c1ecdbec98",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-04-01",
-      "target": "https://busbar.example/id/npg.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-04-01",
-      "target": "https://busbar.example/id/npg.ecr/2026-03-01",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-05-01",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-05-01",
-      "target": "cb145481323283de85d522c3cf3077adc480d16487fae95780a3851bb7fb4643ca0",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-05-01",
-      "target": "https://busbar.example/id/npg.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-05-01",
-      "target": "https://busbar.example/id/npg.ecr/2026-04-01",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-06-01",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-06-01",
-      "target": "cbba295a953181f7f59d633f3130bd531dde472804dfa9ee616a02531d3a0567d8",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-06-01",
-      "target": "https://busbar.example/id/npg.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-06-01",
-      "target": "https://busbar.example/id/npg.ecr/2026-05-01",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-07-01",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-07-01",
-      "target": "cb179190763b677b5bdb152c33a78277e7d344a51172b99e3748996d4eef6b3bfc3",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-07-01",
-      "target": "https://busbar.example/id/npg.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-07-01",
-      "target": "https://busbar.example/id/npg.ecr/2026-06-01",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-08-01",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-08-01",
-      "target": "cb92d625bcf8ca5d6e835a8d7a9ec95baaa25eb397d52531ac5f4746fd911448fa",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-08-01",
-      "target": "https://busbar.example/id/npg.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-08-01",
-      "target": "https://busbar.example/id/npg.ecr/2026-07-01",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-09-01",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-09-01",
-      "target": "cb13cf086e1c65356a82a2e7d3cbb49a3d102b1c6dd69a2230217d27c3a93524853",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-09-01",
-      "target": "https://busbar.example/id/npg.ecr",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.ecr/2026-09-01",
-      "target": "https://busbar.example/id/npg.ecr/2026-08-01",
       "predicate": "dcat:prev",
       "sources": [
         "catalogue.ttl"
@@ -35689,6 +35048,14 @@
       ]
     },
     {
+      "source": "https://busbar.example/publishing#ArchiveArtifact",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdfs:subClassOf",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/publishing#CKAN",
       "target": "https://busbar.example/publishing#Platform",
       "predicate": "rdf:type",
@@ -35707,6 +35074,14 @@
     {
       "source": "https://busbar.example/publishing#CuratedCatalog",
       "target": "http://www.w3.org/ns/dcat#Catalog",
+      "predicate": "rdfs:subClassOf",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/publishing#FileArtifact",
+      "target": "http://www.w3.org/ns/prov#Entity",
       "predicate": "rdfs:subClassOf",
       "sources": [
         "vocabulary/publishing.ttl"
@@ -35745,6 +35120,46 @@
       ]
     },
     {
+      "source": "https://busbar.example/publishing#archiveMember",
+      "target": "https://busbar.example/publishing#ArchiveArtifact",
+      "predicate": "rdfs:domain",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/publishing#archiveMember",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdfs:range",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/publishing#artifact",
+      "target": "http://www.w3.org/ns/dcat#Distribution",
+      "predicate": "rdfs:domain",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/publishing#artifact",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdfs:range",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/publishing#byteSize",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdfs:domain",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/publishing#catalog",
       "target": "https://busbar.example/publishing#CaptureSpecification",
       "predicate": "rdfs:domain",
@@ -35771,6 +35186,14 @@
     {
       "source": "https://busbar.example/publishing#datasetCount",
       "target": "https://busbar.example/publishing#CatalogSnapshot",
+      "predicate": "rdfs:domain",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/publishing#declaredProfile",
+      "target": "https://busbar.example/publishing#FileArtifact",
       "predicate": "rdfs:domain",
       "sources": [
         "vocabulary/publishing.ttl"
@@ -35817,6 +35240,14 @@
       ]
     },
     {
+      "source": "https://busbar.example/publishing#headerRow",
+      "target": "https://busbar.example/publishing#WorksheetSchema",
+      "predicate": "rdfs:domain",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/publishing#iriRepairCount",
       "target": "https://busbar.example/publishing#CatalogSnapshot",
       "predicate": "rdfs:domain",
@@ -35843,6 +35274,14 @@
     {
       "source": "https://busbar.example/publishing#mediaType",
       "target": "https://busbar.example/publishing#CaptureSpecification",
+      "predicate": "rdfs:domain",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/publishing#memberPath",
+      "target": "https://busbar.example/publishing#FileArtifact",
       "predicate": "rdfs:domain",
       "sources": [
         "vocabulary/publishing.ttl"
@@ -35892,6 +35331,14 @@
       "source": "https://busbar.example/publishing#portalOperator",
       "target": "http://www.w3.org/ns/org#Organization",
       "predicate": "rdfs:range",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/publishing#rollingCsvCapture",
+      "target": "http://www.w3.org/ns/dcat#DatasetSeries",
+      "predicate": "rdfs:domain",
       "sources": [
         "vocabulary/publishing.ttl"
       ]
@@ -35943,6 +35390,30 @@
       "sources": [
         "vocabulary/publishing.ttl"
       ]
+    },
+    {
+      "source": "https://busbar.example/publishing#worksheet",
+      "target": "https://busbar.example/publishing#WorksheetSchema",
+      "predicate": "rdfs:domain",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/publishing#worksheetSchema",
+      "target": "http://www.w3.org/ns/dcat#DatasetSeries",
+      "predicate": "rdfs:domain",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/publishing#worksheetSchema",
+      "target": "https://busbar.example/publishing#WorksheetSchema",
+      "predicate": "rdfs:range",
+      "sources": [
+        "vocabulary/publishing.ttl"
+      ]
     }
   ],
   "files": [
@@ -35962,9 +35433,13 @@
     "definitions/grid/uk/dno/nged/catalogue.ttl",
     "definitions/grid/uk/dno/nged/organization.ttl",
     "definitions/grid/uk/dno/nged/portal.ttl",
+    "definitions/grid/uk/dno/nged/series.ttl",
     "definitions/grid/uk/dno/npg/catalogue.ttl",
     "definitions/grid/uk/dno/npg/organization.ttl",
     "definitions/grid/uk/dno/npg/portal.ttl",
+    "definitions/grid/uk/dno/npg/schemas/ecr-register.ttl",
+    "definitions/grid/uk/dno/npg/schemas/ecr-workbook.ttl",
+    "definitions/grid/uk/dno/npg/series.ttl",
     "definitions/grid/uk/dno/spen/catalogue.ttl",
     "definitions/grid/uk/dno/spen/organization.ttl",
     "definitions/grid/uk/dno/spen/portal.ttl",
@@ -35976,7 +35451,9 @@
     "definitions/grid/uk/dno/ukpn/portal.ttl",
     "definitions/organisations/referenceworks.ttl",
     "definitions/references/ltds-grid-modelling-v2-1-1.ttl",
-    "editions/grid/uk/dno/enwl/ecr.ttl"
+    "editions/grid/uk/dno/enwl/ecr.ttl",
+    "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl",
+    "editions/grid/uk/dno/npg/ecr.ttl"
   ],
   "inputs": [
     {
@@ -35985,7 +35462,7 @@
     },
     {
       "path": "catalogue.ttl",
-      "sha256": "517d5fcfb5e2571e3553356c672acc573e1fc1ee4dbaeabb07e895fc724c5bcd"
+      "sha256": "2de0ba17291619a66f7095263a724f9303c0614d3dff16e2a8645e5187996c2f"
     },
     {
       "path": "vocabulary/catalogue-view.ttl",
@@ -36005,11 +35482,11 @@
     },
     {
       "path": "vocabulary/publishing.ttl",
-      "sha256": "72ad8beacf6ff85711bab7804686eac3e3711b79edecf8a0da0e8222689a2b7b"
+      "sha256": "1d68b88d3e8f31d9bb03257981d07a53b17ca1c7edc470b549f0687c1f1f0c9d"
     },
     {
       "path": "definitions/grid/catalogues/busbar.ttl",
-      "sha256": "ef2012be3746ecb3528be64a2ad637fbcbe5e4f5fb201f9813ca6cf4aa037379"
+      "sha256": "eab2ffe078f66bbca59d0e0ca322be0efaccc027bcfc2c2d1ec38781c91d3817"
     },
     {
       "path": "definitions/grid/uk/dno/enwl/catalogue.ttl",
@@ -36029,7 +35506,7 @@
     },
     {
       "path": "definitions/grid/uk/dno/enwl/series.ttl",
-      "sha256": "6e509fe5be360bd40a7dc6024701f998d603a143817816abc4caa96c979641bf"
+      "sha256": "9d94088a388f0036c0f8ac78edbc61bb7b4adba3c9d6cad285a9cfa84ce0abf0"
     },
     {
       "path": "definitions/grid/uk/dno/nged/catalogue.ttl",
@@ -36044,6 +35521,10 @@
       "sha256": "bda2fb9ad91c98a0fef253e20de7f9a84aa51b91ed66e5b0039b4e5e682111e5"
     },
     {
+      "path": "definitions/grid/uk/dno/nged/series.ttl",
+      "sha256": "aaad3156c75e2f61a48d9ecf00e2be4034f5e70862fa001790ceae77de9c295c"
+    },
+    {
       "path": "definitions/grid/uk/dno/npg/catalogue.ttl",
       "sha256": "2218b0dd2780c5f3819e63faf12eb636a388001f384685c41199f506b00ddd31"
     },
@@ -36054,6 +35535,18 @@
     {
       "path": "definitions/grid/uk/dno/npg/portal.ttl",
       "sha256": "3bc89734149045ac42cbc5716f7fdfdc7c7c242ef762238f65c461c547036ff8"
+    },
+    {
+      "path": "definitions/grid/uk/dno/npg/schemas/ecr-register.ttl",
+      "sha256": "167b4cec9a25f54057aae1594f65eb8bb85f641d169bfdb332efd20645785f89"
+    },
+    {
+      "path": "definitions/grid/uk/dno/npg/schemas/ecr-workbook.ttl",
+      "sha256": "cef8ebbdc63240dcc64446192404ea2fbb3ecd363dc813e8aa6fdc419fe32e1f"
+    },
+    {
+      "path": "definitions/grid/uk/dno/npg/series.ttl",
+      "sha256": "f8080922379c73f77d626de2bf2767f1e961f751d7d4386a402ca5403984f587"
     },
     {
       "path": "definitions/grid/uk/dno/spen/catalogue.ttl",
@@ -36102,6 +35595,14 @@
     {
       "path": "editions/grid/uk/dno/enwl/ecr.ttl",
       "sha256": "da007ce6fdc62c7a2c17f486f969caf21e1f7249db598416c9d092087d603406"
+    },
+    {
+      "path": "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl",
+      "sha256": "49ec60f28024fdf42b76a43cf7b48ae51b810079d9c03dd67d2bbe502156a1d9"
+    },
+    {
+      "path": "editions/grid/uk/dno/npg/ecr.ttl",
+      "sha256": "f03e5cbe4a3fc741b725fac7db774c5a47af95e1df8457e62f3af70924b07b01"
     }
   ]
 }

@@ -91,9 +91,11 @@ not a dependency of the shared organization declarations. No equivalence to DSO
 roles or external grid vocabularies is asserted.
 
 ReferenceWorks is Busbar's publisher and maintainer. Busbar's shared catalogue
-identity is declared in definitions, while its 96 curated series and 220 editions
-remain in `catalogue.ttl`. Source-capture loading and the flat OWL viewer do not
-load that curated membership or the original grid ontology. The TriG history
+identity is declared in definitions, while its curated membership is listed in
+`catalogue.ttl`. For reviewed tracked series, descriptions and recorded
+editions are in `definitions/` and `editions/` respectively. Source-capture
+loading and the flat OWL viewer do not load that curated membership or the
+original grid ontology. The TriG history
 export includes curated membership in its own named graph. See
 [shared foundation](shared-foundation.md).
 
@@ -334,7 +336,13 @@ rows = history.query(
 )
 ```
 
-Reverse the bindings to find datasets no longer listed. The query requires
+To check whether a tracked series links to an actual dataset IRI in a selected
+snapshot, run `queries/tracked-series-in-observation.rq` with `series`,
+`expectedCatalogue` and `observation` bound as IRIs. See the
+[publication model pilot](publication-model-examples.md#archived-catalogue-joins)
+for archive IDs, a runnable example and status meanings.
+
+Reverse the `before` and `after` bindings to find datasets no longer listed. The query requires
 successful observations of the same catalogue and capture specification. This is
 a membership comparison, not a full semantic diff of descriptions or blank-node
 subgraphs; RDF-aware graph comparison is needed for that next step.
