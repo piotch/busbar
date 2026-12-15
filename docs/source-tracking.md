@@ -91,9 +91,11 @@ not a dependency of the shared organization declarations. No equivalence to DSO
 roles or external grid vocabularies is asserted.
 
 ReferenceWorks is Busbar's publisher and maintainer. Busbar's shared catalogue
-identity is declared in definitions, while its 96 curated series and 220 editions
-remain in `catalogue.ttl`. Source-capture loading and the flat OWL viewer do not
-load that curated membership or the original grid ontology. The TriG history
+identity is declared in definitions, while its curated membership is listed in
+`catalogue.ttl`. For reviewed tracked series, descriptions and recorded
+editions are in `definitions/` and `editions/` respectively. Source-capture
+loading and the flat OWL viewer do not load that curated membership or the
+original grid ontology. The TriG history
 export includes curated membership in its own named graph. See
 [shared foundation](shared-foundation.md).
 

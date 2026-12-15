@@ -2,7 +2,7 @@ from pathlib import Path
 import unittest
 
 from busbar import load_catalogue, load_ontology, load_declarations
-from busbar.resources import load_graph
+from busbar.resources import load_graph, load_recorded_editions
 from rdflib import Graph, Namespace, RDF, URIRef
 from pyshacl import validate
 
@@ -61,7 +61,7 @@ class FoundationTests(unittest.TestCase):
 
     def test_curated_and_domain_graphs_reuse_the_shared_organization_ids(self):
         self.assertEqual(len(set(self.curated.objects(BUSBAR, DCAT.dataset))), 96)
-        self.assertEqual(len(set(self.curated.subjects(RDF.type, DCAT.Dataset))), 220)
+        self.assertEqual(len(set(self.curated.subjects(RDF.type, DCAT.Dataset))), 200)
         for old, dno in ((name.upper(), name) for name in ("ukpn", "npg", "spen", "ssen", "nged", "enwl")):
             organization = URIRef(BASE + "grid/uk/dno/" + dno)
             self.assertTrue(any(self.curated.subjects(DCT.publisher, organization)))
@@ -70,6 +70,20 @@ class FoundationTests(unittest.TestCase):
                 self.assertNotIn((URIRef(BASE + old), None, None), graph)
                 self.assertNotIn((None, None, URIRef(BASE + old)), graph)
         self.assertNotIn((URIRef(BASE + "busbar"), None, None), self.curated)
+
+    def test_tracked_series_replace_their_catalogue_prototypes(self):
+        editions = load_recorded_editions()
+        for suffix in ("enwl/series/ecr", "npg/series/ecr", "nged/series/ltds-cim-east-midlands"):
+            series = URIRef(BASE + "grid/uk/dno/" + suffix)
+            self.assertIn((BUSBAR, DCAT.dataset, series), self.curated)
+            self.assertIn((series, RDF.type, DCAT.DatasetSeries), self.definitions)
+            self.assertIn((None, DCAT.inSeries, series), editions)
+        legacy = tuple(BASE + suffix for suffix in ("enwl.ecr", "npg.ecr", "nged.cim.emids"))
+        for graph in (self.curated, self.definitions, self.domain, editions):
+            for term in graph.all_nodes():
+                if isinstance(term, URIRef):
+                    self.assertNotIn(str(term), legacy)
+                    self.assertFalse(str(term).startswith(tuple(iri + "/" for iri in legacy)), term)
 
     def test_no_catalogue_owned_dno_classes_remain(self):
         old_class = URIRef('https://busbar.example/ns#DistributionNetworkOperator')

@@ -66,9 +66,11 @@ references and curator responsibility separately from acquisition configuration.
 ## Assertion boundaries
 
 - `definitions/`: shared curated identities and responsibilities.
-- `catalogue.ttl`: Busbar-curated dataset series, editions and distributions.
-  Catalogue name, description, publisher and maintainer live in
-  `definitions/grid/catalogues/busbar.ttl`.
+- `catalogue.ttl`: Busbar-curated membership and descriptions of series not yet
+  moved to the reviewed model. Catalogue name, description, publisher and
+  maintainer live in `definitions/grid/catalogues/busbar.ttl`.
+- `editions/`: recorded editions and distributions for reviewed series, whose
+  declarations are in `definitions/`.
 - `busbar-ontology.ttl`: the original domain vocabulary and richer reference facts.
 - Captured snapshot graphs: publisher assertions, with malformed IRIs repaired only
   in the TriG projection as documented in [source tracking](source-tracking.md).
@@ -86,10 +88,10 @@ entity URIs. The current curated graph is not a historical reconstruction of
 Busbar at each capture time.
 
 Publisher-assigned organization identifiers in raw DCAT remain unchanged. They
-are not automatically equated to curated organization identities. Only ENWL's ECR
-(part 2) is linked to a publisher entry so far, by a reviewed declaration; see
-[series and editions](series-and-editions.md). Other ECR series still need their
-scope and evidence reviewed.
+are not automatically equated to curated organization identities. ENWL ECR,
+NPG ECR and NGED East Midlands CIM are linked to publisher entries by reviewed
+declarations. See the [publication model pilot](publication-model-examples.md)
+for the exact joins and evidence.
 
 ## Query
 

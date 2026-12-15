@@ -35,6 +35,13 @@ form is validated separately in `shapes/publication-artifacts.ttl`. The only
 collection change is opt-in via `pub:rollingCsvCapture true`; recognizing a
 catalogue link does not make an XLSX or CIM series eligible for the CSV workflow.
 
+The curated catalogue lists each of these three series once, under its reviewed
+IRI. The superseded `enwl.ecr`, `npg.ecr` and `nged.cim.emids` prototype
+series and their edition records were removed from the active catalogue, not
+merged into the verified records or asserted to be equivalent. The earlier
+model remains in Git history. Raw publisher snapshots and unrelated catalogue
+entries are unchanged.
+
 ## Northern Powergrid ECR: two monthly workbooks
 
 The [1 MW and Over catalogue entry](https://northernpowergrid.opendatasoft.com/explore/dataset/embedded-capacity-register/)

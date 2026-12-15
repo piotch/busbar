@@ -73,7 +73,7 @@ The atlas reads the canonical RDF inputs directly, **not** `build/news-catalogue
 - `busbar build-observations` preserves separate named graphs for definitions, the curated catalogue, recorded editions, observation metadata and publisher snapshots.
 - The atlas includes the grid ontology, current declarations, original catalogue and recorded edition metadata. It preserves per-file assertion provenance but does not render the historical snapshot graphs.
 
-The recent series changes moved publisher-derived titles, publisher references, latest-file distributions and recorded editions into `editions/`. Those are now included; the ENWL series retains its theme/classification from `definitions/` while connecting to its captured edition and file provenance. No equivalence with the older catalogue's ENWL series is inferred. The dedicated recorded-editions layer separates capture results from declarations. Snapshot datasets are not silently merged into this view.
+For the reviewed ENWL ECR, NPG ECR and NGED East Midlands CIM series, the atlas shows one series each, not the earlier catalogue prototypes. Their declarations in `definitions/` connect to the edition and file provenance in `editions/`. The dedicated recorded-editions layer separates capture results from declarations. Snapshot datasets are not silently merged into this view.
 
 ## Scope and fidelity
 

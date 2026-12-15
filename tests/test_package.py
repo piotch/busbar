@@ -12,7 +12,6 @@ import zipfile
 
 import busbar
 from busbar import capture_catalogue, cli, resources
-from rdflib import RDF, Namespace
 
 
 class PackageTests(unittest.TestCase):
@@ -24,8 +23,6 @@ class PackageTests(unittest.TestCase):
         count = len(catalogue)
         catalogue.remove((None, None, None))
         self.assertEqual(len(busbar.load_catalogue()), count)
-        dcat = Namespace("http://www.w3.org/ns/dcat#")
-        self.assertEqual(len(set(busbar.load_catalogue().subjects(RDF.type, dcat.Dataset))), 220)
 
     def test_all_resources_and_declaration_hashes_are_available(self):
         root = resources.data_root()

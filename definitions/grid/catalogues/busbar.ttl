@@ -3,7 +3,7 @@
 @prefix dct: <http://purl.org/dc/terms/> .
 
 # Curated catalogue identity and responsibility live here.
-# Dataset-series membership and editions remain in catalogue.ttl.
+# Dataset-series membership is in catalogue.ttl; tracked editions are in editions/.
 <https://busbar.example/id/grid/catalogues/busbar>
     a dcat:Catalog, pub:CuratedCatalog ;
     dct:title "Busbar" ;

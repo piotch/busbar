@@ -7,6 +7,8 @@
 # Terms prefixed busbar: and the resources prefixed id: (publishers, areas, dataset types, standards)
 # are defined in busbar-ontology.ttl; shared organization and catalogue identities
 # are declared under definitions/.
+# The ENWL/NPG ECR and NGED East Midlands CIM entries point to their reviewed
+# series in definitions/ and recorded editions in editions/.
 
 @prefix busbar: <https://busbar.example/ns#> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
@@ -21,7 +23,7 @@
         id:enwl.boundary-flow.enwl-boundary-flow-merge,
         id:enwl.boundary-flow.gsp-boundary-flow,
         id:enwl.cim,
-        id:enwl.ecr,
+        <https://busbar.example/id/grid/uk/dno/enwl/series/ecr>,
         id:enwl.ltds.table-1---circuit-data,
         id:enwl.ltds.table-2---transformer-data,
         id:enwl.ltds.table-3---load-data,
@@ -32,7 +34,7 @@
         id:eso.appendix-b,
         id:eso.tec,
         id:gov_uk.repd,
-        id:nged.cim.emids,
+        <https://busbar.example/id/grid/uk/dno/nged/series/ltds-cim-east-midlands>,
         id:nged.cim.swales,
         id:nged.cim.swest,
         id:nged.cim.wmids,
@@ -56,7 +58,7 @@
         id:npg.cim.northeast,
         id:npg.cim.yorkshire,
         id:npg.dno-boundaries.all_dno_boundaries,
-        id:npg.ecr,
+        <https://busbar.example/id/grid/uk/dno/npg/series/ecr>,
         id:npg.esa.substation-combined-service-areas,
         id:npg.heatmap.heatmapgenerationdata,
         id:npg.heatmap.heatmapsubstationareas,
@@ -113,60 +115,6 @@
         id:ukpn.ltds.ltds-table-2a-transformer-2w,
         id:ukpn.ltds.ltds-table-3a-load-data-observed,
         id:ukpn.substations.ukpn-grid-supply-points .
-
-<https://busbar.example/id/enwl.ecr/2025-01-15> a dcat:Dataset ;
-    dct:issued "2025-01-15" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "enwl/ecr/enwl-embedded-capacity-register-2-1mw-and-above-2025-01-15.csv" ] ;
-    dcat:inSeries id:enwl.ecr ;
-    dcat:prev <https://busbar.example/id/enwl.ecr/2024-06-14> .
-
-<https://busbar.example/id/enwl.ecr/2026-01-15> a dcat:Dataset ;
-    dct:issued "2026-01-15" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "enwl/ecr/enwl-embedded-capacity-register-2-1mw-and-above-2026-01-15.csv" ] ;
-    dcat:inSeries id:enwl.ecr ;
-    dcat:prev <https://busbar.example/id/enwl.ecr/2025-01-15> .
-
-<https://busbar.example/id/enwl.ecr/2026-03-01> a dcat:Dataset ;
-    dct:issued "2026-03-01" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "enwl/ecr/enwl-embedded-capacity-register-2-1mw-and-above-2026-03-01.csv" ] ;
-    dcat:inSeries id:enwl.ecr ;
-    dcat:prev <https://busbar.example/id/enwl.ecr/2026-01-15> .
-
-<https://busbar.example/id/enwl.ecr/2026-04-17> a dcat:Dataset ;
-    dct:issued "2026-04-17" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "enwl/ecr/enwl-embedded-capacity-register-2-1mw-and-above-2026-04-17.csv" ] ;
-    dcat:inSeries id:enwl.ecr ;
-    dcat:prev <https://busbar.example/id/enwl.ecr/2026-03-01> .
-
-<https://busbar.example/id/enwl.ecr/2026-06-23> a dcat:Dataset ;
-    dct:issued "2026-06-23" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "enwl/ecr/enwl-embedded-capacity-register-2-1mw-and-above-2026-06-23.csv" ] ;
-    dcat:inSeries id:enwl.ecr ;
-    dcat:prev <https://busbar.example/id/enwl.ecr/2026-04-17> .
-
-<https://busbar.example/id/enwl.ecr/2026-07-13> a dcat:Dataset ;
-    dct:issued "2026-07-13" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "enwl/ecr/enwl-embedded-capacity-register-2-1mw-and-above-2026-07-13.csv" ] ;
-    dcat:inSeries id:enwl.ecr ;
-    dcat:prev <https://busbar.example/id/enwl.ecr/2026-06-23> .
 
 <https://busbar.example/id/enwl.substation-numbers.substation-numbers/2026-07-23> a dcat:Dataset ;
     dct:issued "2026-07-23" ;
@@ -330,15 +278,6 @@
     dcat:prev <https://busbar.example/id/gov_uk.repd/2025-Q4> ;
     dcat:version "2026-Q1" .
 
-<https://busbar.example/id/nged.cim.emids/2026-05-28> a dcat:Dataset ;
-    dct:issued "2026-05-28" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:ZIP ;
-            dcat:mediaType "application/zip" ;
-            busbar:localPath "nged/cim/emids/emids-cim-2026-05-28.zip" ] ;
-    dcat:inSeries id:nged.cim.emids ;
-    dcat:prev <https://busbar.example/id/nged.cim.emids/2025-09-18> .
-
 <https://busbar.example/id/nged.cim.swales/2026-05-28> a dcat:Dataset ;
     dct:issued "2026-05-28" ;
     dcat:distribution [ a dcat:Distribution ;
@@ -473,96 +412,6 @@
             busbar:localPath "npg/dno-boundaries/all_dno_boundaries-2025-05-06.csv" ] ;
     dcat:inSeries id:npg.dno-boundaries.all_dno_boundaries ;
     dcat:prev <https://busbar.example/id/npg.dno-boundaries.all_dno_boundaries/2024-01-04> .
-
-<https://busbar.example/id/npg.ecr/2024-12-09> a dcat:Dataset ;
-    dct:issued "2024-12-09" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "npg/ecr/embedded-capacity-register-2024-12-09.csv" ] ;
-    dcat:inSeries id:npg.ecr ;
-    dcat:prev <https://busbar.example/id/npg.ecr/2024-06-14> .
-
-<https://busbar.example/id/npg.ecr/2026-01-20> a dcat:Dataset ;
-    dct:issued "2026-01-20" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "npg/ecr/embedded-capacity-register-2026-01-20.csv" ] ;
-    dcat:inSeries id:npg.ecr ;
-    dcat:prev <https://busbar.example/id/npg.ecr/2024-12-09> .
-
-<https://busbar.example/id/npg.ecr/2026-02-01> a dcat:Dataset ;
-    dct:issued "2026-02-01" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "npg/ecr/embedded-capacity-register-2026-02-01.csv" ] ;
-    dcat:inSeries id:npg.ecr ;
-    dcat:prev <https://busbar.example/id/npg.ecr/2026-01-20> .
-
-<https://busbar.example/id/npg.ecr/2026-03-01> a dcat:Dataset ;
-    dct:issued "2026-03-01" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "npg/ecr/embedded-capacity-register-2026-03-01.csv" ] ;
-    dcat:inSeries id:npg.ecr ;
-    dcat:prev <https://busbar.example/id/npg.ecr/2026-02-01> .
-
-<https://busbar.example/id/npg.ecr/2026-04-01> a dcat:Dataset ;
-    dct:issued "2026-04-01" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "npg/ecr/embedded-capacity-register-2026-04-01.csv" ] ;
-    dcat:inSeries id:npg.ecr ;
-    dcat:prev <https://busbar.example/id/npg.ecr/2026-03-01> .
-
-<https://busbar.example/id/npg.ecr/2026-05-01> a dcat:Dataset ;
-    dct:issued "2026-05-01" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "npg/ecr/embedded-capacity-register-2026-05-01.csv" ] ;
-    dcat:inSeries id:npg.ecr ;
-    dcat:prev <https://busbar.example/id/npg.ecr/2026-04-01> .
-
-<https://busbar.example/id/npg.ecr/2026-06-01> a dcat:Dataset ;
-    dct:issued "2026-06-01" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "npg/ecr/embedded-capacity-register-2026-06-01.csv" ] ;
-    dcat:inSeries id:npg.ecr ;
-    dcat:prev <https://busbar.example/id/npg.ecr/2026-05-01> .
-
-<https://busbar.example/id/npg.ecr/2026-07-01> a dcat:Dataset ;
-    dct:issued "2026-07-01" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "npg/ecr/embedded-capacity-register-2026-07-01.csv" ] ;
-    dcat:inSeries id:npg.ecr ;
-    dcat:prev <https://busbar.example/id/npg.ecr/2026-06-01> .
-
-<https://busbar.example/id/npg.ecr/2026-08-01> a dcat:Dataset ;
-    dct:issued "2026-08-01" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "npg/ecr/embedded-capacity-register-2026-08-01.csv" ] ;
-    dcat:inSeries id:npg.ecr ;
-    dcat:prev <https://busbar.example/id/npg.ecr/2026-07-01> .
-
-<https://busbar.example/id/npg.ecr/2026-09-01> a dcat:Dataset ;
-    dct:issued "2026-09-01" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "npg/ecr/embedded-capacity-register-2026-09-01.csv" ] ;
-    dcat:inSeries id:npg.ecr ;
-    dcat:prev <https://busbar.example/id/npg.ecr/2026-08-01> .
 
 <https://busbar.example/id/npg.heatmap.heatmapsubstationareas/2026-03-01> a dcat:Dataset ;
     dct:issued "2026-03-01" ;
@@ -1314,14 +1163,6 @@ id:enwl.cim a dcat:DatasetSeries ;
             busbar:localPath "enwl/cim/ltds_spenw_2025-02_eq_2025-09-09_v1.xml" ] ;
     dcat:inSeries id:enwl.cim .
 
-<https://busbar.example/id/enwl.ecr/2024-06-14> a dcat:Dataset ;
-    dct:issued "2024-06-14" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "enwl/ecr/enwl-embedded-capacity-register-2-1mw-and-above-2024-06-14.csv" ] ;
-    dcat:inSeries id:enwl.ecr .
-
 id:enwl.ltds.table-1---circuit-data a dcat:DatasetSeries ;
     dct:accrualPeriodicity freq:ANNUAL_2 ;
     dct:conformsTo id:ofgem-ltds ;
@@ -1475,14 +1316,6 @@ id:enwl.polygons.enwl-substation-gsp-polygons a dcat:DatasetSeries ;
             busbar:localPath "gov_uk/repd/REPD_Publication_Q1_2025.csv" ] ;
     dcat:inSeries id:gov_uk.repd ;
     dcat:version "2025-Q1" .
-
-<https://busbar.example/id/nged.cim.emids/2025-09-18> a dcat:Dataset ;
-    dct:issued "2025-09-18" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:XML ;
-            dcat:mediaType "application/xml" ;
-            busbar:localPath "nged/cim/emids/LTDS_EMIDS_2025-02_EQ_2025-09-18_v1.0.xml" ] ;
-    dcat:inSeries id:nged.cim.emids .
 
 <https://busbar.example/id/nged.cim.swales/2025-09-19> a dcat:Dataset ;
     dct:issued "2025-09-19" ;
@@ -1844,14 +1677,6 @@ id:nged.ltds.table-2a a dcat:DatasetSeries ;
             dcat:mediaType "text/csv" ;
             busbar:localPath "npg/dno-boundaries/all_dno_boundaries-2024-01-04.csv" ] ;
     dcat:inSeries id:npg.dno-boundaries.all_dno_boundaries .
-
-<https://busbar.example/id/npg.ecr/2024-06-14> a dcat:Dataset ;
-    dct:issued "2024-06-14" ;
-    dcat:distribution [ a dcat:Distribution ;
-            dct:format filetype:CSV ;
-            dcat:mediaType "text/csv" ;
-            busbar:localPath "npg/ecr/embedded-capacity-register-2024-06-14.csv" ] ;
-    dcat:inSeries id:npg.ecr .
 
 id:npg.esa.substation-combined-service-areas a dcat:DatasetSeries ;
     dct:publisher <https://busbar.example/id/grid/uk/dno/npg> ;
@@ -2919,22 +2744,6 @@ id:eso.appendix-b a dcat:DatasetSeries ;
         busbar:Transformer ;
     busbar:temporalNature busbar:snapshot .
 
-id:nged.cim.emids a dcat:DatasetSeries ;
-    dct:conformsTo id:iec-61970-cim ;
-    dct:publisher <https://busbar.example/id/grid/uk/dno/nged> ;
-    dct:spatial id:EMids ;
-    dct:title "NGED CIM network model – emids" ;
-    dcat:first <https://busbar.example/id/nged.cim.emids/2025-09-18> ;
-    dcat:last <https://busbar.example/id/nged.cim.emids/2026-05-28> ;
-    dcat:theme id:cim ;
-    busbar:describes busbar:BulkSupplyPoint,
-        busbar:Circuit,
-        busbar:GridSupplyPoint,
-        busbar:Node,
-        busbar:PrimarySubstation,
-        busbar:Transformer ;
-    busbar:temporalNature busbar:snapshot .
-
 id:nged.cim.swales a dcat:DatasetSeries ;
     dct:conformsTo id:iec-61970-cim ;
     dct:publisher <https://busbar.example/id/grid/uk/dno/nged> ;
@@ -3136,21 +2945,6 @@ id:gov_uk.repd a dcat:DatasetSeries ;
     busbar:describes busbar:REPDProject ;
     busbar:temporalNature busbar:snapshot .
 
-id:enwl.ecr a dcat:DatasetSeries ;
-    dct:accrualPeriodicity freq:MONTHLY ;
-    dct:conformsTo id:ena-ecr ;
-    dct:publisher <https://busbar.example/id/grid/uk/dno/enwl> ;
-    dct:spatial id:NorthWest ;
-    dct:title "ENWL Embedded Capacity Register" ;
-    dcat:first <https://busbar.example/id/enwl.ecr/2024-06-14> ;
-    dcat:last <https://busbar.example/id/enwl.ecr/2026-07-13> ;
-    dcat:theme id:ecr ;
-    busbar:describes busbar:BulkSupplyPoint,
-        busbar:DistributionProject,
-        busbar:GridSupplyPoint,
-        busbar:PrimarySubstation ;
-    busbar:temporalNature busbar:snapshot .
-
 id:sse.ltds.scottish-hydro-electric-power-distribution-long-term-development-statement-tables a dcat:DatasetSeries ;
     dct:accrualPeriodicity freq:ANNUAL_2 ;
     dct:conformsTo id:ofgem-ltds ;
@@ -3228,22 +3022,6 @@ id:spen.ecr a dcat:DatasetSeries ;
     dct:title "SPEN Embedded Capacity Register" ;
     dcat:first <https://busbar.example/id/spen.ecr/2024-06-27> ;
     dcat:last <https://busbar.example/id/spen.ecr/2026-08-28> ;
-    dcat:theme id:ecr ;
-    busbar:describes busbar:BulkSupplyPoint,
-        busbar:DistributionProject,
-        busbar:GridSupplyPoint,
-        busbar:PrimarySubstation ;
-    busbar:temporalNature busbar:snapshot .
-
-id:npg.ecr a dcat:DatasetSeries ;
-    dct:accrualPeriodicity freq:MONTHLY ;
-    dct:conformsTo id:ena-ecr ;
-    dct:publisher <https://busbar.example/id/grid/uk/dno/npg> ;
-    dct:spatial id:Northeast,
-        id:Yorkshire ;
-    dct:title "NPG Embedded Capacity Register" ;
-    dcat:first <https://busbar.example/id/npg.ecr/2024-06-14> ;
-    dcat:last <https://busbar.example/id/npg.ecr/2026-09-01> ;
     dcat:theme id:ecr ;
     busbar:describes busbar:BulkSupplyPoint,
         busbar:DistributionProject,

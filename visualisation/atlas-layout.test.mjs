@@ -31,6 +31,12 @@ test('workbooks, CIM archives and nested members follow their series for layout'
     }
   }
 });
+test('the atlas does not show the superseded series or their prototype editions', () => {
+  const legacy = ['enwl.ecr', 'npg.ecr', 'nged.cim.emids'].map(id => 'https://busbar.example/id/' + id);
+  for (const id of byId.keys()) {
+    assert.ok(!legacy.some(old => id === old || id.startsWith(old + '/')), id);
+  }
+});
 test('publisher groups and family tiles do not overlap or duplicate identities', () => {
   const seen = new Set();
   for (const group of layout.groups) for (const id of group.ids) {
