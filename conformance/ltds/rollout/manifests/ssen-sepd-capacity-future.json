@@ -1,0 +1,33 @@
+{
+  "id": "ssen-sepd-capacity-future",
+  "edition": "2026-11",
+  "kind": "system-capacity-future-year-1",
+  "package": {
+    "inventory_key": "ssen.co.uk/southern/cim",
+    "url": "https://data-api.ssen.co.uk/dataset/695078a0-bbd8-420b-8383-ee6bf7fc0045/resource/72258cbb-808d-4da0-b3e3-a1715217e230/download/ltds_sepd_2026-02_systemcapacity_fy2026to2027_v1.zip",
+    "sha256": "13cc325cb588ed0415c3ae6b5e6b948705f945ec7bd654d819a4863e7d6371de"
+  },
+  "case": {
+    "sha256": "13cc325cb588ed0415c3ae6b5e6b948705f945ec7bd654d819a4863e7d6371de"
+  },
+  "members": {
+    "EQ": {
+      "path": "SEPD_EQ.xml",
+      "sha256": "4291df2eee87b304ceeb7809b56fb393369e0b0b57e412c21112204ad83fba1c"
+    },
+    "SYSCAP": {
+      "path": "SEPD_SYSCAP.xml",
+      "sha256": "35cd202e5106877e173d9ac083efe2fec1077baa4ad8781532a2b8ab377879ad"
+    }
+  },
+  "applicability": {
+    "bundle": "LTDS Grid Modelling v2-1-1",
+    "edition_evidence": "https://data.ssen.co.uk/@ssen-distribution/sepd_long_term_development_statement/r/72258cbb-808d-4da0-b3e3-a1715217e230",
+    "document": {
+      "url": "https://data.ssen.co.uk/@ssen-distribution/sepd_long_term_development_statement/r/f51887b4-be58-4e4e-a251-104edd9625ba",
+      "sha256": "dc2b62ff0cb6bd46501f90d0203688f7ba2f8d54564b24ff84787db9a6b86450",
+      "locator": "November 2026 SEPD LTDS statement §§5.2.1, 5.2.4 and 5.2.5.2 (PDF pp. 63–66)",
+      "reference": "https://busbar.example/id/references/ssen/sepd-ltds/2026-11"
+    }
+  }
+}

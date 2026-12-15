@@ -8239,6 +8239,22 @@
       ]
     },
     {
+      "id": "https://busbar.example/id/references/ssen/sepd-ltds/2026-11",
+      "short": "id:references/ssen/sepd-ltds/2026-11",
+      "label": "Southern Electric Power Distribution plc — Long Term Development Statement, November 2026",
+      "layer": "sources",
+      "types": [
+        "prov:Entity",
+        "foaf:Document"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/references/ssen-sepd-ltds-november-2026.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/id/repd",
       "short": "id:repd",
       "label": "Renewable Energy Planning Database",
@@ -26482,6 +26498,30 @@
       ]
     },
     {
+      "source": "https://busbar.example/id/references/ssen/sepd-ltds/2026-11",
+      "target": "https://busbar.example/id/grid/uk/dno/ssen",
+      "predicate": "dct:publisher",
+      "sources": [
+        "definitions/references/ssen-sepd-ltds-november-2026.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/references/ssen/sepd-ltds/2026-11",
+      "target": "http://www.w3.org/ns/prov#Entity",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/references/ssen-sepd-ltds-november-2026.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/references/ssen/sepd-ltds/2026-11",
+      "target": "http://xmlns.com/foaf/0.1/Document",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/references/ssen-sepd-ltds-november-2026.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/id/repd",
       "target": "http://www.w3.org/2004/02/skos/core#Concept",
       "predicate": "rdf:type",
@@ -35768,6 +35808,7 @@
     "definitions/references/ltds-grid-modelling-v2-1-1.ttl",
     "definitions/references/npg-northeast-ltds-november-2026.ttl",
     "definitions/references/npg-yorkshire-ltds-november-2026.ttl",
+    "definitions/references/ssen-sepd-ltds-november-2026.ttl",
     "editions/grid/uk/dno/enwl/ecr.ttl",
     "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl",
     "editions/grid/uk/dno/npg/ecr.ttl",
@@ -35921,6 +35962,10 @@
     {
       "path": "definitions/references/npg-yorkshire-ltds-november-2026.ttl",
       "sha256": "0a1c0b43870696d944b6d12628235e950a56f1049c831c6e224fd111efca246a"
+    },
+    {
+      "path": "definitions/references/ssen-sepd-ltds-november-2026.ttl",
+      "sha256": "9b97628b108461bee847c3c38ccb58caa548173331a59a41306e9277c6a85249"
     },
     {
       "path": "editions/grid/uk/dno/enwl/ecr.ttl",
