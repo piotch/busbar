@@ -1,0 +1,38 @@
+# LTDS rollout: six DNO groups, 14 licence areas
+
+Snapshot checked **15 December 2026**. [Tour coverage TSV](tour-coverage.tsv) records the latest selected original in Tour's local inventory for each area. All 14 original ZIPs were present and matched the SHA-256 in Tour. This is evidence of local availability, **not** that the ZIP is the publisher's latest or that the entire edition is covered. The observed XML header sets are not a case count: in particular, some NPG archives contain both nested ZIPs and loose copies.
+
+| DNO group | Licence areas and original evidence | Documentary evidence and next action |
+| --- | --- | --- |
+| ENWL | North West: EQ 6.0 only in Tour. | [Secure LTDS portal](https://www.enwl.co.uk/get-connected/network-information/long-term-development-statement/login-to-ltds-secure-area). No edition-specific Stage 2 notes or complete original case verified. Obtain them; don't treat the older snapshot as a failed Stage 2 delivery. |
+| NGED | East Midlands, West Midlands, South Wales and South West: current Tour ZIPs contain November fault-level and capacity cases, but headers are **7.0/3.0/3.0/5.0** instead of **8.0/4.0/4.0/6.0**. | [CIM catalogue and supplementary notes](https://connecteddata.nationalgrid.co.uk/dataset/ltds-common-information-model), [version discrepancy #56](https://github.com/piotch/busbar/issues/56). East Midlands fault level was reproduced as **not validated**; other areas' observed headers also don't match the pinned bundle. Confirm applicability rather than override the header. The original May pilot is separate. |
+| NPG | Northeast and Yorkshire: November Tour originals contain both case types at matching profile versions. | Publisher [Northeast statement](../../../definitions/references/npg-northeast-ltds-november-2026.ttl) §19 and [Yorkshire statement](../../../definitions/references/npg-yorkshire-ltds-november-2026.ttl) §20 independently name v2-1-1. Blyth has fault-level and capacity assessments; select and pin a Yorkshire case next. An authenticated/live download and Tour archive may not be interchangeable at the outer-ZIP level. |
+| SPEN | SPD and SPM: Tour originals contain EQ 8.0 only. | [SPD](https://spenergynetworks.opendatasoft.com/explore/dataset/spd-ltds-cim-eq-profile/) and [SPM](https://spenergynetworks.opendatasoft.com/explore/dataset/spm-ltds-cim-eq-profile/) list shared Stage 2 case ZIPs and publication notes. Obtain the matching permitted ZIPs and notes separately. The archived EQ-only files do not establish completeness of those editions. |
+| SSEN | SHEPD (Scotland): May 2026 EQ 8.0 + SYSCAP 6.0 complete capacity case. SEPD (South): older EQ 6.0 only. | [SHEPD](https://data.ssen.co.uk/dataset/17d2aee2-5248-45d7-a4ce-d09bdfa77b3c) and [SEPD](https://data.ssen.co.uk/dataset/695078a0-bbd8-420b-8383-ee6bf7fc0045) list May and November materials. The SHEPD May case is pinned by Tour's original resource URL and digest. The BSI [May publication notes](../../../definitions/references/ltds-grid-modelling-v2-1-1.ttl) explicitly govern the cycle; SSEN's own May statement was listed but not retrieved here. Obtain newer/other case originals separately. |
+| UKPN | EPN, LPN and SPN: older original ZIPs with EQ 6.0 only. | [Shared CIM catalogue and publication notes](https://ukpowernetworks.opendatasoft.com/explore/dataset/ukpn-ltds-cim/). Obtain the matching Stage 2 artefacts through the authorised route, by licence area and edition. Do not treat the older snapshots as evidence that the current editions lack companion profiles. |
+
+## Recorded checks and reproduction
+
+The [Blyth fault-level pilot](../../../docs/npg-blyth-ltds-conformance.md) remains the worked RDF edition and report. For further cases the reusable runner takes a manifest and local originals, writes a compact JSON report and optionally keeps native reports locally. Each manifest pins the exact package, case, required XML members, and documentary basis for the rule bundle.
+
+| Recorded case | File presence | SHACL result |
+| --- | --- | --- |
+| [NPG Northeast, Blyth Existing System Capacity](results/npg-blyth-capacity.json) | Pass | EQ **fail** (6 violating shapes, 350); SYSCAP **pass** |
+| [SSEN SHEPD, May Existing System Capacity](results/ssen-shepd-capacity.json) | Pass | EQ **fail** (4 violating shapes, 2,055); SYSCAP **pass** |
+| [NGED East Midlands, November Existing Fault Level](results/nged-emids-faultlevel.json) | Pass | **Not validated** (version mismatch; Jena not run) |
+
+Numbers are sums of distinct focus nodes **per shape**, not counts of unique objects across rules. Both capacity results retain the shipped `RegulatingControl-RegulatingEquipment` shape, which lacks the documented tap changer exemption. Their EQ verdicts are still failures if that shape is set aside; results from that shape should be reviewed before attributing them to the producer. The SHEPD run took about two minutes with Jena 6.3.0.
+
+**Find originals in Tour**, not `data/intermediate/`: `../tour/backend/apps/inventory/models.py` describes the `InventoryItem` / `InventoryFile` relationship. Use the inventory key and pinned hash to find its `InventoryFile.file` pointer in `../tour/backend/db.sqlite3` with a read-only connection; resolve it under `../tour/data/`. That includes both `inventory/` and the opaque `inventory-dev/` snapshot. Use the manifest's publisher URL as a fallback when authorised; downloads on rolling links still have to match the recorded bytes. Don't substitute a newer download or a derived Parquet. The scan intentionally excludes database IDs, storage paths, credentials and signed URLs from its export.
+
+```bash
+uv run --locked python -m conformance.ltds.tour_coverage --tour ../tour
+
+uv run --locked python -m conformance.ltds.recorded \
+  conformance/ltds/rollout/manifests/npg-blyth-capacity.json \
+  --package /local/path/to/original.zip \
+  --document /local/path/to/pinned-statement.pdf \
+  --release '/local/unpacked/LTDS Grid Modelling v2-1-1'
+```
+
+The command invokes Jena only after file-presence, hash, version and documentary checks. Omit `--release` to run preflight only; exit **2** means unavailable, incomplete or not validated (see JSON for the reason), **1** means input/checksum/tool error, and **0** means SHACL ran and the JSON contains a measured pass or fail. `--native-output` is optional and should point to an ignored directory: native findings can contain publisher object IDs. The current runner uses only the pinned bundle; matched headers alone are not permission to choose it. This rollout records coverage and selected cases, not a DNO ranking or an all-areas completeness claim.

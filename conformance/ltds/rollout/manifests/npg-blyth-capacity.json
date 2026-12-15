@@ -1,0 +1,33 @@
+{
+  "id": "npg-blyth-capacity",
+  "edition": "2026-11",
+  "kind": "system-capacity-existing",
+  "package": {
+    "inventory_key": "northernpowergrid.com/northeast/cim",
+    "url": "https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-zips/alternative_exports/northern_powergrid_northeast_november_2026_cim_zip",
+    "sha256": "09ac8f89e53d064d6ec2909b958e7d41f10901a1ec79088b7b46a6fdc34134a0"
+  },
+  "case": {
+    "sha256": "cb17eaea984581e9d5caae26ec9c150ce80859d0b428082b8389b379664b8382",
+    "path": "Northeast/NPg NE Blyth existing/NPgN_Blyth Existing System Capacity.zip"
+  },
+  "members": {
+    "EQ": {
+      "path": "NPgN_Blyth Existing System Capacity/EQ.xml",
+      "sha256": "8ffa5631c937b2b3a3a20e5683c7a64c0225a277609dc4b82f062ed13b0e7b06"
+    },
+    "SYSCAP": {
+      "path": "NPgN_Blyth Existing System Capacity/SYSCAP.xml",
+      "sha256": "e1cf3ac364ad14a42ed57c41faf1163c35dad0dbdef235d1c4ef807dabb0b616"
+    }
+  },
+  "applicability": {
+    "bundle": "LTDS Grid Modelling v2-1-1",
+    "document": {
+      "url": "https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-documents/alternative_exports/northern_powergrid_northeast_ltds_november_2026_pdf",
+      "sha256": "b04e9f8cd5b5b7dce5ad0e0a3329e19fc4ff9789d027995c82956beed3cadc49",
+      "locator": "Northeast November 2026 LTDS statement \u00a7\u00a719.1, 19.4.1, 19.5.2",
+      "reference": "https://busbar.example/id/references/npg/northeast-ltds/2026-11"
+    }
+  }
+}

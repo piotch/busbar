@@ -113,3 +113,6 @@ uses a checksum-verified case from the November 2026 Northeast edition. It
 checks that EQ, SC and SCR are all present before SHACL. The runner's optional
 `--member-directory` selects the XML directory inside the original case ZIP,
 so the provenance still identifies the publisher's ZIP bytes.
+
+The [six-DNO rollout](rollout/README.md) documents the read-only Tour lookup,
+licence-area coverage, reusable case manifests and further verification runs.

@@ -1,0 +1,127 @@
+{
+  "id": "ssen-shepd-capacity",
+  "edition": "2026-05",
+  "kind": "system-capacity-existing",
+  "package": {
+    "inventory_key": "ssen.co.uk/scottish/cim",
+    "url": "https://data-api.ssen.co.uk/dataset/17d2aee2-5248-45d7-a4ce-d09bdfa77b3c/resource/42a25c60-8149-4ce2-ac21-24d24aa8dee1/download/ltds_shepd_2026-01_systemcapacity_existing_v1.zip",
+    "sha256": "43bae4b8175e0382b6617363a085949a27cdcc45a708e66ff2aad8c22ee48a91"
+  },
+  "case": {
+    "sha256": "43bae4b8175e0382b6617363a085949a27cdcc45a708e66ff2aad8c22ee48a91"
+  },
+  "applicability": {
+    "bundle": "LTDS Grid Modelling v2-1-1",
+    "edition_evidence": "https://data.ssen.co.uk/dataset/17d2aee2-5248-45d7-a4ce-d09bdfa77b3c",
+    "document": {
+      "url": "https://cim.bsigroup.com/gb-cim-documents/technical-artefacts/publication-cycle/may-2026-stage-2/ltds-grid-modelling-may-2026-stage-2-v1-r229/",
+      "sha256": "69692bb166cf0c5e9c4e68dadd6d996c66357b900f399ab60b0a88c0b9d33c06",
+      "locator": "LTDS Stage 2 Publication Notes v1, 30 May 2026, §§1, 4.1, 4.2, 5.2",
+      "reference": "https://busbar.example/id/references/ltds-grid-modelling-v2-1-1/stage-2-publication-notes-v1"
+    }
+  },
+  "outcome": "fail",
+  "profiles": {
+    "EQ": {
+      "path": "SHEPD_EQ.xml",
+      "sha256": "ba54af7213a5e90c0e2361ce84d5628322d894cc986f458623a9abb777594361",
+      "declared": [
+        "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0"
+      ],
+      "expected": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0",
+      "error": null,
+      "outcome": "fail",
+      "shape_results": [
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#ACDCTerminal-AllowedProperties",
+          "results": 27274,
+          "objects": 13637
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#AllowedClasses-property",
+          "results": 856,
+          "objects": 856
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#GeneratingUnit-AllowedProperties",
+          "results": 29,
+          "objects": 29
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#OperationalLimit-AllowedProperties",
+          "results": 2906,
+          "objects": 2906
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#PowerElectronicsUnit-AllowedProperties",
+          "results": 142,
+          "objects": 142
+        },
+        {
+          "severity": "Violation",
+          "shape": "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0#RegulatingControl-RegulatingEquipment",
+          "results": 612,
+          "objects": 612
+        },
+        {
+          "severity": "Violation",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Equipment.aggregate-required",
+          "results": 116,
+          "objects": 116
+        },
+        {
+          "severity": "Violation",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Switch.aggregate-trueRequired",
+          "results": 1185,
+          "objects": 1185
+        },
+        {
+          "severity": "Violation",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#PowerElectronicsWindUnit.windGenUnitType-datatype",
+          "results": 142,
+          "objects": 142
+        }
+      ]
+    },
+    "SYSCAP": {
+      "path": "SHEPD_SYSCAP.xml",
+      "sha256": "3c6c54ae5d2659dc05f6b97c416d6a8ea399221ceaade61c4eebbed3251951e9",
+      "declared": [
+        "http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0"
+      ],
+      "expected": "http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0",
+      "error": null,
+      "outcome": "pass",
+      "shape_results": [
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/SystemCapacity/Constraints#AllowedClasses-property",
+          "results": 50313,
+          "objects": 50313
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/SystemCapacity/Constraints#BusbarSection-AllowedProperties",
+          "results": 11739,
+          "objects": 3913
+        }
+      ]
+    }
+  },
+  "presence": "pass",
+  "engine": "Apache Jena version 6.3.0",
+  "rules_files": {
+    "Grid Modelling Appendix 3 - Profiles in RDFS/LTDS_Header_RDFSv2020_v2.rdf": "88764572bae27d2f4142191f2b222c359308ce829417ff026d486cb53b37e0d8",
+    "Grid Modelling Appendix 3 - Profiles in RDFS/LTDS_Merged_EQ_RDFSv2020_v8-0-0.rdf": "3086384e299493ce55e31020d4dfd268e00ca8b340451ca7e21ae39ec93440b5",
+    "Grid Modelling Appendix 3 - Profiles in RDFS/LTDS_SYSCAP_RDFSv2020_v6-0-0.rdf": "1f13cb2c6db7e999e10eb6e963c9a6753818f3e78963b3249531f22b17b1cd5f",
+    "Grid Modelling Appendix 6 - Constraints in SHACL/CompleteDatatypeMap.properties": "a2a70b99eb3f66afb927d6293ee10cbffae625315874c9aff271fa8474f26092",
+    "Grid Modelling Appendix 6 - Constraints in SHACL/LTDS_Complete_EQ_SHACL_v8.ttl": "63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4",
+    "Grid Modelling Appendix 6 - Constraints in SHACL/LTDS_Complete_SysCap_SHACL_v6.ttl": "c336e92227e787db531939aeeea5b9e3cc5a8f325277055956b3070a05f474d1"
+  },
+  "runner_sha256": "f33f38a06576930ac27dc1777c786239012fd198425d326152dc2515fc9c727f"
+}

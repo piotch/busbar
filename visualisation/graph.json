@@ -8192,6 +8192,21 @@
       ]
     },
     {
+      "id": "https://busbar.example/id/references/ltds-grid-modelling-v2-1-1/stage-2-publication-notes-v1",
+      "short": "id:references/ltds-grid-modelling-v2-1-1/stage-2-publication-notes-v1",
+      "label": "LTDS Stage 2 Publication Notes v1 — May 2026",
+      "layer": "sources",
+      "types": [
+        "foaf:Document"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/references/ltds-grid-modelling-v2-1-1.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/id/references/npg/northeast-ltds/2026-11",
       "short": "id:references/npg/northeast-ltds/2026-11",
       "label": "Northern Powergrid (Northeast) Long-Term Development Statement — November 2026",
@@ -8205,6 +8220,22 @@
       "description": "",
       "sources": [
         "definitions/references/npg-northeast-ltds-november-2026.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/references/npg/yorkshire-ltds/2026-11",
+      "short": "id:references/npg/yorkshire-ltds/2026-11",
+      "label": "Northern Powergrid (Yorkshire) Long-Term Development Statement — November 2026",
+      "layer": "sources",
+      "types": [
+        "prov:Entity",
+        "foaf:Document"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/references/npg-yorkshire-ltds-november-2026.ttl"
       ]
     },
     {
@@ -26395,6 +26426,14 @@
       ]
     },
     {
+      "source": "https://busbar.example/id/references/ltds-grid-modelling-v2-1-1/stage-2-publication-notes-v1",
+      "target": "http://xmlns.com/foaf/0.1/Document",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/references/ltds-grid-modelling-v2-1-1.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/id/references/npg/northeast-ltds/2026-11",
       "target": "https://busbar.example/id/grid/uk/dno/npg",
       "predicate": "dct:publisher",
@@ -26416,6 +26455,30 @@
       "predicate": "rdf:type",
       "sources": [
         "definitions/references/npg-northeast-ltds-november-2026.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/references/npg/yorkshire-ltds/2026-11",
+      "target": "https://busbar.example/id/grid/uk/dno/npg",
+      "predicate": "dct:publisher",
+      "sources": [
+        "definitions/references/npg-yorkshire-ltds-november-2026.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/references/npg/yorkshire-ltds/2026-11",
+      "target": "http://www.w3.org/ns/prov#Entity",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/references/npg-yorkshire-ltds-november-2026.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/references/npg/yorkshire-ltds/2026-11",
+      "target": "http://xmlns.com/foaf/0.1/Document",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/references/npg-yorkshire-ltds-november-2026.ttl"
       ]
     },
     {
@@ -35704,6 +35767,7 @@
     "definitions/organisations/referenceworks.ttl",
     "definitions/references/ltds-grid-modelling-v2-1-1.ttl",
     "definitions/references/npg-northeast-ltds-november-2026.ttl",
+    "definitions/references/npg-yorkshire-ltds-november-2026.ttl",
     "editions/grid/uk/dno/enwl/ecr.ttl",
     "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl",
     "editions/grid/uk/dno/npg/ecr.ttl",
@@ -35848,11 +35912,15 @@
     },
     {
       "path": "definitions/references/ltds-grid-modelling-v2-1-1.ttl",
-      "sha256": "d500d45ad6912ea5d30049d63b55e563730f27eac8857495d58259657eeca153"
+      "sha256": "6f4ba01b4884d0fca209d4bc775ff454cad7c2375406d9c7c9f53ba73400a54b"
     },
     {
       "path": "definitions/references/npg-northeast-ltds-november-2026.ttl",
       "sha256": "a7fc9483268823461ab4768e2a8a749967e29f8858dace28ff0a2b552de1679c"
+    },
+    {
+      "path": "definitions/references/npg-yorkshire-ltds-november-2026.ttl",
+      "sha256": "0a1c0b43870696d944b6d12628235e950a56f1049c831c6e224fd111efca246a"
     },
     {
       "path": "editions/grid/uk/dno/enwl/ecr.ttl",

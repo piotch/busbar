@@ -1,0 +1,145 @@
+{
+  "id": "npg-blyth-capacity",
+  "edition": "2026-11",
+  "kind": "system-capacity-existing",
+  "package": {
+    "inventory_key": "northernpowergrid.com/northeast/cim",
+    "url": "https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-zips/alternative_exports/northern_powergrid_northeast_november_2026_cim_zip",
+    "sha256": "09ac8f89e53d064d6ec2909b958e7d41f10901a1ec79088b7b46a6fdc34134a0"
+  },
+  "case": {
+    "sha256": "cb17eaea984581e9d5caae26ec9c150ce80859d0b428082b8389b379664b8382",
+    "path": "Northeast/NPg NE Blyth existing/NPgN_Blyth Existing System Capacity.zip"
+  },
+  "applicability": {
+    "bundle": "LTDS Grid Modelling v2-1-1",
+    "document": {
+      "url": "https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-documents/alternative_exports/northern_powergrid_northeast_ltds_november_2026_pdf",
+      "sha256": "b04e9f8cd5b5b7dce5ad0e0a3329e19fc4ff9789d027995c82956beed3cadc49",
+      "locator": "Northeast November 2026 LTDS statement §§19.1, 19.4.1, 19.5.2",
+      "reference": "https://busbar.example/id/references/npg/northeast-ltds/2026-11"
+    }
+  },
+  "outcome": "fail",
+  "profiles": {
+    "EQ": {
+      "path": "NPgN_Blyth Existing System Capacity/EQ.xml",
+      "sha256": "8ffa5631c937b2b3a3a20e5683c7a64c0225a277609dc4b82f062ed13b0e7b06",
+      "declared": [
+        "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0"
+      ],
+      "expected": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0",
+      "error": null,
+      "outcome": "fail",
+      "shape_results": [
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#ACDCTerminal-AllowedProperties",
+          "results": 2176,
+          "objects": 1088
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#AllowedClasses-property",
+          "results": 856,
+          "objects": 856
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#GeneratingUnit-AllowedProperties",
+          "results": 7,
+          "objects": 7
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#OperationalLimit-AllowedProperties",
+          "results": 110,
+          "objects": 110
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#PowerElectronicsUnit-AllowedProperties",
+          "results": 5,
+          "objects": 5
+        },
+        {
+          "severity": "Violation",
+          "shape": "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0#RegulatingControl-RegulatingEquipment",
+          "results": 21,
+          "objects": 21
+        },
+        {
+          "severity": "Violation",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Equipment.aggregate-required",
+          "results": 232,
+          "objects": 232
+        },
+        {
+          "severity": "Violation",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Substation.PSRType-required",
+          "results": 1,
+          "objects": 1
+        },
+        {
+          "severity": "Violation",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Switch-dummyOrNot",
+          "results": 1,
+          "objects": 1
+        },
+        {
+          "severity": "Violation",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Switch.aggregate-trueRequired",
+          "results": 90,
+          "objects": 90
+        },
+        {
+          "severity": "Violation",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#PowerElectronicsWindUnit.windGenUnitType-datatype",
+          "results": 5,
+          "objects": 5
+        },
+        {
+          "severity": "Warning",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#ConnectivityNode.ConnectivityNodeContainer-consistency",
+          "results": 3,
+          "objects": 3
+        }
+      ]
+    },
+    "SYSCAP": {
+      "path": "NPgN_Blyth Existing System Capacity/SYSCAP.xml",
+      "sha256": "e1cf3ac364ad14a42ed57c41faf1163c35dad0dbdef235d1c4ef807dabb0b616",
+      "declared": [
+        "http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0"
+      ],
+      "expected": "http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0",
+      "error": null,
+      "outcome": "pass",
+      "shape_results": [
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/SystemCapacity/Constraints#AllowedClasses-property",
+          "results": 4044,
+          "objects": 4044
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/SystemCapacity/Constraints#BusbarSection-AllowedProperties",
+          "results": 363,
+          "objects": 121
+        }
+      ]
+    }
+  },
+  "presence": "pass",
+  "engine": "Apache Jena version 6.3.0",
+  "rules_files": {
+    "Grid Modelling Appendix 3 - Profiles in RDFS/LTDS_Header_RDFSv2020_v2.rdf": "88764572bae27d2f4142191f2b222c359308ce829417ff026d486cb53b37e0d8",
+    "Grid Modelling Appendix 3 - Profiles in RDFS/LTDS_Merged_EQ_RDFSv2020_v8-0-0.rdf": "3086384e299493ce55e31020d4dfd268e00ca8b340451ca7e21ae39ec93440b5",
+    "Grid Modelling Appendix 3 - Profiles in RDFS/LTDS_SYSCAP_RDFSv2020_v6-0-0.rdf": "1f13cb2c6db7e999e10eb6e963c9a6753818f3e78963b3249531f22b17b1cd5f",
+    "Grid Modelling Appendix 6 - Constraints in SHACL/CompleteDatatypeMap.properties": "a2a70b99eb3f66afb927d6293ee10cbffae625315874c9aff271fa8474f26092",
+    "Grid Modelling Appendix 6 - Constraints in SHACL/LTDS_Complete_EQ_SHACL_v8.ttl": "63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4",
+    "Grid Modelling Appendix 6 - Constraints in SHACL/LTDS_Complete_SysCap_SHACL_v6.ttl": "c336e92227e787db531939aeeea5b9e3cc5a8f325277055956b3070a05f474d1"
+  },
+  "runner_sha256": "f33f38a06576930ac27dc1777c786239012fd198425d326152dc2515fc9c727f"
+}

@@ -230,19 +230,23 @@ WHERE {
 """
 
 
-def declared_profiles(path):
+def read_profile_header(source):
     """Read declarations from the leading CIM FullModel without loading the payload."""
     rdf = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF"
-    with Path(path).open("rb") as source:
-        events = ET.iterparse(source, events=("start", "end"))
-        root = next(events)[1]
-        if root.tag != rdf or next(events)[1].tag != HEADER + "FullModel":
-            return set()
-        for event, element in events:
-            if event == "end" and element.tag == HEADER + "FullModel":
-                return {value for node in element.findall(HEADER + "Model.profile")
-                        if (value := (node.get(RDF_RESOURCE) or node.text or "").strip())}
+    events = ET.iterparse(source, events=("start", "end"))
+    root = next(events)[1]
+    if root.tag != rdf or next(events)[1].tag != HEADER + "FullModel":
+        return set()
+    for event, element in events:
+        if event == "end" and element.tag == HEADER + "FullModel":
+            return {value for node in element.findall(HEADER + "Model.profile")
+                    if (value := (node.get(RDF_RESOURCE) or node.text or "").strip())}
     return set()
+
+
+def declared_profiles(path):
+    with Path(path).open("rb") as source:
+        return read_profile_header(source)
 
 
 def profile_preflight(files):
@@ -340,6 +344,28 @@ def assessment_graph(case, case_sha, results, release_files, engine, started, en
     return graph
 
 
+def invoke(case_name, case_sha, files, checks, release, workdir, output):
+    """Run the pinned bundle for already identified and checked case members."""
+    if not checks or checks != profile_preflight(files) or any(check["error"] for check in checks.values()):
+        raise ValueError("Cannot validate without a matching profile preflight")
+    started = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    mapping = read_datatype_map(release_file(release, RELEASE["datatypes"]))
+    output.mkdir(parents=True, exist_ok=True)
+    results = [validate(profile, check["declared"][0], files, release, mapping, workdir, output)
+               for profile, check in checks.items()]
+    ended = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    probe = jena("riot", "--version", stdout=subprocess.PIPE)
+    engine = (probe.stdout + probe.stderr).strip().splitlines()[0].replace(" RIOT", "")
+    commit = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short", "HEAD"],
+                            capture_output=True, text=True).stdout.strip() or None
+    release_files = [(path.split("/")[-1], sha) for path, sha in RELEASE.values()]
+    release_files += [(PROFILES[r["profile"]]["rdfs"][0].split("/")[-1], PROFILES[r["profile"]]["rdfs"][1])
+                      for r in results]
+    graph = assessment_graph(case_name, case_sha, results, release_files, engine, started, ended, commit)
+    graph.serialize(output / "assessment.ttl", format="turtle")
+    return engine, results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("case", type=Path, help="folder or ZIP holding EQ.xml and other profile files")
@@ -348,7 +374,6 @@ def main():
     parser.add_argument("--member-directory", help="Relative directory holding the profiles")
     args = parser.parse_args()
 
-    started = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with tempfile.TemporaryDirectory() as tmp:
         workdir = Path(tmp)
         files = case_files(args.case, workdir, args.member_directory)
@@ -361,22 +386,8 @@ def main():
         if errors:
             print("NOT VALIDATED:\n" + "\n".join(errors), file=sys.stderr)
             return 2
-        mapping = read_datatype_map(release_file(args.release, RELEASE["datatypes"]))
-        args.output.mkdir(parents=True, exist_ok=True)
-        results = [validate(profile, check["declared"][0], files, args.release, mapping, workdir, args.output)
-                   for profile, check in checks.items()]
-    ended = datetime.now(timezone.utc).isoformat(timespec="seconds")
-
-    probe = jena("riot", "--version", stdout=subprocess.PIPE)
-    engine = (probe.stdout + probe.stderr).strip().splitlines()[0].replace(" RIOT", "")
-    commit = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short", "HEAD"],
-                            capture_output=True, text=True).stdout.strip() or None
-    case_sha = sha256(args.case) if args.case.is_file() else results[0]["sha256"]
-    release_files = [(path.split("/")[-1], sha) for path, sha in RELEASE.values()]
-    release_files += [(PROFILES[r["profile"]]["rdfs"][0].split("/")[-1], PROFILES[r["profile"]]["rdfs"][1])
-                      for r in results]
-    graph = assessment_graph(args.case.name, case_sha, results, release_files, engine, started, ended, commit)
-    graph.serialize(args.output / "assessment.ttl", format="turtle")
+        case_sha = sha256(args.case) if args.case.is_file() else sha256(files["EQ"])
+        _, results = invoke(args.case.name, case_sha, files, checks, args.release, workdir, args.output)
 
     for result in results:
         objects = {severity: sum(r["objects"] for r in result["rows"] if r["severity"] == severity)

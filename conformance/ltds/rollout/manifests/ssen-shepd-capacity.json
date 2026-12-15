@@ -1,0 +1,33 @@
+{
+  "id": "ssen-shepd-capacity",
+  "edition": "2026-05",
+  "kind": "system-capacity-existing",
+  "package": {
+    "inventory_key": "ssen.co.uk/scottish/cim",
+    "url": "https://data-api.ssen.co.uk/dataset/17d2aee2-5248-45d7-a4ce-d09bdfa77b3c/resource/42a25c60-8149-4ce2-ac21-24d24aa8dee1/download/ltds_shepd_2026-01_systemcapacity_existing_v1.zip",
+    "sha256": "43bae4b8175e0382b6617363a085949a27cdcc45a708e66ff2aad8c22ee48a91"
+  },
+  "case": {
+    "sha256": "43bae4b8175e0382b6617363a085949a27cdcc45a708e66ff2aad8c22ee48a91"
+  },
+  "members": {
+    "EQ": {
+      "path": "SHEPD_EQ.xml",
+      "sha256": "ba54af7213a5e90c0e2361ce84d5628322d894cc986f458623a9abb777594361"
+    },
+    "SYSCAP": {
+      "path": "SHEPD_SYSCAP.xml",
+      "sha256": "3c6c54ae5d2659dc05f6b97c416d6a8ea399221ceaade61c4eebbed3251951e9"
+    }
+  },
+  "applicability": {
+    "bundle": "LTDS Grid Modelling v2-1-1",
+    "edition_evidence": "https://data.ssen.co.uk/dataset/17d2aee2-5248-45d7-a4ce-d09bdfa77b3c",
+    "document": {
+      "url": "https://cim.bsigroup.com/gb-cim-documents/technical-artefacts/publication-cycle/may-2026-stage-2/ltds-grid-modelling-may-2026-stage-2-v1-r229/",
+      "sha256": "69692bb166cf0c5e9c4e68dadd6d996c66357b900f399ab60b0a88c0b9d33c06",
+      "locator": "LTDS Stage 2 Publication Notes v1, 30 May 2026, \u00a7\u00a71, 4.1, 4.2, 5.2",
+      "reference": "https://busbar.example/id/references/ltds-grid-modelling-v2-1-1/stage-2-publication-notes-v1"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "nged-emids-faultlevel",
+  "edition": "2026-11-refresh",
+  "kind": "fault-level-existing",
+  "package": {
+    "inventory_key": "nationalgrid.co.uk/emids/cim",
+    "url": "https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78/resource/2ef4b5ac-3e57-4f84-a376-9014c146c1de/download/emids.zip",
+    "sha256": "b5462eece71f8c806e1b7f32f3a40b90ff1e47d2955c9fd8812ed22ae988eb65"
+  },
+  "case": {
+    "sha256": "e48c8c1f0fa376b73de67f94420698c20ddb0a732b996fc5e2a5f6153a5a26a9",
+    "path": "EMIDS/LTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip"
+  },
+  "members": {
+    "EQ": {
+      "path": "EQ.xml",
+      "sha256": "cb52c8032250dcf18ccb5332e9c09a35f95afbaa1aac0987a9a2d2e67c0291c4"
+    },
+    "SC": {
+      "path": "SC.xml",
+      "sha256": "f0b1a9400ad8add143a1c1a7adde0e76bd888033ae328b87f3958b0b6bc01157"
+    },
+    "SCR": {
+      "path": "SCR.xml",
+      "sha256": "273ed4a5e72d3125591820ade8774da59ee30bfb9c3d6ec22d3c909bf95813d9"
+    }
+  },
+  "applicability": {
+    "bundle": null,
+    "issue": "https://github.com/piotch/busbar/issues/56",
+    "reason": "The publisher notes and profile headers disagree; release unresolved."
+  }
+}
