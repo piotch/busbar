@@ -372,16 +372,16 @@ def assessment_graph(case, case_sha, results, release_files, engine, started, en
         graph.add((activity, PROV.used, case_node))
     for title, sha in release_files:
         graph.add((activity, PROV.used, entity(sha, title)))
-    def software(label):
-        agent = BNode()
+    def software(name, label):
+        agent = base[name]  # named within the run so reruns serialise the same way
         graph.add((agent, RDF.type, PROV.SoftwareAgent))
         graph.add((agent, RDFS.label, Literal(label)))
         graph.add((activity, PROV.wasAssociatedWith, agent))
         return agent
 
     if engine:
-        software(engine)
-    runner = software(f"conformance/ltds/run.py at commit {commit}" if commit else "conformance/ltds/run.py")
+        software("engine", engine)
+    runner = software("runner", f"conformance/ltds/run.py at commit {commit}" if commit else "conformance/ltds/run.py")
 
     measurements = set()
     for result in results:
