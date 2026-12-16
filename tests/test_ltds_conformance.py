@@ -110,6 +110,40 @@ class PreflightTest(unittest.TestCase):
         self.assertIsNone(graph.value(predicate=dqv.isMeasurementOf))
 
 
+class CanonicalFindingsTest(unittest.TestCase):
+    REPORT = """
+    @prefix sh: <http://www.w3.org/ns/shacl#> .
+    @prefix cim: <http://iec.ch/TC57/CIM100#> .
+    [] a sh:ValidationReport ; sh:conforms false ;
+       sh:result [ sh:focusNode <urn:a> ; sh:resultPath [ sh:inversePath cim:X ] ] ,
+                 [ sh:focusNode <urn:b> ; sh:resultPath [ sh:inversePath cim:X ] ] .
+    """
+
+    def test_same_graph_in_another_order_gives_identical_text(self):
+        from rdflib import Graph
+        graph = Graph().parse(data=self.REPORT, format="turtle")
+        shuffled = Graph(bind_namespaces="none")
+        for prefix, namespace in graph.namespaces():
+            shuffled.bind(prefix, namespace)
+        for triple in reversed(sorted(graph)):
+            shuffled.add(triple)
+        self.assertEqual(run.canonical_findings(self.REPORT),
+                         run.canonical_findings(shuffled.serialize(format="turtle")))
+
+    def test_identical_nested_nodes_stay_distinct(self):
+        from rdflib import Graph
+        from rdflib.compare import isomorphic
+        before = Graph().parse(data=self.REPORT, format="turtle")
+        after = Graph().parse(data=run.canonical_findings(self.REPORT), format="turtle")
+        self.assertEqual(len(after), len(before))
+        self.assertTrue(isomorphic(before, after))
+
+    def test_indistinguishable_results_fail_loudly(self):
+        duplicate = self.REPORT.replace("<urn:b>", "<urn:a>")
+        with self.assertRaises(SystemExit):
+            run.canonical_findings(duplicate)
+
+
 class CaseFilesTest(unittest.TestCase):
     def test_finds_profiles_in_subfolders_and_rejects_duplicates(self):
         with tempfile.TemporaryDirectory() as tmp:

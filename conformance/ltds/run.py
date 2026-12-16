@@ -193,7 +193,7 @@ def validate(profile, declaration, files, release, mapping, workdir, output):
     findings_query.write_text(FINDINGS_QUERY, encoding="utf-8")
     findings = jena("arq", "--query", str(findings_query), "--data", str(report),
                     "--results", "ttl", stdout=subprocess.PIPE).stdout
-    (output / f"{profile}-findings.ttl").write_text(findings, encoding="utf-8")
+    (output / f"{profile}-findings.ttl").write_text(canonical_findings(findings), encoding="utf-8")
 
     summary_query = workdir / "summary.rq"
     summary_query.write_text(SUMMARY_QUERY, encoding="utf-8")
@@ -238,6 +238,55 @@ WHERE {
 }
 """
 
+
+def canonical_findings(text):
+    """Serialise a findings graph the same way on every run.
+
+    Jena nests results as anonymous blank nodes in no fixed order, so a rerun
+    rewrote whole files. Each blank node is labelled by a hash of its content
+    and, when it has a single parent, of that parent's label and the linking
+    predicate. Identical nested nodes, such as the same sh:inversePath under
+    many results, therefore stay distinct, and the graph is unchanged.
+    """
+    from rdflib import BNode, Graph
+
+    def sha(value):
+        return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+    graph = Graph().parse(data=text, format="turtle")
+    content, labels = {}, {}
+
+    def digest(node, path=()):
+        if not isinstance(node, BNode):
+            return node.n3()
+        if node not in content:
+            if node in path:
+                raise SystemExit("The findings contain a blank node cycle.")
+            content[node] = sha("\n".join(sorted(f"{p.n3()} {digest(o, path + (node,))}"
+                                                 for p, o in graph.predicate_objects(node))))
+        return "_:" + content[node]
+
+    def label(node):
+        if not isinstance(node, BNode):
+            return node.n3()
+        if node not in labels:
+            key, parents = digest(node), list(graph.subject_predicates(node))
+            if len(parents) == 1:
+                (parent, predicate), = parents
+                key = f"{label(parent)} {predicate.n3()} {key}"
+            labels[node] = sha(key)[:32]
+        return labels[node]
+
+    for node in {n for triple in graph for n in (triple[0], triple[2]) if isinstance(n, BNode)}:
+        label(node)
+    if len(set(labels.values())) != len(labels):
+        raise SystemExit("The findings contain identical blank nodes that cannot be told apart.")
+    canonical = Graph(bind_namespaces="none")
+    for prefix, namespace in graph.namespaces():
+        canonical.bind(prefix, namespace)
+    for triple in graph:
+        canonical.add(tuple(BNode(labels[n]) if isinstance(n, BNode) else n for n in triple))
+    return canonical.serialize(format="turtle")
 
 def profile_preflight(files):
     """A missing, ambiguous or incompatible declaration is not a SHACL failure."""

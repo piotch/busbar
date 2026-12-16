@@ -75,7 +75,7 @@ uv run --locked python conformance/ltds/run.py CASE.zip \
 
 | File | Content | Committed |
 | --- | --- | --- |
-| `PROFILE-findings.ttl` | The native SHACL validation report from Jena, filtered to Violations and Warnings. Each failing object is identified with the shape it fails. | Yes |
+| `PROFILE-findings.ttl` | The native SHACL validation report from Jena, filtered to Violations and Warnings. Each failing object is identified with the shape it fails. Written in a canonical form, so a rerun on the same inputs gives the same bytes. | Yes |
 | `assessment.ttl` | One EARL outcome per profile file, one DQV measurement per failing shape, and PROV-O provenance for the run. | Yes |
 | `PROFILE-report.ttl` | The full SHACL report, Info included. Tens of MB. | No |
 
@@ -139,7 +139,7 @@ matches the first run of 1 December 2026.
 
 ## Open points
 
-- Report the `RegulatingControl-RegulatingEquipment` defect to the SHACL maintainers: the shape should exclude `TapChangerControl`, as Appendix 7 says.
+- The `RegulatingControl-RegulatingEquipment` defect (the shape should exclude `TapChangerControl`, as Appendix 7 says) is reported on the [BSI CIM Hub](https://cim.bsigroup.com/gb-cim-issues-v2/ltds/shacl-eq452regulatingcontrol-regulatingequipment-flags-every-tapchangercontrol-contrary-to-appendix-7-r135/) and tracked in [#59](https://github.com/piotch/busbar/issues/59).
 - The Stage 2 Artefact Applicability note lists `LTDS_Complete_SCR_SHACL_v4.ttl` twice and omits `LTDS_Complete_SysCap_SHACL_v6.ttl`. The Publication Notes list SysCap v6, which is what this run uses.
 - Record passes explicitly, so coverage (which rules applied to at least one object) is visible, not only failures.
 - Record the May 2026 delivery as an edition. The catalogue holds only the November 2026 refresh, whose files differ (and declare `Equipment/7.0`), so the join below finds no May occurrence yet.
