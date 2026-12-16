@@ -1,3 +1,8 @@
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
 from busbar import check_edition
@@ -162,6 +167,26 @@ class CheckEditionTests(unittest.TestCase):
         header[-1] = "A column ENWL added"
         report = self.run_check(self.row({"connection_status": "Connected"}) + ["new"], header=header + ["Another"])
         self.assertTrue(report["conforms"])
+
+
+class SchemaChoiceTests(unittest.TestCase):
+    def test_cli_lists_declared_csv_schemas_when_none_is_named(self):
+        with tempfile.TemporaryDirectory() as directory:
+            file = Path(directory) / "edition.csv"
+            file.write_bytes(b"Name;Count\na;1\n")
+            with redirect_stderr(StringIO()) as error, self.assertRaises(SystemExit) as exit:
+                check_edition.main([str(file)])
+        self.assertEqual(exit.exception.code, 2)
+        self.assertIn("name one with --schema", error.getvalue())
+        self.assertIn(str(SCHEMA), error.getvalue())
+
+    def test_cli_checks_against_the_named_schema(self):
+        with tempfile.TemporaryDirectory() as directory:
+            file = Path(directory) / "edition.csv"
+            file.write_bytes(b"Name;Count\na;1\n")
+            with redirect_stdout(StringIO()) as output:
+                check_edition.main([str(file), "--schema", str(SCHEMA)])
+        self.assertEqual(json.loads(output.getvalue())["schema"], str(SCHEMA))
 
 
 if __name__ == "__main__":

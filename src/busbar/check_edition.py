@@ -243,16 +243,20 @@ def check(schema, content):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("file", type=Path, help="The CSV or XLSX file to check")
-    parser.add_argument("--schema", help="Schema version IRI (default: the only schema for the file format)")
+    parser.add_argument("--schema", help="Schema version IRI; required when several schemas are declared "
+                        "for the file format")
     args = parser.parse_args(argv)
     graph, _ = load_declarations()
     xlsx = args.file.suffix.lower() == ".xlsx"
     if args.schema:
         schema = URIRef(args.schema)
     else:
-        declared = set(graph.subjects(RDF.type, PUB.WorksheetSchema if xlsx else CSVW.Schema))
+        # Publishers share column titles (SPEN and UKPN declare the same ones), so
+        # the header cannot tell schemas apart: the caller names the schema.
+        declared = sorted(graph.subjects(RDF.type, PUB.WorksheetSchema if xlsx else CSVW.Schema))
         if len(declared) != 1:
-            parser.error("Expected one schema for this file format; name one with --schema")
+            parser.error(f"{len(declared)} schemas are declared for this file format; name one with --schema:\n  "
+                         + "\n  ".join(declared))
         schema, = declared
     if xlsx:
         from .check_worksheet import check_workbook, load_worksheet_schema
