@@ -1,0 +1,2 @@
+# Full SHACL reports are tens of MB each; regenerate them with run.py.
+*-report.ttl

@@ -172,8 +172,8 @@ pub:byteSize a owl:DatatypeProperty ;
     rdfs:comment "The size of the file occurrence's bytes, after reading it out of its immediate archive if applicable."@en .
 
 pub:declaredProfile a owl:ObjectProperty ;
-    rdfs:domain pub:FileArtifact ;
-    rdfs:comment "A profile IRI declared in the file's metadata, not an assertion of independently validated conformance."@en .
+    rdfs:domain prov:Entity ;
+    rdfs:comment "A profile IRI declared in the file's metadata, not an assertion of independently validated conformance. Used on file occurrences (pub:FileArtifact) and on file contents identified by checksum, such as quality assessments."@en .
 
 pub:WorksheetSchema a owl:Class ;
     rdfs:subClassOf dct:Standard ;
