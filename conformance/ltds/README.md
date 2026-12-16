@@ -88,7 +88,7 @@ SELECT ?rule ?objects WHERE {
 Unit tests:
 
 ```bash
-uv run --locked python -m unittest conformance/ltds/test_run.py
+uv run --locked python -m unittest tests.test_ltds_conformance
 ```
 
 The committed May assessment RDF was updated to make the same distinction

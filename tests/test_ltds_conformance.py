@@ -7,7 +7,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-spec = importlib.util.spec_from_file_location("ltds_run", Path(__file__).with_name("run.py"))
+RUN = Path(__file__).resolve().parents[1] / "conformance" / "ltds" / "run.py"
+spec = importlib.util.spec_from_file_location("ltds_run", RUN)
 run = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run)
 
