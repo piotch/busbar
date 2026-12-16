@@ -19,14 +19,13 @@ import tempfile
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
-from xml.etree import ElementTree as ET
+
+from busbar.cim_header import declared_profiles
 
 HERE = Path(__file__).resolve().parent
 SHACL = "Grid Modelling Appendix 6 - Constraints in SHACL"
 RDFS = "Grid Modelling Appendix 3 - Profiles in RDFS"
 LTDS = "http://ofgem.gov.uk/ns/CIM/LTDS/"
-HEADER = "{http://iec.ch/TC57/61970-552/ModelDescription/1#}"
-RDF_RESOURCE = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}resource"
 
 # Release v2-1-1 files that govern the May 2026 publication cycle
 # (Stage 2 Publication Notes v1, section 4.2), with their SHA-256.
@@ -225,21 +224,6 @@ WHERE {
 """
 
 
-def declared_profiles(path):
-    """Read declarations from the leading CIM FullModel without loading the payload."""
-    rdf = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF"
-    with Path(path).open("rb") as source:
-        events = ET.iterparse(source, events=("start", "end"))
-        root = next(events)[1]
-        if root.tag != rdf or next(events)[1].tag != HEADER + "FullModel":
-            return set()
-        for event, element in events:
-            if event == "end" and element.tag == HEADER + "FullModel":
-                return {value for node in element.findall(HEADER + "Model.profile")
-                        if (value := (node.get(RDF_RESOURCE) or node.text or "").strip())}
-    return set()
-
-
 def profile_preflight(files):
     """A missing, ambiguous or incompatible declaration is not a SHACL failure."""
     checks = {}
@@ -248,9 +232,9 @@ def profile_preflight(files):
             continue
         expected = config["iri"]
         try:
-            declared = sorted(declared_profiles(files[profile]))
-        except ET.ParseError:
-            checks[profile] = {"declared": [], "expected": expected, "error": "unreadable CIM XML header"}
+            declared = declared_profiles(files[profile])
+        except ValueError as error:
+            checks[profile] = {"declared": [], "expected": expected, "error": str(error)}
             continue
         checks[profile] = {"declared": declared, "expected": expected,
                            "error": None if declared == [expected] else "profile/version mismatch"}

@@ -15,6 +15,7 @@ from rdflib.namespace import DCTERMS as DCT, PROV
 
 from busbar.build_observations import DCAT, DEFINITIONS, METADATA, PUB
 from busbar.capture_catalogue import load_declarations
+from busbar.cim_header import MD
 from busbar.resources import load_graph, load_recorded_editions
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples/publication-model"
@@ -124,9 +125,9 @@ class PublicationModelTests(unittest.TestCase):
 
     def test_example_generator_checks_bytes_before_parsing_archive_and_reads_profile_header(self):
         profile = URIRef("https://publisher.example/profile/1")
-        xml = f'''<root xmlns:md="{record_editions.MODEL[1:-1]}" xmlns:rdf="{RDF}">
+        xml = f'''<rdf:RDF xmlns:md="{MD[1:-1]}" xmlns:rdf="{RDF}">
           <md:FullModel><md:Model.profile rdf:resource="{profile}"/></md:FullModel>
-        </root>'''.encode()
+        </rdf:RDF>'''.encode()
         stream = BytesIO()
         with ZipFile(stream, "w") as package:
             package.writestr("profile.xml", xml)

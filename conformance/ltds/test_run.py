@@ -73,10 +73,13 @@ class PreflightTest(unittest.TestCase):
             self.assertEqual(checks["EQ"], {"declared": [expected], "expected": expected, "error": None})
 
     def test_missing_or_ambiguous_profile_is_not_matched(self):
-        for value in ("", f'<m:Model.profile>{run.PROFILES["EQ"]["iri"]}</m:Model.profile>'
-                          '<m:Model.profile>urn:example:another-profile</m:Model.profile>'):
-            checks = run.profile_preflight({"EQ": self.header("EQ", value)})
-            self.assertEqual(checks["EQ"]["error"], "profile/version mismatch")
+        checks = run.profile_preflight({"EQ": self.header("EQ", "")})
+        self.assertEqual(checks["EQ"]["declared"], [])
+        self.assertIn("no valid profile", checks["EQ"]["error"])
+        ambiguous = (f'<m:Model.profile>{run.PROFILES["EQ"]["iri"]}</m:Model.profile>'
+                     '<m:Model.profile>https://example.org/another-profile</m:Model.profile>')
+        checks = run.profile_preflight({"EQ": self.header("EQ", ambiguous)})
+        self.assertEqual(checks["EQ"]["error"], "profile/version mismatch")
 
     def test_a_mismatch_in_a_companion_aborts_before_loading_the_release_or_running_jena(self):
         expected = run.PROFILES["EQ"]["iri"]
