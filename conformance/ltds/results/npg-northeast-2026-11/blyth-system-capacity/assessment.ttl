@@ -1,5 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix earl: <http://www.w3.org/ns/earl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix pub: <https://busbar.example/publishing#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -7,6 +8,22 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix spdx: <http://spdx.org/rdf/terms#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://busbar.example/id/quality/ltds/cb17eaea984581e9/EQ/assertion> a earl:Assertion ;
+    earl:assertedBy run:runner ;
+    earl:mode earl:automatic ;
+    earl:result <https://busbar.example/id/quality/ltds/cb17eaea984581e9/EQ/result> ;
+    earl:subject <urn:sha256:8ffa5631c937b2b3a3a20e5683c7a64c0225a277609dc4b82f062ed13b0e7b06> ;
+    earl:test <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> ;
+    prov:wasGeneratedBy run:run .
+
+<https://busbar.example/id/quality/ltds/cb17eaea984581e9/SYSCAP/assertion> a earl:Assertion ;
+    earl:assertedBy run:runner ;
+    earl:mode earl:automatic ;
+    earl:result <https://busbar.example/id/quality/ltds/cb17eaea984581e9/SYSCAP/result> ;
+    earl:subject <urn:sha256:e1cf3ac364ad14a42ed57c41faf1163c35dad0dbdef235d1c4ef807dabb0b616> ;
+    earl:test <http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0> ;
+    prov:wasGeneratedBy run:run .
 
 <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-system-capacity> a prov:Entity ;
     dcterms:references <https://busbar.example/id/references/npg/northeast-ltds/2026-11> ;
@@ -140,6 +157,9 @@
     prov:wasGeneratedBy run:run ;
     sh:resultSeverity sh:Violation .
 
+<https://busbar.example/id/quality/ltds/cb17eaea984581e9/EQ/result> a earl:TestResult ;
+    earl:outcome earl:failed .
+
 <https://busbar.example/id/quality/ltds/cb17eaea984581e9/SYSCAP/AllowedClasses-property> a dqv:QualityMeasurement ;
     dqv:computedOn <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FSYSCAP.xml> ;
     dqv:isMeasurementOf <http://ofgem.gov.uk/ns/CIM/LTDS/SystemCapacity/Constraints#AllowedClasses-property> ;
@@ -153,6 +173,12 @@
     dqv:value 121 ;
     prov:wasGeneratedBy run:run ;
     sh:resultSeverity sh:Info .
+
+<https://busbar.example/id/quality/ltds/cb17eaea984581e9/SYSCAP/result> a earl:TestResult ;
+    earl:outcome earl:passed .
+
+run:engine a prov:SoftwareAgent ;
+    rdfs:label "Apache Jena version 6.3.0" .
 
 <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-system-capacity/files-present> a dqv:QualityMeasurement ;
     dqv:computedOn <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip> ;
@@ -204,6 +230,15 @@
 <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/metrics/profile-has-no-violation> a dqv:Metric ;
     dcterms:title "No LTDS Violation was reported for this profile"@en .
 
+<urn:sha256:c336e92227e787db531939aeeea5b9e3cc5a8f325277055956b3070a05f474d1> a prov:Entity ;
+    dcterms:title "LTDS_Complete_SysCap_SHACL_v6.ttl" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "c336e92227e787db531939aeeea5b9e3cc5a8f325277055956b3070a05f474d1" ] .
+
+run:runner a prov:SoftwareAgent ;
+    rdfs:label "conformance/ltds/run.py at commit 95726a5" .
+
 <urn:sha256:8ffa5631c937b2b3a3a20e5683c7a64c0225a277609dc4b82f062ed13b0e7b06> a prov:Entity ;
     dcterms:isPartOf <urn:sha256:cb17eaea984581e9d5caae26ec9c150ce80859d0b428082b8389b379664b8382> ;
     dcterms:title "EQ.xml" ;
@@ -212,11 +247,11 @@
             spdx:checksumValue "8ffa5631c937b2b3a3a20e5683c7a64c0225a277609dc4b82f062ed13b0e7b06" ] ;
     pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> .
 
-<urn:sha256:c336e92227e787db531939aeeea5b9e3cc5a8f325277055956b3070a05f474d1> a prov:Entity ;
-    dcterms:title "LTDS_Complete_SysCap_SHACL_v6.ttl" ;
+<urn:sha256:cb17eaea984581e9d5caae26ec9c150ce80859d0b428082b8389b379664b8382> a prov:Entity ;
+    dcterms:title "NPgN_Blyth Existing System Capacity.zip" ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-            spdx:checksumValue "c336e92227e787db531939aeeea5b9e3cc5a8f325277055956b3070a05f474d1" ] .
+            spdx:checksumValue "cb17eaea984581e9d5caae26ec9c150ce80859d0b428082b8389b379664b8382" ] .
 
 <urn:sha256:e1cf3ac364ad14a42ed57c41faf1163c35dad0dbdef235d1c4ef807dabb0b616> a prov:Entity ;
     dcterms:isPartOf <urn:sha256:cb17eaea984581e9d5caae26ec9c150ce80859d0b428082b8389b379664b8382> ;
@@ -225,12 +260,6 @@
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
             spdx:checksumValue "e1cf3ac364ad14a42ed57c41faf1163c35dad0dbdef235d1c4ef807dabb0b616" ] ;
     pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0> .
-
-<urn:sha256:cb17eaea984581e9d5caae26ec9c150ce80859d0b428082b8389b379664b8382> a prov:Entity ;
-    dcterms:title "NPgN_Blyth Existing System Capacity.zip" ;
-    spdx:checksum [ a spdx:Checksum ;
-            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-            spdx:checksumValue "cb17eaea984581e9d5caae26ec9c150ce80859d0b428082b8389b379664b8382" ] .
 
 <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FSYSCAP.xml> dcterms:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0> ;
     dqv:hasQualityMeasurement <https://busbar.example/id/quality/ltds/cb17eaea984581e9/SYSCAP/AllowedClasses-property>,
@@ -262,8 +291,8 @@
 
 run:run a prov:Activity ;
     rdfs:label "LTDS SHACL conformance check of NPgN_Blyth Existing System Capacity.zip" ;
-    prov:endedAtTime "2026-12-16T11:22:56+00:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-16T11:22:46+00:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-16T11:42:33+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-16T11:42:23+00:00"^^xsd:dateTime ;
     prov:used <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11>,
         <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact>,
         <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip>,
@@ -277,7 +306,5 @@ run:run a prov:Activity ;
         <urn:sha256:a2a70b99eb3f66afb927d6293ee10cbffae625315874c9aff271fa8474f26092>,
         <urn:sha256:cb17eaea984581e9d5caae26ec9c150ce80859d0b428082b8389b379664b8382>,
         <urn:sha256:e1cf3ac364ad14a42ed57c41faf1163c35dad0dbdef235d1c4ef807dabb0b616> ;
-    prov:wasAssociatedWith [ a prov:SoftwareAgent ;
-            rdfs:label "Apache Jena version 6.3.0" ],
-        [ a prov:SoftwareAgent ;
-            rdfs:label "conformance/ltds/run.py at commit 316ed6e" ] .
+    prov:wasAssociatedWith run:engine,
+        run:runner .
