@@ -1,0 +1,78 @@
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix grid: <https://busbar.example/grid#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+<https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1>
+    a csvw:Schema, dct:Standard ;
+    dct:title "UKPN Embedded Capacity Register 2 - 1MW and above selected columns, version 1"@en ;
+    dcat:version "1" ;
+    csvw:dialect [ csvw:delimiter ";" ] ;
+    csvw:null "", "-", "N/A", "Data not available", "Data not applicable" ;
+    csvw:column (
+        <https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/customer-name>
+        <https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/customer-site>
+        <https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/town-city>
+        <https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/postcode>
+        <https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/grid-supply-point>
+        <https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/bulk-supply-point>
+        <https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/point-of-connection-poc-voltage-kv>
+        <https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/licence-area>
+        <https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/connection-status>
+        <https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/maximum-export-capacity-mva>
+    ) .
+
+<https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/customer-name> a csvw:Column ;
+    dct:subject grid:CustomerName ;
+    csvw:titles "customer_name" ;
+    csvw:datatype xsd:string .
+
+<https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/customer-site> a csvw:Column ;
+    dct:subject grid:CustomerSite ;
+    csvw:titles "customer_site" ;
+    csvw:datatype xsd:string .
+
+<https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/town-city> a csvw:Column ;
+    dct:subject grid:City ;
+    csvw:titles "town_city" ;
+    csvw:datatype xsd:string .
+
+<https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/postcode> a csvw:Column ;
+    dct:subject grid:Postcode ;
+    csvw:titles "postcode" ;
+    csvw:datatype xsd:string .
+
+<https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/grid-supply-point> a csvw:Column ;
+    dct:subject grid:UpstreamGridSupplyPoint ;
+    csvw:titles "grid_supply_point" ;
+    csvw:datatype xsd:string .
+
+<https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/bulk-supply-point> a csvw:Column ;
+    dct:subject grid:UpstreamBulkSupplyPoint ;
+    csvw:titles "bulk_supply_point" ;
+    csvw:datatype xsd:string .
+
+<https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/point-of-connection-poc-voltage-kv> a csvw:Column ;
+    dct:subject grid:ConnectionVoltage ;
+    csvw:titles "point_of_connection_poc_voltage_kv" ;
+    csvw:datatype xsd:decimal ;
+    qudt:hasUnit unit:KiloV .
+
+<https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/licence-area> a csvw:Column ;
+    dct:subject grid:LicenceArea ;
+    csvw:titles "licence_area" ;
+    csvw:datatype xsd:string .
+
+<https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/connection-status> a csvw:Column ;
+    dct:subject grid:ConnectionStatus ;
+    csvw:titles "connection_status" ;
+    csvw:datatype xsd:string .
+
+<https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/maximum-export-capacity-mva> a csvw:Column ;
+    dct:subject grid:ConnectedExportCapacity ;
+    csvw:titles "maximum_export_capacity_mva" ;
+    csvw:datatype xsd:decimal ;
+    qudt:hasUnit unit:MegaV-A .

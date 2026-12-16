@@ -29,13 +29,14 @@ import re
 import sys
 import unicodedata
 
-from rdflib import BNode, Namespace, RDF, URIRef
+from rdflib import BNode, Literal, Namespace, RDF, URIRef
 from rdflib.collection import Collection
 from rdflib.namespace import DCTERMS, SH, SKOS, XSD
 
 from .capture_catalogue import PUB, load_declarations
 
 CSVW = Namespace("http://www.w3.org/ns/csvw#")
+DEFAULT_DELIMITER = ";"
 SAMPLES = 3
 NUMBERS = {
     "decimal": re.compile(r"[+-]?(\d+(\.\d*)?|\.\d+)"),
@@ -95,7 +96,27 @@ def column_name(graph, column):
 def load_schema(graph, schema):
     if (schema, RDF.type, CSVW.Schema) not in graph:
         raise ValueError(f"No CSVW schema declared as {schema}")
-    return load_column_rules(graph, schema)
+    delimiter = _csv_delimiter(graph, schema)
+    return {**load_column_rules(graph, schema), "delimiter": delimiter}
+
+
+def _csv_delimiter(graph, schema):
+    """Read csvw:dialect [ csvw:delimiter "," ], defaulting to Busbar's semicolon."""
+    if (schema, CSVW.delimiter, None) in graph:
+        raise ValueError(f"Declare csvw:delimiter inside csvw:dialect on {schema}")
+    dialects = list(graph.objects(schema, CSVW.dialect))
+    if not dialects:
+        return DEFAULT_DELIMITER
+    if len(dialects) != 1 or not isinstance(dialects[0], (BNode, URIRef)):
+        raise ValueError(f"Expected one csvw:dialect resource on {schema}")
+    delimiters = list(graph.objects(dialects[0], CSVW.delimiter))
+    if len(delimiters) != 1:
+        raise ValueError(f"Expected exactly one csvw:delimiter in csvw:dialect on {schema}")
+    value = delimiters[0]
+    if (not isinstance(value, Literal) or value.language or value.datatype not in (None, XSD.string)
+            or len(value) != 1 or str(value) in ('"', '\r', '\n', '\0')):
+        raise ValueError(f"Invalid csvw:delimiter on {schema}: expected a single non-quote, non-newline, non-NUL character")
+    return str(value)
 
 
 def load_column_rules(graph, schema, *, native=False):
@@ -180,7 +201,7 @@ def check(schema, content):
         text = content.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
         return {"schema": schema["schema"], "error": f"The file is not UTF-8 text ({exc})", "conforms": False}
-    rows = list(csv.reader(io.StringIO(text, newline=""), delimiter=";"))
+    rows = list(csv.reader(io.StringIO(text, newline=""), delimiter=schema.get("delimiter", DEFAULT_DELIMITER)))
     if not rows:
         return {"schema": schema["schema"], "error": "The file is empty", "conforms": False}
     header, records = rows[0], [row for row in rows[1:] if row]
@@ -222,16 +243,20 @@ def check(schema, content):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("file", type=Path, help="The CSV or XLSX file to check")
-    parser.add_argument("--schema", help="Schema version IRI (default: the only schema for the file format)")
+    parser.add_argument("--schema", help="Schema version IRI; required when several schemas are declared "
+                        "for the file format")
     args = parser.parse_args(argv)
     graph, _ = load_declarations()
     xlsx = args.file.suffix.lower() == ".xlsx"
     if args.schema:
         schema = URIRef(args.schema)
     else:
-        declared = set(graph.subjects(RDF.type, PUB.WorksheetSchema if xlsx else CSVW.Schema))
+        # Publishers share column titles (SPEN and UKPN declare the same ones), so
+        # the header cannot tell schemas apart: the caller names the schema.
+        declared = sorted(graph.subjects(RDF.type, PUB.WorksheetSchema if xlsx else CSVW.Schema))
         if len(declared) != 1:
-            parser.error("Expected one schema for this file format; name one with --schema")
+            parser.error(f"{len(declared)} schemas are declared for this file format; name one with --schema:\n  "
+                         + "\n  ".join(declared))
         schema, = declared
     if xlsx:
         from .check_worksheet import check_workbook, load_worksheet_schema

@@ -27,9 +27,9 @@ others, without assuming that different publishers use the same definitions.
 - **Source definitions and observation tools** for the six Great Britain
   distribution network operator (DNO) groups, preserving catalogue snapshots
   and acquisition history separately from our curated descriptions.
-- **An initial dataset-collection example** for Electricity North West's
-  Embedded Capacity Register, plus Python tools, queries and an interactive
-  ontology atlas.
+- **Recorded Embedded Capacity Register editions for all six GB DNO groups**,
+  with selected CSV and Excel checks, Python tools, queries and an interactive
+  ontology atlas. See the [ECR coverage and validation results](docs/ecr-rollout.md).
 
 We build on existing standards: DCAT for dataset metadata, W3C ORG for
 organizations, SKOS for classifications, and OWL for ontology modelling.

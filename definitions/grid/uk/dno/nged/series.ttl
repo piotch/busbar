@@ -11,3 +11,10 @@
 # The portal's package_show resolves this human-facing slug to the UUID above.
 <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78>
     dcat:landingPage <https://connecteddata.nationalgrid.co.uk/dataset/ltds-common-information-model> .
+
+<https://busbar.example/id/grid/uk/dno/nged/series/ecr>
+    a dcat:DatasetSeries ;
+    dct:title "NGED Embedded Capacity Register"@en ;
+    dct:publisher <https://busbar.example/id/grid/uk/dno/nged> ;
+    pub:tracksSourceDataset <https://connecteddata.nationalgrid.co.uk/dataset/55621879-bd56-48d8-8179-36daa38ede99> ;
+    pub:fileSchema <https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1> .
