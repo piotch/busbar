@@ -27,9 +27,9 @@ others, without assuming that different publishers use the same definitions.
 - **Source definitions and observation tools** for the six Great Britain
   distribution network operator (DNO) groups, preserving catalogue snapshots
   and acquisition history separately from our curated descriptions.
-- **An initial dataset-collection example** for Electricity North West's
-  Embedded Capacity Register, plus Python tools, queries and an interactive
-  ontology atlas.
+- **Recorded Embedded Capacity Register editions for all six GB DNO groups**,
+  with selected CSV and Excel checks, Python tools, queries and an interactive
+  ontology atlas. See the [ECR coverage and validation results](docs/ecr-rollout.md).
 
 We build on existing standards: DCAT for dataset metadata, W3C ORG for
 organizations, SKOS for classifications, and OWL for ontology modelling.
@@ -69,8 +69,11 @@ alignment. These are research directions, not release commitments.
 - [Architecture: catalogues, observations and archives](docs/catalogues-and-archives.md)
 - [Shared identities and ontology boundaries](docs/shared-foundation.md)
 - [Source tracking](docs/source-tracking.md) and [series and editions](docs/series-and-editions.md)
+- [Publication model pilot: periodic workbooks and multi-file CIM](docs/publication-model-examples.md)
 - [CIM/LTDS research and pending review](docs/cim-ltds-alignment.md)
 - [Installation, Python usage and development](docs/getting-started.md)
+- [VM catalogue acquisition and deployment](docs/vm-acquisition.md)
+- [Collection-only scope: retain evidence, defer combined exports](docs/collection-only-scope.md)
 - [Interactive ontology atlas](visualisation/README.md)
 
 To explore the atlas locally, run from the repository root:

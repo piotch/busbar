@@ -48,3 +48,9 @@ export function fitBounds(points, viewport, safe, verticalFov, padding = 1.18) {
   }
   return { center, distance, shift: [-shiftX * distance, -shiftY * distance] };
 }
+
+// The atlas opens on recorded editions when the graph has them, else the overview.
+export const DEFAULT_LAYER = 'editions';
+export function defaultFocus(activeLayers) {
+  return activeLayers.includes(DEFAULT_LAYER) ? DEFAULT_LAYER : null;
+}

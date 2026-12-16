@@ -7,7 +7,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-spec = importlib.util.spec_from_file_location("ltds_run", Path(__file__).with_name("run.py"))
+RUN = Path(__file__).resolve().parents[1] / "conformance" / "ltds" / "run.py"
+spec = importlib.util.spec_from_file_location("ltds_run", RUN)
 run = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run)
 
@@ -73,10 +74,13 @@ class PreflightTest(unittest.TestCase):
             self.assertEqual(checks["EQ"], {"declared": [expected], "expected": expected, "error": None})
 
     def test_missing_or_ambiguous_profile_is_not_matched(self):
-        for value in ("", f'<m:Model.profile>{run.PROFILES["EQ"]["iri"]}</m:Model.profile>'
-                          '<m:Model.profile>urn:example:another-profile</m:Model.profile>'):
-            checks = run.profile_preflight({"EQ": self.header("EQ", value)})
-            self.assertEqual(checks["EQ"]["error"], "profile/version mismatch")
+        checks = run.profile_preflight({"EQ": self.header("EQ", "")})
+        self.assertEqual(checks["EQ"]["declared"], [])
+        self.assertIn("no valid profile", checks["EQ"]["error"])
+        ambiguous = (f'<m:Model.profile>{run.PROFILES["EQ"]["iri"]}</m:Model.profile>'
+                     '<m:Model.profile>https://example.org/another-profile</m:Model.profile>')
+        checks = run.profile_preflight({"EQ": self.header("EQ", ambiguous)})
+        self.assertEqual(checks["EQ"]["error"], "profile/version mismatch")
 
     def test_a_mismatch_in_a_companion_aborts_before_loading_the_release_or_running_jena(self):
         expected = run.PROFILES["EQ"]["iri"]
@@ -91,6 +95,20 @@ class PreflightTest(unittest.TestCase):
         self.assertIn("NOT VALIDATED", stderr.getvalue())
         self.assertIn("ShortCircuit/3.0", stderr.getvalue())
         self.assertIn("ShortCircuit/4.0", stderr.getvalue())
+
+
+class CaseFilesTest(unittest.TestCase):
+    def test_finds_profiles_in_subfolders_and_rejects_duplicates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "EMIDS").mkdir()
+            (root / "EMIDS" / "EQ.xml").write_text("")
+            (root / "__MACOSX").mkdir()
+            (root / "__MACOSX" / "SC.xml").write_text("")
+            self.assertEqual(run.case_files(root, root), {"EQ": root / "EMIDS" / "EQ.xml"})
+            (root / "eq.xml").write_text("")
+            with self.assertRaises(SystemExit):
+                run.case_files(root, root)
 
 
 class AssessmentTest(unittest.TestCase):
@@ -116,11 +134,38 @@ class AssessmentTest(unittest.TestCase):
         profile = URIRef(result["declared_profile"])
         self.assertIn((entity, pub.declaredProfile, profile), graph)
         self.assertNotIn((entity, DCTERMS.conformsTo, profile), graph)
+        spdx = Namespace("http://spdx.org/rdf/terms#")
+        checksum = graph.value(entity, spdx.checksum)
+        self.assertEqual(graph.value(checksum, spdx.algorithm), spdx.checksumAlgorithm_sha256)
+        self.assertEqual(graph.value(checksum, spdx.checksumValue), Literal("ab" * 32))
         passed = dict(result, rows=[dict(result["rows"][0], severity="Warning")])
         graph = run.assessment_graph("case.zip", "ef" * 32, [passed], [], "Jena",
                                      "2026-12-01T00:00:00Z", "2026-12-01T00:01:00Z")
         self.assertIn((entity, pub.declaredProfile, profile), graph)
         self.assertIn((entity, DCTERMS.conformsTo, profile), graph)
+
+
+    def result(self, **rows):
+        shape = "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Switch.aggregate-trueRequired"
+        return dict(profile="EQ", file="EQ.xml", sha256="ab" * 32, declared_profile=run.PROFILES["EQ"]["iri"],
+                    shapes=("x/LTDS_Complete_EQ_SHACL_v8.ttl", "cd" * 32), fixed=False,
+                    rows=rows.get("rows", [dict(severity="Violation", shape=shape, results=1, objects=1)]))
+
+    def test_a_case_folder_has_no_case_entity(self):
+        from rdflib import URIRef
+        from rdflib.namespace import DCTERMS, PROV
+        graph = run.assessment_graph("case", None, [self.result()], [], "Jena",
+                                     "2026-12-01T00:00:00Z", "2026-12-01T00:01:00Z")
+        eq = URIRef("urn:sha256:" + "ab" * 32)
+        self.assertIn((None, PROV.used, eq), graph)
+        self.assertIsNone(graph.value(eq, DCTERMS.isPartOf))
+
+    def test_shapes_sharing_a_local_name_fail_loudly(self):
+        rows = [dict(severity="Violation", shape=f"http://example.org/{ns}#Same", results=1, objects=1)
+                for ns in ("a", "b")]
+        with self.assertRaises(SystemExit):
+            run.assessment_graph("case.zip", "ef" * 32, [self.result(rows=rows)], [], "Jena",
+                                 "2026-12-01T00:00:00Z", "2026-12-01T00:01:00Z")
 
 
 if __name__ == "__main__":

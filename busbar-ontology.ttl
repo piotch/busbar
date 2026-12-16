@@ -21,6 +21,8 @@
 @prefix foaf:     <http://xmlns.com/foaf/0.1/> .
 @prefix org:      <http://www.w3.org/ns/org#> .
 @prefix grid:     <https://busbar.example/grid#> .
+@prefix cim:      <http://iec.ch/TC57/CIM100#> .
+@prefix dm:       <http://iec.ch/TC57/61970-552/DifferenceModel/1#> .
 @prefix freq:     <http://publications.europa.eu/resource/authority/frequency/> .
 
 <https://busbar.example/ns>
@@ -356,6 +358,11 @@ busbar:TypicalVoltages
     rdfs:comment "The voltage levels that one type of transformer substation uses on one side, in a group of distribution areas."@en .
 
 # Equipment
+#
+# Transformer, Node, Circuit and SeasonalRating describe rows of source tables
+# (LTDS Tables 1–2), not CIM objects. For data from a CIM exchange, use the native
+# CIM/LTDS classes; these classes and their cardinalities do not apply to it.
+# See docs/cim-ltds-alignment.md.
 
 busbar:Transformer
     a owl:Class ;
@@ -365,15 +372,14 @@ busbar:Transformer
         [ a owl:Restriction ; owl:onProperty busbar:end3Node ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ,
         [ a owl:Restriction ; owl:onProperty busbar:inSubstation ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:label "Transformer"@en ;
-    rdfs:comment "Transforms voltage between an HV node and an LV node."@en .
+    rdfs:comment "Transforms voltage between an HV node and an LV node, as described by one row of a source transformer table (LTDS Table 2). The numbered ends and ratings follow the table layout. For CIM data use cim:PowerTransformer and its cim:PowerTransformerEnd objects."@en .
 
 busbar:Node
     a owl:Class ;
     rdfs:subClassOf
         [ a owl:Restriction ; owl:onProperty busbar:inSubstation ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:label "Node"@en ;
-    skos:altLabel "Connectivity node"@en ;
-    rdfs:comment "An electrical connection point within a substation, identified by an LTDS node code. Tees and project ends belong to no substation."@en .
+    rdfs:comment "An electrical connection point within a substation, identified by a node code in a source table (LTDS Tables 1–2). Tees and project ends belong to no substation. Not a CIM connectivity or topological node: for CIM data use cim:ConnectivityNode."@en .
 
 busbar:Circuit
     a owl:Class ;
@@ -381,12 +387,12 @@ busbar:Circuit
         [ a owl:Restriction ; owl:onProperty busbar:node1 ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
         [ a owl:Restriction ; owl:onProperty busbar:node2 ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:label "Circuit"@en ;
-    rdfs:comment "A line, cable or switch between two nodes."@en .
+    rdfs:comment "A line, cable or switch between two nodes, as described by one row of a source circuit table (LTDS Table 1). A row can span several CIM line segments, so it is neither a cim:Line nor a cim:ACLineSegment. For CIM data use the native equipment classes."@en .
 
 busbar:SeasonalRating
     a owl:Class ;
     rdfs:label "Seasonal rating"@en ;
-    rdfs:comment "The rating of a circuit in one season."@en .
+    rdfs:comment "The MVA rating of a tabular circuit in one season. Not a CIM operational limit, which is a current in A on a terminal: for CIM data use cim:CurrentLimit or lt:CurrentLimitSeries."@en .
 
 busbar:ServiceArea
     a owl:Class ;
@@ -415,7 +421,35 @@ busbar:DistributionProject
         [ a owl:Restriction ; owl:onProperty busbar:primarySubstation ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:label "Distribution project"@en ;
     skos:altLabel "ECR project"@en ;
-    rdfs:comment "A project connected to a distribution network; one row of a DNO's Embedded Capacity Register."@en .
+    rdfs:comment "A project connected to a distribution network or accepted to connect. An ECR entry describes the project; it is not the project itself."@en .
+
+busbar:NetworkDevelopmentProject
+    a owl:Class ;
+    rdfs:label "Network development project"@en ;
+    rdfs:comment "A planned development or reinforcement of a licensee's grid. This is the network work itself, not a customer connection project or a model describing the work."@en .
+
+busbar:plannedConnectionNode
+    a owl:ObjectProperty ;
+    rdfs:label "planned connection node"@en ;
+    rdfs:domain busbar:DistributionProject ;
+    rdfs:range cim:ConnectivityNode ;
+    rdfs:comment "The CIM connectivity node at which the distribution project is planned to connect. Assert only with evidence identifying that node in the relevant exchange context; a substation name or an unscoped mRID is not sufficient."@en ;
+    dct:source <https://www.ofgem.gov.uk/sites/default/files/2024-04/LTDS%20Grid%20Modelling%20Annex%202%20-%20Data%20Exchange%20Specifications.pdf#page=62> .
+
+busbar:dependsOnDevelopmentProject
+    a owl:ObjectProperty ;
+    rdfs:label "depends on development project"@en ;
+    rdfs:domain busbar:DistributionProject ;
+    rdfs:range busbar:NetworkDevelopmentProject ;
+    rdfs:comment "Network works on which the planned connection depends. This links projects, not CIM model headers. Assert only for an evidenced dependency."@en ;
+    dct:source <https://www.ofgem.gov.uk/sites/default/files/2024-04/LTDS%20Grid%20Modelling%20Annex%202%20-%20Data%20Exchange%20Specifications.pdf#page=62> .
+
+busbar:representedByDifferenceModel
+    a owl:ObjectProperty ;
+    rdfs:label "represented by DifferenceModel"@en ;
+    rdfs:domain busbar:NetworkDevelopmentProject ;
+    rdfs:range dm:DifferenceModel ;
+    rdfs:comment "A CIM DifferenceModel documenting changes attributable to these works. Use only where such a model is supplied and identified; a project can have several models or none. Not a link to a future-year Full Model."@en .
 
 busbar:TransmissionProject
     a owl:Class ;
@@ -445,17 +479,17 @@ busbar:SubstationLoad
     rdfs:subClassOf
         [ a owl:Restriction ; owl:onProperty busbar:atSubstation ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:label "Substation load"@en ;
-    rdfs:comment "Observed peak demand at a BSP or primary substation for one year, with the DNO's 5-year forecast and the firm capacity it is compared against (LTDS Table 3)."@en .
+    rdfs:comment "Observed peak demand at a BSP or primary substation for one year, with the DNO's 5-year forecast and the firm capacity it is compared against (LTDS Table 3). One table row, not an lt:DemandGroup: for SYSCAP data use the native lt:MaxNonCoincidentLoad and lt:FirmCapacity objects."@en .
 
 busbar:DemandForecast
     a owl:Class ;
     rdfs:label "Demand forecast"@en ;
-    rdfs:comment "Forecast peak demand at a substation for one future year."@en .
+    rdfs:comment "Forecast peak demand at a substation for one future year, from a source table (LTDS Table 3). For SYSCAP future cases use lt:MaxNonCoincidentLoad, with the year taken from the model header's scenario time."@en .
 
 busbar:FlowObservation
     a owl:Class ;
     rdfs:subClassOf
-        [ a owl:Restriction ; owl:onProperty busbar:atSubstation ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+        [ a owl:Restriction ; owl:onProperty busbar:reportedFor ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:label "Flow observation"@en ;
     rdfs:comment "A time-stamped power-flow measurement at a substation or network group."@en .
 
@@ -512,9 +546,17 @@ busbar:inTransmissionArea
     rdfs:range busbar:TransmissionArea .
 
 busbar:suppliedBy
-    a owl:ObjectProperty , owl:TransitiveProperty ;
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf busbar:suppliedByTransitive ;
     rdfs:label "supplied by"@en ;
-    rdfs:comment "Next substation upstream (primary -> BSP -> GSP)."@en ;
+    rdfs:comment "Next substation upstream (primary -> BSP -> GSP). Not transitive: use suppliedByTransitive for any upstream substation."@en ;
+    rdfs:domain busbar:Substation ;
+    rdfs:range busbar:Substation .
+
+busbar:suppliedByTransitive
+    a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "supplied by (transitive)"@en ;
+    rdfs:comment "Any substation upstream, directly or through intermediate substations. Inferred from suppliedBy; assert suppliedBy instead."@en ;
     rdfs:domain busbar:Substation ;
     rdfs:range busbar:Substation .
 
@@ -633,8 +675,14 @@ busbar:hostTransmissionOwner
     rdfs:domain busbar:TransmissionProject ;
     rdfs:range busbar:TransmissionOwner .
 
+busbar:reportedFor
+    a owl:ObjectProperty ;
+    rdfs:label "reported for"@en ;
+    rdfs:comment "The network resource a record reports on: a substation, an LTDS demand group, a terminal or a circuit. No range, so the target is not typed by this property."@en .
+
 busbar:atSubstation
     a owl:ObjectProperty ;
+    rdfs:subPropertyOf busbar:reportedFor ;
     rdfs:label "at substation"@en ;
     rdfs:domain [ owl:unionOf ( busbar:CapacityAssessment busbar:SubstationLoad busbar:FlowObservation ) ] ;
     rdfs:range busbar:Substation .

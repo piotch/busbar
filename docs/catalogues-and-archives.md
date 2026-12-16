@@ -59,9 +59,11 @@ Busbar catalogue
               → private archive file, referenced by localPath
 ```
 
-The existing catalogue already describes ECR histories across DNOs. Those records
-are not replaced by source observations. For example, our private archive can
-contain UKPN ECR releases that the current UKPN catalogue no longer exposes.
+The catalogue can describe ECR histories across DNOs independently of publisher
+observations. For example, our private archive can contain UKPN ECR releases
+that the current UKPN catalogue no longer exposes. Superseded modelling
+prototypes are not kept alongside their reviewed replacements; see the
+[publication model pilot](publication-model-examples.md).
 
 The catalogue currently records local paths, but those paths do not resolve from
 this repository checkout. **We have not yet connected and verified the private
@@ -108,9 +110,11 @@ import of the private archive exists yet.
   captures. It does not load the existing grid-domain ontology or Busbar's
   curated series membership.
 
-The original 96 curated series and 220 editions remain. Busbar catalogue name,
-description, publisher and maintainer are now defined under `definitions/`; series
-membership and edition descriptions remain in `catalogue.ttl`.
+Busbar catalogue name, description, publisher and maintainer are defined under
+`definitions/`. Membership is listed in `catalogue.ttl`. It points to reviewed
+series declarations in `definitions/` where available; the recorded editions of
+those series live in `editions/`. Other series and edition descriptions remain
+in `catalogue.ttl`.
 
 ## Vocabulary change worth reviewing
 

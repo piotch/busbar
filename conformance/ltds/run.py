@@ -19,14 +19,13 @@ import tempfile
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
-from xml.etree import ElementTree as ET
+
+from busbar.cim_header import declared_profiles
 
 HERE = Path(__file__).resolve().parent
 SHACL = "Grid Modelling Appendix 6 - Constraints in SHACL"
 RDFS = "Grid Modelling Appendix 3 - Profiles in RDFS"
 LTDS = "http://ofgem.gov.uk/ns/CIM/LTDS/"
-HEADER = "{http://iec.ch/TC57/61970-552/ModelDescription/1#}"
-RDF_RESOURCE = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}resource"
 
 # Release v2-1-1 files that govern the May 2026 publication cycle
 # (Stage 2 Publication Notes v1, section 4.2), with their SHA-256.
@@ -82,15 +81,14 @@ BASE = "urn:ltds-case:"
 
 SUMMARY_QUERY = """
 PREFIX sh: <http://www.w3.org/ns/shacl#>
-SELECT ?severity ?shape ?group (COUNT(?result) AS ?results) (COUNT(DISTINCT ?focus) AS ?objects)
+SELECT ?severity ?shape (COUNT(?result) AS ?results) (COUNT(DISTINCT ?focus) AS ?objects)
        (SAMPLE(?text) AS ?message)
 WHERE {
   ?result a sh:ValidationResult ; sh:resultSeverity ?severity ;
           sh:sourceShape ?shape ; sh:focusNode ?focus .
   OPTIONAL { ?result sh:resultMessage ?text }
-  OPTIONAL { ?shape sh:group ?group }
 }
-GROUP BY ?severity ?shape ?group
+GROUP BY ?severity ?shape
 ORDER BY ?severity DESC(?results)
 """
 
@@ -158,7 +156,14 @@ def case_files(case, workdir):
         with zipfile.ZipFile(case) as archive:
             archive.extractall(workdir / "case")
         case = workdir / "case"
-    return {path.stem.upper(): path for path in case.glob("*.xml")}
+    files = {}
+    for path in sorted(case.rglob("*.xml")):
+        if "__MACOSX" in path.parts:
+            continue
+        if path.stem.upper() in files:
+            raise SystemExit(f"The case holds more than one {path.stem.upper()} file.")
+        files[path.stem.upper()] = path
+    return files
 
 
 def validate(profile, declaration, files, release, mapping, workdir, output):
@@ -196,7 +201,7 @@ def validate(profile, declaration, files, release, mapping, workdir, output):
                  "--results", "tsv", stdout=subprocess.PIPE).stdout
     rows = []
     for line in table.splitlines()[1:]:
-        severity, shape, group, results, objects, message = (line.split("\t") + [""] * 6)[:6]
+        severity, shape, results, objects, message = (line.split("\t") + [""] * 5)[:5]
         rows.append(dict(severity=local(severity), shape=shape.strip("<>"),
                          results=int(local(results)), objects=int(local(objects))))
     return dict(profile=profile, file=files[profile].name, sha256=sha256(files[profile]),
@@ -225,21 +230,6 @@ WHERE {
 """
 
 
-def declared_profiles(path):
-    """Read declarations from the leading CIM FullModel without loading the payload."""
-    rdf = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF"
-    with Path(path).open("rb") as source:
-        events = ET.iterparse(source, events=("start", "end"))
-        root = next(events)[1]
-        if root.tag != rdf or next(events)[1].tag != HEADER + "FullModel":
-            return set()
-        for event, element in events:
-            if event == "end" and element.tag == HEADER + "FullModel":
-                return {value for node in element.findall(HEADER + "Model.profile")
-                        if (value := (node.get(RDF_RESOURCE) or node.text or "").strip())}
-    return set()
-
-
 def profile_preflight(files):
     """A missing, ambiguous or incompatible declaration is not a SHACL failure."""
     checks = {}
@@ -248,9 +238,9 @@ def profile_preflight(files):
             continue
         expected = config["iri"]
         try:
-            declared = sorted(declared_profiles(files[profile]))
-        except ET.ParseError:
-            checks[profile] = {"declared": [], "expected": expected, "error": "unreadable CIM XML header"}
+            declared = declared_profiles(files[profile])
+        except ValueError as error:
+            checks[profile] = {"declared": [], "expected": expected, "error": str(error)}
             continue
         checks[profile] = {"declared": declared, "expected": expected,
                            "error": None if declared == [expected] else "profile/version mismatch"}
@@ -274,23 +264,34 @@ def assessment_graph(case, case_sha, results, release_files, engine, started, en
 
     Each official SHACL shape is the DQV metric. Each measurement counts the
     objects that fail that shape. A shape with no failing object has no
-    measurement. Files are identified by their SHA-256.
+    measurement. Files are identified by their SHA-256. `case_sha` is the
+    case ZIP's hash, or None when the case was given as a folder.
     """
     from rdflib import BNode, Graph, Literal, Namespace, URIRef
     from rdflib.namespace import DCTERMS, PROV, RDF, RDFS, SH, XSD
 
     dqv = Namespace("http://www.w3.org/ns/dqv#")
+    spdx = Namespace("http://spdx.org/rdf/terms#")
     pub = Namespace("https://busbar.example/publishing#")
-    base = Namespace(f"https://busbar.example/id/quality/ltds/{case_sha[:16]}/")
+    run_id = case_sha or results[0]["sha256"]
+    base = Namespace(f"https://busbar.example/id/quality/ltds/{run_id[:16]}/")
     graph = Graph()
     for prefix, namespace in (("dqv", dqv), ("prov", PROV), ("dcterms", DCTERMS), ("sh", SH),
-                              ("run", base), ("pub", pub)):
+                              ("run", base), ("pub", pub), ("spdx", spdx)):
         graph.bind(prefix, namespace)
 
     def entity(sha, title):
         node = URIRef(f"urn:sha256:{sha}")
         graph.add((node, RDF.type, PROV.Entity))
         graph.add((node, DCTERMS.title, Literal(title)))
+        # Same checksum form as the catalogue's pub:FileArtifact, so a SPARQL
+        # join on spdx:checksumValue reaches every recorded occurrence of these bytes.
+        if (node, spdx.checksum, None) not in graph:
+            checksum = BNode()
+            graph.add((node, spdx.checksum, checksum))
+            graph.add((checksum, RDF.type, spdx.Checksum))
+            graph.add((checksum, spdx.algorithm, spdx.checksumAlgorithm_sha256))
+            graph.add((checksum, spdx.checksumValue, Literal(sha)))
         return node
 
     activity = base.run
@@ -298,8 +299,9 @@ def assessment_graph(case, case_sha, results, release_files, engine, started, en
     graph.add((activity, RDFS.label, Literal(f"LTDS SHACL conformance check of {case}")))
     graph.add((activity, PROV.startedAtTime, Literal(started, datatype=XSD.dateTime)))
     graph.add((activity, PROV.endedAtTime, Literal(ended, datatype=XSD.dateTime)))
-    case_node = entity(case_sha, case)
-    graph.add((activity, PROV.used, case_node))
+    case_node = entity(case_sha, case) if case_sha else None
+    if case_node:
+        graph.add((activity, PROV.used, case_node))
     for title, sha in release_files:
         graph.add((activity, PROV.used, entity(sha, title)))
     for label in filter(None, (engine, f"conformance/ltds/run.py at commit {commit}" if commit else None)):
@@ -308,9 +310,11 @@ def assessment_graph(case, case_sha, results, release_files, engine, started, en
         graph.add((agent, RDFS.label, Literal(label)))
         graph.add((activity, PROV.wasAssociatedWith, agent))
 
+    measurements = set()
     for result in results:
         data = entity(result["sha256"], result["file"])
-        graph.add((data, DCTERMS.isPartOf, case_node))
+        if case_node:
+            graph.add((data, DCTERMS.isPartOf, case_node))
         declaration = URIRef(result["declared_profile"])
         graph.add((data, pub.declaredProfile, declaration))
         if profile_passes(result):
@@ -326,6 +330,9 @@ def assessment_graph(case, case_sha, results, release_files, engine, started, en
             graph.add((metric, DCTERMS.isPartOf, shapes))
             name = re.split(r"[#/]", row["shape"])[-1]
             measurement = base[f'{result["profile"]}/{name}']
+            if measurement in measurements:
+                raise SystemExit(f"Two reported shapes share the local name {name}; measurement IRIs would merge.")
+            measurements.add(measurement)
             graph.add((measurement, RDF.type, dqv.QualityMeasurement))
             graph.add((measurement, dqv.isMeasurementOf, metric))
             graph.add((measurement, dqv.computedOn, data))
@@ -365,7 +372,7 @@ def main():
     engine = (probe.stdout + probe.stderr).strip().splitlines()[0].replace(" RIOT", "")
     commit = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short", "HEAD"],
                             capture_output=True, text=True).stdout.strip() or None
-    case_sha = sha256(args.case) if args.case.is_file() else results[0]["sha256"]
+    case_sha = sha256(args.case) if args.case.is_file() else None
     release_files = [(path.split("/")[-1], sha) for path, sha in RELEASE.values()]
     release_files += [(PROFILES[r["profile"]]["rdfs"][0].split("/")[-1], PROFILES[r["profile"]]["rdfs"][1])
                       for r in results]

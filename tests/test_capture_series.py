@@ -89,8 +89,12 @@ class SeriesCaptureTests(unittest.TestCase):
             graph.add((SERIES, predicate, value))
         return graph
 
-    def test_every_series_tracking_a_source_dataset_is_captured(self):
+    def test_only_opted_in_rolling_csv_series_are_captured(self):
         self.assertEqual(capture.capturable_series(self.graph), [SERIES])
+        self.assertEqual(capture.capturable_series(
+            self.declarations_with(capture.PUB.rollingCsvCapture, None)), [])
+        self.assertEqual(capture.capturable_series(
+            self.declarations_with(capture.PUB.rollingCsvCapture, Literal(False))), [])
 
     def test_parameters_are_derived_from_the_tracked_page_and_its_portal(self):
         parameters = capture.series_parameters(self.graph, SERIES)

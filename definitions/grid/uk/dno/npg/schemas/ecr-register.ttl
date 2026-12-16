@@ -1,0 +1,37 @@
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix pub: <https://busbar.example/publishing#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1/columns/> .
+
+<https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1>
+    a pub:WorksheetSchema, dct:Standard ;
+    dct:title "NPG ECR ≥1 MW worksheet column schema, Busbar v1"@en ;
+    dct:description "Selected columns of the 1 MW and above worksheet as observed in the September and October 2026 workbooks. Checks header names and native cell types, not DCUSA compliance or data quality."@en ;
+    pub:worksheet "Register Part 1 - ≥1MW" ;
+    pub:headerRow 2 ;
+    csvw:null "Data Not Applicable", "Data Not Available" ;
+    csvw:column ( col:Eastings col:Northings col:ConnectionVoltage col:Technology1
+        col:RegisteredCapacity1 col:ConnectionStatus col:MaximumExportMW
+        col:DateConnected col:LastUpdated col:UniqueSiteIdentifier ) .
+
+col:Eastings csvw:titles "Location (X-coordinate): Eastings (where data is held)" ;
+    csvw:datatype xsd:integer ; csvw:required true .
+col:Northings csvw:titles "Location (y-coordinate): Northings (where data is held)" ;
+    csvw:datatype xsd:integer ; csvw:required true .
+col:ConnectionVoltage csvw:titles "Point of Connection (POC) Voltage (kV)" ;
+    csvw:datatype xsd:decimal ; csvw:required true .
+col:Technology1 csvw:titles "Energy Conversion Technology 1" ;
+    csvw:datatype xsd:string ; csvw:required true .
+col:RegisteredCapacity1 csvw:titles "Energy Source & Energy Conversion Technology 1 - Registered Capacity (MW)" ;
+    csvw:datatype xsd:decimal ; csvw:required true .
+col:ConnectionStatus csvw:titles "Connection Status" ;
+    csvw:datatype xsd:string ; csvw:required true .
+col:MaximumExportMW csvw:titles "Maximum Export Capacity (MW)" ;
+    csvw:datatype xsd:decimal .
+col:DateConnected csvw:titles "Date Connected" ;
+    csvw:datatype xsd:dateTime .
+col:LastUpdated csvw:titles "Last Updated" ;
+    csvw:datatype xsd:dateTime ; csvw:required true .
+col:UniqueSiteIdentifier csvw:titles "Unique Site Identifier" ;
+    csvw:datatype xsd:string ; csvw:required true .

@@ -91,9 +91,11 @@ not a dependency of the shared organization declarations. No equivalence to DSO
 roles or external grid vocabularies is asserted.
 
 ReferenceWorks is Busbar's publisher and maintainer. Busbar's shared catalogue
-identity is declared in definitions, while its 96 curated series and 220 editions
-remain in `catalogue.ttl`. Source-capture loading and the flat OWL viewer do not
-load that curated membership or the original grid ontology. The TriG history
+identity is declared in definitions, while its curated membership is listed in
+`catalogue.ttl`. For reviewed tracked series, descriptions and recorded
+editions are in `definitions/` and `editions/` respectively. Source-capture
+loading and the flat OWL viewer do not load that curated membership or the
+original grid ontology. The TriG history
 export includes curated membership in its own named graph. See
 [shared foundation](shared-foundation.md).
 
@@ -169,6 +171,8 @@ avoid comparing unlike scopes.
 - Standalone commands do not schedule themselves. The repository now includes an
   optional GitHub Actions workflow for daily/manual capture with durable bucket
   storage; see [workflow setup](github-actions.md).
+  VM scheduling with systemd and merge-triggered deployment is documented in
+  [VM acquisition](vm-acquisition.md); it preserves the same observation model.
 - Catalogue captures never download dataset contents. Files of the series you
   declare are archived separately by `busbar capture-series`; see
   [series and editions](series-and-editions.md).
@@ -186,6 +190,10 @@ avoid comparing unlike scopes.
   public export endpoint. Do not put secrets in Git declarations.
 
 ## Independent news/source viewer export
+
+This is a manual exploration command. Scheduled acquisition collects and archives
+catalogues only; it does not combine them into viewer or history exports. See the
+[collection-only scope decision](collection-only-scope.md).
 
 ```bash
 uv run busbar build-ontology
@@ -248,6 +256,11 @@ The older `build/busbar.owl` and `build/news-ukpn.owl`, if present, are stale
 exports. Open `build/news-catalogues.owl` instead. Generated files remain ignored by Git.
 
 ## TriG observation history
+
+This optional manual builder is not run by scheduled acquisition. It currently
+loads the full selected history and a validation copy into memory; large archives
+can require several GiB. Prefer explicit observation selection for exploration
+until a clearer history-export use case and bounded-memory implementation exist.
 
 ```bash
 uv run busbar build-observations
@@ -323,7 +336,13 @@ rows = history.query(
 )
 ```
 
-Reverse the bindings to find datasets no longer listed. The query requires
+To check whether a tracked series links to an actual dataset IRI in a selected
+snapshot, run `queries/tracked-series-in-observation.rq` with `series`,
+`expectedCatalogue` and `observation` bound as IRIs. See the
+[publication model pilot](publication-model-examples.md#archived-catalogue-joins)
+for archive IDs, a runnable example and status meanings.
+
+Reverse the `before` and `after` bindings to find datasets no longer listed. The query requires
 successful observations of the same catalogue and capture specification. This is
 a membership comparison, not a full semantic diff of descriptions or blank-node
 subgraphs; RDF-aware graph comparison is needed for that next step.
