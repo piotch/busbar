@@ -30,6 +30,19 @@ Without the tap changer defect, EQ would still fail, on 4,370 objects (4,466 in 
 
 Info results are not quality findings here. Most come from how the constraints are written. "AllowedProperties" shapes on abstract classes flag the properties of their subclasses. SC, SCR and SYSCAP are validated together with EQ, so the "AllowedClasses" shapes of those profiles flag every EQ class. Their counts are in each `assessment.ttl`.
 
+## Result: NGED East Midlands, November 2026
+
+**Not validated.** The refreshed delivery (`emids.zip`, SHA-256 `b5462eec…8eb65`, recorded as edition `2026-11-refresh`) declares older profile versions than the v2-1-1 shapes expect, in all three cases:
+
+| File | Declared | Expected by the v2-1-1 shapes |
+| --- | --- | --- |
+| `EQ.xml` (all cases) | `Equipment/7.0` | `Equipment/8.0` |
+| `SC.xml` | `ShortCircuit/3.0` | `ShortCircuit/4.0` |
+| `SCR.xml` | `ShortCircuitResult/3.0` | `ShortCircuitResult/4.0` |
+| `SYSCAP.xml` | `SYSCAP/5.0` | `SYSCAP/6.0` |
+
+NGED's November publication notes say the files were validated against "LTDS CIM 2.1.1", which the headers contradict. The runner records each profile as `earl:untested`; it does not rewrite headers or try older shapes. The question to NGED is tracked in [#56](https://github.com/piotch/busbar/issues/56). Each file's checksum matches the recorded edition, so the join query below links these outcomes to the catalogue.
+
 ## How the validation is set up, and why
 
 The same file can look almost clean or clearly failing, depending on three choices. Each one is explicit in `run.py`.
@@ -58,22 +71,33 @@ uv run --locked python conformance/ltds/run.py CASE.zip \
   --output conformance/ltds/results/OPERATOR-AREA-YYYY-MM/CASE
 ```
 
-`CASE.zip` is one case from a delivery, holding `EQ.xml` and any of `SC.xml`, `SCR.xml`, `SYSCAP.xml`. Before calling Jena, the runner checks the profile IRI in each delivered file against the version expected by the pinned shapes. Missing, ambiguous or different versions leave the case **not validated** (exit 2, no new results), not failed. The script writes three kinds of file, all RDF in Turtle, when the case is run:
+`CASE.zip` is one case from a delivery, holding `EQ.xml` and any of `SC.xml`, `SCR.xml`, `SYSCAP.xml`. Before calling Jena, the runner checks the profile IRI in each delivered file against the version expected by the pinned shapes. Missing, ambiguous or different versions leave the case **not validated**, not failed: the script exits with status 2, does not read the release or call Jena, and writes only `assessment.ttl`, recording every profile as `earl:untested`. Otherwise it writes three kinds of file, all RDF in Turtle:
 
 | File | Content | Committed |
 | --- | --- | --- |
-| `PROFILE-findings.ttl` | The native SHACL validation report from Jena, filtered to Violations and Warnings. Each failing object is identified with the shape it fails. | Yes |
-| `assessment.ttl` | One DQV measurement per failing shape, with PROV-O provenance for the run. | Yes |
+| `PROFILE-findings.ttl` | The native SHACL validation report from Jena, filtered to Violations and Warnings. Each failing object is identified with the shape it fails. Written in a canonical form, so a rerun on the same inputs gives the same bytes. | Yes |
+| `assessment.ttl` | One EARL outcome per profile file, one DQV measurement per failing shape, and PROV-O provenance for the run. | Yes |
 | `PROFILE-report.ttl` | The full SHACL report, Info included. Tens of MB. | No |
 
 ### How `assessment.ttl` is modelled
 
 It uses standard terms only:
 
+- **Outcome:** one `earl:Assertion` per profile file. `earl:subject` is the file, `earl:test` is the profile IRI the pinned shapes expect (for example `…/Equipment/8.0`), and the `earl:outcome` is `earl:passed` (no LTDS Violation), `earl:failed`, or `earl:untested` when the preflight refused the case. An untested result carries a `dcterms:description` giving the declared and expected profiles.
+
 - **Metric:** each official SHACL shape IRI is a `dqv:Metric`. The same rule therefore has the same identifier for every operator and every edition.
 - **Measurement:** a `dqv:QualityMeasurement` whose `dqv:value` is the number of objects failing that shape. `sh:resultSeverity` carries the severity from the shape. A shape with no failing object has no measurement, so a pass is the absence of a measurement.
 - **Files:** each file is a `prov:Entity` named `urn:sha256:<hash>`. That covers the case ZIP, each profile file (with the publisher's `pub:declaredProfile` and `dcterms:conformsTo` only after a run with no LTDS Violations), the shape files and the release files used. The identifier depends on content only, so a re-run on the same file refers to the same entity. Each file also carries an `spdx:checksum`, in the same form as the catalogue's `pub:FileArtifact`, so the two can be joined (query below).
-- **Run:** a `prov:Activity` with start and end times, the files it used, and two `prov:SoftwareAgent`s: the Jena version and the commit of `run.py`.
+- **Run:** a `prov:Activity` with start and end times, the files it used, and its `prov:SoftwareAgent`s: the Jena version (absent when Jena was not called) and the commit of `run.py`, which also asserts the EARL outcomes.
+
+Example query: what is the outcome for each file, and against which profile?
+
+```sparql
+PREFIX earl: <http://www.w3.org/ns/earl#>
+SELECT ?file ?profile ?outcome WHERE {
+  ?a earl:subject ?file ; earl:test ?profile ; earl:result/earl:outcome ?outcome .
+}
+```
 
 Example query: which rules does a delivery fail, and on how many objects?
 
@@ -115,7 +139,7 @@ matches the first run of 1 December 2026.
 
 ## Open points
 
-- Report the `RegulatingControl-RegulatingEquipment` defect to the SHACL maintainers: the shape should exclude `TapChangerControl`, as Appendix 7 says.
+- The `RegulatingControl-RegulatingEquipment` defect (the shape should exclude `TapChangerControl`, as Appendix 7 says) is reported on the [BSI CIM Hub](https://cim.bsigroup.com/gb-cim-issues-v2/ltds/shacl-eq452regulatingcontrol-regulatingequipment-flags-every-tapchangercontrol-contrary-to-appendix-7-r135/) and tracked in [#59](https://github.com/piotch/busbar/issues/59).
 - The Stage 2 Artefact Applicability note lists `LTDS_Complete_SCR_SHACL_v4.ttl` twice and omits `LTDS_Complete_SysCap_SHACL_v6.ttl`. The Publication Notes list SysCap v6, which is what this run uses.
 - Record passes explicitly, so coverage (which rules applied to at least one object) is visible, not only failures.
 - Record the May 2026 delivery as an edition. The catalogue holds only the November 2026 refresh, whose files differ (and declare `Equipment/7.0`), so the join below finds no May occurrence yet.

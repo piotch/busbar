@@ -82,7 +82,7 @@ class PreflightTest(unittest.TestCase):
         checks = run.profile_preflight({"EQ": self.header("EQ", ambiguous)})
         self.assertEqual(checks["EQ"]["error"], "profile/version mismatch")
 
-    def test_a_mismatch_in_a_companion_aborts_before_loading_the_release_or_running_jena(self):
+    def test_a_mismatch_aborts_before_the_release_or_jena_and_records_untested(self):
         expected = run.PROFILES["EQ"]["iri"]
         self.header("EQ", f"<m:Model.profile>{expected}</m:Model.profile>")
         self.header("SC", f"<m:Model.profile>{run.LTDS}ShortCircuit/3.0</m:Model.profile>")
@@ -91,10 +91,57 @@ class PreflightTest(unittest.TestCase):
         with patch.object(sys, "argv", args), patch.object(run, "jena") as jena, redirect_stderr(StringIO()) as stderr:
             self.assertEqual(run.main(), 2)
         jena.assert_not_called()
-        self.assertFalse(output.exists())
         self.assertIn("NOT VALIDATED", stderr.getvalue())
         self.assertIn("ShortCircuit/3.0", stderr.getvalue())
         self.assertIn("ShortCircuit/4.0", stderr.getvalue())
+
+        # The refusal is recorded: every profile is untested, none conforms, nothing is measured.
+        from rdflib import Graph, Namespace, URIRef
+        from rdflib.namespace import DCTERMS
+        earl, dqv = Namespace("http://www.w3.org/ns/earl#"), Namespace("http://www.w3.org/ns/dqv#")
+        pub = Namespace("https://busbar.example/publishing#")
+        graph = Graph().parse(output / "assessment.ttl")
+        self.assertEqual(sorted(output.iterdir()), [output / "assessment.ttl"])
+        outcomes = {str(graph.value(a, earl.test)): graph.value(graph.value(a, earl.result), earl.outcome)
+                    for a in graph.subjects(earl.subject, None)}
+        self.assertEqual(outcomes, {expected: earl.untested, run.PROFILES["SC"]["iri"]: earl.untested})
+        self.assertIn((None, pub.declaredProfile, URIRef(run.LTDS + "ShortCircuit/3.0")), graph)
+        self.assertIsNone(graph.value(predicate=DCTERMS.conformsTo))
+        self.assertIsNone(graph.value(predicate=dqv.isMeasurementOf))
+
+
+class CanonicalFindingsTest(unittest.TestCase):
+    REPORT = """
+    @prefix sh: <http://www.w3.org/ns/shacl#> .
+    @prefix cim: <http://iec.ch/TC57/CIM100#> .
+    [] a sh:ValidationReport ; sh:conforms false ;
+       sh:result [ sh:focusNode <urn:a> ; sh:resultPath [ sh:inversePath cim:X ] ] ,
+                 [ sh:focusNode <urn:b> ; sh:resultPath [ sh:inversePath cim:X ] ] .
+    """
+
+    def test_same_graph_in_another_order_gives_identical_text(self):
+        from rdflib import Graph
+        graph = Graph().parse(data=self.REPORT, format="turtle")
+        shuffled = Graph(bind_namespaces="none")
+        for prefix, namespace in graph.namespaces():
+            shuffled.bind(prefix, namespace)
+        for triple in reversed(sorted(graph)):
+            shuffled.add(triple)
+        self.assertEqual(run.canonical_findings(self.REPORT),
+                         run.canonical_findings(shuffled.serialize(format="turtle")))
+
+    def test_identical_nested_nodes_stay_distinct(self):
+        from rdflib import Graph
+        from rdflib.compare import isomorphic
+        before = Graph().parse(data=self.REPORT, format="turtle")
+        after = Graph().parse(data=run.canonical_findings(self.REPORT), format="turtle")
+        self.assertEqual(len(after), len(before))
+        self.assertTrue(isomorphic(before, after))
+
+    def test_indistinguishable_results_fail_loudly(self):
+        duplicate = self.REPORT.replace("<urn:b>", "<urn:a>")
+        with self.assertRaises(SystemExit):
+            run.canonical_findings(duplicate)
 
 
 class CaseFilesTest(unittest.TestCase):
@@ -118,7 +165,7 @@ class AssessmentTest(unittest.TestCase):
         dqv = Namespace("http://www.w3.org/ns/dqv#")
         shape = "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Switch.aggregate-trueRequired"
         result = dict(profile="EQ", file="EQ.xml", sha256="ab" * 32,
-                      declared_profile=run.PROFILES["EQ"]["iri"],
+                      validated=True, error=None, expected=run.PROFILES["EQ"]["iri"], declared=[run.PROFILES["EQ"]["iri"]],
                       shapes=("x/LTDS_Complete_EQ_SHACL_v8.ttl", "cd" * 32), fixed=True,
                       rows=[dict(severity="Violation", shape=shape, results=2971, objects=2971)])
         graph = run.assessment_graph("case.zip", "ef" * 32, [result], [], "Apache Jena version 6.3.0",
@@ -131,7 +178,7 @@ class AssessmentTest(unittest.TestCase):
         self.assertIn((activity, PROV.used, URIRef("urn:sha256:" + "ef" * 32)), graph)
         entity = URIRef("urn:sha256:" + "ab" * 32)
         pub = Namespace("https://busbar.example/publishing#")
-        profile = URIRef(result["declared_profile"])
+        profile = URIRef(result["expected"])
         self.assertIn((entity, pub.declaredProfile, profile), graph)
         self.assertNotIn((entity, DCTERMS.conformsTo, profile), graph)
         spdx = Namespace("http://spdx.org/rdf/terms#")
@@ -144,10 +191,21 @@ class AssessmentTest(unittest.TestCase):
         self.assertIn((entity, pub.declaredProfile, profile), graph)
         self.assertIn((entity, DCTERMS.conformsTo, profile), graph)
 
+    def test_each_profile_gets_an_earl_outcome(self):
+        from rdflib import Namespace, URIRef
+        earl = Namespace("http://www.w3.org/ns/earl#")
+        failed, passed = self.result(), self.result(rows=[])
+        for result, expected in ((failed, earl.failed), (passed, earl.passed)):
+            graph = run.assessment_graph("case.zip", "ef" * 32, [result], [], "Jena",
+                                         "2026-12-01T00:00:00Z", "2026-12-01T00:01:00Z")
+            assertion = graph.value(predicate=earl.subject, object=URIRef("urn:sha256:" + "ab" * 32))
+            self.assertEqual(graph.value(assertion, earl.test), URIRef(run.PROFILES["EQ"]["iri"]))
+            self.assertEqual(graph.value(graph.value(assertion, earl.result), earl.outcome), expected)
+
 
     def result(self, **rows):
         shape = "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Switch.aggregate-trueRequired"
-        return dict(profile="EQ", file="EQ.xml", sha256="ab" * 32, declared_profile=run.PROFILES["EQ"]["iri"],
+        return dict(profile="EQ", file="EQ.xml", sha256="ab" * 32, validated=True, error=None, expected=run.PROFILES["EQ"]["iri"], declared=[run.PROFILES["EQ"]["iri"]],
                     shapes=("x/LTDS_Complete_EQ_SHACL_v8.ttl", "cd" * 32), fixed=False,
                     rows=rows.get("rows", [dict(severity="Violation", shape=shape, results=1, objects=1)]))
 

@@ -193,7 +193,7 @@ def validate(profile, declaration, files, release, mapping, workdir, output):
     findings_query.write_text(FINDINGS_QUERY, encoding="utf-8")
     findings = jena("arq", "--query", str(findings_query), "--data", str(report),
                     "--results", "ttl", stdout=subprocess.PIPE).stdout
-    (output / f"{profile}-findings.ttl").write_text(findings, encoding="utf-8")
+    (output / f"{profile}-findings.ttl").write_text(canonical_findings(findings), encoding="utf-8")
 
     summary_query = workdir / "summary.rq"
     summary_query.write_text(SUMMARY_QUERY, encoding="utf-8")
@@ -205,9 +205,18 @@ def validate(profile, declaration, files, release, mapping, workdir, output):
         rows.append(dict(severity=local(severity), shape=shape.strip("<>"),
                          results=int(local(results)), objects=int(local(objects))))
     return dict(profile=profile, file=files[profile].name, sha256=sha256(files[profile]),
-                declared_profile=declaration,
+                declared=[declaration], expected=PROFILES[profile]["iri"], validated=True, error=None,
                 shapes=PROFILES[profile]["shapes"], fixed=bool(SHAPE_FIXES.get(profile)),
                 rows=rows)
+
+
+def not_validated(files, checks):
+    """Results for a case the preflight refused: no SHACL run, so no rows."""
+    return [dict(profile=profile, file=files[profile].name, sha256=sha256(files[profile]),
+                 declared=check["declared"], expected=check["expected"], validated=False,
+                 error=check["error"] or "another profile in the case did not match",
+                 shapes=PROFILES[profile]["shapes"], fixed=False, rows=[])
+            for profile, check in checks.items()]
 
 
 FINDINGS_QUERY = """
@@ -230,6 +239,55 @@ WHERE {
 """
 
 
+def canonical_findings(text):
+    """Serialise a findings graph the same way on every run.
+
+    Jena nests results as anonymous blank nodes in no fixed order, so a rerun
+    rewrote whole files. Each blank node is labelled by a hash of its content
+    and, when it has a single parent, of that parent's label and the linking
+    predicate. Identical nested nodes, such as the same sh:inversePath under
+    many results, therefore stay distinct, and the graph is unchanged.
+    """
+    from rdflib import BNode, Graph
+
+    def sha(value):
+        return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+    graph = Graph().parse(data=text, format="turtle")
+    content, labels = {}, {}
+
+    def digest(node, path=()):
+        if not isinstance(node, BNode):
+            return node.n3()
+        if node not in content:
+            if node in path:
+                raise SystemExit("The findings contain a blank node cycle.")
+            content[node] = sha("\n".join(sorted(f"{p.n3()} {digest(o, path + (node,))}"
+                                                 for p, o in graph.predicate_objects(node))))
+        return "_:" + content[node]
+
+    def label(node):
+        if not isinstance(node, BNode):
+            return node.n3()
+        if node not in labels:
+            key, parents = digest(node), list(graph.subject_predicates(node))
+            if len(parents) == 1:
+                (parent, predicate), = parents
+                key = f"{label(parent)} {predicate.n3()} {key}"
+            labels[node] = sha(key)[:32]
+        return labels[node]
+
+    for node in {n for triple in graph for n in (triple[0], triple[2]) if isinstance(n, BNode)}:
+        label(node)
+    if len(set(labels.values())) != len(labels):
+        raise SystemExit("The findings contain identical blank nodes that cannot be told apart.")
+    canonical = Graph(bind_namespaces="none")
+    for prefix, namespace in graph.namespaces():
+        canonical.bind(prefix, namespace)
+    for triple in graph:
+        canonical.add(tuple(BNode(labels[n]) if isinstance(n, BNode) else n for n in triple))
+    return canonical.serialize(format="turtle")
+
 def profile_preflight(files):
     """A missing, ambiguous or incompatible declaration is not a SHACL failure."""
     checks = {}
@@ -249,7 +307,14 @@ def profile_preflight(files):
 
 def profile_passes(result):
     """The LTDS release treats only Violation results as must-fix."""
-    return not any(row["severity"] == "Violation" for row in result["rows"])
+    return result["validated"] and not any(row["severity"] == "Violation" for row in result["rows"])
+
+
+def outcome(result):
+    """EARL outcome of one profile: untested when the preflight refused the case."""
+    if not result["validated"]:
+        return "untested"
+    return "passed" if profile_passes(result) else "failed"
 
 
 def local(term):
@@ -260,24 +325,27 @@ def local(term):
 
 
 def assessment_graph(case, case_sha, results, release_files, engine, started, ended, commit=None):
-    """Describe the run in DQV and PROV-O, using only standard terms.
+    """Describe the run in EARL, DQV and PROV-O, using only standard terms.
 
-    Each official SHACL shape is the DQV metric. Each measurement counts the
-    objects that fail that shape. A shape with no failing object has no
-    measurement. Files are identified by their SHA-256. `case_sha` is the
-    case ZIP's hash, or None when the case was given as a folder.
+    Each profile file gets one EARL assertion: the test is the profile IRI the
+    pinned shapes expect, and the outcome is passed, failed, or untested when
+    the preflight refused the case. Each official SHACL shape is the DQV
+    metric. Each measurement counts the objects that fail that shape. A shape
+    with no failing object has no measurement. Files are identified by their
+    SHA-256. `case_sha` is the case ZIP's hash, or None for a folder.
     """
     from rdflib import BNode, Graph, Literal, Namespace, URIRef
     from rdflib.namespace import DCTERMS, PROV, RDF, RDFS, SH, XSD
 
     dqv = Namespace("http://www.w3.org/ns/dqv#")
+    earl = Namespace("http://www.w3.org/ns/earl#")
     spdx = Namespace("http://spdx.org/rdf/terms#")
     pub = Namespace("https://busbar.example/publishing#")
     run_id = case_sha or results[0]["sha256"]
     base = Namespace(f"https://busbar.example/id/quality/ltds/{run_id[:16]}/")
     graph = Graph()
     for prefix, namespace in (("dqv", dqv), ("prov", PROV), ("dcterms", DCTERMS), ("sh", SH),
-                              ("run", base), ("pub", pub), ("spdx", spdx)):
+                              ("run", base), ("pub", pub), ("spdx", spdx), ("earl", earl)):
         graph.bind(prefix, namespace)
 
     def entity(sha, title):
@@ -304,22 +372,45 @@ def assessment_graph(case, case_sha, results, release_files, engine, started, en
         graph.add((activity, PROV.used, case_node))
     for title, sha in release_files:
         graph.add((activity, PROV.used, entity(sha, title)))
-    for label in filter(None, (engine, f"conformance/ltds/run.py at commit {commit}" if commit else None)):
-        agent = BNode()
+    def software(name, label):
+        agent = base[name]  # named within the run so reruns serialise the same way
         graph.add((agent, RDF.type, PROV.SoftwareAgent))
         graph.add((agent, RDFS.label, Literal(label)))
         graph.add((activity, PROV.wasAssociatedWith, agent))
+        return agent
+
+    if engine:
+        software("engine", engine)
+    runner = software("runner", f"conformance/ltds/run.py at commit {commit}" if commit else "conformance/ltds/run.py")
 
     measurements = set()
     for result in results:
         data = entity(result["sha256"], result["file"])
         if case_node:
             graph.add((data, DCTERMS.isPartOf, case_node))
-        declaration = URIRef(result["declared_profile"])
-        graph.add((data, pub.declaredProfile, declaration))
+        for declaration in result["declared"]:
+            graph.add((data, pub.declaredProfile, URIRef(declaration)))
+        expected = URIRef(result["expected"])
         if profile_passes(result):
-            graph.add((data, DCTERMS.conformsTo, declaration))
+            graph.add((data, DCTERMS.conformsTo, expected))
         graph.add((activity, PROV.used, data))
+
+        assertion, verdict = base[f'{result["profile"]}/assertion'], base[f'{result["profile"]}/result']
+        graph.add((assertion, RDF.type, earl.Assertion))
+        graph.add((assertion, earl.assertedBy, runner))
+        graph.add((assertion, earl.subject, data))
+        graph.add((assertion, earl.test, expected))
+        graph.add((assertion, earl.mode, earl.automatic))
+        graph.add((assertion, earl.result, verdict))
+        graph.add((assertion, PROV.wasGeneratedBy, activity))
+        graph.add((verdict, RDF.type, earl.TestResult))
+        graph.add((verdict, earl.outcome, earl[outcome(result)]))
+        if not result["validated"]:
+            graph.add((verdict, DCTERMS.description, Literal(
+                f'Not validated: {result["error"]}. Declared: '
+                f'{", ".join(result["declared"]) or "none"}; expected: {result["expected"]}.')))
+            continue
+
         shapes = entity(result["shapes"][1], result["shapes"][0].split("/")[-1])
         if result["fixed"]:
             graph.add((shapes, RDFS.comment, Literal(
@@ -342,6 +433,16 @@ def assessment_graph(case, case_sha, results, release_files, engine, started, en
     return graph
 
 
+def write_assessment(args, results, engine, started, release_files, ended=None):
+    ended = ended or datetime.now(timezone.utc).isoformat(timespec="seconds")
+    commit = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short", "HEAD"],
+                            capture_output=True, text=True).stdout.strip() or None
+    case_sha = sha256(args.case) if args.case.is_file() else None
+    graph = assessment_graph(args.case.name, case_sha, results, release_files, engine, started, ended, commit)
+    args.output.mkdir(parents=True, exist_ok=True)
+    graph.serialize(args.output / "assessment.ttl", format="turtle")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("case", type=Path, help="folder or ZIP holding EQ.xml and other profile files")
@@ -361,6 +462,8 @@ def main():
                   for profile, check in checks.items() if check["error"]]
         if errors:
             print("NOT VALIDATED:\n" + "\n".join(errors), file=sys.stderr)
+            results = not_validated(files, checks)
+            write_assessment(args, results, None, started, [])
             return 2
         mapping = read_datatype_map(release_file(args.release, RELEASE["datatypes"]))
         args.output.mkdir(parents=True, exist_ok=True)
@@ -370,14 +473,10 @@ def main():
 
     probe = jena("riot", "--version", stdout=subprocess.PIPE)
     engine = (probe.stdout + probe.stderr).strip().splitlines()[0].replace(" RIOT", "")
-    commit = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short", "HEAD"],
-                            capture_output=True, text=True).stdout.strip() or None
-    case_sha = sha256(args.case) if args.case.is_file() else None
     release_files = [(path.split("/")[-1], sha) for path, sha in RELEASE.values()]
     release_files += [(PROFILES[r["profile"]]["rdfs"][0].split("/")[-1], PROFILES[r["profile"]]["rdfs"][1])
                       for r in results]
-    graph = assessment_graph(args.case.name, case_sha, results, release_files, engine, started, ended, commit)
-    graph.serialize(args.output / "assessment.ttl", format="turtle")
+    write_assessment(args, results, engine, started, release_files, ended)
 
     for result in results:
         objects = {severity: sum(r["objects"] for r in result["rows"] if r["severity"] == severity)
