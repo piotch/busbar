@@ -1,0 +1,67 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix earl: <http://www.w3.org/ns/earl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix pub: <https://busbar.example/publishing#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix run: <https://busbar.example/id/quality/ltds/e92c7e12159c3fbc/> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://busbar.example/id/quality/ltds/e92c7e12159c3fbc/EQ/assertion> a earl:Assertion ;
+    earl:assertedBy run:runner ;
+    earl:mode earl:automatic ;
+    earl:result <https://busbar.example/id/quality/ltds/e92c7e12159c3fbc/EQ/result> ;
+    earl:subject <urn:sha256:cb52c8032250dcf18ccb5332e9c09a35f95afbaa1aac0987a9a2d2e67c0291c4> ;
+    earl:test <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> ;
+    prov:wasGeneratedBy run:run .
+
+<https://busbar.example/id/quality/ltds/e92c7e12159c3fbc/SYSCAP/assertion> a earl:Assertion ;
+    earl:assertedBy run:runner ;
+    earl:mode earl:automatic ;
+    earl:result <https://busbar.example/id/quality/ltds/e92c7e12159c3fbc/SYSCAP/result> ;
+    earl:subject <urn:sha256:adbf655e79c98e85d3df8b249a7658435a8a7009aefe152a31308bd595abf929> ;
+    earl:test <http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0> ;
+    prov:wasGeneratedBy run:run .
+
+<https://busbar.example/id/quality/ltds/e92c7e12159c3fbc/EQ/result> a earl:TestResult ;
+    dcterms:description "Not validated: profile/version mismatch. Declared: http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/7.0; expected: http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0." ;
+    earl:outcome earl:untested .
+
+<https://busbar.example/id/quality/ltds/e92c7e12159c3fbc/SYSCAP/result> a earl:TestResult ;
+    dcterms:description "Not validated: profile/version mismatch. Declared: http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/5.0; expected: http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0." ;
+    earl:outcome earl:untested .
+
+run:run a prov:Activity ;
+    rdfs:label "LTDS SHACL conformance check of LTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip" ;
+    prov:endedAtTime "2026-12-16T01:03:29+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-16T01:03:29+00:00"^^xsd:dateTime ;
+    prov:used <urn:sha256:adbf655e79c98e85d3df8b249a7658435a8a7009aefe152a31308bd595abf929>,
+        <urn:sha256:cb52c8032250dcf18ccb5332e9c09a35f95afbaa1aac0987a9a2d2e67c0291c4>,
+        <urn:sha256:e92c7e12159c3fbc98856843e2bb33d062257721c851e6a608700848689390fc> ;
+    prov:wasAssociatedWith run:runner .
+
+<urn:sha256:adbf655e79c98e85d3df8b249a7658435a8a7009aefe152a31308bd595abf929> a prov:Entity ;
+    dcterms:isPartOf <urn:sha256:e92c7e12159c3fbc98856843e2bb33d062257721c851e6a608700848689390fc> ;
+    dcterms:title "SYSCAP.xml" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "adbf655e79c98e85d3df8b249a7658435a8a7009aefe152a31308bd595abf929" ] ;
+    pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/5.0> .
+
+<urn:sha256:cb52c8032250dcf18ccb5332e9c09a35f95afbaa1aac0987a9a2d2e67c0291c4> a prov:Entity ;
+    dcterms:isPartOf <urn:sha256:e92c7e12159c3fbc98856843e2bb33d062257721c851e6a608700848689390fc> ;
+    dcterms:title "EQ.xml" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "cb52c8032250dcf18ccb5332e9c09a35f95afbaa1aac0987a9a2d2e67c0291c4" ] ;
+    pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/7.0> .
+
+run:runner a prov:SoftwareAgent ;
+    rdfs:label "conformance/ltds/run.py at commit 67a82f7" .
+
+<urn:sha256:e92c7e12159c3fbc98856843e2bb33d062257721c851e6a608700848689390fc> a prov:Entity ;
+    dcterms:title "LTDS_EMIDS_2026-02_SystemCapacity_Existing_v1.0.zip" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "e92c7e12159c3fbc98856843e2bb33d062257721c851e6a608700848689390fc" ] .
+

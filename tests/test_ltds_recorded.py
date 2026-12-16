@@ -101,8 +101,8 @@ class RecordedTests(unittest.TestCase):
     def test_saved_case_uses_original_hashes_and_keeps_bad_payload_distinct(self):
         pins = self.pins([self.eq, self.syscap])
         rows = [{"severity": "Violation", "shape": "urn:eq", "objects": 1, "results": 1}]
-        with patch.object(run, "invoke", return_value=("engine", [dict(profile="EQ", rows=rows),
-                              dict(profile="SYSCAP", rows=[])])) as engine:
+        with patch.object(run, "invoke", return_value=("engine", [dict(profile="EQ", validated=True, rows=rows),
+                              dict(profile="SYSCAP", validated=True, rows=[])])) as engine:
             result = recorded.inspect(pins, self.package, self.document, self.release)
             self.assertEqual(result["outcome"], "fail")
             self.assertEqual(result["profiles"]["SYSCAP"]["outcome"], "pass")
