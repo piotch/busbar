@@ -20,11 +20,13 @@ The EQ failures come from three rules, the same in every case. Counts are for th
 | --- | ---: | --- |
 | `Switch.aggregate-trueRequired` | 2,971 | Every breaker has `Equipment.aggregate=false`. The rule requires `true` for switches. |
 | `Equipment.aggregate-required` | 1,399 | Every disconnector has no `Equipment.aggregate`. |
-| `RegulatingControl-RegulatingEquipment` | 936 | Every tap changer control is linked through `TapChanger.TapChangerControl`, not `RegulatingCondEq.RegulatingControl`. **To confirm:** the rule may be too broad for tap changer controls. Check against Appendix 7 and the BSI issue list before reporting it as a producer failure. |
+| `RegulatingControl-RegulatingEquipment` | 936 | Every flagged object is a `TapChangerControl` (936 of 936). **Defect in the shape, not in NGED's data.** Appendix 7 v6 and the shape's own `sh:description` both say: "A RegulatingControl that is not a TapChangerControl must have at least one regulating equipment". The shape still targets every `cim:RegulatingControl`. We run the shapes as published, so these results stay in the totals. |
 
 The first two rules cover all 4,370 switches. A Warning also flags 4 connectivity nodes (7 in the future case) whose containment does not match the connected equipment.
 
-Every other rule passes. This includes data types, value ranges, cardinalities, terminal numbering and transformer end ordering.
+No other rule reported a Violation. This does not show that every other rule passed: the report lists failures only, so a rule that matched no object looks the same as a rule that passed. Coverage is an open point below.
+
+Without the tap changer defect, EQ would still fail, on 4,370 objects (4,466 in the future case).
 
 Info results are not quality findings here. Most come from how the constraints are written. "AllowedProperties" shapes on abstract classes flag the properties of their subclasses. SC, SCR and SYSCAP are validated together with EQ, so the "AllowedClasses" shapes of those profiles flag every EQ class. Their counts are in each `assessment.ttl`.
 
@@ -44,7 +46,7 @@ The published constraints also need one correction before a standards-compliant 
 
 NGED's data has no `NonlinearShuntCompensator`, so the correction does not change its result. The script fails loudly if a later release no longer needs the correction.
 
-**Engine.** Apache Jena SHACL validates the EQ in about 17 seconds. pySHACL gave no result after two hours on the same input, which is why it is not used here.
+**Engine.** Apache Jena SHACL validates the EQ in about 17 seconds. pySHACL gave no result after two hours on the same input, which is why it is not used here. The rest of Busbar keeps pySHACL for its own small shapes; Jena is used only here, for the producers' constraints on full CIM deliveries.
 
 ## Run it
 
@@ -70,7 +72,7 @@ It uses standard terms only:
 
 - **Metric:** each official SHACL shape IRI is a `dqv:Metric`. The same rule therefore has the same identifier for every operator and every edition.
 - **Measurement:** a `dqv:QualityMeasurement` whose `dqv:value` is the number of objects failing that shape. `sh:resultSeverity` carries the severity from the shape. A shape with no failing object has no measurement, so a pass is the absence of a measurement.
-- **Files:** each file is a `prov:Entity` named `urn:sha256:<hash>`. That covers the case ZIP, each profile file (with the publisher's `pub:declaredProfile` and `dcterms:conformsTo` only after a run with no LTDS Violations), the shape files and the release files used. The identifier depends on content only, so a re-run on the same file refers to the same entity.
+- **Files:** each file is a `prov:Entity` named `urn:sha256:<hash>`. That covers the case ZIP, each profile file (with the publisher's `pub:declaredProfile` and `dcterms:conformsTo` only after a run with no LTDS Violations), the shape files and the release files used. The identifier depends on content only, so a re-run on the same file refers to the same entity. Each file also carries an `spdx:checksum`, in the same form as the catalogue's `pub:FileArtifact`, so the two can be joined (query below).
 - **Run:** a `prov:Activity` with start and end times, the files it used, and two `prov:SoftwareAgent`s: the Jena version and the commit of `run.py`.
 
 Example query: which rules does a delivery fail, and on how many objects?
@@ -83,15 +85,27 @@ SELECT ?rule ?objects WHERE {
 }
 ```
 
+Which recorded catalogue files did an assessment measure? The join is on the checksum, because an assessment describes bytes and an edition records where those bytes were found:
+
+```sparql
+PREFIX dqv: <http://www.w3.org/ns/dqv#>
+PREFIX pub: <https://busbar.example/publishing#>
+PREFIX spdx: <http://spdx.org/rdf/terms#>
+SELECT ?artifact ?rule ?objects WHERE {
+  ?m dqv:isMeasurementOf ?rule ; dqv:value ?objects ; dqv:computedOn/spdx:checksum/spdx:checksumValue ?sha .
+  ?artifact a pub:FileArtifact ; spdx:checksum/spdx:checksumValue ?sha .
+}
+```
+
 Unit tests:
 
 ```bash
-uv run --locked python -m unittest conformance/ltds/test_run.py
+uv run --locked python -m unittest tests.test_ltds_conformance tests.test_ltds_recorded
 ```
 
-The committed May assessment RDF was updated to make the same distinction
-from its existing SHACL results. The May engine outputs and findings were not
-regenerated for this change.
+The committed May results were regenerated on 16 December 2026 with the
+current `run.py` (commit recorded in each `assessment.ttl`). Every count
+matches the first run of 1 December 2026.
 
 ## Inputs for the results above
 
@@ -101,10 +115,10 @@ regenerated for this change.
 
 ## Open points
 
-- Confirm whether `RegulatingControl-RegulatingEquipment` should apply to tap changer controls.
+- Report the `RegulatingControl-RegulatingEquipment` defect to the SHACL maintainers: the shape should exclude `TapChangerControl`, as Appendix 7 says.
 - The Stage 2 Artefact Applicability note lists `LTDS_Complete_SCR_SHACL_v4.ttl` twice and omits `LTDS_Complete_SysCap_SHACL_v6.ttl`. The Publication Notes list SysCap v6, which is what this run uses.
 - Record passes explicitly, so coverage (which rules applied to at least one object) is visible, not only failures.
-- Link each case entity to the delivery edition in the Busbar catalogue.
+- Record the May 2026 delivery as an edition. The catalogue holds only the November 2026 refresh, whose files differ (and declare `Equipment/7.0`), so the join below finds no May occurrence yet.
 
 ## Recorded cross-DNO pilot
 

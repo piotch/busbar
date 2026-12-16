@@ -112,10 +112,13 @@ not use these: they describe the file, they do not test it. What it does test is
 `sh:minInclusive` / `sh:maxInclusive`: eastings must lie within 0–700 000 and
 northings within 0–1 300 000, the extent of the grid.
 
-`uv run busbar check-edition <file.csv>` checks a file against the schema,
+`uv run busbar check-edition <file.csv> --schema <schema-IRI>` checks a file against the schema,
 ignoring case and repeated spaces in titles, null markers and values. It only
 reads, prints a JSON report and exits with 1 if the file does not conform; what
-to do then is the pipeline's decision.
+to do then is the pipeline's decision. A schema can declare
+`csvw:dialect [ csvw:delimiter "," ]`; without a declaration Busbar retains
+the original ENWL semicolon delimiter. Only the delimiter is configurable.
+See the [six-DNO ECR rollout](ecr-rollout.md) for the archived CSV examples.
 
 `check-edition` also accepts `.xlsx` files using a `pub:WorksheetSchema`. It
 selects a worksheet and header row from the schema and reuses the column title,

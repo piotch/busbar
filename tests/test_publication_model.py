@@ -15,7 +15,8 @@ from rdflib.namespace import DCTERMS as DCT, PROV
 
 from busbar.build_observations import DCAT, DEFINITIONS, METADATA, PUB
 from busbar.capture_catalogue import load_declarations
-from busbar.resources import load_graph, load_recorded_editions
+from busbar.cim_header import MD
+from busbar.resources import load_catalogue, load_graph, load_recorded_editions
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples/publication-model"
 ID = "https://busbar.example/id/grid/uk/dno"
@@ -54,6 +55,53 @@ class PublicationModelTests(unittest.TestCase):
         self.assertTrue(conforms, report)
         self.assertIn((URIRef(f"{ID}/enwl/editions/ecr/2026-10-20/csv"),
                        DCT.conformsTo, URIRef(f"{ID}/enwl/schemas/ecr/v1")), graph)
+
+    def test_six_dno_ecr_series_are_curated_and_have_recorded_editions(self):
+        catalogue = load_catalogue()
+        catalog = URIRef("https://busbar.example/id/grid/catalogues/busbar")
+        for dno in ("enwl", "nged", "npg", "spen", "ssen", "ukpn"):
+            series = URIRef(f"{ID}/{dno}/series/ecr")
+            with self.subTest(dno=dno):
+                self.assertIn((catalog, DCAT.dataset, series), catalogue)
+                self.assertIsNotNone(self.editions.value(series, DCAT.last))
+
+    def test_archived_csv_records_match_manifest_and_only_assert_passing_checks(self):
+        groups = json.loads((EXAMPLE / "ecr-rollout.json").read_text())
+        for group in groups:
+            series, schema = (URIRef(group[key]) for key in ("series", "csv_schema"))
+            entry, = group["editions"]
+            with self.subTest(series=series):
+                self.assertIn((series, PUB.fileSchema, schema), self.declarations)
+                self.assertNotIn((series, PUB.rollingCsvCapture, None), self.declarations)
+                edition, = self.editions.subjects(DCAT.inSeries, series)
+                self.assertTrue(str(edition).endswith("/" + entry["key"]))
+                self.assertNotIn((edition, DCT.issued, None), self.editions)
+                dist, = self.editions.objects(edition, DCAT.distribution)
+                artifact, = self.editions.objects(dist, PUB.artifact)
+                self.assertEqual(str(checksum(self.editions, artifact)), entry["sha256"])
+                self.assertIn((dist, DCAT.downloadURL, URIRef(entry["url"])), self.editions)
+                self.assertEqual((artifact, DCT.conformsTo, schema) in self.editions, "/ssen/" not in series)
+
+    def test_csv_recording_checks_bytes_and_keeps_failed_editions(self):
+        group = json.loads((EXAMPLE / "ecr-rollout.json").read_text())[0]
+        schema = URIRef(group["csv_schema"])
+        entry, = group["editions"]
+        rules = record_editions.load_schema(self.declarations, schema)
+        header = ",".join(sorted(c["titles"])[0] for c in rules["columns"]).encode() + b"\n"
+        cells = ["11" if c["base"] == "decimal" else "Example" for c in rules["columns"]]
+        valid = header + ",".join(cells).encode() + b"\n"
+        with tempfile.TemporaryDirectory() as directory:
+            file = Path(directory) / entry["file"]
+            for content, expected in ((valid, True), (b"wrong,headers\n1,2\n", False), (header, False)):
+                with self.subTest(expected=expected, content=content):
+                    file.write_bytes(content)
+                    entry["sha256"] = sha256(content).hexdigest()
+                    graph = record_editions.record(group, file.parent, self.declarations)
+                    artifact, = graph.objects(None, PUB.artifact)
+                    self.assertEqual((artifact, DCT.conformsTo, schema) in graph, expected)
+            file.write_bytes(valid)
+            with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+                record_editions.record(group, file.parent, self.declarations)
 
     def test_workbooks_have_distinct_editions_and_share_layout_and_column_schemas(self):
         graph = self.editions
@@ -124,9 +172,9 @@ class PublicationModelTests(unittest.TestCase):
 
     def test_example_generator_checks_bytes_before_parsing_archive_and_reads_profile_header(self):
         profile = URIRef("https://publisher.example/profile/1")
-        xml = f'''<root xmlns:md="{record_editions.MODEL[1:-1]}" xmlns:rdf="{RDF}">
+        xml = f'''<rdf:RDF xmlns:md="{MD[1:-1]}" xmlns:rdf="{RDF}">
           <md:FullModel><md:Model.profile rdf:resource="{profile}"/></md:FullModel>
-        </root>'''.encode()
+        </rdf:RDF>'''.encode()
         stream = BytesIO()
         with ZipFile(stream, "w") as package:
             package.writestr("profile.xml", xml)

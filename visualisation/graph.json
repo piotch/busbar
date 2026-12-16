@@ -5890,6 +5890,51 @@
       ]
     },
     {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ecr/2026-12",
+      "short": "id:grid/uk/dno/nged/editions/ecr/2026-12",
+      "label": "ECR DEC 2026",
+      "layer": "editions",
+      "types": [
+        "dcat:Dataset"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/nged/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ecr/2026-12/distribution/csv",
+      "short": "id:grid/uk/dno/nged/editions/ecr/2026-12/distribution/csv",
+      "label": "grid/uk/dno/nged/editions/ecr/2026-12/distribution/csv",
+      "layer": "editions",
+      "types": [
+        "dcat:Distribution"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/nged/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ecr/2026-12/distribution/csv/artifact",
+      "short": "id:grid/uk/dno/nged/editions/ecr/2026-12/distribution/csv/artifact",
+      "label": "grid/uk/dno/nged/editions/ecr/2026-12/distribution/csv/artifact",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/nged/ecr.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh",
       "short": "id:grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh",
       "label": "NGED East Midlands LTDS CIM — November 2026 refresh",
@@ -6101,6 +6146,188 @@
       "description": "",
       "sources": [
         "definitions/grid/uk/dno/nged/portal.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1",
+      "short": "id:grid/uk/dno/nged/schemas/ecr/v1",
+      "label": "NGED Embedded Capacity Register file layout, version 1",
+      "layer": "sources",
+      "types": [
+        "dct:Standard",
+        "http://www.w3.org/ns/csvw#Schema"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/bulk-supply-point",
+      "short": "id:grid/uk/dno/nged/schemas/ecr/v1/columns/bulk-supply-point",
+      "label": "grid/uk/dno/nged/schemas/ecr/v1/columns/bulk-supply-point",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/connection-status",
+      "short": "id:grid/uk/dno/nged/schemas/ecr/v1/columns/connection-status",
+      "label": "grid/uk/dno/nged/schemas/ecr/v1/columns/connection-status",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/connection-voltage",
+      "short": "id:grid/uk/dno/nged/schemas/ecr/v1/columns/connection-voltage",
+      "label": "grid/uk/dno/nged/schemas/ecr/v1/columns/connection-voltage",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/customer-name",
+      "short": "id:grid/uk/dno/nged/schemas/ecr/v1/columns/customer-name",
+      "label": "grid/uk/dno/nged/schemas/ecr/v1/columns/customer-name",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/customer-site",
+      "short": "id:grid/uk/dno/nged/schemas/ecr/v1/columns/customer-site",
+      "label": "grid/uk/dno/nged/schemas/ecr/v1/columns/customer-site",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/energy-source-1",
+      "short": "id:grid/uk/dno/nged/schemas/ecr/v1/columns/energy-source-1",
+      "label": "grid/uk/dno/nged/schemas/ecr/v1/columns/energy-source-1",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/grid-supply-point",
+      "short": "id:grid/uk/dno/nged/schemas/ecr/v1/columns/grid-supply-point",
+      "label": "grid/uk/dno/nged/schemas/ecr/v1/columns/grid-supply-point",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/licence-area",
+      "short": "id:grid/uk/dno/nged/schemas/ecr/v1/columns/licence-area",
+      "label": "grid/uk/dno/nged/schemas/ecr/v1/columns/licence-area",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/postcode",
+      "short": "id:grid/uk/dno/nged/schemas/ecr/v1/columns/postcode",
+      "label": "grid/uk/dno/nged/schemas/ecr/v1/columns/postcode",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/primary",
+      "short": "id:grid/uk/dno/nged/schemas/ecr/v1/columns/primary",
+      "label": "grid/uk/dno/nged/schemas/ecr/v1/columns/primary",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/nged/series/ecr",
+      "short": "id:grid/uk/dno/nged/series/ecr",
+      "label": "NGED Embedded Capacity Register",
+      "layer": "catalogue",
+      "types": [
+        "dcat:DatasetSeries"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/nged/series.ttl",
+        "editions/grid/uk/dno/nged/ecr.ttl"
       ]
     },
     {
@@ -6491,6 +6718,51 @@
       ]
     },
     {
+      "id": "https://busbar.example/id/grid/uk/dno/spen/editions/ecr/2026-11-30",
+      "short": "id:grid/uk/dno/spen/editions/ecr/2026-11-30",
+      "label": "Embedded Capacity Register >1MW",
+      "layer": "editions",
+      "types": [
+        "dcat:Dataset"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/spen/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/spen/editions/ecr/2026-11-30/distribution/csv",
+      "short": "id:grid/uk/dno/spen/editions/ecr/2026-11-30/distribution/csv",
+      "label": "grid/uk/dno/spen/editions/ecr/2026-11-30/distribution/csv",
+      "layer": "editions",
+      "types": [
+        "dcat:Distribution"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/spen/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/spen/editions/ecr/2026-11-30/distribution/csv/artifact",
+      "short": "id:grid/uk/dno/spen/editions/ecr/2026-11-30/distribution/csv/artifact",
+      "label": "grid/uk/dno/spen/editions/ecr/2026-11-30/distribution/csv/artifact",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/spen/ecr.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/id/grid/uk/dno/spen/portal",
       "short": "id:grid/uk/dno/spen/portal",
       "label": "SP Energy Networks Open Data Portal",
@@ -6503,6 +6775,188 @@
       "description": "",
       "sources": [
         "definitions/grid/uk/dno/spen/portal.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1",
+      "short": "id:grid/uk/dno/spen/schemas/ecr/v1",
+      "label": "SPEN Embedded Capacity Register >1MW selected columns, version 1",
+      "layer": "sources",
+      "types": [
+        "dct:Standard",
+        "http://www.w3.org/ns/csvw#Schema"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/bulk-supply-point",
+      "short": "id:grid/uk/dno/spen/schemas/ecr/v1/columns/bulk-supply-point",
+      "label": "grid/uk/dno/spen/schemas/ecr/v1/columns/bulk-supply-point",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/connection-status",
+      "short": "id:grid/uk/dno/spen/schemas/ecr/v1/columns/connection-status",
+      "label": "grid/uk/dno/spen/schemas/ecr/v1/columns/connection-status",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/customer-name",
+      "short": "id:grid/uk/dno/spen/schemas/ecr/v1/columns/customer-name",
+      "label": "grid/uk/dno/spen/schemas/ecr/v1/columns/customer-name",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/customer-site",
+      "short": "id:grid/uk/dno/spen/schemas/ecr/v1/columns/customer-site",
+      "label": "grid/uk/dno/spen/schemas/ecr/v1/columns/customer-site",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/grid-supply-point",
+      "short": "id:grid/uk/dno/spen/schemas/ecr/v1/columns/grid-supply-point",
+      "label": "grid/uk/dno/spen/schemas/ecr/v1/columns/grid-supply-point",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/licence-area",
+      "short": "id:grid/uk/dno/spen/schemas/ecr/v1/columns/licence-area",
+      "label": "grid/uk/dno/spen/schemas/ecr/v1/columns/licence-area",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/maximum-export-capacity-mva",
+      "short": "id:grid/uk/dno/spen/schemas/ecr/v1/columns/maximum-export-capacity-mva",
+      "label": "grid/uk/dno/spen/schemas/ecr/v1/columns/maximum-export-capacity-mva",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/point-of-connection-poc-voltage-kv",
+      "short": "id:grid/uk/dno/spen/schemas/ecr/v1/columns/point-of-connection-poc-voltage-kv",
+      "label": "grid/uk/dno/spen/schemas/ecr/v1/columns/point-of-connection-poc-voltage-kv",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/postcode",
+      "short": "id:grid/uk/dno/spen/schemas/ecr/v1/columns/postcode",
+      "label": "grid/uk/dno/spen/schemas/ecr/v1/columns/postcode",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/town-city",
+      "short": "id:grid/uk/dno/spen/schemas/ecr/v1/columns/town-city",
+      "label": "grid/uk/dno/spen/schemas/ecr/v1/columns/town-city",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/spen/series/ecr",
+      "short": "id:grid/uk/dno/spen/series/ecr",
+      "label": "Embedded Capacity Register >1MW",
+      "layer": "catalogue",
+      "types": [
+        "dcat:DatasetSeries"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/spen/series.ttl",
+        "editions/grid/uk/dno/spen/ecr.ttl"
       ]
     },
     {
@@ -6554,6 +7008,51 @@
       ]
     },
     {
+      "id": "https://busbar.example/id/grid/uk/dno/ssen/editions/ecr/2026-11",
+      "short": "id:grid/uk/dno/ssen/editions/ecr/2026-11",
+      "label": "SSEN ECR Part 1 - 1MW November 2026 CSV",
+      "layer": "editions",
+      "types": [
+        "dcat:Dataset"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/ssen/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ssen/editions/ecr/2026-11/distribution/csv",
+      "short": "id:grid/uk/dno/ssen/editions/ecr/2026-11/distribution/csv",
+      "label": "grid/uk/dno/ssen/editions/ecr/2026-11/distribution/csv",
+      "layer": "editions",
+      "types": [
+        "dcat:Distribution"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/ssen/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ssen/editions/ecr/2026-11/distribution/csv/artifact",
+      "short": "id:grid/uk/dno/ssen/editions/ecr/2026-11/distribution/csv/artifact",
+      "label": "grid/uk/dno/ssen/editions/ecr/2026-11/distribution/csv/artifact",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/ssen/ecr.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/id/grid/uk/dno/ssen/portal",
       "short": "id:grid/uk/dno/ssen/portal",
       "label": "Scottish and Southern Electricity Networks Open Data Portal",
@@ -6566,6 +7065,188 @@
       "description": "",
       "sources": [
         "definitions/grid/uk/dno/ssen/portal.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1",
+      "short": "id:grid/uk/dno/ssen/schemas/ecr/v1",
+      "label": "SSEN Embedded Capacity Register Part 1 (1MW) file layout, version 1",
+      "layer": "sources",
+      "types": [
+        "dct:Standard",
+        "http://www.w3.org/ns/csvw#Schema"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/bulk-supply-point",
+      "short": "id:grid/uk/dno/ssen/schemas/ecr/v1/columns/bulk-supply-point",
+      "label": "grid/uk/dno/ssen/schemas/ecr/v1/columns/bulk-supply-point",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/connection-status",
+      "short": "id:grid/uk/dno/ssen/schemas/ecr/v1/columns/connection-status",
+      "label": "grid/uk/dno/ssen/schemas/ecr/v1/columns/connection-status",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/connection-voltage",
+      "short": "id:grid/uk/dno/ssen/schemas/ecr/v1/columns/connection-voltage",
+      "label": "grid/uk/dno/ssen/schemas/ecr/v1/columns/connection-voltage",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/customer-name",
+      "short": "id:grid/uk/dno/ssen/schemas/ecr/v1/columns/customer-name",
+      "label": "grid/uk/dno/ssen/schemas/ecr/v1/columns/customer-name",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/customer-site",
+      "short": "id:grid/uk/dno/ssen/schemas/ecr/v1/columns/customer-site",
+      "label": "grid/uk/dno/ssen/schemas/ecr/v1/columns/customer-site",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/energy-source-1",
+      "short": "id:grid/uk/dno/ssen/schemas/ecr/v1/columns/energy-source-1",
+      "label": "grid/uk/dno/ssen/schemas/ecr/v1/columns/energy-source-1",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/grid-supply-point",
+      "short": "id:grid/uk/dno/ssen/schemas/ecr/v1/columns/grid-supply-point",
+      "label": "grid/uk/dno/ssen/schemas/ecr/v1/columns/grid-supply-point",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/licence-area",
+      "short": "id:grid/uk/dno/ssen/schemas/ecr/v1/columns/licence-area",
+      "label": "grid/uk/dno/ssen/schemas/ecr/v1/columns/licence-area",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/postcode",
+      "short": "id:grid/uk/dno/ssen/schemas/ecr/v1/columns/postcode",
+      "label": "grid/uk/dno/ssen/schemas/ecr/v1/columns/postcode",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/primary",
+      "short": "id:grid/uk/dno/ssen/schemas/ecr/v1/columns/primary",
+      "label": "grid/uk/dno/ssen/schemas/ecr/v1/columns/primary",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ssen/series/ecr",
+      "short": "id:grid/uk/dno/ssen/series/ecr",
+      "label": "SSEN Embedded Capacity Register Part 1 (1MW)",
+      "layer": "catalogue",
+      "types": [
+        "dcat:DatasetSeries"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/series.ttl",
+        "editions/grid/uk/dno/ssen/ecr.ttl"
       ]
     },
     {
@@ -6617,6 +7298,51 @@
       ]
     },
     {
+      "id": "https://busbar.example/id/grid/uk/dno/ukpn/editions/ecr/2026-11-13",
+      "short": "id:grid/uk/dno/ukpn/editions/ecr/2026-11-13",
+      "label": "Embedded Capacity Register 2 - 1MW and above",
+      "layer": "editions",
+      "types": [
+        "dcat:Dataset"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/ukpn/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ukpn/editions/ecr/2026-11-13/distribution/csv",
+      "short": "id:grid/uk/dno/ukpn/editions/ecr/2026-11-13/distribution/csv",
+      "label": "grid/uk/dno/ukpn/editions/ecr/2026-11-13/distribution/csv",
+      "layer": "editions",
+      "types": [
+        "dcat:Distribution"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/ukpn/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ukpn/editions/ecr/2026-11-13/distribution/csv/artifact",
+      "short": "id:grid/uk/dno/ukpn/editions/ecr/2026-11-13/distribution/csv/artifact",
+      "label": "grid/uk/dno/ukpn/editions/ecr/2026-11-13/distribution/csv/artifact",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/ukpn/ecr.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/id/grid/uk/dno/ukpn/portal",
       "short": "id:grid/uk/dno/ukpn/portal",
       "label": "UKPN Open Data Portal",
@@ -6629,6 +7355,188 @@
       "description": "",
       "sources": [
         "definitions/grid/uk/dno/ukpn/portal.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1",
+      "short": "id:grid/uk/dno/ukpn/schemas/ecr/v1",
+      "label": "UKPN Embedded Capacity Register 2 - 1MW and above selected columns, version 1",
+      "layer": "sources",
+      "types": [
+        "dct:Standard",
+        "http://www.w3.org/ns/csvw#Schema"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/bulk-supply-point",
+      "short": "id:grid/uk/dno/ukpn/schemas/ecr/v1/columns/bulk-supply-point",
+      "label": "grid/uk/dno/ukpn/schemas/ecr/v1/columns/bulk-supply-point",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/connection-status",
+      "short": "id:grid/uk/dno/ukpn/schemas/ecr/v1/columns/connection-status",
+      "label": "grid/uk/dno/ukpn/schemas/ecr/v1/columns/connection-status",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/customer-name",
+      "short": "id:grid/uk/dno/ukpn/schemas/ecr/v1/columns/customer-name",
+      "label": "grid/uk/dno/ukpn/schemas/ecr/v1/columns/customer-name",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/customer-site",
+      "short": "id:grid/uk/dno/ukpn/schemas/ecr/v1/columns/customer-site",
+      "label": "grid/uk/dno/ukpn/schemas/ecr/v1/columns/customer-site",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/grid-supply-point",
+      "short": "id:grid/uk/dno/ukpn/schemas/ecr/v1/columns/grid-supply-point",
+      "label": "grid/uk/dno/ukpn/schemas/ecr/v1/columns/grid-supply-point",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/licence-area",
+      "short": "id:grid/uk/dno/ukpn/schemas/ecr/v1/columns/licence-area",
+      "label": "grid/uk/dno/ukpn/schemas/ecr/v1/columns/licence-area",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/maximum-export-capacity-mva",
+      "short": "id:grid/uk/dno/ukpn/schemas/ecr/v1/columns/maximum-export-capacity-mva",
+      "label": "grid/uk/dno/ukpn/schemas/ecr/v1/columns/maximum-export-capacity-mva",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/point-of-connection-poc-voltage-kv",
+      "short": "id:grid/uk/dno/ukpn/schemas/ecr/v1/columns/point-of-connection-poc-voltage-kv",
+      "label": "grid/uk/dno/ukpn/schemas/ecr/v1/columns/point-of-connection-poc-voltage-kv",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/postcode",
+      "short": "id:grid/uk/dno/ukpn/schemas/ecr/v1/columns/postcode",
+      "label": "grid/uk/dno/ukpn/schemas/ecr/v1/columns/postcode",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/town-city",
+      "short": "id:grid/uk/dno/ukpn/schemas/ecr/v1/columns/town-city",
+      "label": "grid/uk/dno/ukpn/schemas/ecr/v1/columns/town-city",
+      "layer": "sources",
+      "types": [
+        "http://www.w3.org/ns/csvw#Column"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/ukpn/series/ecr",
+      "short": "id:grid/uk/dno/ukpn/series/ecr",
+      "label": "Embedded Capacity Register 2 - 1MW and above",
+      "layer": "catalogue",
+      "types": [
+        "dcat:DatasetSeries"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/series.ttl",
+        "editions/grid/uk/dno/ukpn/ecr.ttl"
       ]
     },
     {
@@ -13185,7 +14093,7 @@
       ],
       "kind": "property",
       "detail": false,
-      "description": "A profile IRI declared in the file's metadata, not an assertion of independently validated conformance.",
+      "description": "A profile IRI declared in the file's metadata, not an assertion of independently validated conformance. Used on file occurrences (pub:FileArtifact) and on file contents identified by checksum, such as quality assessments.",
       "sources": [
         "vocabulary/publishing.ttl"
       ]
@@ -19039,6 +19947,14 @@
     },
     {
       "source": "https://busbar.example/id/grid/catalogues/busbar",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/series/ecr",
+      "predicate": "dcat:dataset",
+      "sources": [
+        "catalogue.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/catalogues/busbar",
       "target": "https://busbar.example/id/grid/uk/dno/nged/series/ltds-cim-east-midlands",
       "predicate": "dcat:dataset",
       "sources": [
@@ -19063,6 +19979,30 @@
     },
     {
       "source": "https://busbar.example/id/grid/catalogues/busbar",
+      "target": "https://busbar.example/id/grid/uk/dno/spen/series/ecr",
+      "predicate": "dcat:dataset",
+      "sources": [
+        "catalogue.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/catalogues/busbar",
+      "target": "https://busbar.example/id/grid/uk/dno/ssen/series/ecr",
+      "predicate": "dcat:dataset",
+      "sources": [
+        "catalogue.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/catalogues/busbar",
+      "target": "https://busbar.example/id/grid/uk/dno/ukpn/series/ecr",
+      "predicate": "dcat:dataset",
+      "sources": [
+        "catalogue.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/catalogues/busbar",
       "target": "https://busbar.example/id/nged.cim.swales",
       "predicate": "dcat:dataset",
       "sources": [
@@ -19080,14 +20020,6 @@
     {
       "source": "https://busbar.example/id/grid/catalogues/busbar",
       "target": "https://busbar.example/id/nged.cim.wmids",
-      "predicate": "dcat:dataset",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/grid/catalogues/busbar",
-      "target": "https://busbar.example/id/nged.ecr",
       "predicate": "dcat:dataset",
       "sources": [
         "catalogue.ttl"
@@ -19327,14 +20259,6 @@
     },
     {
       "source": "https://busbar.example/id/grid/catalogues/busbar",
-      "target": "https://busbar.example/id/spen.ecr",
-      "predicate": "dcat:dataset",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/grid/catalogues/busbar",
       "target": "https://busbar.example/id/spen.firm_capacity.historic_substation_utilisation_spd",
       "predicate": "dcat:dataset",
       "sources": [
@@ -19527,14 +20451,6 @@
     },
     {
       "source": "https://busbar.example/id/grid/catalogues/busbar",
-      "target": "https://busbar.example/id/sse.ecr",
-      "predicate": "dcat:dataset",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/grid/catalogues/busbar",
       "target": "https://busbar.example/id/sse.groups.sepd_bulksupplypoint_esa",
       "predicate": "dcat:dataset",
       "sources": [
@@ -19624,14 +20540,6 @@
     {
       "source": "https://busbar.example/id/grid/catalogues/busbar",
       "target": "https://busbar.example/id/ukpn.dfes.dfes-network-headroom-report",
-      "predicate": "dcat:dataset",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/grid/catalogues/busbar",
-      "target": "https://busbar.example/id/ukpn.ecr",
       "predicate": "dcat:dataset",
       "sources": [
         "catalogue.ttl"
@@ -20170,6 +21078,70 @@
       ]
     },
     {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ecr/2026-12",
+      "target": "http://www.w3.org/ns/dcat#Dataset",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ecr/2026-12",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ecr/2026-12/distribution/csv",
+      "predicate": "dcat:distribution",
+      "sources": [
+        "editions/grid/uk/dno/nged/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ecr/2026-12",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/series/ecr",
+      "predicate": "dcat:inSeries",
+      "sources": [
+        "editions/grid/uk/dno/nged/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ecr/2026-12/distribution/csv",
+      "target": "http://www.w3.org/ns/dcat#Distribution",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ecr/2026-12/distribution/csv",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ecr/2026-12/distribution/csv/artifact",
+      "predicate": "pub:artifact",
+      "sources": [
+        "editions/grid/uk/dno/nged/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ecr/2026-12/distribution/csv/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1",
+      "predicate": "dct:conformsTo",
+      "sources": [
+        "editions/grid/uk/dno/nged/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ecr/2026-12/distribution/csv/artifact",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/nged/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ecr/2026-12/distribution/csv/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ecr/2026-12/distribution/csv",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/nged/ecr.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/id/grid/uk/dno/nged/editions/ltds-cim-east-midlands/2026-11-refresh",
       "target": "http://www.w3.org/ns/dcat#Dataset",
       "predicate": "rdf:type",
@@ -20527,6 +21499,126 @@
       "predicate": "pub:portalOperator",
       "sources": [
         "definitions/grid/uk/dno/nged/portal.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/bulk-supply-point",
+      "target": "https://busbar.example/grid#UpstreamBulkSupplyPoint",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/connection-status",
+      "target": "https://busbar.example/grid#ConnectionStatus",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/connection-voltage",
+      "target": "https://busbar.example/grid#ConnectionVoltage",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/customer-name",
+      "target": "https://busbar.example/grid#CustomerName",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/customer-site",
+      "target": "https://busbar.example/grid#CustomerSite",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/energy-source-1",
+      "target": "https://busbar.example/grid#EnergySource",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/grid-supply-point",
+      "target": "https://busbar.example/grid#UpstreamGridSupplyPoint",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/licence-area",
+      "target": "https://busbar.example/grid#LicenceArea",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/postcode",
+      "target": "https://busbar.example/grid#Postcode",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1/columns/primary",
+      "target": "https://busbar.example/grid#UpstreamPrimarySubstation",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/nged/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/nged",
+      "predicate": "dct:publisher",
+      "sources": [
+        "definitions/grid/uk/dno/nged/series.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/series/ecr",
+      "target": "http://www.w3.org/ns/dcat#DatasetSeries",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/grid/uk/dno/nged/series.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ecr/2026-12",
+      "predicate": "dcat:first",
+      "sources": [
+        "editions/grid/uk/dno/nged/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/editions/ecr/2026-12",
+      "predicate": "dcat:last",
+      "sources": [
+        "editions/grid/uk/dno/nged/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/nged/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/nged/schemas/ecr/v1",
+      "predicate": "pub:fileSchema",
+      "sources": [
+        "definitions/grid/uk/dno/nged/series.ttl"
       ]
     },
     {
@@ -21174,6 +22266,70 @@
       ]
     },
     {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/editions/ecr/2026-11-30",
+      "target": "http://www.w3.org/ns/dcat#Dataset",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/spen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/editions/ecr/2026-11-30",
+      "target": "https://busbar.example/id/grid/uk/dno/spen/editions/ecr/2026-11-30/distribution/csv",
+      "predicate": "dcat:distribution",
+      "sources": [
+        "editions/grid/uk/dno/spen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/editions/ecr/2026-11-30",
+      "target": "https://busbar.example/id/grid/uk/dno/spen/series/ecr",
+      "predicate": "dcat:inSeries",
+      "sources": [
+        "editions/grid/uk/dno/spen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/editions/ecr/2026-11-30/distribution/csv",
+      "target": "http://www.w3.org/ns/dcat#Distribution",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/spen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/editions/ecr/2026-11-30/distribution/csv",
+      "target": "https://busbar.example/id/grid/uk/dno/spen/editions/ecr/2026-11-30/distribution/csv/artifact",
+      "predicate": "pub:artifact",
+      "sources": [
+        "editions/grid/uk/dno/spen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/editions/ecr/2026-11-30/distribution/csv/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1",
+      "predicate": "dct:conformsTo",
+      "sources": [
+        "editions/grid/uk/dno/spen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/editions/ecr/2026-11-30/distribution/csv/artifact",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/spen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/editions/ecr/2026-11-30/distribution/csv/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/spen/editions/ecr/2026-11-30/distribution/csv",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/spen/ecr.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/id/grid/uk/dno/spen/portal",
       "target": "https://busbar.example/publishing#Portal",
       "predicate": "rdf:type",
@@ -21203,6 +22359,126 @@
       "predicate": "pub:portalOperator",
       "sources": [
         "definitions/grid/uk/dno/spen/portal.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/bulk-supply-point",
+      "target": "https://busbar.example/grid#UpstreamBulkSupplyPoint",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/connection-status",
+      "target": "https://busbar.example/grid#ConnectionStatus",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/customer-name",
+      "target": "https://busbar.example/grid#CustomerName",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/customer-site",
+      "target": "https://busbar.example/grid#CustomerSite",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/grid-supply-point",
+      "target": "https://busbar.example/grid#UpstreamGridSupplyPoint",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/licence-area",
+      "target": "https://busbar.example/grid#LicenceArea",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/maximum-export-capacity-mva",
+      "target": "https://busbar.example/grid#ConnectedExportCapacity",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/point-of-connection-poc-voltage-kv",
+      "target": "https://busbar.example/grid#ConnectionVoltage",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/postcode",
+      "target": "https://busbar.example/grid#Postcode",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1/columns/town-city",
+      "target": "https://busbar.example/grid#City",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/spen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/spen",
+      "predicate": "dct:publisher",
+      "sources": [
+        "definitions/grid/uk/dno/spen/series.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/series/ecr",
+      "target": "http://www.w3.org/ns/dcat#DatasetSeries",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/grid/uk/dno/spen/series.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/spen/editions/ecr/2026-11-30",
+      "predicate": "dcat:first",
+      "sources": [
+        "editions/grid/uk/dno/spen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/spen/editions/ecr/2026-11-30",
+      "predicate": "dcat:last",
+      "sources": [
+        "editions/grid/uk/dno/spen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/spen/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/spen/schemas/ecr/v1",
+      "predicate": "pub:fileSchema",
+      "sources": [
+        "definitions/grid/uk/dno/spen/series.ttl"
       ]
     },
     {
@@ -21288,6 +22564,62 @@
       ]
     },
     {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/editions/ecr/2026-11",
+      "target": "http://www.w3.org/ns/dcat#Dataset",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/ssen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/editions/ecr/2026-11",
+      "target": "https://busbar.example/id/grid/uk/dno/ssen/editions/ecr/2026-11/distribution/csv",
+      "predicate": "dcat:distribution",
+      "sources": [
+        "editions/grid/uk/dno/ssen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/editions/ecr/2026-11",
+      "target": "https://busbar.example/id/grid/uk/dno/ssen/series/ecr",
+      "predicate": "dcat:inSeries",
+      "sources": [
+        "editions/grid/uk/dno/ssen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/editions/ecr/2026-11/distribution/csv",
+      "target": "http://www.w3.org/ns/dcat#Distribution",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/ssen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/editions/ecr/2026-11/distribution/csv",
+      "target": "https://busbar.example/id/grid/uk/dno/ssen/editions/ecr/2026-11/distribution/csv/artifact",
+      "predicate": "pub:artifact",
+      "sources": [
+        "editions/grid/uk/dno/ssen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/editions/ecr/2026-11/distribution/csv/artifact",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/ssen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/editions/ecr/2026-11/distribution/csv/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/ssen/editions/ecr/2026-11/distribution/csv",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/ssen/ecr.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/id/grid/uk/dno/ssen/portal",
       "target": "https://busbar.example/publishing#Portal",
       "predicate": "rdf:type",
@@ -21317,6 +22649,126 @@
       "predicate": "pub:portalOperator",
       "sources": [
         "definitions/grid/uk/dno/ssen/portal.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/bulk-supply-point",
+      "target": "https://busbar.example/grid#UpstreamBulkSupplyPoint",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/connection-status",
+      "target": "https://busbar.example/grid#ConnectionStatus",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/connection-voltage",
+      "target": "https://busbar.example/grid#ConnectionVoltage",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/customer-name",
+      "target": "https://busbar.example/grid#CustomerName",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/customer-site",
+      "target": "https://busbar.example/grid#CustomerSite",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/energy-source-1",
+      "target": "https://busbar.example/grid#EnergySource",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/grid-supply-point",
+      "target": "https://busbar.example/grid#UpstreamGridSupplyPoint",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/licence-area",
+      "target": "https://busbar.example/grid#LicenceArea",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/postcode",
+      "target": "https://busbar.example/grid#Postcode",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1/columns/primary",
+      "target": "https://busbar.example/grid#UpstreamPrimarySubstation",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/ssen",
+      "predicate": "dct:publisher",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/series.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/series/ecr",
+      "target": "http://www.w3.org/ns/dcat#DatasetSeries",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/series.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/ssen/editions/ecr/2026-11",
+      "predicate": "dcat:first",
+      "sources": [
+        "editions/grid/uk/dno/ssen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/ssen/editions/ecr/2026-11",
+      "predicate": "dcat:last",
+      "sources": [
+        "editions/grid/uk/dno/ssen/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ssen/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/ssen/schemas/ecr/v1",
+      "predicate": "pub:fileSchema",
+      "sources": [
+        "definitions/grid/uk/dno/ssen/series.ttl"
       ]
     },
     {
@@ -21410,6 +22862,70 @@
       ]
     },
     {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/editions/ecr/2026-11-13",
+      "target": "http://www.w3.org/ns/dcat#Dataset",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/ukpn/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/editions/ecr/2026-11-13",
+      "target": "https://busbar.example/id/grid/uk/dno/ukpn/editions/ecr/2026-11-13/distribution/csv",
+      "predicate": "dcat:distribution",
+      "sources": [
+        "editions/grid/uk/dno/ukpn/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/editions/ecr/2026-11-13",
+      "target": "https://busbar.example/id/grid/uk/dno/ukpn/series/ecr",
+      "predicate": "dcat:inSeries",
+      "sources": [
+        "editions/grid/uk/dno/ukpn/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/editions/ecr/2026-11-13/distribution/csv",
+      "target": "http://www.w3.org/ns/dcat#Distribution",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/ukpn/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/editions/ecr/2026-11-13/distribution/csv",
+      "target": "https://busbar.example/id/grid/uk/dno/ukpn/editions/ecr/2026-11-13/distribution/csv/artifact",
+      "predicate": "pub:artifact",
+      "sources": [
+        "editions/grid/uk/dno/ukpn/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/editions/ecr/2026-11-13/distribution/csv/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1",
+      "predicate": "dct:conformsTo",
+      "sources": [
+        "editions/grid/uk/dno/ukpn/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/editions/ecr/2026-11-13/distribution/csv/artifact",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/ukpn/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/editions/ecr/2026-11-13/distribution/csv/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/ukpn/editions/ecr/2026-11-13/distribution/csv",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/ukpn/ecr.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/id/grid/uk/dno/ukpn/portal",
       "target": "https://busbar.example/publishing#Portal",
       "predicate": "rdf:type",
@@ -21439,6 +22955,126 @@
       "predicate": "pub:portalOperator",
       "sources": [
         "definitions/grid/uk/dno/ukpn/portal.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/bulk-supply-point",
+      "target": "https://busbar.example/grid#UpstreamBulkSupplyPoint",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/connection-status",
+      "target": "https://busbar.example/grid#ConnectionStatus",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/customer-name",
+      "target": "https://busbar.example/grid#CustomerName",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/customer-site",
+      "target": "https://busbar.example/grid#CustomerSite",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/grid-supply-point",
+      "target": "https://busbar.example/grid#UpstreamGridSupplyPoint",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/licence-area",
+      "target": "https://busbar.example/grid#LicenceArea",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/maximum-export-capacity-mva",
+      "target": "https://busbar.example/grid#ConnectedExportCapacity",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/point-of-connection-poc-voltage-kv",
+      "target": "https://busbar.example/grid#ConnectionVoltage",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/postcode",
+      "target": "https://busbar.example/grid#Postcode",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1/columns/town-city",
+      "target": "https://busbar.example/grid#City",
+      "predicate": "dct:subject",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/ukpn",
+      "predicate": "dct:publisher",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/series.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/series/ecr",
+      "target": "http://www.w3.org/ns/dcat#DatasetSeries",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/series.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/ukpn/editions/ecr/2026-11-13",
+      "predicate": "dcat:first",
+      "sources": [
+        "editions/grid/uk/dno/ukpn/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/ukpn/editions/ecr/2026-11-13",
+      "predicate": "dcat:last",
+      "sources": [
+        "editions/grid/uk/dno/ukpn/ecr.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/ukpn/series/ecr",
+      "target": "https://busbar.example/id/grid/uk/dno/ukpn/schemas/ecr/v1",
+      "predicate": "pub:fileSchema",
+      "sources": [
+        "definitions/grid/uk/dno/ukpn/series.ttl"
       ]
     },
     {
@@ -35547,7 +37183,7 @@
     },
     {
       "source": "https://busbar.example/publishing#declaredProfile",
-      "target": "https://busbar.example/publishing#FileArtifact",
+      "target": "http://www.w3.org/ns/prov#Entity",
       "predicate": "rdfs:domain",
       "sources": [
         "vocabulary/publishing.ttl"
@@ -35788,6 +37424,7 @@
     "definitions/grid/uk/dno/nged/catalogue.ttl",
     "definitions/grid/uk/dno/nged/organization.ttl",
     "definitions/grid/uk/dno/nged/portal.ttl",
+    "definitions/grid/uk/dno/nged/schemas/ecr.ttl",
     "definitions/grid/uk/dno/nged/series.ttl",
     "definitions/grid/uk/dno/npg/catalogue.ttl",
     "definitions/grid/uk/dno/npg/organization.ttl",
@@ -35798,21 +37435,31 @@
     "definitions/grid/uk/dno/spen/catalogue.ttl",
     "definitions/grid/uk/dno/spen/organization.ttl",
     "definitions/grid/uk/dno/spen/portal.ttl",
+    "definitions/grid/uk/dno/spen/schemas/ecr.ttl",
+    "definitions/grid/uk/dno/spen/series.ttl",
     "definitions/grid/uk/dno/ssen/catalogue.ttl",
     "definitions/grid/uk/dno/ssen/organization.ttl",
     "definitions/grid/uk/dno/ssen/portal.ttl",
+    "definitions/grid/uk/dno/ssen/schemas/ecr.ttl",
+    "definitions/grid/uk/dno/ssen/series.ttl",
     "definitions/grid/uk/dno/ukpn/catalogue.ttl",
     "definitions/grid/uk/dno/ukpn/organization.ttl",
     "definitions/grid/uk/dno/ukpn/portal.ttl",
+    "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl",
+    "definitions/grid/uk/dno/ukpn/series.ttl",
     "definitions/organisations/referenceworks.ttl",
     "definitions/references/ltds-grid-modelling-v2-1-1.ttl",
     "definitions/references/npg-northeast-ltds-november-2026.ttl",
     "definitions/references/npg-yorkshire-ltds-november-2026.ttl",
     "definitions/references/ssen-sepd-ltds-november-2026.ttl",
     "editions/grid/uk/dno/enwl/ecr.ttl",
+    "editions/grid/uk/dno/nged/ecr.ttl",
     "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl",
     "editions/grid/uk/dno/npg/ecr.ttl",
-    "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+    "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl",
+    "editions/grid/uk/dno/spen/ecr.ttl",
+    "editions/grid/uk/dno/ssen/ecr.ttl",
+    "editions/grid/uk/dno/ukpn/ecr.ttl"
   ],
   "inputs": [
     {
@@ -35821,7 +37468,7 @@
     },
     {
       "path": "catalogue.ttl",
-      "sha256": "98bc15354d42d102faed22ca4276ca4d5c2ab6c0b22e29ad75ba057bb232908f"
+      "sha256": "b343f835ad58cac718fa0b7ac3252981ecc6b15e92c227c56d224ba844d13507"
     },
     {
       "path": "vocabulary/catalogue-view.ttl",
@@ -35845,7 +37492,7 @@
     },
     {
       "path": "vocabulary/publishing.ttl",
-      "sha256": "1d68b88d3e8f31d9bb03257981d07a53b17ca1c7edc470b549f0687c1f1f0c9d"
+      "sha256": "ec1bb3204d6d004dcb37dbf79c8f91dc50b97739117f4bb9d9a5c4153d1948d5"
     },
     {
       "path": "definitions/grid/catalogues/busbar.ttl",
@@ -35884,8 +37531,12 @@
       "sha256": "bda2fb9ad91c98a0fef253e20de7f9a84aa51b91ed66e5b0039b4e5e682111e5"
     },
     {
+      "path": "definitions/grid/uk/dno/nged/schemas/ecr.ttl",
+      "sha256": "5a10f8c7f6392c6a5d9947b0a4f00b0a816ed235b88bbefb63c471144f0f5a35"
+    },
+    {
       "path": "definitions/grid/uk/dno/nged/series.ttl",
-      "sha256": "aaad3156c75e2f61a48d9ecf00e2be4034f5e70862fa001790ceae77de9c295c"
+      "sha256": "4812efe50ac8f3940575fb4a60ad58254465e466ce2e2ebfd6006555f2d84577"
     },
     {
       "path": "definitions/grid/uk/dno/npg/catalogue.ttl",
@@ -35924,6 +37575,14 @@
       "sha256": "87f996b1d73c7b6f39101b74e97ac39e22872e4ae1c28c652df314c93838b6a8"
     },
     {
+      "path": "definitions/grid/uk/dno/spen/schemas/ecr.ttl",
+      "sha256": "2fc31170afec7e1238b4ea17398ee1852650db2d6e90f1610845dc5679278242"
+    },
+    {
+      "path": "definitions/grid/uk/dno/spen/series.ttl",
+      "sha256": "d4fd2e17216a445672b5962e3edfffdbab33fafb56f6fe7eb665f369834dfaea"
+    },
+    {
       "path": "definitions/grid/uk/dno/ssen/catalogue.ttl",
       "sha256": "706444688e03a626ab65383b5bda7ac88d8e98d94ea4754bdf7761a3a0618a91"
     },
@@ -35936,6 +37595,14 @@
       "sha256": "2a0656d7bd72045e00641a6516729bee5b0e2e896f318550f49110cd0a83df35"
     },
     {
+      "path": "definitions/grid/uk/dno/ssen/schemas/ecr.ttl",
+      "sha256": "43ab9e7800e7c1ef0f837cf85cc6abb025d17829649383e50e3a255e3e3a24c2"
+    },
+    {
+      "path": "definitions/grid/uk/dno/ssen/series.ttl",
+      "sha256": "1eb5a9267a728c9b10cba9c6924f793f176fad2d11e49c7888c585dbec937210"
+    },
+    {
       "path": "definitions/grid/uk/dno/ukpn/catalogue.ttl",
       "sha256": "552f5027eebc2c74973aae6b7c2469257188b021a17acf8af8a120bac213861d"
     },
@@ -35946,6 +37613,14 @@
     {
       "path": "definitions/grid/uk/dno/ukpn/portal.ttl",
       "sha256": "c4a1650b0ebe7633143dd10c32d62ae927becb295e1ee71903311644272e10f1"
+    },
+    {
+      "path": "definitions/grid/uk/dno/ukpn/schemas/ecr.ttl",
+      "sha256": "9c91f34effa1ace4b77195fb1ac8f162acb234931e3392d2f8538c47171458cd"
+    },
+    {
+      "path": "definitions/grid/uk/dno/ukpn/series.ttl",
+      "sha256": "753d7462ea3ebdbef08047e562bf8b39c688a9840d6bfa6da41aca61be1cc50a"
     },
     {
       "path": "definitions/organisations/referenceworks.ttl",
@@ -35972,6 +37647,10 @@
       "sha256": "da007ce6fdc62c7a2c17f486f969caf21e1f7249db598416c9d092087d603406"
     },
     {
+      "path": "editions/grid/uk/dno/nged/ecr.ttl",
+      "sha256": "0ac1806d0728416e93b4487e3078d713c428f55a06a26d7e043a955d756be09d"
+    },
+    {
       "path": "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl",
       "sha256": "49ec60f28024fdf42b76a43cf7b48ae51b810079d9c03dd67d2bbe502156a1d9"
     },
@@ -35982,6 +37661,18 @@
     {
       "path": "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl",
       "sha256": "e716e436c63d1e32e2d7f715ecb0e5ec393856648ab3a493554a4fe5bb630599"
+    },
+    {
+      "path": "editions/grid/uk/dno/spen/ecr.ttl",
+      "sha256": "e96e0d1f5f2add98f4f5e28533fa170fd89faf18e5cac5d4c352d320de6a1979"
+    },
+    {
+      "path": "editions/grid/uk/dno/ssen/ecr.ttl",
+      "sha256": "c4fe4d6cc1bf9d1599b0f1d80a4388b010f97ed5648b6e5be9985c54a1c28f70"
+    },
+    {
+      "path": "editions/grid/uk/dno/ukpn/ecr.ttl",
+      "sha256": "3bc61954e15332a7911d8317c6e315413d15af8f1d80fea1ce5a35afe0e8ffa2"
     }
   ]
 }

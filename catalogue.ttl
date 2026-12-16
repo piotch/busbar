@@ -7,8 +7,9 @@
 # Terms prefixed busbar: and the resources prefixed id: (publishers, areas, dataset types, standards)
 # are defined in busbar-ontology.ttl; shared organization and catalogue identities
 # are declared under definitions/.
-# Reviewed ECR and LTDS CIM series are defined in definitions/ and have
-# recorded editions in editions/.
+# The ECR and LTDS CIM entries point to their reviewed series in definitions/
+# and recorded editions in editions/. Legacy ECR records below are retained
+# for historical reference, not linked as curated series.
 
 @prefix busbar: <https://busbar.example/ns#> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
@@ -38,7 +39,7 @@
         id:nged.cim.swales,
         id:nged.cim.swest,
         id:nged.cim.wmids,
-        id:nged.ecr,
+        <https://busbar.example/id/grid/uk/dno/nged/series/ecr>,
         id:nged.esa.east-midlands-bsp,
         id:nged.esa.east-midlands-distribution,
         id:nged.esa.east-midlands-gsp,
@@ -70,7 +71,7 @@
         id:npg.ltds.ltds-appendix-5,
         id:spen.cim.spd,
         id:spen.cim.spm,
-        id:spen.ecr,
+        <https://busbar.example/id/grid/uk/dno/spen/series/ecr>,
         id:spen.firm_capacity.historic_substation_utilisation_spd,
         id:spen.firm_capacity.historic_substation_utilisation_spm,
         id:spen.firm_capacity.spd-dg-connections-network-info,
@@ -95,7 +96,7 @@
         id:spen.ltds.spm-ltds-appendix-9-system-schematics,
         id:sse.cim.scottish,
         id:sse.cim.southern,
-        id:sse.ecr,
+        <https://busbar.example/id/grid/uk/dno/ssen/series/ecr>,
         id:sse.groups.sepd_bulksupplypoint_esa,
         id:sse.groups.sepd_gridsupplypoint_esa,
         id:sse.groups.shepd_gridsupplypoint_esa,
@@ -108,7 +109,7 @@
         id:ukpn.cim.lpn,
         id:ukpn.cim.spn,
         id:ukpn.dfes.dfes-network-headroom-report,
-        id:ukpn.ecr,
+        <https://busbar.example/id/grid/uk/dno/ukpn/series/ecr>,
         id:ukpn.groups.ukpn-grid-postcode-area,
         id:ukpn.gsp.ukpn-grid-supply-points-overview,
         id:ukpn.ltds.ltds-table-1-circuit-data,

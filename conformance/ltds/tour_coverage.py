@@ -6,10 +6,11 @@ from io import BytesIO
 from pathlib import Path, PurePosixPath
 import sqlite3
 import sys
-from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile, ZipFile
 
-from .run import LTDS, read_profile_header, sha256
+from busbar.cim_header import declared_profiles
+
+from .run import LTDS, sha256
 
 CURRENT = """
 SELECT i.key, f.original_filename, f.date_modified, f.file, f.file_hash
@@ -31,9 +32,9 @@ def observed_profile_sets(archive, nested=True):
         if path.suffix.lower() == ".xml":
             try:
                 with archive.open(member) as source:
-                    declarations = read_profile_header(source)
-            except (ParseError, StopIteration):
-                declarations = set()
+                    declarations = declared_profiles(source)
+            except ValueError:
+                declarations = []
             groups[path.parent].update(iri.removeprefix(LTDS) for iri in declarations or {"unidentified"})
         elif nested and path.suffix.lower() == ".zip":
             with ZipFile(BytesIO(archive.read(member))) as case:
