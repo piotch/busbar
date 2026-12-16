@@ -15,15 +15,17 @@ test('series, editions and files share a publisher and parent-series family', ()
     assert.ok(layout.positions.has(id));
   }
 });
-test('workbooks, CIM archives and nested members follow their series for layout', () => {
+test('recorded file artifacts and nested members follow their series for layout', () => {
   const dnos = 'https://busbar.example/id/grid/uk/dno/';
-  for (const [dno, name] of [['npg', 'ecr'], ['nged', 'ltds-cim-east-midlands']]) {
+  const seriesNames = ['nged', 'npg', 'spen', 'ssen', 'ukpn'].map(dno => [dno, 'ecr']);
+  seriesNames.push(['nged', 'ltds-cim-east-midlands']);
+  for (const [dno, name] of seriesNames) {
     const publisher = dnos + dno;
     const series = publisher + '/series/' + name;
-    const artifacts = data.nodes.filter(node => node.id.startsWith(publisher + '/editions/')
+    const artifacts = data.nodes.filter(node => node.id.startsWith(publisher + '/editions/' + name + '/')
       && node.types.includes('pub:FileArtifact'));
-    assert.ok(artifacts.length > 0, dno);
-    if (dno === 'nged') assert.ok(artifacts.some(node => node.id.includes('/members/EQ.xml')));
+    assert.ok(artifacts.length > 0, series);
+    if (name === 'ltds-cim-east-midlands') assert.ok(artifacts.some(node => node.id.includes('/members/EQ.xml')));
     for (const { id } of artifacts) {
       assert.equal(layout.publisherOf.get(id), publisher, id);
       assert.equal(layout.familyOf.get(id), series, id);
