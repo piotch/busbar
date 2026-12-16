@@ -1,5 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix earl: <http://www.w3.org/ns/earl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix pub: <https://busbar.example/publishing#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -71,6 +72,14 @@
     prov:wasGeneratedBy run:run ;
     sh:resultSeverity sh:Violation .
 
+<https://busbar.example/id/quality/ltds/31edde2919e101b5/EQ/assertion> a earl:Assertion ;
+    earl:assertedBy _:N56fb13c0e3a74b20a5d524c1a7ada308 ;
+    earl:mode earl:automatic ;
+    earl:result <https://busbar.example/id/quality/ltds/31edde2919e101b5/EQ/result> ;
+    earl:subject <urn:sha256:350ab806b99d1faf2f688b8b04c053566709e2ccfc3597b948a5b717c50b3c82> ;
+    earl:test <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> ;
+    prov:wasGeneratedBy run:run .
+
 <https://busbar.example/id/quality/ltds/31edde2919e101b5/SC/ACLineSegment-AllowedProperties> a dqv:QualityMeasurement ;
     dqv:computedOn <urn:sha256:720ba131236724cdfa7ebcd49185f15ae44e0474afbb61a13347204d7458ea5a> ;
     dqv:isMeasurementOf <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/Constraints#ACLineSegment-AllowedProperties> ;
@@ -99,12 +108,28 @@
     prov:wasGeneratedBy run:run ;
     sh:resultSeverity sh:Info .
 
+<https://busbar.example/id/quality/ltds/31edde2919e101b5/SC/assertion> a earl:Assertion ;
+    earl:assertedBy _:N56fb13c0e3a74b20a5d524c1a7ada308 ;
+    earl:mode earl:automatic ;
+    earl:result <https://busbar.example/id/quality/ltds/31edde2919e101b5/SC/result> ;
+    earl:subject <urn:sha256:720ba131236724cdfa7ebcd49185f15ae44e0474afbb61a13347204d7458ea5a> ;
+    earl:test <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/4.0> ;
+    prov:wasGeneratedBy run:run .
+
 <https://busbar.example/id/quality/ltds/31edde2919e101b5/SCR/AllowedClasses-property> a dqv:QualityMeasurement ;
     dqv:computedOn <urn:sha256:01d7233fb8285ea62334c206c711f0c70a04adb3f7b6cf22b9035f9db995bc03> ;
     dqv:isMeasurementOf <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResults/Constraints#AllowedClasses-property> ;
     dqv:value 62759 ;
     prov:wasGeneratedBy run:run ;
     sh:resultSeverity sh:Info .
+
+<https://busbar.example/id/quality/ltds/31edde2919e101b5/SCR/assertion> a earl:Assertion ;
+    earl:assertedBy _:N56fb13c0e3a74b20a5d524c1a7ada308 ;
+    earl:mode earl:automatic ;
+    earl:result <https://busbar.example/id/quality/ltds/31edde2919e101b5/SCR/result> ;
+    earl:subject <urn:sha256:01d7233fb8285ea62334c206c711f0c70a04adb3f7b6cf22b9035f9db995bc03> ;
+    earl:test <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/4.0> ;
+    prov:wasGeneratedBy run:run .
 
 <http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0#RegulatingControl-RegulatingEquipment> a dqv:Metric ;
     dcterms:isPartOf <urn:sha256:63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4> .
@@ -147,6 +172,15 @@
 
 <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResults/Constraints#AllowedClasses-property> a dqv:Metric ;
     dcterms:isPartOf <urn:sha256:2f00be2715ff77b7c1c08bb02b05a8f8a33ccf0d17424d8a343a6441c4dad877> .
+
+<https://busbar.example/id/quality/ltds/31edde2919e101b5/EQ/result> a earl:TestResult ;
+    earl:outcome earl:failed .
+
+<https://busbar.example/id/quality/ltds/31edde2919e101b5/SC/result> a earl:TestResult ;
+    earl:outcome earl:passed .
+
+<https://busbar.example/id/quality/ltds/31edde2919e101b5/SCR/result> a earl:TestResult ;
+    earl:outcome earl:passed .
 
 <urn:sha256:2f00be2715ff77b7c1c08bb02b05a8f8a33ccf0d17424d8a343a6441c4dad877> a prov:Entity ;
     dcterms:title "LTDS_Complete_SCR_SHACL_v4.ttl" ;
@@ -231,8 +265,8 @@
 
 run:run a prov:Activity ;
     rdfs:label "LTDS SHACL conformance check of LTDS_EMIDS_2026-01_FaultLevel_Existing_v1.0.zip" ;
-    prov:endedAtTime "2026-12-16T00:10:11+00:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-16T00:09:14+00:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-16T00:47:26+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-16T00:46:27+00:00"^^xsd:dateTime ;
     prov:used <urn:sha256:01d7233fb8285ea62334c206c711f0c70a04adb3f7b6cf22b9035f9db995bc03>,
         <urn:sha256:3086384e299493ce55e31020d4dfd268e00ca8b340451ca7e21ae39ec93440b5>,
         <urn:sha256:31edde2919e101b5002c4c0834ab4bb1554f8f8d19b95e54961fe99bcbc7ad63>,
@@ -242,8 +276,10 @@ run:run a prov:Activity ;
         <urn:sha256:a2a70b99eb3f66afb927d6293ee10cbffae625315874c9aff271fa8474f26092>,
         <urn:sha256:d888156226798b6228e0f6af768ab0afd1b8c8110bebbcead60bf23604028b28>,
         <urn:sha256:e6387f412e70c2442dd5266163c4c9820a903c7706b42ea8ee02cf8e0229c549> ;
-    prov:wasAssociatedWith [ a prov:SoftwareAgent ;
-            rdfs:label "Apache Jena version 6.3.0" ],
+    prov:wasAssociatedWith _:N56fb13c0e3a74b20a5d524c1a7ada308,
         [ a prov:SoftwareAgent ;
-            rdfs:label "conformance/ltds/run.py at commit a2261ba" ] .
+            rdfs:label "Apache Jena version 6.3.0" ] .
+
+_:N56fb13c0e3a74b20a5d524c1a7ada308 a prov:SoftwareAgent ;
+    rdfs:label "conformance/ltds/run.py at commit e90f311" .
 
