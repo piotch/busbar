@@ -73,7 +73,7 @@
     sh:resultSeverity sh:Violation .
 
 <https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/EQ/assertion> a earl:Assertion ;
-    earl:assertedBy _:Ncf3beece4d0948afafbdd0f2b92d41e4 ;
+    earl:assertedBy run:runner ;
     earl:mode earl:automatic ;
     earl:result <https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/EQ/result> ;
     earl:subject <urn:sha256:70da1a9eb14284ff4ee06a3e39e778162f1a4e4ccc3af111c72777743d2efcd1> ;
@@ -95,7 +95,7 @@
     sh:resultSeverity sh:Info .
 
 <https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/SYSCAP/assertion> a earl:Assertion ;
-    earl:assertedBy _:Ncf3beece4d0948afafbdd0f2b92d41e4 ;
+    earl:assertedBy run:runner ;
     earl:mode earl:automatic ;
     earl:result <https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/SYSCAP/result> ;
     earl:subject <urn:sha256:06fb80b6afb74aba417b5e59af9d2bc316de19f958d8e7eea005fa9cbc717425> ;
@@ -141,6 +141,9 @@
 <https://busbar.example/id/quality/ltds/67bab6b6ac25b2f5/SYSCAP/result> a earl:TestResult ;
     earl:outcome earl:passed .
 
+run:engine a prov:SoftwareAgent ;
+    rdfs:label "Apache Jena version 6.3.0" .
+
 <urn:sha256:1f13cb2c6db7e999e10eb6e963c9a6753818f3e78963b3249531f22b17b1cd5f> a prov:Entity ;
     dcterms:title "LTDS_SYSCAP_RDFSv2020_v6-0-0.rdf" ;
     spdx:checksum [ a spdx:Checksum ;
@@ -170,6 +173,9 @@
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
             spdx:checksumValue "c336e92227e787db531939aeeea5b9e3cc5a8f325277055956b3070a05f474d1" ] .
+
+run:runner a prov:SoftwareAgent ;
+    rdfs:label "conformance/ltds/run.py at commit 67a82f7" .
 
 <urn:sha256:67bab6b6ac25b2f5c161589f72385b51a4c2b5a17eb1cdcece7f5caf0885f1d3> a prov:Entity ;
     dcterms:title "LTDS_EMIDS_2026-01_SystemCapacity_FY2026to2027_v1.0.zip" ;
@@ -203,8 +209,8 @@
 
 run:run a prov:Activity ;
     rdfs:label "LTDS SHACL conformance check of LTDS_EMIDS_2026-01_SystemCapacity_FY2026to2027_v1.0.zip" ;
-    prov:endedAtTime "2026-12-16T01:01:10+00:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-16T01:00:29+00:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-16T01:04:10+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-16T01:03:30+00:00"^^xsd:dateTime ;
     prov:used <urn:sha256:06fb80b6afb74aba417b5e59af9d2bc316de19f958d8e7eea005fa9cbc717425>,
         <urn:sha256:1f13cb2c6db7e999e10eb6e963c9a6753818f3e78963b3249531f22b17b1cd5f>,
         <urn:sha256:3086384e299493ce55e31020d4dfd268e00ca8b340451ca7e21ae39ec93440b5>,
@@ -212,10 +218,6 @@ run:run a prov:Activity ;
         <urn:sha256:70da1a9eb14284ff4ee06a3e39e778162f1a4e4ccc3af111c72777743d2efcd1>,
         <urn:sha256:88764572bae27d2f4142191f2b222c359308ce829417ff026d486cb53b37e0d8>,
         <urn:sha256:a2a70b99eb3f66afb927d6293ee10cbffae625315874c9aff271fa8474f26092> ;
-    prov:wasAssociatedWith [ a prov:SoftwareAgent ;
-            rdfs:label "Apache Jena version 6.3.0" ],
-        _:Ncf3beece4d0948afafbdd0f2b92d41e4 .
-
-_:Ncf3beece4d0948afafbdd0f2b92d41e4 a prov:SoftwareAgent ;
-    rdfs:label "conformance/ltds/run.py at commit fc247c4" .
+    prov:wasAssociatedWith run:engine,
+        run:runner .
 

@@ -8,7 +8,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://busbar.example/id/quality/ltds/e48c8c1f0fa376b7/EQ/assertion> a earl:Assertion ;
-    earl:assertedBy _:N2668e39d40114bdcbc510e93cfbdde41 ;
+    earl:assertedBy run:runner ;
     earl:mode earl:automatic ;
     earl:result <https://busbar.example/id/quality/ltds/e48c8c1f0fa376b7/EQ/result> ;
     earl:subject <urn:sha256:cb52c8032250dcf18ccb5332e9c09a35f95afbaa1aac0987a9a2d2e67c0291c4> ;
@@ -16,7 +16,7 @@
     prov:wasGeneratedBy run:run .
 
 <https://busbar.example/id/quality/ltds/e48c8c1f0fa376b7/SC/assertion> a earl:Assertion ;
-    earl:assertedBy _:N2668e39d40114bdcbc510e93cfbdde41 ;
+    earl:assertedBy run:runner ;
     earl:mode earl:automatic ;
     earl:result <https://busbar.example/id/quality/ltds/e48c8c1f0fa376b7/SC/result> ;
     earl:subject <urn:sha256:f0b1a9400ad8add143a1c1a7adde0e76bd888033ae328b87f3958b0b6bc01157> ;
@@ -24,7 +24,7 @@
     prov:wasGeneratedBy run:run .
 
 <https://busbar.example/id/quality/ltds/e48c8c1f0fa376b7/SCR/assertion> a earl:Assertion ;
-    earl:assertedBy _:N2668e39d40114bdcbc510e93cfbdde41 ;
+    earl:assertedBy run:runner ;
     earl:mode earl:automatic ;
     earl:result <https://busbar.example/id/quality/ltds/e48c8c1f0fa376b7/SCR/result> ;
     earl:subject <urn:sha256:273ed4a5e72d3125591820ade8774da59ee30bfb9c3d6ec22d3c909bf95813d9> ;
@@ -69,20 +69,20 @@
 
 run:run a prov:Activity ;
     rdfs:label "LTDS SHACL conformance check of LTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip" ;
-    prov:endedAtTime "2026-12-16T00:46:27+00:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-16T00:46:27+00:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-16T01:02:48+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-16T01:02:48+00:00"^^xsd:dateTime ;
     prov:used <urn:sha256:273ed4a5e72d3125591820ade8774da59ee30bfb9c3d6ec22d3c909bf95813d9>,
         <urn:sha256:cb52c8032250dcf18ccb5332e9c09a35f95afbaa1aac0987a9a2d2e67c0291c4>,
         <urn:sha256:e48c8c1f0fa376b73de67f94420698c20ddb0a732b996fc5e2a5f6153a5a26a9>,
         <urn:sha256:f0b1a9400ad8add143a1c1a7adde0e76bd888033ae328b87f3958b0b6bc01157> ;
-    prov:wasAssociatedWith _:N2668e39d40114bdcbc510e93cfbdde41 .
+    prov:wasAssociatedWith run:runner .
+
+run:runner a prov:SoftwareAgent ;
+    rdfs:label "conformance/ltds/run.py at commit 67a82f7" .
 
 <urn:sha256:e48c8c1f0fa376b73de67f94420698c20ddb0a732b996fc5e2a5f6153a5a26a9> a prov:Entity ;
     dcterms:title "LTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip" ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
             spdx:checksumValue "e48c8c1f0fa376b73de67f94420698c20ddb0a732b996fc5e2a5f6153a5a26a9" ] .
-
-_:N2668e39d40114bdcbc510e93cfbdde41 a prov:SoftwareAgent ;
-    rdfs:label "conformance/ltds/run.py at commit e90f311" .
 
