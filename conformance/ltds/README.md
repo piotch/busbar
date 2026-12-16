@@ -103,9 +103,9 @@ Unit tests:
 uv run --locked python -m unittest tests.test_ltds_conformance
 ```
 
-The committed May assessment RDF was updated to make the same distinction
-from its existing SHACL results. The May engine outputs and findings were not
-regenerated for this change.
+The committed May results were regenerated on 16 December 2026 with the
+current `run.py` (commit recorded in each `assessment.ttl`). Every count
+matches the first run of 1 December 2026.
 
 ## Inputs for the results above
 
