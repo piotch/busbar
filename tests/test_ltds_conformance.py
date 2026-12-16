@@ -97,6 +97,20 @@ class PreflightTest(unittest.TestCase):
         self.assertIn("ShortCircuit/4.0", stderr.getvalue())
 
 
+class CaseFilesTest(unittest.TestCase):
+    def test_finds_profiles_in_subfolders_and_rejects_duplicates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "EMIDS").mkdir()
+            (root / "EMIDS" / "EQ.xml").write_text("")
+            (root / "__MACOSX").mkdir()
+            (root / "__MACOSX" / "SC.xml").write_text("")
+            self.assertEqual(run.case_files(root, root), {"EQ": root / "EMIDS" / "EQ.xml"})
+            (root / "eq.xml").write_text("")
+            with self.assertRaises(SystemExit):
+                run.case_files(root, root)
+
+
 class AssessmentTest(unittest.TestCase):
     def test_measurement_uses_official_shape_and_file_hash(self):
         from rdflib import Literal, Namespace, URIRef
@@ -125,6 +139,29 @@ class AssessmentTest(unittest.TestCase):
                                      "2026-12-01T00:00:00Z", "2026-12-01T00:01:00Z")
         self.assertIn((entity, pub.declaredProfile, profile), graph)
         self.assertIn((entity, DCTERMS.conformsTo, profile), graph)
+
+
+    def result(self, **rows):
+        shape = "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Switch.aggregate-trueRequired"
+        return dict(profile="EQ", file="EQ.xml", sha256="ab" * 32, declared_profile=run.PROFILES["EQ"]["iri"],
+                    shapes=("x/LTDS_Complete_EQ_SHACL_v8.ttl", "cd" * 32), fixed=False,
+                    rows=rows.get("rows", [dict(severity="Violation", shape=shape, results=1, objects=1)]))
+
+    def test_a_case_folder_has_no_case_entity(self):
+        from rdflib import URIRef
+        from rdflib.namespace import DCTERMS, PROV
+        graph = run.assessment_graph("case", None, [self.result()], [], "Jena",
+                                     "2026-12-01T00:00:00Z", "2026-12-01T00:01:00Z")
+        eq = URIRef("urn:sha256:" + "ab" * 32)
+        self.assertIn((None, PROV.used, eq), graph)
+        self.assertIsNone(graph.value(eq, DCTERMS.isPartOf))
+
+    def test_shapes_sharing_a_local_name_fail_loudly(self):
+        rows = [dict(severity="Violation", shape=f"http://example.org/{ns}#Same", results=1, objects=1)
+                for ns in ("a", "b")]
+        with self.assertRaises(SystemExit):
+            run.assessment_graph("case.zip", "ef" * 32, [self.result(rows=rows)], [], "Jena",
+                                 "2026-12-01T00:00:00Z", "2026-12-01T00:01:00Z")
 
 
 if __name__ == "__main__":
