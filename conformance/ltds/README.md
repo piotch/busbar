@@ -46,7 +46,7 @@ The published constraints also need one correction before a standards-compliant 
 
 NGED's data has no `NonlinearShuntCompensator`, so the correction does not change its result. The script fails loudly if a later release no longer needs the correction.
 
-**Engine.** Apache Jena SHACL validates the EQ in about 17 seconds. pySHACL gave no result after two hours on the same input, which is why it is not used here.
+**Engine.** Apache Jena SHACL validates the EQ in about 17 seconds. pySHACL gave no result after two hours on the same input, which is why it is not used here. The rest of Busbar keeps pySHACL for its own small shapes; Jena is used only here, for the producers' constraints on full CIM deliveries.
 
 ## Run it
 
