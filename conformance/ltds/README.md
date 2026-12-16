@@ -72,7 +72,7 @@ It uses standard terms only:
 
 - **Metric:** each official SHACL shape IRI is a `dqv:Metric`. The same rule therefore has the same identifier for every operator and every edition.
 - **Measurement:** a `dqv:QualityMeasurement` whose `dqv:value` is the number of objects failing that shape. `sh:resultSeverity` carries the severity from the shape. A shape with no failing object has no measurement, so a pass is the absence of a measurement.
-- **Files:** each file is a `prov:Entity` named `urn:sha256:<hash>`. That covers the case ZIP, each profile file (with the publisher's `pub:declaredProfile` and `dcterms:conformsTo` only after a run with no LTDS Violations), the shape files and the release files used. The identifier depends on content only, so a re-run on the same file refers to the same entity.
+- **Files:** each file is a `prov:Entity` named `urn:sha256:<hash>`. That covers the case ZIP, each profile file (with the publisher's `pub:declaredProfile` and `dcterms:conformsTo` only after a run with no LTDS Violations), the shape files and the release files used. The identifier depends on content only, so a re-run on the same file refers to the same entity. Each file also carries an `spdx:checksum`, in the same form as the catalogue's `pub:FileArtifact`, so the two can be joined (query below).
 - **Run:** a `prov:Activity` with start and end times, the files it used, and two `prov:SoftwareAgent`s: the Jena version and the commit of `run.py`.
 
 Example query: which rules does a delivery fail, and on how many objects?
@@ -82,6 +82,18 @@ PREFIX dqv: <http://www.w3.org/ns/dqv#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT ?rule ?objects WHERE {
   ?m dqv:isMeasurementOf ?rule ; dqv:value ?objects ; sh:resultSeverity sh:Violation .
+}
+```
+
+Which recorded catalogue files did an assessment measure? The join is on the checksum, because an assessment describes bytes and an edition records where those bytes were found:
+
+```sparql
+PREFIX dqv: <http://www.w3.org/ns/dqv#>
+PREFIX pub: <https://busbar.example/publishing#>
+PREFIX spdx: <http://spdx.org/rdf/terms#>
+SELECT ?artifact ?rule ?objects WHERE {
+  ?m dqv:isMeasurementOf ?rule ; dqv:value ?objects ; dqv:computedOn/spdx:checksum/spdx:checksumValue ?sha .
+  ?artifact a pub:FileArtifact ; spdx:checksum/spdx:checksumValue ?sha .
 }
 ```
 
@@ -106,4 +118,4 @@ regenerated for this change.
 - Report the `RegulatingControl-RegulatingEquipment` defect to the SHACL maintainers: the shape should exclude `TapChangerControl`, as Appendix 7 says.
 - The Stage 2 Artefact Applicability note lists `LTDS_Complete_SCR_SHACL_v4.ttl` twice and omits `LTDS_Complete_SysCap_SHACL_v6.ttl`. The Publication Notes list SysCap v6, which is what this run uses.
 - Record passes explicitly, so coverage (which rules applied to at least one object) is visible, not only failures.
-- Link each case entity to the delivery edition in the Busbar catalogue.
+- Record the May 2026 delivery as an edition. The catalogue holds only the November 2026 refresh, whose files differ (and declare `Equipment/7.0`), so the join below finds no May occurrence yet.

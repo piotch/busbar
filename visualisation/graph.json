@@ -13074,7 +13074,7 @@
       ],
       "kind": "property",
       "detail": false,
-      "description": "A profile IRI declared in the file's metadata, not an assertion of independently validated conformance.",
+      "description": "A profile IRI declared in the file's metadata, not an assertion of independently validated conformance. Used on file occurrences (pub:FileArtifact) and on file contents identified by checksum, such as quality assessments.",
       "sources": [
         "vocabulary/publishing.ttl"
       ]
@@ -35324,7 +35324,7 @@
     },
     {
       "source": "https://busbar.example/publishing#declaredProfile",
-      "target": "https://busbar.example/publishing#FileArtifact",
+      "target": "http://www.w3.org/ns/prov#Entity",
       "predicate": "rdfs:domain",
       "sources": [
         "vocabulary/publishing.ttl"
@@ -35618,7 +35618,7 @@
     },
     {
       "path": "vocabulary/publishing.ttl",
-      "sha256": "1d68b88d3e8f31d9bb03257981d07a53b17ca1c7edc470b549f0687c1f1f0c9d"
+      "sha256": "ec1bb3204d6d004dcb37dbf79c8f91dc50b97739117f4bb9d9a5c4153d1948d5"
     },
     {
       "path": "definitions/grid/catalogues/busbar.ttl",

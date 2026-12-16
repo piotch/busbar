@@ -271,18 +271,27 @@ def assessment_graph(case, case_sha, results, release_files, engine, started, en
     from rdflib.namespace import DCTERMS, PROV, RDF, RDFS, SH, XSD
 
     dqv = Namespace("http://www.w3.org/ns/dqv#")
+    spdx = Namespace("http://spdx.org/rdf/terms#")
     pub = Namespace("https://busbar.example/publishing#")
     run_id = case_sha or results[0]["sha256"]
     base = Namespace(f"https://busbar.example/id/quality/ltds/{run_id[:16]}/")
     graph = Graph()
     for prefix, namespace in (("dqv", dqv), ("prov", PROV), ("dcterms", DCTERMS), ("sh", SH),
-                              ("run", base), ("pub", pub)):
+                              ("run", base), ("pub", pub), ("spdx", spdx)):
         graph.bind(prefix, namespace)
 
     def entity(sha, title):
         node = URIRef(f"urn:sha256:{sha}")
         graph.add((node, RDF.type, PROV.Entity))
         graph.add((node, DCTERMS.title, Literal(title)))
+        # Same checksum form as the catalogue's pub:FileArtifact, so a SPARQL
+        # join on spdx:checksumValue reaches every recorded occurrence of these bytes.
+        if (node, spdx.checksum, None) not in graph:
+            checksum = BNode()
+            graph.add((node, spdx.checksum, checksum))
+            graph.add((checksum, RDF.type, spdx.Checksum))
+            graph.add((checksum, spdx.algorithm, spdx.checksumAlgorithm_sha256))
+            graph.add((checksum, spdx.checksumValue, Literal(sha)))
         return node
 
     activity = base.run

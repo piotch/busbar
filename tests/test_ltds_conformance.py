@@ -134,6 +134,10 @@ class AssessmentTest(unittest.TestCase):
         profile = URIRef(result["declared_profile"])
         self.assertIn((entity, pub.declaredProfile, profile), graph)
         self.assertNotIn((entity, DCTERMS.conformsTo, profile), graph)
+        spdx = Namespace("http://spdx.org/rdf/terms#")
+        checksum = graph.value(entity, spdx.checksum)
+        self.assertEqual(graph.value(checksum, spdx.algorithm), spdx.checksumAlgorithm_sha256)
+        self.assertEqual(graph.value(checksum, spdx.checksumValue), Literal("ab" * 32))
         passed = dict(result, rows=[dict(result["rows"][0], severity="Warning")])
         graph = run.assessment_graph("case.zip", "ef" * 32, [passed], [], "Jena",
                                      "2026-12-01T00:00:00Z", "2026-12-01T00:01:00Z")
