@@ -18,7 +18,7 @@ test('series, editions and files share a publisher and parent-series family', ()
 test('recorded file artifacts and nested members follow their series for layout', () => {
   const dnos = 'https://busbar.example/id/grid/uk/dno/';
   const seriesNames = ['nged', 'npg', 'spen', 'ssen', 'ukpn'].map(dno => [dno, 'ecr']);
-  seriesNames.push(['nged', 'ltds-cim-east-midlands']);
+  seriesNames.push(['nged', 'ltds-cim-east-midlands'], ['npg', 'ltds-cim-northeast']);
   for (const [dno, name] of seriesNames) {
     const publisher = dnos + dno;
     const series = publisher + '/series/' + name;
@@ -34,7 +34,7 @@ test('recorded file artifacts and nested members follow their series for layout'
   }
 });
 test('the atlas does not show the superseded series or their prototype editions', () => {
-  const legacy = ['enwl.ecr', 'npg.ecr', 'nged.cim.emids'].map(id => 'https://busbar.example/id/' + id);
+  const legacy = ['enwl.ecr', 'npg.ecr', 'nged.cim.emids', 'npg.cim.northeast'].map(id => 'https://busbar.example/id/' + id);
   for (const id of byId.keys()) {
     assert.ok(!legacy.some(old => id === old || id.startsWith(old + '/')), id);
   }

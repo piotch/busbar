@@ -18,7 +18,7 @@ import sys
 import tempfile
 import zipfile
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from busbar.cim_header import declared_profiles
 
@@ -150,12 +150,17 @@ def jena(*args, stdout=None):
                           stderr=subprocess.PIPE, text=True)
 
 
-def case_files(case, workdir):
+def case_files(case, workdir, member_directory=None):
     case = Path(case)
     if case.suffix.lower() == ".zip":
         with zipfile.ZipFile(case) as archive:
             archive.extractall(workdir / "case")
         case = workdir / "case"
+    if member_directory is not None:
+        relative = PurePosixPath(member_directory)
+        if relative.is_absolute() or ".." in relative.parts or "\\" in member_directory:
+            raise ValueError("Expected a relative case member directory")
+        case = case.joinpath(*relative.parts)
     files = {}
     for path in sorted(case.rglob("*.xml")):
         if "__MACOSX" in path.parts:
@@ -433,14 +438,32 @@ def assessment_graph(case, case_sha, results, release_files, engine, started, en
     return graph
 
 
-def write_assessment(args, results, engine, started, release_files, ended=None):
+def write_assessment(output, case_name, case_sha, results, engine, started, release_files, ended=None):
     ended = ended or datetime.now(timezone.utc).isoformat(timespec="seconds")
     commit = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short", "HEAD"],
                             capture_output=True, text=True).stdout.strip() or None
-    case_sha = sha256(args.case) if args.case.is_file() else None
-    graph = assessment_graph(args.case.name, case_sha, results, release_files, engine, started, ended, commit)
-    args.output.mkdir(parents=True, exist_ok=True)
-    graph.serialize(args.output / "assessment.ttl", format="turtle")
+    graph = assessment_graph(case_name, case_sha, results, release_files, engine, started, ended, commit)
+    output.mkdir(parents=True, exist_ok=True)
+    graph.serialize(output / "assessment.ttl", format="turtle")
+
+
+def invoke(case_name, case_sha, files, checks, release, workdir, output):
+    """Run the pinned bundle for already identified and checked case members."""
+    if not checks or checks != profile_preflight(files) or any(check["error"] for check in checks.values()):
+        raise ValueError("Cannot validate without a matching profile preflight")
+    started = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    mapping = read_datatype_map(release_file(release, RELEASE["datatypes"]))
+    output.mkdir(parents=True, exist_ok=True)
+    results = [validate(profile, check["declared"][0], files, release, mapping, workdir, output)
+               for profile, check in checks.items()]
+    ended = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    probe = jena("riot", "--version", stdout=subprocess.PIPE)
+    engine = (probe.stdout + probe.stderr).strip().splitlines()[0].replace(" RIOT", "")
+    release_files = [(path.split("/")[-1], sha) for path, sha in RELEASE.values()]
+    release_files += [(PROFILES[r["profile"]]["rdfs"][0].split("/")[-1], PROFILES[r["profile"]]["rdfs"][1])
+                      for r in results]
+    write_assessment(output, case_name, case_sha, results, engine, started, release_files, ended)
+    return engine, results
 
 
 def main():
@@ -448,12 +471,14 @@ def main():
     parser.add_argument("case", type=Path, help="folder or ZIP holding EQ.xml and other profile files")
     parser.add_argument("--release", type=Path, required=True, help="unpacked LTDS Grid Modelling v2-1-1 folder")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--member-directory", help="Relative directory holding the profiles")
     args = parser.parse_args()
 
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    case_sha = sha256(args.case) if args.case.is_file() else None
     with tempfile.TemporaryDirectory() as tmp:
         workdir = Path(tmp)
-        files = case_files(args.case, workdir)
+        files = case_files(args.case, workdir, args.member_directory)
         if "EQ" not in files:
             raise SystemExit("The case has no EQ.xml.")
         checks = profile_preflight(files)
@@ -463,20 +488,9 @@ def main():
         if errors:
             print("NOT VALIDATED:\n" + "\n".join(errors), file=sys.stderr)
             results = not_validated(files, checks)
-            write_assessment(args, results, None, started, [])
+            write_assessment(args.output, args.case.name, case_sha, results, None, started, [])
             return 2
-        mapping = read_datatype_map(release_file(args.release, RELEASE["datatypes"]))
-        args.output.mkdir(parents=True, exist_ok=True)
-        results = [validate(profile, check["declared"][0], files, args.release, mapping, workdir, args.output)
-                   for profile, check in checks.items()]
-    ended = datetime.now(timezone.utc).isoformat(timespec="seconds")
-
-    probe = jena("riot", "--version", stdout=subprocess.PIPE)
-    engine = (probe.stdout + probe.stderr).strip().splitlines()[0].replace(" RIOT", "")
-    release_files = [(path.split("/")[-1], sha) for path, sha in RELEASE.values()]
-    release_files += [(PROFILES[r["profile"]]["rdfs"][0].split("/")[-1], PROFILES[r["profile"]]["rdfs"][1])
-                      for r in results]
-    write_assessment(args, results, engine, started, release_files, ended)
+        _, results = invoke(args.case.name, case_sha, files, checks, args.release, workdir, args.output)
 
     for result in results:
         objects = {severity: sum(r["objects"] for r in result["rows"] if r["severity"] == severity)

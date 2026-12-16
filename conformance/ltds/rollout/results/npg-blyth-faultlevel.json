@@ -1,0 +1,182 @@
+{
+  "id": "npg-blyth-faultlevel",
+  "edition": "2026-11",
+  "kind": "fault-level-existing",
+  "package": {
+    "url": "https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-zips/alternative_exports/northern_powergrid_northeast_ltds_cim_novermber_2026_zip",
+    "sha256": "a3dc79413defdc7f0bfb21edc5058b7dbea936698547bd89c938c4642edd38d0"
+  },
+  "case": {
+    "sha256": "78abacfa910d3f8e81e6f8ee76ab4ecfbc70d6035e57467b2323e7ceaad58b82",
+    "path": "Northeast/Existing Fault Level Case/NPgN_Blyth Existing Fault level.zip"
+  },
+  "applicability": {
+    "bundle": "LTDS Grid Modelling v2-1-1",
+    "document": {
+      "url": "https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-documents/alternative_exports/northern_powergrid_northeast_ltds_november_2026_pdf",
+      "sha256": "b04e9f8cd5b5b7dce5ad0e0a3329e19fc4ff9789d027995c82956beed3cadc49",
+      "locator": "Northeast November 2026 LTDS statement §§19.1, 19.4.1, 19.5.2",
+      "reference": "https://busbar.example/id/references/npg/northeast-ltds/2026-11"
+    }
+  },
+  "outcome": "fail",
+  "profiles": {
+    "EQ": {
+      "path": "NPgN_Blyth Existing Fault level/EQ.xml",
+      "sha256": "8ffa5631c937b2b3a3a20e5683c7a64c0225a277609dc4b82f062ed13b0e7b06",
+      "declared": [
+        "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0"
+      ],
+      "expected": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0",
+      "error": null,
+      "outcome": "fail",
+      "shape_results": [
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#ACDCTerminal-AllowedProperties",
+          "results": 2176,
+          "objects": 1088
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#AllowedClasses-property",
+          "results": 856,
+          "objects": 856
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#GeneratingUnit-AllowedProperties",
+          "results": 7,
+          "objects": 7
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#OperationalLimit-AllowedProperties",
+          "results": 110,
+          "objects": 110
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#PowerElectronicsUnit-AllowedProperties",
+          "results": 5,
+          "objects": 5
+        },
+        {
+          "severity": "Violation",
+          "shape": "http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0#RegulatingControl-RegulatingEquipment",
+          "results": 21,
+          "objects": 21
+        },
+        {
+          "severity": "Violation",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Equipment.aggregate-required",
+          "results": 232,
+          "objects": 232
+        },
+        {
+          "severity": "Violation",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Substation.PSRType-required",
+          "results": 1,
+          "objects": 1
+        },
+        {
+          "severity": "Violation",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Switch-dummyOrNot",
+          "results": 1,
+          "objects": 1
+        },
+        {
+          "severity": "Violation",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#Switch.aggregate-trueRequired",
+          "results": 90,
+          "objects": 90
+        },
+        {
+          "severity": "Violation",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Constraints#PowerElectronicsWindUnit.windGenUnitType-datatype",
+          "results": 5,
+          "objects": 5
+        },
+        {
+          "severity": "Warning",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/Complex/Manual/Constraints#ConnectivityNode.ConnectivityNodeContainer-consistency",
+          "results": 3,
+          "objects": 3
+        }
+      ]
+    },
+    "SC": {
+      "path": "NPgN_Blyth Existing Fault level/SC.xml",
+      "sha256": "cbd2b77fdfbb2d4d0209fe2bf387613e052f48bb70e8abdc85fdddaaecac8aea",
+      "declared": [
+        "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/4.0"
+      ],
+      "expected": "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/4.0",
+      "error": null,
+      "outcome": "pass",
+      "shape_results": [
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/Constraints#ACLineSegment-AllowedProperties",
+          "results": 693,
+          "objects": 77
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/Constraints#AllowedClasses-property",
+          "results": 3698,
+          "objects": 3698
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/Constraints#Breaker-AllowedProperties",
+          "results": 546,
+          "objects": 91
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/Constraints#PowerTransformerEnd-AllowedProperties",
+          "results": 924,
+          "objects": 66
+        },
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/Constraints#SwitchDisconnector-AllowedProperties",
+          "results": 880,
+          "objects": 176
+        }
+      ]
+    },
+    "SCR": {
+      "path": "NPgN_Blyth Existing Fault level/SCR.xml",
+      "sha256": "0feecddf973cd71802066f011a994791376ef85014182febfbfd884debfb11cb",
+      "declared": [
+        "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/4.0"
+      ],
+      "expected": "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/4.0",
+      "error": null,
+      "outcome": "pass",
+      "shape_results": [
+        {
+          "severity": "Info",
+          "shape": "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResults/Constraints#AllowedClasses-property",
+          "results": 4164,
+          "objects": 4164
+        }
+      ]
+    }
+  },
+  "presence": "pass",
+  "engine": "Apache Jena version 6.3.0",
+  "rules_files": {
+    "Grid Modelling Appendix 3 - Profiles in RDFS/LTDS_Header_RDFSv2020_v2.rdf": "88764572bae27d2f4142191f2b222c359308ce829417ff026d486cb53b37e0d8",
+    "Grid Modelling Appendix 3 - Profiles in RDFS/LTDS_Merged_EQ_RDFSv2020_v8-0-0.rdf": "3086384e299493ce55e31020d4dfd268e00ca8b340451ca7e21ae39ec93440b5",
+    "Grid Modelling Appendix 3 - Profiles in RDFS/LTDS_Merged_SC_RDFSv2020_v4-0-0.rdf": "e6387f412e70c2442dd5266163c4c9820a903c7706b42ea8ee02cf8e0229c549",
+    "Grid Modelling Appendix 3 - Profiles in RDFS/LTDS_SCR_RDFSv2020_v4-0-0.rdf": "d888156226798b6228e0f6af768ab0afd1b8c8110bebbcead60bf23604028b28",
+    "Grid Modelling Appendix 6 - Constraints in SHACL/CompleteDatatypeMap.properties": "a2a70b99eb3f66afb927d6293ee10cbffae625315874c9aff271fa8474f26092",
+    "Grid Modelling Appendix 6 - Constraints in SHACL/LTDS_Complete_EQ_SHACL_v8.ttl": "63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4",
+    "Grid Modelling Appendix 6 - Constraints in SHACL/LTDS_Complete_SCR_SHACL_v4.ttl": "2f00be2715ff77b7c1c08bb02b05a8f8a33ccf0d17424d8a343a6441c4dad877",
+    "Grid Modelling Appendix 6 - Constraints in SHACL/LTDS_Complete_SC_SHACL_v4.ttl": "293b26cf4551958c41ce6241f548b520182a35a5f8bf62d566962d8590df6332"
+  },
+  "runner_sha256": "603a8b0c50635d3b8916bc66edfc7091c0d94af5375cfaf8b2867a8e5e644dfd"
+}

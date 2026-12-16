@@ -1200,21 +1200,6 @@
       ]
     },
     {
-      "id": "cb15a298de20827c0f16b146d8ebdbf0184881d97d0d669be4d3a49bff09b62be52",
-      "short": "cb15a298de20827c0f16b146d8ebdbf0184881d97d0d669be4d3a49bff09b62be52",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "id": "cb15cea262b39a1791235550214bc55d3e89f439ad9a5f6d2a60906f21f916881fd",
       "short": "cb15cea262b39a1791235550214bc55d3e89f439ad9a5f6d2a60906f21f916881fd",
       "label": "Distribution",
@@ -2267,21 +2252,6 @@
     {
       "id": "cbb660bb09fc92a55dc581c364d5ef8584ba234c3525b20ed1c2828dbbd5db3917",
       "short": "cbb660bb09fc92a55dc581c364d5ef8584ba234c3525b20ed1c2828dbbd5db3917",
-      "label": "Distribution",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Distribution"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "cbb82b407b0e570273560100ec439ecb4700be2655017a8789d0de5454e8962c0f",
-      "short": "cbb82b407b0e570273560100ec439ecb4700be2655017a8789d0de5454e8962c0f",
       "label": "Distribution",
       "layer": "catalogue",
       "types": [
@@ -6515,6 +6485,159 @@
       ]
     },
     {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11",
+      "short": "id:grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11",
+      "label": "Northern Powergrid Northeast LTDS CIM — November 2026",
+      "layer": "editions",
+      "types": [
+        "dcat:Dataset"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip",
+      "short": "id:grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip",
+      "label": "grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip",
+      "layer": "editions",
+      "types": [
+        "dcat:Distribution"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact",
+      "short": "id:grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact",
+      "label": "grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact",
+      "layer": "editions",
+      "types": [
+        "pub:ArchiveArtifact",
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "The full publisher archive; only the Blyth cases (Existing Fault Level, Existing System Capacity) are inventoried here.",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip",
+      "short": "id:grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip",
+      "label": "Blyth 132 kV — Existing Fault Level",
+      "layer": "editions",
+      "types": [
+        "pub:ArchiveArtifact",
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FEQ.xml",
+      "short": "id:grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FEQ.xml",
+      "label": "grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FEQ.xml",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FSC.xml",
+      "short": "id:grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FSC.xml",
+      "label": "grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FSC.xml",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FSCR.xml",
+      "short": "id:grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FSCR.xml",
+      "label": "grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FSCR.xml",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip",
+      "short": "id:grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip",
+      "label": "Blyth 132 kV — Existing System Capacity",
+      "layer": "editions",
+      "types": [
+        "pub:ArchiveArtifact",
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FEQ.xml",
+      "short": "id:grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FEQ.xml",
+      "label": "grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FEQ.xml",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FSYSCAP.xml",
+      "short": "id:grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FSYSCAP.xml",
+      "label": "grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FSYSCAP.xml",
+      "layer": "editions",
+      "types": [
+        "pub:FileArtifact"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
       "id": "https://busbar.example/id/grid/uk/dno/npg/portal",
       "short": "id:grid/uk/dno/npg/portal",
       "label": "Northern Powergrid Open Data Portal",
@@ -6574,6 +6697,22 @@
       "sources": [
         "definitions/grid/uk/dno/npg/series.ttl",
         "editions/grid/uk/dno/npg/ecr.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/grid/uk/dno/npg/series/ltds-cim-northeast",
+      "short": "id:grid/uk/dno/npg/series/ltds-cim-northeast",
+      "label": "LTDS Common Information Model — Northeast",
+      "layer": "catalogue",
+      "types": [
+        "dcat:DatasetSeries"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/grid/uk/dno/npg/series.ttl",
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
       ]
     },
     {
@@ -8407,51 +8546,6 @@
       ]
     },
     {
-      "id": "https://busbar.example/id/npg.cim.northeast",
-      "short": "id:npg.cim.northeast",
-      "label": "NPG CIM network model – northeast",
-      "layer": "catalogue",
-      "types": [
-        "dcat:DatasetSeries"
-      ],
-      "kind": "entity",
-      "detail": false,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/npg.cim.northeast/2025-12-28",
-      "short": "id:npg.cim.northeast/2025-12-28",
-      "label": "npg.cim.northeast/2025-12-28",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "id": "https://busbar.example/id/npg.cim.northeast/2026-05-28",
-      "short": "id:npg.cim.northeast/2026-05-28",
-      "label": "npg.cim.northeast/2026-05-28",
-      "layer": "catalogue",
-      "types": [
-        "dcat:Dataset"
-      ],
-      "kind": "entity",
-      "detail": true,
-      "description": "",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "id": "https://busbar.example/id/npg.cim.yorkshire",
       "short": "id:npg.cim.yorkshire",
       "label": "NPG CIM network model – yorkshire",
@@ -9049,6 +9143,69 @@
       "description": "",
       "sources": [
         "definitions/references/ltds-grid-modelling-v2-1-1.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/references/ltds-grid-modelling-v2-1-1/stage-2-publication-notes-v1",
+      "short": "id:references/ltds-grid-modelling-v2-1-1/stage-2-publication-notes-v1",
+      "label": "LTDS Stage 2 Publication Notes v1 — May 2026",
+      "layer": "sources",
+      "types": [
+        "foaf:Document"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/references/ltds-grid-modelling-v2-1-1.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/references/npg/northeast-ltds/2026-11",
+      "short": "id:references/npg/northeast-ltds/2026-11",
+      "label": "Northern Powergrid (Northeast) Long-Term Development Statement — November 2026",
+      "layer": "sources",
+      "types": [
+        "prov:Entity",
+        "foaf:Document"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/references/npg-northeast-ltds-november-2026.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/references/npg/yorkshire-ltds/2026-11",
+      "short": "id:references/npg/yorkshire-ltds/2026-11",
+      "label": "Northern Powergrid (Yorkshire) Long-Term Development Statement — November 2026",
+      "layer": "sources",
+      "types": [
+        "prov:Entity",
+        "foaf:Document"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/references/npg-yorkshire-ltds-november-2026.ttl"
+      ]
+    },
+    {
+      "id": "https://busbar.example/id/references/ssen/sepd-ltds/2026-11",
+      "short": "id:references/ssen/sepd-ltds/2026-11",
+      "label": "Southern Electric Power Distribution plc — Long Term Development Statement, November 2026",
+      "layer": "sources",
+      "types": [
+        "prov:Entity",
+        "foaf:Document"
+      ],
+      "kind": "entity",
+      "detail": false,
+      "description": "",
+      "sources": [
+        "definitions/references/ssen-sepd-ltds-november-2026.ttl"
       ]
     },
     {
@@ -14906,14 +15063,6 @@
       ]
     },
     {
-      "source": "cb15a298de20827c0f16b146d8ebdbf0184881d97d0d669be4d3a49bff09b62be52",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "source": "cb15cea262b39a1791235550214bc55d3e89f439ad9a5f6d2a60906f21f916881fd",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
@@ -15475,14 +15624,6 @@
     },
     {
       "source": "cbb660bb09fc92a55dc581c364d5ef8584ba234c3525b20ed1c2828dbbd5db3917",
-      "target": "http://www.w3.org/ns/dcat#Distribution",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "cbb82b407b0e570273560100ec439ecb4700be2655017a8789d0de5454e8962c0f",
       "target": "http://www.w3.org/ns/dcat#Distribution",
       "predicate": "rdf:type",
       "sources": [
@@ -19876,6 +20017,14 @@
     },
     {
       "source": "https://busbar.example/id/grid/catalogues/busbar",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/series/ltds-cim-northeast",
+      "predicate": "dcat:dataset",
+      "sources": [
+        "catalogue.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/catalogues/busbar",
       "target": "https://busbar.example/id/grid/uk/dno/spen/series/ecr",
       "predicate": "dcat:dataset",
       "sources": [
@@ -20045,14 +20194,6 @@
     {
       "source": "https://busbar.example/id/grid/catalogues/busbar",
       "target": "https://busbar.example/id/nged.ltds.table-3",
-      "predicate": "dcat:dataset",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/grid/catalogues/busbar",
-      "target": "https://busbar.example/id/npg.cim.northeast",
       "predicate": "dcat:dataset",
       "sources": [
         "catalogue.ttl"
@@ -21793,6 +21934,262 @@
       ]
     },
     {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11",
+      "target": "https://busbar.example/id/references/npg/northeast-ltds/2026-11",
+      "predicate": "dct:references",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11",
+      "target": "http://www.w3.org/ns/dcat#Dataset",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip",
+      "predicate": "dcat:distribution",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/series/ltds-cim-northeast",
+      "predicate": "dcat:inSeries",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip",
+      "target": "http://www.w3.org/ns/dcat#Distribution",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact",
+      "predicate": "pub:artifact",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact",
+      "target": "https://busbar.example/publishing#ArchiveArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip",
+      "target": "https://busbar.example/publishing#ArchiveArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FEQ.xml",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FSC.xml",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FSCR.xml",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FEQ.xml",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FEQ.xml",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FSC.xml",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FSC.xml",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FSCR.xml",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FSCR.xml",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip",
+      "target": "https://busbar.example/publishing#ArchiveArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FEQ.xml",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FSYSCAP.xml",
+      "predicate": "pub:archiveMember",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FEQ.xml",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FEQ.xml",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FSYSCAP.xml",
+      "target": "https://busbar.example/publishing#FileArtifact",
+      "predicate": "rdf:type",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FSYSCAP.xml",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip",
+      "predicate": "prov:wasDerivedFrom",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
       "source": "https://busbar.example/id/grid/uk/dno/npg/portal",
       "target": "https://busbar.example/publishing#Portal",
       "predicate": "rdf:type",
@@ -21870,6 +22267,46 @@
       "predicate": "pub:worksheetSchema",
       "sources": [
         "definitions/grid/uk/dno/npg/series.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/series/ltds-cim-northeast",
+      "target": "https://busbar.example/id/grid/uk/dno/npg",
+      "predicate": "dct:publisher",
+      "sources": [
+        "definitions/grid/uk/dno/npg/series.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/series/ltds-cim-northeast",
+      "target": "https://busbar.example/id/Northeast",
+      "predicate": "dct:spatial",
+      "sources": [
+        "definitions/grid/uk/dno/npg/series.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/series/ltds-cim-northeast",
+      "target": "http://www.w3.org/ns/dcat#DatasetSeries",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/grid/uk/dno/npg/series.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/series/ltds-cim-northeast",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11",
+      "predicate": "dcat:first",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/grid/uk/dno/npg/series/ltds-cim-northeast",
+      "target": "https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11",
+      "predicate": "dcat:last",
+      "sources": [
+        "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl"
       ]
     },
     {
@@ -25951,174 +26388,6 @@
       ]
     },
     {
-      "source": "https://busbar.example/id/npg.cim.northeast",
-      "target": "https://busbar.example/id/iec-61970-cim",
-      "predicate": "dct:conformsTo",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast",
-      "target": "https://busbar.example/id/grid/uk/dno/npg",
-      "predicate": "dct:publisher",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast",
-      "target": "https://busbar.example/id/Northeast",
-      "predicate": "dct:spatial",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast",
-      "target": "http://www.w3.org/ns/dcat#DatasetSeries",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast",
-      "target": "https://busbar.example/id/npg.cim.northeast/2025-12-28",
-      "predicate": "dcat:first",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast",
-      "target": "https://busbar.example/id/npg.cim.northeast/2026-05-28",
-      "predicate": "dcat:last",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast",
-      "target": "https://busbar.example/id/cim",
-      "predicate": "dcat:theme",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast",
-      "target": "https://busbar.example/ns#BulkSupplyPoint",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast",
-      "target": "https://busbar.example/ns#Circuit",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast",
-      "target": "https://busbar.example/ns#GridSupplyPoint",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast",
-      "target": "https://busbar.example/ns#Node",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast",
-      "target": "https://busbar.example/ns#PrimarySubstation",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast",
-      "target": "https://busbar.example/ns#Transformer",
-      "predicate": "busbar:describes",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast",
-      "target": "https://busbar.example/ns#snapshot",
-      "predicate": "busbar:temporalNature",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast/2025-12-28",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast/2025-12-28",
-      "target": "cb15a298de20827c0f16b146d8ebdbf0184881d97d0d669be4d3a49bff09b62be52",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast/2025-12-28",
-      "target": "https://busbar.example/id/npg.cim.northeast",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast/2026-05-28",
-      "target": "http://www.w3.org/ns/dcat#Dataset",
-      "predicate": "rdf:type",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast/2026-05-28",
-      "target": "cbb82b407b0e570273560100ec439ecb4700be2655017a8789d0de5454e8962c0f",
-      "predicate": "dcat:distribution",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast/2026-05-28",
-      "target": "https://busbar.example/id/npg.cim.northeast",
-      "predicate": "dcat:inSeries",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
-      "source": "https://busbar.example/id/npg.cim.northeast/2026-05-28",
-      "target": "https://busbar.example/id/npg.cim.northeast/2025-12-28",
-      "predicate": "dcat:prev",
-      "sources": [
-        "catalogue.ttl"
-      ]
-    },
-    {
       "source": "https://busbar.example/id/npg.cim.yorkshire",
       "target": "https://busbar.example/id/iec-61970-cim",
       "predicate": "dct:conformsTo",
@@ -27932,6 +28201,86 @@
       "predicate": "rdf:type",
       "sources": [
         "definitions/references/ltds-grid-modelling-v2-1-1.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/references/ltds-grid-modelling-v2-1-1/stage-2-publication-notes-v1",
+      "target": "http://xmlns.com/foaf/0.1/Document",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/references/ltds-grid-modelling-v2-1-1.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/references/npg/northeast-ltds/2026-11",
+      "target": "https://busbar.example/id/grid/uk/dno/npg",
+      "predicate": "dct:publisher",
+      "sources": [
+        "definitions/references/npg-northeast-ltds-november-2026.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/references/npg/northeast-ltds/2026-11",
+      "target": "http://www.w3.org/ns/prov#Entity",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/references/npg-northeast-ltds-november-2026.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/references/npg/northeast-ltds/2026-11",
+      "target": "http://xmlns.com/foaf/0.1/Document",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/references/npg-northeast-ltds-november-2026.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/references/npg/yorkshire-ltds/2026-11",
+      "target": "https://busbar.example/id/grid/uk/dno/npg",
+      "predicate": "dct:publisher",
+      "sources": [
+        "definitions/references/npg-yorkshire-ltds-november-2026.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/references/npg/yorkshire-ltds/2026-11",
+      "target": "http://www.w3.org/ns/prov#Entity",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/references/npg-yorkshire-ltds-november-2026.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/references/npg/yorkshire-ltds/2026-11",
+      "target": "http://xmlns.com/foaf/0.1/Document",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/references/npg-yorkshire-ltds-november-2026.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/references/ssen/sepd-ltds/2026-11",
+      "target": "https://busbar.example/id/grid/uk/dno/ssen",
+      "predicate": "dct:publisher",
+      "sources": [
+        "definitions/references/ssen-sepd-ltds-november-2026.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/references/ssen/sepd-ltds/2026-11",
+      "target": "http://www.w3.org/ns/prov#Entity",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/references/ssen-sepd-ltds-november-2026.ttl"
+      ]
+    },
+    {
+      "source": "https://busbar.example/id/references/ssen/sepd-ltds/2026-11",
+      "target": "http://xmlns.com/foaf/0.1/Document",
+      "predicate": "rdf:type",
+      "sources": [
+        "definitions/references/ssen-sepd-ltds-november-2026.ttl"
       ]
     },
     {
@@ -37226,10 +37575,14 @@
     "definitions/grid/uk/dno/ukpn/series.ttl",
     "definitions/organisations/referenceworks.ttl",
     "definitions/references/ltds-grid-modelling-v2-1-1.ttl",
+    "definitions/references/npg-northeast-ltds-november-2026.ttl",
+    "definitions/references/npg-yorkshire-ltds-november-2026.ttl",
+    "definitions/references/ssen-sepd-ltds-november-2026.ttl",
     "editions/grid/uk/dno/enwl/ecr.ttl",
     "editions/grid/uk/dno/nged/ecr.ttl",
     "editions/grid/uk/dno/nged/ltds-cim-east-midlands.ttl",
     "editions/grid/uk/dno/npg/ecr.ttl",
+    "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl",
     "editions/grid/uk/dno/spen/ecr.ttl",
     "editions/grid/uk/dno/ssen/ecr.ttl",
     "editions/grid/uk/dno/ukpn/ecr.ttl"
@@ -37241,7 +37594,7 @@
     },
     {
       "path": "catalogue.ttl",
-      "sha256": "4678f3e06f2e6961e3ddce49d6feed879c864c0a4073c1a8fcfa2cf6d2ae63d1"
+      "sha256": "b343f835ad58cac718fa0b7ac3252981ecc6b15e92c227c56d224ba844d13507"
     },
     {
       "path": "vocabulary/catalogue-view.ttl",
@@ -37333,7 +37686,7 @@
     },
     {
       "path": "definitions/grid/uk/dno/npg/series.ttl",
-      "sha256": "f8080922379c73f77d626de2bf2767f1e961f751d7d4386a402ca5403984f587"
+      "sha256": "d0fe8a58ea374898583ee70904c98eb25a3c1a4a0b6ef76cc7ebd97ab53963ef"
     },
     {
       "path": "definitions/grid/uk/dno/spen/catalogue.ttl",
@@ -37401,7 +37754,19 @@
     },
     {
       "path": "definitions/references/ltds-grid-modelling-v2-1-1.ttl",
-      "sha256": "d500d45ad6912ea5d30049d63b55e563730f27eac8857495d58259657eeca153"
+      "sha256": "6f4ba01b4884d0fca209d4bc775ff454cad7c2375406d9c7c9f53ba73400a54b"
+    },
+    {
+      "path": "definitions/references/npg-northeast-ltds-november-2026.ttl",
+      "sha256": "a7fc9483268823461ab4768e2a8a749967e29f8858dace28ff0a2b552de1679c"
+    },
+    {
+      "path": "definitions/references/npg-yorkshire-ltds-november-2026.ttl",
+      "sha256": "0a1c0b43870696d944b6d12628235e950a56f1049c831c6e224fd111efca246a"
+    },
+    {
+      "path": "definitions/references/ssen-sepd-ltds-november-2026.ttl",
+      "sha256": "9b97628b108461bee847c3c38ccb58caa548173331a59a41306e9277c6a85249"
     },
     {
       "path": "editions/grid/uk/dno/enwl/ecr.ttl",
@@ -37418,6 +37783,10 @@
     {
       "path": "editions/grid/uk/dno/npg/ecr.ttl",
       "sha256": "f03e5cbe4a3fc741b725fac7db774c5a47af95e1df8457e62f3af70924b07b01"
+    },
+    {
+      "path": "editions/grid/uk/dno/npg/ltds-cim-northeast.ttl",
+      "sha256": "09ba33d8053209a349f4daf3fa31e8b0c2854ac13146e6cebb02f0c74adb050c"
     },
     {
       "path": "editions/grid/uk/dno/spen/ecr.ttl",

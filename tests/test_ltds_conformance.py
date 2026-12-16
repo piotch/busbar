@@ -53,6 +53,19 @@ class ShapeFixTest(unittest.TestCase):
         self.assertEqual(run.fix_shapes("untouched", "SC"), "untouched")
 
 
+class CaseLayoutTest(unittest.TestCase):
+    def test_can_select_nested_directory_without_changing_case_zip(self):
+        from zipfile import ZipFile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = root / "case.zip"
+            with ZipFile(case, "w") as z:
+                z.writestr("case/EQ.xml", "example")
+            self.assertEqual(run.case_files(case, root, "case")["EQ"].read_text(), "example")
+            with self.assertRaises(ValueError):
+                run.case_files(root, root, "../other")
+
+
 class PreflightTest(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

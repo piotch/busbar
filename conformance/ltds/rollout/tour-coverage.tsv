@@ -1,0 +1,15 @@
+inventory_key	original_filename	source_modified	sha256	original_status	observed_profile_sets
+enwl.co.uk/cim	CIM.zip		c13a182baa80c9a072b15d2770c4e162aefe9ec96cc33048de1b883a92bde1e8	checksum-verified	Equipment/6.0
+nationalgrid.co.uk/emids/cim	emids.zip	2026-11-30T15:01:23.838912	b5462eece71f8c806e1b7f32f3a40b90ff1e47d2955c9fd8812ed22ae988eb65	checksum-verified	Equipment/7.0 + SYSCAP/5.0; Equipment/7.0 + ShortCircuit/3.0 + ShortCircuitResult/3.0
+nationalgrid.co.uk/swales/cim	swales.zip	2026-11-30T15:20:06.943344	bfd97ca6141a31b4190c09751c44b1094f1848a5898efa0b0949d642c0d1271a	checksum-verified	Equipment/7.0 + SYSCAP/5.0; Equipment/7.0 + ShortCircuit/3.0 + ShortCircuitResult/3.0
+nationalgrid.co.uk/swest/cim	swest.zip	2026-11-30T15:20:51.013194	7797384e10b55026e6990970262992013b165fec876685aa78eeb9116d812c87	checksum-verified	Equipment/7.0 + SYSCAP/5.0; Equipment/7.0 + ShortCircuit/3.0 + ShortCircuitResult/3.0
+nationalgrid.co.uk/wmids/cim	wmids.zip	2026-11-30T15:21:30.488926	f243c42adf0f43961674bbaab4af65317179ddd8828ecbe40b2c01a76f64a07c	checksum-verified	Equipment/7.0 + SYSCAP/5.0; Equipment/7.0 + ShortCircuit/3.0 + ShortCircuitResult/3.0
+northernpowergrid.com/northeast/cim	northern-powergrid-northeast-november-2026-cim0.zip	2026-11-30T22:13:15+00:00	09ac8f89e53d064d6ec2909b958e7d41f10901a1ec79088b7b46a6fdc34134a0	checksum-verified	Equipment/8.0 + SYSCAP/6.0; Equipment/8.0 + SYSCAP/6.0 + ShortCircuit/4.0 + ShortCircuitResult/4.0; Equipment/8.0 + ShortCircuit/4.0 + ShortCircuitResult/4.0
+northernpowergrid.com/yorkshire/cim	northern-powergrid-yorkshire-november-2026-cim0.zip	2026-11-30T22:13:15+00:00	00a4cee4c38cb5011544d98cbcb3db510b2d7f33e4b0ee93ba5243a973142714	checksum-verified	Equipment/8.0 + SYSCAP/6.0; Equipment/8.0 + SYSCAP/6.0 + ShortCircuit/4.0 + ShortCircuitResult/4.0; Equipment/8.0 + ShortCircuit/4.0 + ShortCircuitResult/4.0
+spenergynetworks.co.uk/spd/cim	SPD_CIM.zip		462ad7616e37d7e81d42c6df32a3c4eaf904ea38ce935c8bbe5c9d0cdbb33b07	checksum-verified	Equipment/8.0
+spenergynetworks.co.uk/spm/cim	SPM_CIM.zip		15b0f0fc4e0deaa347c490cbb69942abbb5820aa4f6fe3faf7e5410cd1fcae47	checksum-verified	Equipment/8.0
+ssen.co.uk/scottish/cim	ltds_shepd_2026-01_systemcapacity_existing_v1.zip	2026-05-29T08:49:57.670959	43bae4b8175e0382b6617363a085949a27cdcc45a708e66ff2aad8c22ee48a91	checksum-verified	Equipment/8.0 + SYSCAP/6.0
+ssen.co.uk/southern/cim	ltds_sepd_2025-02_eq_2025-10-20_v1.0.zip	2025-11-28T16:37:28.292305	b0441cc3fa892305d2f81b3080a34aa4c420bc9f95ec3261e20afce0cf5aeb54	checksum-verified	Equipment/6.0
+ukpowernetworks.co.uk/epn/cim	epn.zip		df72c591e2a8c42007ba23754f4a0d6cfdb3c51e41a4bf3e352b12ee8979afb1	checksum-verified	Equipment/6.0
+ukpowernetworks.co.uk/lpn/cim	lpn.zip		38fcdcb63e64661aa5bcc97023a925b70ac796d37e0e9563c3ad627857ac1591	checksum-verified	Equipment/6.0
+ukpowernetworks.co.uk/spn/cim	spn.zip		455468f89e1cdb937b069c535c3aa26b7b7cc6769aaa185b1fbc5c48158655c6	checksum-verified	Equipment/6.0

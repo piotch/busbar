@@ -1,0 +1,17 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+
+<https://busbar.example/id/references/ssen/sepd-ltds/2026-11>
+    a foaf:Document, prov:Entity ;
+    dct:title "Southern Electric Power Distribution plc — Long Term Development Statement, November 2026"@en ;
+    dct:publisher <https://busbar.example/id/grid/uk/dno/ssen> ;
+    dct:format <https://www.iana.org/assignments/media-types/application/pdf> ;
+    dct:references <https://cim.bsigroup.com/releases/ltds/ltds-grid-modelling-v2-1-1-r15/> ;
+    dct:bibliographicCitation "Sections 5.2.1, 5.2.4.1–2 and 5.2.5.2 (PDF pages 63–66): governing release, profile artefacts and SHACL validation."@en ;
+    foaf:page <https://data.ssen.co.uk/@ssen-distribution/sepd_long_term_development_statement/r/f51887b4-be58-4e4e-a251-104edd9625ba> ;
+    prov:wasDerivedFrom <https://data-api.ssen.co.uk/dataset/695078a0-bbd8-420b-8383-ee6bf7fc0045/resource/f51887b4-be58-4e4e-a251-104edd9625ba/download/southern-electric-power-distribution-ltds-nov-2026.pdf> ;
+    spdx:checksum [ a spdx:Checksum ;
+        spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+        spdx:checksumValue "dc2b62ff0cb6bd46501f90d0203688f7ba2f8d54564b24ff84787db9a6b86450" ] .

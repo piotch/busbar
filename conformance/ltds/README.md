@@ -124,7 +124,7 @@ SELECT ?artifact ?rule ?objects WHERE {
 Unit tests:
 
 ```bash
-uv run --locked python -m unittest tests.test_ltds_conformance
+uv run --locked python -m unittest tests.test_ltds_conformance tests.test_ltds_recorded
 ```
 
 The committed May results were regenerated on 16 December 2026 with the
@@ -143,3 +143,16 @@ matches the first run of 1 December 2026.
 - The Stage 2 Artefact Applicability note lists `LTDS_Complete_SCR_SHACL_v4.ttl` twice and omits `LTDS_Complete_SysCap_SHACL_v6.ttl`. The Publication Notes list SysCap v6, which is what this run uses.
 - Record passes explicitly, so coverage (which rules applied to at least one object) is visible, not only failures.
 - Record the May 2026 delivery as an edition. The catalogue holds only the November 2026 refresh, whose files differ (and declare `Equipment/7.0`), so the join below finds no May occurrence yet.
+
+## Recorded cross-DNO pilot
+
+The [Northern Powergrid Blyth pilot](../../docs/npg-blyth-ltds-conformance.md)
+uses two checksum-verified cases from the November 2026 Northeast edition.
+[`recorded.py`](recorded.py) checks that each required profile file is present
+exactly once, with its pinned hash and declared version, before SHACL, so the
+provenance still identifies the publisher's ZIP bytes. For ad hoc runs on an
+original case ZIP, the runner's optional `--member-directory` selects the XML
+directory inside it.
+
+The [six-DNO rollout](rollout/README.md) documents the read-only Tour lookup,
+licence-area coverage, reusable case manifests and further verification runs.

@@ -1,0 +1,37 @@
+{
+  "id": "ssen-sepd-faultlevel",
+  "edition": "2026-11",
+  "kind": "fault-level-existing",
+  "package": {
+    "inventory_key": "ssen.co.uk/southern/cim",
+    "url": "https://data-api.ssen.co.uk/dataset/695078a0-bbd8-420b-8383-ee6bf7fc0045/resource/f7a2b01e-c312-4dad-a3f5-a1a34bb7445f/download/ltds_sepd_2026-02_faultlevel_existing_v1.zip",
+    "sha256": "0247994ee632e1f0b25eb8ab8b5fb6a27de612acfcac4af74b0677a0efc6e3f0"
+  },
+  "case": {
+    "sha256": "0247994ee632e1f0b25eb8ab8b5fb6a27de612acfcac4af74b0677a0efc6e3f0"
+  },
+  "members": {
+    "EQ": {
+      "path": "SEPD_EQ.xml",
+      "sha256": "8a24bd7bb2ca520997c60fce1a1ef15b6d47058062eea33146fc942b80609bc4"
+    },
+    "SC": {
+      "path": "SEPD_SC.xml",
+      "sha256": "89f019c557094ca5cb965fc5ef537f8e1d8cac1ea74effcc5ced36f0c0d884e3"
+    },
+    "SCR": {
+      "path": "SEPD_SCR.xml",
+      "sha256": "6bf1397d4843c115409aff041d044992c9f06e0a9560ccffbd2a0ae6291580ff"
+    }
+  },
+  "applicability": {
+    "bundle": "LTDS Grid Modelling v2-1-1",
+    "edition_evidence": "https://data.ssen.co.uk/@ssen-distribution/sepd_long_term_development_statement/r/f7a2b01e-c312-4dad-a3f5-a1a34bb7445f",
+    "document": {
+      "url": "https://data.ssen.co.uk/@ssen-distribution/sepd_long_term_development_statement/r/f51887b4-be58-4e4e-a251-104edd9625ba",
+      "sha256": "dc2b62ff0cb6bd46501f90d0203688f7ba2f8d54564b24ff84787db9a6b86450",
+      "locator": "November 2026 SEPD LTDS statement §§5.2.1, 5.2.4 and 5.2.5.2 (PDF pp. 63–66)",
+      "reference": "https://busbar.example/id/references/ssen/sepd-ltds/2026-11"
+    }
+  }
+}

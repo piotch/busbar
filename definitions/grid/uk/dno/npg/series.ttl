@@ -8,3 +8,11 @@
     dct:publisher <https://busbar.example/id/grid/uk/dno/npg> ;
     pub:worksheetSchema <https://busbar.example/id/grid/uk/dno/npg/schemas/ecr-register/v1> ;
     pub:tracksSourceDataset <https://northernpowergrid.opendatasoft.com/explore/dataset/embedded-capacity-register/> .
+
+<https://busbar.example/id/grid/uk/dno/npg/series/ltds-cim-northeast>
+    a dcat:DatasetSeries ;
+    dct:title "LTDS Common Information Model — Northeast"@en ;
+    dct:publisher <https://busbar.example/id/grid/uk/dno/npg> ;
+    dct:spatial <https://busbar.example/id/Northeast> ;
+    pub:tracksSourceDataset <https://northernpowergrid.opendatasoft.com/explore/dataset/ltds-zips/> ;
+    dcat:landingPage <https://northernpowergrid.opendatasoft.com/explore/dataset/ltds-cim-files/> .

@@ -198,3 +198,11 @@ not a substitute for the pinned observations. The query distinguishes
 `missing-snapshot-catalogue` (no catalogue in the observation named graph), and
 `unresolved-dataset` (a snapshot catalogue exists but the exact dataset member
 cannot be joined).
+
+## Follow-on: Northern Powergrid Northeast LTDS CIM
+
+The [Blyth pilot](npg-blyth-ltds-conformance.md) uses the same documentary
+model for a verified edition, two selected cases inside its download, and the
+publisher's supporting document. It additionally links a Tier 1 file-presence
+and SHACL assessment to the exact archive members. Unlike the original
+NGED publication-model example, it actually runs payload conformance.
