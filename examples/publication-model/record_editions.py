@@ -19,6 +19,7 @@ from rdflib.namespace import DCTERMS as DCT, PROV, XSD
 
 from busbar.build_observations import DCAT, PUB
 from busbar.capture_catalogue import load_declarations
+from busbar.check_edition import check, load_schema
 from busbar.check_worksheet import check_workbook, load_worksheet_schema
 from busbar.resources import load_graph
 
@@ -27,6 +28,7 @@ ROOT = HERE.parents[1]
 SPDX = Namespace("http://spdx.org/rdf/terms#")
 IANA = Namespace("https://www.iana.org/assignments/media-types/")
 MEDIA = {
+    "csv": IANA["text/csv"],
     "xlsx": IANA["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"],
     "zip": IANA["application/zip"],
     "xml": IANA["application/xml"],
@@ -90,7 +92,7 @@ def add_archive(graph, archive, content, depth=0):
                     graph.add((member, PUB.declaredProfile, URIRef(profile)))
 
 
-def record(group, downloads, declarations):
+def record(group, downloads, declarations, *, report_csv=None):
     graph = Graph()
     for prefix, ns in (("dcat", DCAT), ("dct", DCT), ("pub", PUB), ("prov", PROV), ("spdx", SPDX)):
         graph.bind(prefix, ns)
@@ -102,6 +104,11 @@ def record(group, downloads, declarations):
         if (series, PUB.worksheetSchema, worksheet) not in declarations:
             raise ValueError(f"Worksheet schema {worksheet} is not declared for {series}")
         rules = load_worksheet_schema(declarations, worksheet)
+    elif kind == "csv":
+        schema = URIRef(group["csv_schema"])
+        if (series, PUB.fileSchema, schema) not in declarations:
+            raise ValueError(f"CSV schema {schema} is not declared for {series}")
+        rules = load_schema(declarations, schema)
     previous = None
     for entry in group["editions"]:
         source = downloads / entry["file"]
@@ -130,6 +137,12 @@ def record(group, downloads, declarations):
         add_artifact(graph, artifact, kind, content, distribution)
         if kind == "zip":
             add_archive(graph, artifact, content)
+        elif kind == "csv":
+            report = check(rules, content)
+            if report["conforms"] and report["rows"]:
+                graph.add((artifact, DCT.conformsTo, schema))
+            if report_csv is not None:
+                report_csv(source.name, report.get("rows", 0), (artifact, DCT.conformsTo, schema) in graph)
         elif kind == "xlsx":
             with ZipFile(BytesIO(content)) as book:
                 metadata = ET.fromstring(book.read("xl/workbook.xml"))
@@ -151,12 +164,18 @@ def record(group, downloads, declarations):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, default=HERE / "editions.json", help="Pinned edition manifest")
     parser.add_argument("--downloads", type=Path, default=ROOT / "captures/publication-examples")
     parser.add_argument("--write", action="store_true", help="Write Turtle; otherwise compare with the checked-in graphs")
     args = parser.parse_args()
-    groups = json.loads((HERE / "editions.json").read_text())
+    groups = json.loads(args.manifest.read_text())
     declarations, _ = load_declarations()
-    generated = [(ROOT / group["output"], record(group, args.downloads, declarations)) for group in groups]
+
+    def report_csv(name, rows, conforms):
+        print(f"{name}: {rows} data rows; CSV schema {'passed' if conforms else 'not met'}")
+
+    generated = [(ROOT / group["output"], record(group, args.downloads, declarations, report_csv=report_csv))
+                 for group in groups]
     for _, graph in generated:
         declarations += graph
     conforms, _, report = validate(declarations, shacl_graph=load_graph("shapes/publication-artifacts.ttl"))

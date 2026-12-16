@@ -2,10 +2,54 @@ import unittest
 
 from busbar import check_edition
 from busbar.capture_catalogue import load_declarations
-from rdflib import Literal, URIRef
+from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, SH
 
 SCHEMA = URIRef("https://busbar.example/id/grid/uk/dno/enwl/schemas/ecr/v1")
+
+
+class CsvDialectTests(unittest.TestCase):
+    def schema(self, declaration=""):
+        graph = Graph().parse(format="turtle", data=f"""
+            @prefix csvw: <http://www.w3.org/ns/csvw#> .
+            <urn:test> a csvw:Schema ;
+                csvw:column ( [ csvw:titles "Name" ] [ csvw:titles "Count" ] ) ;
+                {declaration} .
+        """)
+        return check_edition.load_schema(graph, URIRef("urn:test"))
+
+    def test_default_and_legacy_schemas_use_semicolon(self):
+        schema = self.schema()
+        self.assertEqual(schema.pop("delimiter"), ";")
+        self.assertTrue(check_edition.check(schema, b"Name;Count\na;1")["conforms"])
+
+    def test_comma_with_bom_and_quoted_delimiter(self):
+        schema = self.schema('csvw:dialect [ csvw:delimiter "," ]')
+        report = check_edition.check(schema, '\ufeffName,Count\n"A,B",1\n'.encode())
+        self.assertTrue(report["conforms"])
+        self.assertEqual(report["rows"], 1)
+
+    def test_custom_delimiter_preserves_width_checks(self):
+        schema = self.schema('csvw:dialect [ csvw:delimiter "|" ]')
+        report = check_edition.check(schema, b"Name|Count\na|1\nb\nc|2|3")
+        self.assertEqual(report["rows_of_wrong_length"], 2)
+        self.assertFalse(report["conforms"])
+
+    def test_invalid_dialect_declarations(self):
+        for declaration in (
+            'csvw:delimiter ","',
+            'csvw:dialect ","',
+            'csvw:dialect []',
+            'csvw:dialect [ csvw:delimiter "," ], [ csvw:delimiter ";" ]',
+            'csvw:dialect [ csvw:delimiter ",", ";" ]',
+        ):
+            with self.subTest(declaration=declaration), self.assertRaisesRegex(ValueError, "csvw:dialect"):
+                self.schema(declaration)
+
+    def test_invalid_delimiters(self):
+        for value in ('""', '"::"', r'"\n"', r'"\r"', r'"\u0000"', r'"\""', '1', '","@en', '<urn:x>'):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "csvw:delimiter"):
+                self.schema(f"csvw:dialect [ csvw:delimiter {value} ]")
 
 
 class CheckEditionTests(unittest.TestCase):
