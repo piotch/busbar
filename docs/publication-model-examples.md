@@ -202,7 +202,7 @@ cannot be joined).
 ## Follow-on: Northern Powergrid Northeast LTDS CIM
 
 The [Blyth pilot](npg-blyth-ltds-conformance.md) uses the same documentary
-model for a verified edition, a selected case inside its download, and the
+model for a verified edition, two selected cases inside its download, and the
 publisher's supporting document. It additionally links a Tier 1 file-presence
 and SHACL assessment to the exact archive members. Unlike the original
 NGED publication-model example, it actually runs payload conformance.

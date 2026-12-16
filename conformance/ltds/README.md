@@ -123,10 +123,12 @@ matches the first run of 1 December 2026.
 ## Recorded cross-DNO pilot
 
 The [Northern Powergrid Blyth pilot](../../docs/npg-blyth-ltds-conformance.md)
-uses a checksum-verified case from the November 2026 Northeast edition. It
-checks that EQ, SC and SCR are all present before SHACL. The runner's optional
-`--member-directory` selects the XML directory inside the original case ZIP,
-so the provenance still identifies the publisher's ZIP bytes.
+uses two checksum-verified cases from the November 2026 Northeast edition.
+[`recorded.py`](recorded.py) checks that each required profile file is present
+exactly once, with its pinned hash and declared version, before SHACL, so the
+provenance still identifies the publisher's ZIP bytes. For ad hoc runs on an
+original case ZIP, the runner's optional `--member-directory` selects the XML
+directory inside it.
 
 The [six-DNO rollout](rollout/README.md) documents the read-only Tour lookup,
 licence-area coverage, reusable case manifests and further verification runs.

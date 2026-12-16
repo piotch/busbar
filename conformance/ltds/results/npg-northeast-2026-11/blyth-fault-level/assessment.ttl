@@ -5,12 +5,13 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix run: <https://busbar.example/id/quality/ltds/78abacfa910d3f8e/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-fault-level> a prov:Entity ;
     dcterms:references <https://busbar.example/id/references/npg/northeast-ltds/2026-11> ;
     dcterms:subject <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11> ;
-    dcterms:title "Blyth 132 kV Existing Fault Level — Tier 1 conformance"@en ;
+    dcterms:title "Blyth 132 kV — Existing Fault Level — Tier 1 conformance"@en ;
     prov:wasGeneratedBy run:run .
 
 <http://iec.ch/TC57/ns/CIM/Equipment-EU/constraints/IEC61970-452/3.0#RegulatingControl-RegulatingEquipment> a dqv:Metric ;
@@ -195,64 +196,91 @@
 
 <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-fault-level/files-present> a dqv:QualityMeasurement ;
     dqv:computedOn <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip> ;
-    dqv:isMeasurementOf <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-fault-level/metrics/required-files-present> ;
+    dqv:isMeasurementOf <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/metrics/required-files-present> ;
     dqv:value true ;
     prov:wasGeneratedBy run:run .
 
-<https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-fault-level/metrics/required-files-present> a dqv:Metric ;
-    dcterms:title "All required fault-level profile files are present exactly once"@en .
-
 <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-fault-level/verdict/EQ> a dqv:QualityMeasurement ;
     dqv:computedOn <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FEQ.xml> ;
-    dqv:isMeasurementOf <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-fault-level/metrics/profile-has-no-violation> ;
+    dqv:isMeasurementOf <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/metrics/profile-has-no-violation> ;
     dqv:value false ;
     prov:wasGeneratedBy run:run .
 
 <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-fault-level/verdict/SC> a dqv:QualityMeasurement ;
     dqv:computedOn <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FSC.xml> ;
-    dqv:isMeasurementOf <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-fault-level/metrics/profile-has-no-violation> ;
+    dqv:isMeasurementOf <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/metrics/profile-has-no-violation> ;
     dqv:value true ;
     prov:wasGeneratedBy run:run .
 
 <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-fault-level/verdict/SCR> a dqv:QualityMeasurement ;
     dqv:computedOn <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FSCR.xml> ;
-    dqv:isMeasurementOf <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-fault-level/metrics/profile-has-no-violation> ;
+    dqv:isMeasurementOf <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/metrics/profile-has-no-violation> ;
     dqv:value true ;
     prov:wasGeneratedBy run:run .
 
+<https://busbar.example/id/quality/ltds/npg/northeast/2026-11/metrics/required-files-present> a dqv:Metric ;
+    dcterms:title "Every profile file required for the case type is present exactly once"@en .
+
 <urn:sha256:2f00be2715ff77b7c1c08bb02b05a8f8a33ccf0d17424d8a343a6441c4dad877> a prov:Entity ;
-    dcterms:title "LTDS_Complete_SCR_SHACL_v4.ttl" .
+    dcterms:title "LTDS_Complete_SCR_SHACL_v4.ttl" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "2f00be2715ff77b7c1c08bb02b05a8f8a33ccf0d17424d8a343a6441c4dad877" ] .
 
 <urn:sha256:3086384e299493ce55e31020d4dfd268e00ca8b340451ca7e21ae39ec93440b5> a prov:Entity ;
-    dcterms:title "LTDS_Merged_EQ_RDFSv2020_v8-0-0.rdf" .
+    dcterms:title "LTDS_Merged_EQ_RDFSv2020_v8-0-0.rdf" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "3086384e299493ce55e31020d4dfd268e00ca8b340451ca7e21ae39ec93440b5" ] .
 
 <urn:sha256:88764572bae27d2f4142191f2b222c359308ce829417ff026d486cb53b37e0d8> a prov:Entity ;
-    dcterms:title "LTDS_Header_RDFSv2020_v2.rdf" .
+    dcterms:title "LTDS_Header_RDFSv2020_v2.rdf" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "88764572bae27d2f4142191f2b222c359308ce829417ff026d486cb53b37e0d8" ] .
 
 <urn:sha256:a2a70b99eb3f66afb927d6293ee10cbffae625315874c9aff271fa8474f26092> a prov:Entity ;
-    dcterms:title "CompleteDatatypeMap.properties" .
+    dcterms:title "CompleteDatatypeMap.properties" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "a2a70b99eb3f66afb927d6293ee10cbffae625315874c9aff271fa8474f26092" ] .
 
 <urn:sha256:d888156226798b6228e0f6af768ab0afd1b8c8110bebbcead60bf23604028b28> a prov:Entity ;
-    dcterms:title "LTDS_SCR_RDFSv2020_v4-0-0.rdf" .
+    dcterms:title "LTDS_SCR_RDFSv2020_v4-0-0.rdf" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "d888156226798b6228e0f6af768ab0afd1b8c8110bebbcead60bf23604028b28" ] .
 
 <urn:sha256:e6387f412e70c2442dd5266163c4c9820a903c7706b42ea8ee02cf8e0229c549> a prov:Entity ;
-    dcterms:title "LTDS_Merged_SC_RDFSv2020_v4-0-0.rdf" .
+    dcterms:title "LTDS_Merged_SC_RDFSv2020_v4-0-0.rdf" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "e6387f412e70c2442dd5266163c4c9820a903c7706b42ea8ee02cf8e0229c549" ] .
 
 <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip> dqv:hasQualityMeasurement <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-fault-level/files-present> .
 
 <urn:sha256:0feecddf973cd71802066f011a994791376ef85014182febfbfd884debfb11cb> a prov:Entity ;
     dcterms:isPartOf <urn:sha256:78abacfa910d3f8e81e6f8ee76ab4ecfbc70d6035e57467b2323e7ceaad58b82> ;
     dcterms:title "SCR.xml" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "0feecddf973cd71802066f011a994791376ef85014182febfbfd884debfb11cb" ] ;
     pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/4.0> .
 
 <urn:sha256:8ffa5631c937b2b3a3a20e5683c7a64c0225a277609dc4b82f062ed13b0e7b06> a prov:Entity ;
     dcterms:isPartOf <urn:sha256:78abacfa910d3f8e81e6f8ee76ab4ecfbc70d6035e57467b2323e7ceaad58b82> ;
     dcterms:title "EQ.xml" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "8ffa5631c937b2b3a3a20e5683c7a64c0225a277609dc4b82f062ed13b0e7b06" ] ;
     pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> .
 
 <urn:sha256:cbd2b77fdfbb2d4d0209fe2bf387613e052f48bb70e8abdc85fdddaaecac8aea> a prov:Entity ;
     dcterms:isPartOf <urn:sha256:78abacfa910d3f8e81e6f8ee76ab4ecfbc70d6035e57467b2323e7ceaad58b82> ;
     dcterms:title "SC.xml" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "cbd2b77fdfbb2d4d0209fe2bf387613e052f48bb70e8abdc85fdddaaecac8aea" ] ;
     pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/4.0> .
 
 <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FSCR.xml> dcterms:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/4.0> ;
@@ -260,14 +288,20 @@
         <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-fault-level/verdict/SCR> ;
     prov:specializationOf <urn:sha256:0feecddf973cd71802066f011a994791376ef85014182febfbfd884debfb11cb> .
 
-<https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-fault-level/metrics/profile-has-no-violation> a dqv:Metric ;
+<https://busbar.example/id/quality/ltds/npg/northeast/2026-11/metrics/profile-has-no-violation> a dqv:Metric ;
     dcterms:title "No LTDS Violation was reported for this profile"@en .
 
 <urn:sha256:78abacfa910d3f8e81e6f8ee76ab4ecfbc70d6035e57467b2323e7ceaad58b82> a prov:Entity ;
-    dcterms:title "NPgN_Blyth Existing Fault level.zip" .
+    dcterms:title "NPgN_Blyth Existing Fault level.zip" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "78abacfa910d3f8e81e6f8ee76ab4ecfbc70d6035e57467b2323e7ceaad58b82" ] .
 
 <urn:sha256:293b26cf4551958c41ce6241f548b520182a35a5f8bf62d566962d8590df6332> a prov:Entity ;
-    dcterms:title "LTDS_Complete_SC_SHACL_v4.ttl" .
+    dcterms:title "LTDS_Complete_SC_SHACL_v4.ttl" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "293b26cf4551958c41ce6241f548b520182a35a5f8bf62d566962d8590df6332" ] .
 
 <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FSC.xml> dcterms:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/4.0> ;
     dqv:hasQualityMeasurement <https://busbar.example/id/quality/ltds/78abacfa910d3f8e/SC/ACLineSegment-AllowedProperties>,
@@ -280,6 +314,9 @@
 
 <urn:sha256:63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4> a prov:Entity ;
     dcterms:title "LTDS_Complete_EQ_SHACL_v8.ttl" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4" ] ;
     rdfs:comment "Used with the correction listed in conformance/ltds/README.md." .
 
 <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip/members/NPgN_Blyth%20Existing%20Fault%20level%2FEQ.xml> dqv:hasQualityMeasurement <https://busbar.example/id/quality/ltds/78abacfa910d3f8e/EQ/ACDCTerminal-AllowedProperties>,
@@ -299,8 +336,8 @@
 
 run:run a prov:Activity ;
     rdfs:label "LTDS SHACL conformance check of NPgN_Blyth Existing Fault level.zip" ;
-    prov:endedAtTime "2026-12-15T22:27:18+00:00"^^xsd:dateTime ;
-    prov:startedAtTime "2026-12-15T22:27:02+00:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-16T11:22:45+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-12-16T11:22:28+00:00"^^xsd:dateTime ;
     prov:used <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11>,
         <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact>,
         <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip>,
@@ -318,6 +355,6 @@ run:run a prov:Activity ;
         <urn:sha256:d888156226798b6228e0f6af768ab0afd1b8c8110bebbcead60bf23604028b28>,
         <urn:sha256:e6387f412e70c2442dd5266163c4c9820a903c7706b42ea8ee02cf8e0229c549> ;
     prov:wasAssociatedWith [ a prov:SoftwareAgent ;
-            rdfs:label "Apache Jena version 6.3.0" ],
+            rdfs:label "conformance/ltds/run.py at commit 316ed6e" ],
         [ a prov:SoftwareAgent ;
-            rdfs:label "conformance/ltds/run.py at commit 028849e" ] .
+            rdfs:label "Apache Jena version 6.3.0" ] .
