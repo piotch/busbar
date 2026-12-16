@@ -1,13 +1,11 @@
 """Regression checks for the Blyth publication and report (no publisher bytes)."""
 import importlib.util
-from io import BytesIO
+import json
 from pathlib import Path
 import sys
 import unittest
-import warnings
-from zipfile import ZipFile
 
-from rdflib import Graph, Literal, RDF, URIRef
+from rdflib import Graph, Literal, Namespace, RDF, URIRef
 from rdflib.namespace import DCTERMS as DCT, FOAF, PROV, SH
 
 from busbar.build_observations import DCAT, PUB
@@ -26,36 +24,10 @@ finally:
 NPG = "https://busbar.example/id/grid/uk/dno/npg"
 SERIES = URIRef(f"{NPG}/series/ltds-cim-northeast")
 EDITION = URIRef(f"{NPG}/editions/ltds-cim-northeast/2026-11")
+SPDX = Namespace("http://spdx.org/rdf/terms#")
 DOC = URIRef("https://busbar.example/id/references/npg/northeast-ltds/2026-11")
-PATHS = [f"case/{name}" for name in sorted(blyth.EXPECTED)]
-
-
-def zipped(paths):
-    buffer = BytesIO()
-    with ZipFile(buffer, "w") as z:
-        for path in paths:
-            z.writestr(path, "synthetic file")
-    return buffer.getvalue()
-
-
-class CasePresenceTests(unittest.TestCase):
-    def test_checks_exact_required_members(self):
-        directory, content = blyth.case_members(zipped(PATHS), PATHS)
-        self.assertEqual(directory, "case")
-        self.assertEqual(set(content), set(PATHS))
-        with self.assertRaisesRegex(ValueError, "found 0"):
-            blyth.case_members(zipped(PATHS[:-1]), PATHS)
-        with self.assertRaisesRegex(ValueError, "must pin EQ.xml, SC.xml and SCR.xml"):
-            blyth.case_members(zipped(PATHS[:-1]), PATHS[:-1])
-        with self.assertRaisesRegex(ValueError, "unexpected XML"):
-            blyth.case_members(zipped(PATHS + ["elsewhere/EQ.xml"]), PATHS)
-
-    def test_rejects_duplicate_zip_entries(self):
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", UserWarning)
-            content = zipped(PATHS + PATHS[:1])
-        with self.assertRaisesRegex(ValueError, "found 2"):
-            blyth.case_members(content, PATHS)
+CASES = {"blyth-fault-level": {"EQ.xml": False, "SC.xml": True, "SCR.xml": True},
+         "blyth-system-capacity": {"EQ.xml": False, "SYSCAP.xml": True}}
 
 
 class RecordedBlythTests(unittest.TestCase):
@@ -69,24 +41,42 @@ class RecordedBlythTests(unittest.TestCase):
         graph = load_recorded_editions()
         self.assertEqual(set(graph.subjects(DCAT.inSeries, SERIES)), {EDITION})
         self.assertIn((EDITION, DCT.references, DOC), graph)
-        self.assertIn((EDITION, DCT.relation, blyth.REPORT), graph)
+        self.assertEqual(set(graph.objects(EDITION, DCT.relation)), {blyth.report_iri(slug) for slug in CASES})
         dist, = graph.objects(EDITION, DCAT.distribution)
         outer, = graph.objects(dist, PUB.artifact)
-        case, = graph.objects(outer, PUB.archiveMember)
-        files = set(graph.objects(case, PUB.archiveMember))
-        self.assertEqual({str(graph.value(file, PUB.memberPath)).rsplit("/", 1)[-1] for file in files}, blyth.EXPECTED)
-        self.assertTrue(all((file, DCT.conformsTo, None) not in graph for file in files))
+        names = set()
+        for case in graph.objects(outer, PUB.archiveMember):
+            files = set(graph.objects(case, PUB.archiveMember))
+            names.add(frozenset(str(graph.value(file, PUB.memberPath)).rsplit("/", 1)[-1] for file in files))
+            self.assertTrue(all((file, DCT.conformsTo, None) not in graph for file in files))
+        self.assertEqual(names, {frozenset(files) for files in CASES.values()})
         document = load_graph("definitions/references/npg-northeast-ltds-november-2026.ttl")
         self.assertIn((DOC, RDF.type, FOAF.Document), document)
         self.assertIn((DOC, DCT.references,
                        URIRef("https://cim.bsigroup.com/releases/ltds/ltds-grid-modelling-v2-1-1-r15/")), document)
 
-    def test_report_links_exact_artifacts_and_separates_presence_from_conformance(self):
-        g = Graph().parse(ROOT / "conformance/ltds/results/npg-northeast-2026-11/blyth-fault-level/assessment.ttl")
+    def test_case_manifests_pin_the_recorded_edition(self):
+        pins = json.loads(blyth.PINS.read_text())
+        entry, = pins["editions"]
+        cases = blyth.load_cases(pins, entry, pins_document_sha())
+        self.assertEqual({case["slug"] for case in cases}, set(CASES))
+        broken = json.loads(json.dumps(pins))
+        broken["editions"][0]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "recorded edition package"):
+            blyth.load_cases(broken, broken["editions"][0], pins_document_sha())
+
+    def test_reports_link_exact_artifacts_and_separate_presence_from_conformance(self):
+        for slug, expected in CASES.items():
+            with self.subTest(slug):
+                self.check_report(slug, expected)
+
+    def check_report(self, slug, expected):
+        g = Graph().parse(blyth.RESULTS / slug / "assessment.ttl")
+        report = blyth.report_iri(slug)
         d = blyth.DQV
-        run, = g.objects(blyth.REPORT, PROV.wasGeneratedBy)
+        run, = g.objects(report, PROV.wasGeneratedBy)
         self.assertIn((run, PROV.used, DOC), g)
-        self.assertIn((blyth.REPORT, DCT.subject, EDITION), g)
+        self.assertIn((report, DCT.subject, EDITION), g)
         presence, = g.subjects(d.isMeasurementOf, blyth.PRESENCE_METRIC)
         self.assertEqual(g.value(presence, d.value), Literal(True))
         case, = g.objects(presence, d.computedOn)
@@ -101,8 +91,16 @@ class RecordedBlythTests(unittest.TestCase):
             verdicts[str(path).rsplit("/", 1)[-1]] = g.value(verdict, d.value).toPython()
             profile, = editions.objects(file, PUB.declaredProfile)
             self.assertEqual((file, DCT.conformsTo, profile) in g, verdicts[str(path).rsplit("/", 1)[-1]])
-        self.assertEqual(verdicts, {"EQ.xml": False, "SC.xml": True, "SCR.xml": True})
+        self.assertEqual(verdicts, expected)
         self.assertEqual(sum(int(g.value(row, d.value)) for row in g.subjects(SH.resultSeverity, SH.Violation)), 350)
+        # The runner's checksum form lets the catalogue join reach these files.
+        self.assertIn((None, SPDX.checksumValue, None), g)
+
+
+def pins_document_sha():
+    document = load_graph("definitions/references/npg-northeast-ltds-november-2026.ttl")
+    checksum = document.value(DOC, SPDX.checksum)
+    return str(document.value(checksum, SPDX.checksumValue))
 
 
 if __name__ == "__main__":

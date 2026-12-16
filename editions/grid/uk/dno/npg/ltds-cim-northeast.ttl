@@ -36,12 +36,33 @@
     pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/4.0> ;
     pub:memberPath "NPgN_Blyth Existing Fault level/SCR.xml" .
 
+<https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FEQ.xml> a pub:FileArtifact ;
+    dct:format <https://www.iana.org/assignments/media-types/application/xml> ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "8ffa5631c937b2b3a3a20e5683c7a64c0225a277609dc4b82f062ed13b0e7b06" ] ;
+    prov:wasDerivedFrom <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip> ;
+    pub:byteSize "1693846"^^xsd:nonNegativeInteger ;
+    pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> ;
+    pub:memberPath "NPgN_Blyth Existing System Capacity/EQ.xml" .
+
+<https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FSYSCAP.xml> a pub:FileArtifact ;
+    dct:format <https://www.iana.org/assignments/media-types/application/xml> ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "e1cf3ac364ad14a42ed57c41faf1163c35dad0dbdef235d1c4ef807dabb0b616" ] ;
+    prov:wasDerivedFrom <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip> ;
+    pub:byteSize "31084"^^xsd:nonNegativeInteger ;
+    pub:declaredProfile <http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0> ;
+    pub:memberPath "NPgN_Blyth Existing System Capacity/SYSCAP.xml" .
+
 <https://busbar.example/id/grid/uk/dno/npg/series/ltds-cim-northeast> dcat:first <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11> ;
     dcat:last <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11> .
 
 <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11> a dcat:Dataset ;
     dct:references <https://busbar.example/id/references/npg/northeast-ltds/2026-11> ;
-    dct:relation <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-fault-level> ;
+    dct:relation <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-fault-level>,
+        <https://busbar.example/id/quality/ltds/npg/northeast/2026-11/blyth-system-capacity> ;
     dct:title "Northern Powergrid Northeast LTDS CIM — November 2026"@en ;
     dcat:distribution <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip> ;
     dcat:inSeries <https://busbar.example/id/grid/uk/dno/npg/series/ltds-cim-northeast> .
@@ -53,15 +74,29 @@
 
 <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact> a pub:ArchiveArtifact,
         pub:FileArtifact ;
-    dct:description "The full publisher archive; only the Blyth Existing Fault Level case is inventoried here."@en ;
+    dct:description "The full publisher archive; only the Blyth cases (Existing Fault Level, Existing System Capacity) are inventoried here."@en ;
     dct:format <https://www.iana.org/assignments/media-types/application/zip> ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm spdx:checksumAlgorithm_sha256 ;
             spdx:checksumValue "a3dc79413defdc7f0bfb21edc5058b7dbea936698547bd89c938c4642edd38d0" ] ;
     prov:generatedAtTime "2026-12-15T22:21:49+00:00"^^xsd:dateTime ;
     prov:wasDerivedFrom <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip> ;
-    pub:archiveMember <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip> ;
+    pub:archiveMember <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip>,
+        <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip> ;
     pub:byteSize "7671818"^^xsd:nonNegativeInteger .
+
+<https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip> a pub:ArchiveArtifact,
+        pub:FileArtifact ;
+    dct:format <https://www.iana.org/assignments/media-types/application/zip> ;
+    dct:title "Blyth 132 kV — Existing System Capacity"@en ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+            spdx:checksumValue "cb17eaea984581e9d5caae26ec9c150ce80859d0b428082b8389b379664b8382" ] ;
+    prov:wasDerivedFrom <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact> ;
+    pub:archiveMember <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FEQ.xml>,
+        <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20System%20Capacity%20Case%2FNPgN_Blyth%20Existing%20System%20Capacity.zip/members/NPgN_Blyth%20Existing%20System%20Capacity%2FSYSCAP.xml> ;
+    pub:byteSize "207317"^^xsd:nonNegativeInteger ;
+    pub:memberPath "Northeast/Existing System Capacity Case/NPgN_Blyth Existing System Capacity.zip" .
 
 <https://busbar.example/id/grid/uk/dno/npg/editions/ltds-cim-northeast/2026-11/distribution/zip/artifact/members/Northeast%2FExisting%20Fault%20Level%20Case%2FNPgN_Blyth%20Existing%20Fault%20level.zip> a pub:ArchiveArtifact,
         pub:FileArtifact ;

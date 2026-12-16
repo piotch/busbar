@@ -57,6 +57,25 @@ class RecordedTests(unittest.TestCase):
             self.assertEqual(recorded.inspect(pins, self.package)["outcome"], "unavailable")
             engine.assert_not_called()
 
+    def test_unexpected_xml_is_not_present_exactly_once(self):
+        pins = self.pins([self.eq, self.syscap, ("case/extra.xml", xml("EQ"))], [self.eq, self.syscap])
+        result = recorded.inspect(pins, self.package)
+        self.assertEqual((result["presence"], result["outcome"]), ("fail", "incomplete"))
+        self.assertIn("case/extra.xml", result["reason"])
+
+    def test_missing_case_in_pinned_package_is_a_manifest_error(self):
+        pins = self.pins([self.eq, self.syscap])
+        pins["case"]["path"] = "archive/other.zip"
+        with self.assertRaisesRegex(ValueError, "found 0"):
+            recorded.inspect(pins, self.package)
+
+    def test_case_is_named_by_its_publisher_file(self):
+        pins = self.pins([self.eq, self.syscap])
+        self.assertEqual(recorded.case_title(pins), "case.zip")
+        del pins["case"]["path"]
+        pins["package"]["url"] = "https://example.test/download/ltds_case_v1.zip"
+        self.assertEqual(recorded.case_title(pins), "ltds_case_v1.zip")
+
     def test_duplicate_profile_is_not_present_exactly_once(self):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", UserWarning)
@@ -87,7 +106,7 @@ class RecordedTests(unittest.TestCase):
             result = recorded.inspect(pins, self.package, self.document, self.release)
             self.assertEqual(result["outcome"], "fail")
             self.assertEqual(result["profiles"]["SYSCAP"]["outcome"], "pass")
-            self.assertEqual(engine.call_args.args[1], pins["case"]["sha256"])
+            self.assertEqual(engine.call_args.args[:2], ("case.zip", pins["case"]["sha256"]))
         self.package.write_bytes(b"different package")
         with self.assertRaisesRegex(ValueError, "Package SHA-256"):
             recorded.inspect(pins, self.package, self.document, self.release)

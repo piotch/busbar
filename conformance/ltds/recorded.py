@@ -6,6 +6,7 @@ import json
 from pathlib import Path, PurePosixPath
 import sys
 import tempfile
+from urllib.parse import urlsplit
 from zipfile import BadZipFile, ZipFile
 
 from . import run
@@ -36,6 +37,12 @@ def exact_member(archive, path):
     return archive.read(entries[0])
 
 
+def case_title(pins):
+    """Name the case by its publisher file name, not a local download name."""
+    source = pins["case"].get("path") or urlsplit(pins["package"].get("url", "")).path
+    return PurePosixPath(source).name or pins["id"]
+
+
 def inspect(pins, package, document=None, release=None, native_output=None):
     kind = pins["kind"]
     entries = pins["members"]
@@ -53,10 +60,8 @@ def inspect(pins, package, document=None, release=None, native_output=None):
     package_bytes = read_pinned(package, pins["package"]["sha256"], "Package")
     if case_path := pins["case"].get("path"):
         with ZipFile(BytesIO(package_bytes)) as archive:
-            try:
-                case = exact_member(archive, case_path)
-            except ValueError as e:
-                return dict(report, outcome="incomplete", presence="fail", reason=str(e))
+            # The package bytes are pinned, so a missing case means the manifest is wrong.
+            case = exact_member(archive, case_path)
     else:
         case = package_bytes
     if digest(case) != pins["case"]["sha256"]:
@@ -79,6 +84,11 @@ def inspect(pins, package, document=None, release=None, native_output=None):
             files[profile] = path
         if missing:
             return dict(report, outcome="incomplete", presence="fail", reason="; ".join(missing))
+        unexpected = sorted({entry.filename for entry in archive.infolist()
+                             if not entry.is_dir() and entry.filename.lower().endswith(".xml")} - set(paths))
+        if unexpected:
+            return dict(report, outcome="incomplete", presence="fail",
+                        reason="Unexpected XML member(s): " + ", ".join(unexpected))
         report["presence"] = "pass"
         checks = run.profile_preflight(files)
         for profile, check in checks.items():
@@ -93,7 +103,7 @@ def inspect(pins, package, document=None, release=None, native_output=None):
         read_pinned(document, evidence["sha256"], "Applicability document")
         if release is None:
             return dict(report, reason="Local rules not supplied; presence and version checks only")
-        engine, results = run.invoke(pins["id"], pins["case"]["sha256"], files, checks,
+        engine, results = run.invoke(case_title(pins), pins["case"]["sha256"], files, checks,
                                      release, work, native_output or work / "reports")
     report["engine"] = engine
     release_entries = list(run.RELEASE.values())

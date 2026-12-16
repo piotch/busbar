@@ -3,13 +3,12 @@
   "edition": "2026-11",
   "kind": "system-capacity-existing",
   "package": {
-    "inventory_key": "northernpowergrid.com/northeast/cim",
-    "url": "https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-zips/alternative_exports/northern_powergrid_northeast_november_2026_cim_zip",
-    "sha256": "09ac8f89e53d064d6ec2909b958e7d41f10901a1ec79088b7b46a6fdc34134a0"
+    "url": "https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-zips/alternative_exports/northern_powergrid_northeast_ltds_cim_novermber_2026_zip",
+    "sha256": "a3dc79413defdc7f0bfb21edc5058b7dbea936698547bd89c938c4642edd38d0"
   },
   "case": {
     "sha256": "cb17eaea984581e9d5caae26ec9c150ce80859d0b428082b8389b379664b8382",
-    "path": "Northeast/NPg NE Blyth existing/NPgN_Blyth Existing System Capacity.zip"
+    "path": "Northeast/Existing System Capacity Case/NPgN_Blyth Existing System Capacity.zip"
   },
   "members": {
     "EQ": {
