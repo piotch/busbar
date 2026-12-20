@@ -5,9 +5,8 @@ The rebuilt model described in [docs/model.md](../docs/model.md).
 | Folder | What it holds |
 |---|---|
 | `def.ttl` | The few local terms the model needs |
-| `sources.ttl` | Each series and where its files come from: Tour items, files held only in our archive, publisher dates we know to be wrong. Edit this to rename or regroup series. Read by the build, not published as is |
-| `ecr-columns.csv` | ECR column names and the concept, datatype and unit each carries (matched on letters and digits only) |
-| `known-not-held.csv` | Files we know by checksum and header but do not hold |
+| `sources.ttl` | Each series and where its files come from: Tour items, files held only in our archive, files we know by checksum but do not hold, publisher dates we know to be wrong. Edit this to rename or regroup series. Read by the build, not published as is |
+| `ecr-columns.ttl` | The ECR columns whose meaning we know: concept, datatype and unit (matched on letters and digits only). Read by the build |
 | `build.py` | Builds `data/` from the sources; `--upload` archives held files in the bucket |
 | `data/` | The real graph. `reference.ttl`, `bridge.ttl`, `grid.ttl`, `findings.ttl` and `replacements.ttl` are hand-written; the rest is generated, with a `build-report.json` |
 | `findings.py` | Writes [docs/producer-findings.md](../docs/producer-findings.md) from `data/findings.ttl` |

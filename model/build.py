@@ -1,9 +1,9 @@
 """Build the real Busbar graph from everything we hold.
 
 Sources, in model/sources.ttl: for each series, its Tour items (files in Tour's
-inventory, read-only: SQLite and files) and the files held only in our bucket archive;
-plus model/known-not-held.csv (files known by checksum only) and the
-catalogue observations the VM job stores under catalogue-history/.
+inventory, read-only: SQLite and files), the files held only in our bucket archive,
+and the files we know by checksum only. Plus the catalogue observations the VM job
+stores under catalogue-history/.
 
 Writes model/data/{documents.ttl, schemas.ttl, observations.trig, private/copies.ttl,
 build-report.json}.
@@ -58,18 +58,22 @@ PART = {"Equipment": "eq", "ShortCircuit": "sc", "ShortCircuitResult": "scr", "S
 LTDS_NAME = re.compile(r"ltds_[a-z]+_(\d{4})[-_](0[12])_.*?_v(\d+)", re.I)
 PROFILE = re.compile(rb'<(?:dcterms:conformsTo|dcat:conformsTo|md:Model\.profile)[^>]*?(?:rdf:resource="([^"]+)"|>([^<]+)<)')
 
-# ECR columns whose concept we know (model/ecr-columns.csv), matched on letters and digits
+# ECR columns whose meaning we know (model/ecr-columns.ttl), matched on letters and digits
 # only, so "customer_name" and "Customer Name " are one column. Applied to ECR series only.
-QUDT = Namespace("http://qudt.org/schema/qudt/")
-UNIT = Namespace("http://qudt.org/vocab/unit/")
 
 
 def column_key(name):
     return re.sub(r"[^a-z0-9]", "", name.lower())
 
 
-with open(REPO / "model" / "ecr-columns.csv", newline="") as f:
-    ECR_COLUMNS = {column_key(row["column"]): row for row in csv.DictReader(f)}
+def ecr_columns():
+    """Column name key -> the statements to add to a column of that name."""
+    g = Graph().parse(REPO / "model" / "ecr-columns.ttl")
+    return {column_key(str(g.value(c, CSVW.name))): [(p, o) for p, o in g.predicate_objects(c) if p not in (RDF.type, CSVW.name)]
+            for c in g.subjects(RDF.type, CSVW.Column)}
+
+
+ECR_COLUMNS = ecr_columns()
 
 warnings = []
 
@@ -294,12 +298,8 @@ class Builder:
         for name in header:
             column = BNode()
             g.add((column, CSVW.name, Literal(name)))
-            known = ECR_COLUMNS.get(column_key(name)) if series_path.endswith("/ecr") else None
-            if known:
-                g.add((column, DCT.subject, DEF[known["concept"]]))
-                g.add((column, CSVW.datatype, XSD[known["datatype"]]))
-                if known["unit"]:
-                    g.add((column, QUDT.hasUnit, UNIT[known["unit"]]))
+            for p, o in ECR_COLUMNS.get(column_key(name), []) if series_path.endswith("/ecr") else []:
+                g.add((column, p, o))
             columns.append(column)
         head = BNode()
         Collection(g, head, columns)
@@ -550,16 +550,18 @@ def build_cim(b, items, s3, bucket):
 
 # ── Files we know of but do not hold ───────────────────────────
 
-def known_not_held(b):
-    """Files listed in model/known-not-held.csv: known by checksum and header, never archived."""
-    with open(REPO / "model" / "known-not-held.csv", newline="") as f:
-        for row in csv.DictReader(f):
-            published = parse_date(row["published"])
-            key = day(published)
-            edition = b.edition(row["series"], key, key, published, None)
-            conforms = b.schema(row["series"], row["header"].split("|")) if row["ext"] == "csv" else None
-            b.file(b.unique(f"{row['series']}/{key}/{row['ext']}"), int(row["size"]), row["sha256"], row["ext"],
-                   edition=edition, conforms=conforms, url=row["url"])
+def known_not_held(b, sources):
+    """Files listed with def:knownFile in model/sources.ttl: known by checksum and header, never archived."""
+    for s, f in sources.subject_objects(DEF.knownFile):
+        series = path_of(s)
+        ext = {v: k for k, v in MEDIA.items()}[str(sources.value(f, DCAT.mediaType))]
+        published = parse_date(str(sources.value(f, DCT.issued)))
+        key = day(published)
+        edition = b.edition(series, key, key, published, None)
+        header = [str(h) for h in Collection(sources, sources.value(f, DEF.header))]
+        conforms = b.schema(series, header) if ext == "csv" else None
+        b.file(b.unique(f"{series}/{key}/{ext}"), int(sources.value(f, DCAT.byteSize)), checksum_of(sources, f), ext,
+               edition=edition, conforms=conforms, url=str(sources.value(f, DCAT.downloadURL)))
 
 
 # ── Catalogue observations ────────────────────────────────────────
@@ -685,7 +687,7 @@ def main():
         file_of[h.sha] = path
     for h, path in build_cim(b, [h for h in held.values() if h.kind == "ltds-cim"], s3, bucket):
         file_of[h.sha] = path
-    known_not_held(b)
+    known_not_held(b, sources)
     b.chain()
 
     print("Archiving")
