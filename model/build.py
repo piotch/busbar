@@ -540,6 +540,7 @@ def build_observations(s3, bucket, since):
         if record.get("status") == "success":
             by_catalogue.setdefault(record["catalog"].split("/id/grid/")[-1], []).append(record)
     for slug, records in by_catalogue.items():
+        records.sort(key=lambda r: r["observed_at"])  # the baseline is the latest in time, whatever the key order
         before = [r for r in records if r["observed_at"] < since]
         for r in before[-1:] + [r for r in records if r["observed_at"] >= since]:
             stamp = datetime.fromisoformat(r["observed_at"]).strftime("%Y%m%dT%H%M%SZ")
