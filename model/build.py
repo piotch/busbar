@@ -612,10 +612,15 @@ def archive(held, file_of, private, s3, bucket):
         except ClientError:
             warn(f"{h.name} is listed in files.ttl but not in the bucket ({key})")
             continue
-        data = h.read(s3, bucket)
-        verified = hashlib.md5(data).hexdigest() == etag and hashlib.sha256(data).hexdigest() == sha
-        if not verified:
-            warn(f"bucket object {key} does not match {h.name}")
+        try:
+            data = h.read(s3, bucket)
+            verified = hashlib.md5(data).hexdigest() == etag and hashlib.sha256(data).hexdigest() == sha
+        except Exception as e:  # e.g. the bucket's bytes do not match the checksum: a copy, not verified
+            warn(f"{h.name}: bucket object {key} not read ({type(e).__name__}: {e})")
+            verified = False
+        else:
+            if not verified:
+                warn(f"bucket object {key} does not match {h.name}")
         c = BNode()
         private.add((c, RDF.type, DEF.Copy))
         private.add((c, DEF["of"], ID[file_of[sha]]))
