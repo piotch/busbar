@@ -560,7 +560,7 @@ def known_not_held(b, sources):
         edition = b.edition(series, key, key, published, None)
         header = [str(h) for h in Collection(sources, sources.value(f, DEF.header))]
         conforms = b.schema(series, header) if ext == "csv" else None
-        b.file(b.unique(f"{series}/{key}/{ext}"), int(sources.value(f, DCAT.byteSize)), checksum_of(sources, f), ext,
+        b.file(b.unique(f"{path_of(edition)}/{ext}"), int(sources.value(f, DCAT.byteSize)), checksum_of(sources, f), ext,
                edition=edition, conforms=conforms, url=str(sources.value(f, DCAT.downloadURL)))
 
 
