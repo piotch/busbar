@@ -476,7 +476,7 @@ def build_cim(b, items, s3, bucket):
                 best[slot] = (score, path, inner, container)
         cased = {sha for sha, case in best if case is not None}
         best = {slot: v for slot, v in best.items() if slot[1] is not None or slot[0] not in cased}
-        unclassified, editions, zip_iris = 0, {}, {}
+        unclassified, editions, placed = 0, {}, []
         for (sha, _), (_, path, inner, container) in sorted(best.items(), key=lambda x: x[1][1]):
             profile = profile_of(inner)
             part = PART.get(profile[len(LTDS_PROFILE):].split("/")[0]) if profile else None
@@ -503,13 +503,30 @@ def build_cim(b, items, s3, bucket):
             if npg and site is None:
                 warn(f"{path}: no GSP group found in the path")
             prefix = path_of(edition) + (f"/{site}" if site else "")
+            placed.append((sha, path, inner, container, part, profile, edition, prefix))
+
+        # An inner zip belongs to an edition (and NPG site) only when every XML in it does;
+        # a zip mixing several is part of the package alone.
+        owners = {}
+        for *_, container, _, _, edition, prefix in placed:
+            if container is not None:
+                owners.setdefault(container, set()).add((edition, prefix))
+        zip_iris = {}
+        for sha, path, inner, container, part, profile, edition, prefix in placed:
             holder = package
             if container is not None:
                 if container not in zip_iris:
-                    zip_iris[container] = b.unique(f"{prefix}/zip")
-                    inner_zip = zips[container]
+                    inner_zip, zip_name = zips[container], container.split("/", 1)[1]
+                    if len(owners[container]) == 1:
+                        zip_iris[container] = b.unique(f"{prefix}/zip")
+                        zip_edition = edition
+                    else:
+                        warn(f"{container}: holds files of {len(owners[container])} editions or sites; "
+                             "recorded as part of the package only")
+                        zip_iris[container] = b.unique(f"{path_of(package)}/{slug(zip_name)}")
+                        zip_edition = None
                     b.file(zip_iris[container], len(inner_zip), hashlib.sha256(inner_zip).hexdigest(), "zip",
-                           edition=edition, part_of=package, name=container.split("/", 1)[1])
+                           edition=zip_edition, part_of=package, name=zip_name)
                 holder = zip_iris[container]
             b.file(b.unique(f"{prefix}/{part}"), len(inner), sha, "xml", edition=edition, part_of=holder,
                    conforms=URIRef(profile), name=path.split("/", 1)[1] if "/" in path else path)
