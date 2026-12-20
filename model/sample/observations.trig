@@ -3,6 +3,8 @@
 # Each observation is described in the default graph. What the catalogue listed
 # that day sits in a named graph with the observation's IRI: those are the
 # publisher's statements, not ours. Only the ECR dataset address is real.
+# example-heatmap carries two dates that do not change (not modified); example-faults
+# loses its date in the last observation (modified).
 
 @base <https://busbar.example/id/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
@@ -26,24 +28,26 @@
 
 <uk/dno/enwl/catalogue/observations/20261207T0600Z> {
     <https://electricitynorthwest.opendatasoft.com/explore/> dcat:dataset
-        enwl:enwl-embedded-capacity-register-2-1mw-and-above, enwl:example-flows, enwl:example-heatmap .
+        enwl:enwl-embedded-capacity-register-2-1mw-and-above, enwl:example-flows, enwl:example-heatmap, enwl:example-faults .
     enwl:enwl-embedded-capacity-register-2-1mw-and-above dct:modified "2026-10-20T06:33:03Z"^^xsd:dateTime .
     enwl:example-flows   dct:modified "2026-11-01T00:00:00Z"^^xsd:dateTime .
-    enwl:example-heatmap dct:modified "2026-09-01T00:00:00Z"^^xsd:dateTime .
+    enwl:example-heatmap dct:modified "2026-09-01T00:00:00Z"^^xsd:dateTime, "2026-09-02T00:00:00Z"^^xsd:dateTime .
+    enwl:example-faults  dct:modified "2026-08-01T00:00:00Z"^^xsd:dateTime .
 }
 
 <uk/dno/enwl/catalogue/observations/20261214T0600Z> {
     <https://electricitynorthwest.opendatasoft.com/explore/> dcat:dataset
-        enwl:enwl-embedded-capacity-register-2-1mw-and-above, enwl:example-flows, enwl:example-heatmap .
+        enwl:enwl-embedded-capacity-register-2-1mw-and-above, enwl:example-flows, enwl:example-heatmap, enwl:example-faults .
     enwl:enwl-embedded-capacity-register-2-1mw-and-above dct:modified "2026-12-12T06:00:00Z"^^xsd:dateTime .
     enwl:example-flows   dct:modified "2026-11-01T00:00:00Z"^^xsd:dateTime .
-    enwl:example-heatmap dct:modified "2026-09-01T00:00:00Z"^^xsd:dateTime .
+    enwl:example-heatmap dct:modified "2026-09-01T00:00:00Z"^^xsd:dateTime, "2026-09-02T00:00:00Z"^^xsd:dateTime .
+    enwl:example-faults  dct:modified "2026-08-01T00:00:00Z"^^xsd:dateTime .
 }
 
 <uk/dno/enwl/catalogue/observations/20261218T0600Z> {
     <https://electricitynorthwest.opendatasoft.com/explore/> dcat:dataset
-        enwl:enwl-embedded-capacity-register-2-1mw-and-above, enwl:example-heatmap, enwl:example-substations .
+        enwl:enwl-embedded-capacity-register-2-1mw-and-above, enwl:example-heatmap, enwl:example-substations, enwl:example-faults .
     enwl:enwl-embedded-capacity-register-2-1mw-and-above dct:modified "2026-12-12T06:00:00Z"^^xsd:dateTime .
-    enwl:example-heatmap     dct:modified "2026-09-01T00:00:00Z"^^xsd:dateTime .
+    enwl:example-heatmap     dct:modified "2026-09-01T00:00:00Z"^^xsd:dateTime, "2026-09-02T00:00:00Z"^^xsd:dateTime .
     enwl:example-substations dct:modified "2026-12-16T00:00:00Z"^^xsd:dateTime .
 }

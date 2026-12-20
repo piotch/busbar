@@ -33,7 +33,7 @@ for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix="
 
 def state(r):
     if "rdf" not in (r.get("content_type") or ""):
-        return {d: None for d in r["dataset_iris"]}
+        return {d: set() for d in r["dataset_iris"]}  # listed, dates unknown: as in the graph
     g = Graph().parse(data=s3.get_object(Bucket=bucket, Key="catalogue-history/" + r["artifact_path"])["Body"].read(),
                       format="xml")
     return {str(d): {str(m) for m in g.objects(d, MODIFIED)} for d in g.objects(None, DATASET)}

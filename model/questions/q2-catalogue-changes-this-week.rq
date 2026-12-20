@@ -2,7 +2,7 @@
 #
 # For each catalogue, compare the latest observation before the week with the
 # latest observation since. A dataset is added, removed, or modified (its
-# dct:modified differs). Change the start of the week below to ask about another week.
+# set of dct:modified values differs). Change the start of the week below to ask about another week.
 
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
 PREFIX dct:  <http://purl.org/dc/terms/>
@@ -34,11 +34,15 @@ SELECT DISTINCT ?catalogue ?dataset ?change WHERE {
   # ...and what happened to it.
   BIND (EXISTS { GRAPH ?before { ?c1 dcat:dataset ?dataset } } AS ?wasListed)
   BIND (EXISTS { GRAPH ?after  { ?c2 dcat:dataset ?dataset } } AS ?isListed)
-  OPTIONAL { GRAPH ?before { ?dataset dct:modified ?was } }
-  OPTIONAL { GRAPH ?after  { ?dataset dct:modified ?now } }
+  # Modified: its set of dct:modified values differs, in either direction.
+  BIND (EXISTS { GRAPH ?before { ?dataset dct:modified ?m1 }
+                 FILTER NOT EXISTS { GRAPH ?after { ?dataset dct:modified ?m1 } } }
+     || EXISTS { GRAPH ?after { ?dataset dct:modified ?m2 }
+                 FILTER NOT EXISTS { GRAPH ?before { ?dataset dct:modified ?m2 } } }
+        AS ?modified)
   BIND (IF (!?wasListed, "added",
         IF (!?isListed,  "removed",
-        IF (COALESCE(?was != ?now, false), "modified", "")))
+        IF (?modified,   "modified", "")))
         AS ?change)
   FILTER (?change != "")
 }
