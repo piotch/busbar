@@ -895,12 +895,20 @@
     dcat:inSeries <https://busbar.example/id/uk/so/neso/tec> ;
     dcat:prev <https://busbar.example/id/uk/so/neso/tec/2026-10-02> .
 
+<https://busbar.example/id/uk/bsi/ltds-grid-modelling> a dcat:DatasetSeries ;
+    dct:publisher <https://busbar.example/id/uk/bsi> ;
+    dct:title "LTDS Grid Modelling package" .
+
 <https://busbar.example/id/uk/bsi/ltds-grid-modelling/2026-12-16/zip> a dcat:Distribution ;
     dct:identifier "LTDS-Grid-Modelling-v2-1-1.zip" ;
     spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
             spdx:checksumValue "24975e75ca83dbc60f1fa4fce2fcb38ea4e780855b0492eb56b8c3396f72e86d" ] ;
     dcat:byteSize "52524665"^^xsd:nonNegativeInteger ;
     dcat:mediaType "application/zip" .
+
+<https://busbar.example/id/uk/bsi/ltds-stage-2-publication-notes> a dcat:DatasetSeries ;
+    dct:publisher <https://busbar.example/id/uk/bsi> ;
+    dct:title "LTDS Stage 2 publication notes" .
 
 <https://busbar.example/id/uk/bsi/ltds-stage-2-publication-notes/2026-12-16/pdf> a dcat:Distribution ;
     dct:identifier "LTDS-Stage-2-Publication-Notes-v1.pdf" ;
@@ -7764,14 +7772,6 @@
     dcat:byteSize "418402"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-07-december-2026.csv> ;
     dcat:mediaType "text/csv" .
-
-<https://busbar.example/id/uk/bsi/ltds-grid-modelling> a dcat:DatasetSeries ;
-    dct:publisher <https://busbar.example/id/uk/bsi/ltds-grid-modelling> ;
-    dct:title "LTDS Grid Modelling package" .
-
-<https://busbar.example/id/uk/bsi/ltds-stage-2-publication-notes> a dcat:DatasetSeries ;
-    dct:publisher <https://busbar.example/id/uk/bsi/ltds-stage-2-publication-notes> ;
-    dct:title "LTDS Stage 2 publication notes" .
 
 <https://busbar.example/id/uk/dno/nged/firm-capacity> a dcat:DatasetSeries ;
     dct:publisher <https://busbar.example/id/uk/dno/nged> ;

@@ -1,0 +1,22 @@
+# Every series names exactly one publisher, and that publisher is an organisation
+# we describe (model/data/reference.ttl).
+
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX org:  <http://www.w3.org/ns/org#>
+
+SELECT ?series ?problem WHERE {
+  ?series a dcat:DatasetSeries .
+  {
+    FILTER NOT EXISTS { ?series dct:publisher ?any }
+    BIND("no publisher" AS ?problem)
+  } UNION {
+    ?series dct:publisher ?publisher .
+    FILTER NOT EXISTS { ?publisher a org:Organization }
+    BIND(CONCAT("publisher is not an organisation we describe: ", STR(?publisher)) AS ?problem)
+  } UNION {
+    ?series dct:publisher ?one, ?two .
+    FILTER(STR(?one) < STR(?two))
+    BIND("more than one publisher" AS ?problem)
+  }
+}

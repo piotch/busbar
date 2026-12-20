@@ -241,7 +241,7 @@ class Builder:
             parts = path.split("/")
             self.g.add((s, RDF.type, DCAT.DatasetSeries))
             self.g.add((s, DCT.title, Literal(title)))
-            self.g.add((s, DCT.publisher, ID["/".join(parts[:3])]))
+            self.g.add((s, DCT.publisher, ID[publisher_of(path)]))
             area = parts[4] if kind == "ltds-cim" else parts[-1]
             if area in AREAS:
                 self.g.add((s, DCT.spatial, ID[f"uk/licence-areas/{area}"]))
@@ -283,9 +283,9 @@ class Builder:
         key = (series_path, tuple(header))
         if key in self.schema_ids:
             return self.schema_ids[key]
-        parts = series_path.split("/")
         n = 1 + sum(1 for k in self.schema_ids if k[0] == series_path)
-        s = ID["/".join(parts[:3]) + "/schemas/" + "-".join(parts[3:]) + f"-{n}"]
+        owner = publisher_of(series_path)
+        s = ID[owner + "/schemas/" + series_path[len(owner) + 1:].replace("/", "-") + f"-{n}"]
         g = self.schemas
         g.add((s, RDF.type, CSVW.Schema))
         g.add((s, RDF.type, DCT.Standard))
@@ -309,8 +309,25 @@ class Builder:
                 self.g.add((later, DCAT.prev, earlier))
 
 
+def publishers():
+    """The organisations we describe (model/data/reference.ttl), as paths."""
+    g = Graph().parse(OUT / "reference.ttl")
+    return [path_of(o) for o in g.subjects(RDF.type, URIRef("http://www.w3.org/ns/org#Organization"))]
+
+
+def publisher_of(path):
+    """The organisation whose path a series path starts with: uk/bsi/... is BSI's, uk/dno/npg/... NPG's."""
+    found = [p for p in PUBLISHERS if path.startswith(p + "/")]
+    if len(found) != 1:
+        raise ValueError(f"{path}: no single publisher in model/data/reference.ttl")
+    return found[0]
+
+
 def path_of(iri):
     return str(iri)[len(ID):]
+
+
+PUBLISHERS = publishers()
 
 
 def csv_header(data):
