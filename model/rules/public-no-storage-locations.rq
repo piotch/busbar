@@ -1,0 +1,9 @@
+# Decision 5: where we hold files stays private.
+# Run on the public data only (everything outside private/).
+# Returns violations; the expected answer is none.
+
+PREFIX def: <https://busbar.example/def#>
+
+SELECT ?copy ?location WHERE {
+  ?copy def:location ?location .
+}

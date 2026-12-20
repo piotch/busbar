@@ -1,0 +1,26 @@
+# Data-quality results, sample: two failing rows of the ENWL ECR of 2026-07-13.
+# Made up. A result names its column's concept with dct:subject; for a personal
+# concept it gives the row and the reason, never the value (decision 6).
+
+@base <https://busbar.example/id/> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix def:  <https://busbar.example/def#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    dct:source <uk/dno/enwl/ecr/2026-07-13/csv> ;
+    sh:result [
+        a sh:ValidationResult ;
+        sh:focusNode <uk/dno/enwl/ecr/2026-07-13/csv#row=12> ;
+        dct:subject def:Postcode ;
+        sh:resultMessage "Not a valid UK postcode" ;
+        sh:resultSeverity sh:Violation
+    ] , [
+        a sh:ValidationResult ;
+        sh:focusNode <uk/dno/enwl/ecr/2026-07-13/csv#row=40> ;
+        dct:subject def:ConnectionVoltage ;
+        sh:value "11000" ;
+        sh:resultMessage "Voltage in volts, expected kV" ;
+        sh:resultSeverity sh:Violation
+    ] .

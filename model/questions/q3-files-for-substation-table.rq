@@ -1,0 +1,33 @@
+# Which files do I need to build a good substation table?
+#
+# For each concept the view needs: the latest editions' files that carry it,
+# and whether we hold them. A concept with no file is a gap in the sources.
+
+BASE <https://busbar.example/id/>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX def:  <https://busbar.example/def#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?concept ?file ?held WHERE {
+  <views/substation-table> def:needs ?concept .
+
+  OPTIONAL {
+    # A schema carries a concept directly (CIM profile) or through a column (table).
+    { ?schema dct:subject ?concept }
+    UNION
+    { ?schema csvw:column/rdf:rest*/rdf:first/dct:subject ?concept }
+
+    ?file dct:conformsTo ?schema .
+    ?edition dcat:distribution ?file ;
+             dcat:inSeries ?series .
+    FILTER NOT EXISTS { ?later dcat:prev ?edition }        # latest edition only
+    FILTER NOT EXISTS { ?series dct:isReplacedBy ?newer }  # of a series still current
+
+    # Held: a verified copy of the file, or of a zip containing it.
+    BIND (EXISTS { ?file dct:isPartOf* ?container .
+                   ?copy def:of ?container ; def:verifiedAt ?when } AS ?held)
+  }
+}
+ORDER BY ?concept ?file

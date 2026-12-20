@@ -1,0 +1,20 @@
+# Q5. What have we found wrong in each publisher's data, and where does each finding stand?
+#
+# A finding targets a series, an edition or a file. The publisher is found by walking
+# from the target up to its series: out of a package, out of an edition, into the series.
+
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX def:  <https://busbar.example/def#>
+PREFIX dqv:  <http://www.w3.org/ns/dqv#>
+PREFIX oa:   <http://www.w3.org/ns/oa#>
+
+SELECT DISTINCT ?publisher ?finding ?dimension ?status ?found WHERE {
+  ?finding a dqv:QualityAnnotation ;
+           oa:hasTarget ?target ;
+           dqv:inDimension ?dimension ;
+           def:status ?status ;
+           dct:created ?found .
+  ?target (^dct:isPartOf)* / (^dcat:distribution)? / dcat:inSeries? / dct:publisher ?publisher .
+}
+ORDER BY ?publisher ?finding

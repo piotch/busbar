@@ -1,0 +1,17 @@
+{
+ "files held": 185,
+ "series": 99,
+ "editions": 208,
+ "profiles": [
+  "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/6.0",
+  "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/7.0",
+  "http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0",
+  "http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/5.0",
+  "http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0",
+  "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/3.0",
+  "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/4.0",
+  "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/3.0",
+  "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/4.0"
+ ],
+ "warnings": []
+}

@@ -1,0 +1,34 @@
+# Which files do I need to build a pandapower model of area X?
+#
+# Files of the latest editions, in series covering the area, that carry at least
+# one concept the view needs, and whether we hold them. Change ?area to ask about
+# another licence area.
+
+BASE <https://busbar.example/id/>
+PREFIX csvw: <http://www.w3.org/ns/csvw#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX def:  <https://busbar.example/def#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?file ?held WHERE {
+  VALUES ?area { <uk/licence-areas/emids> }
+
+  <views/pandapower> def:needs ?concept .
+
+  { ?schema dct:subject ?concept }
+  UNION
+  { ?schema csvw:column/rdf:rest*/rdf:first/dct:subject ?concept }
+
+  ?file dct:conformsTo ?schema .
+  ?edition dcat:distribution ?file ;
+           dcat:inSeries ?series .
+  ?series dct:spatial ?area .
+  FILTER NOT EXISTS { ?later dcat:prev ?edition }        # latest edition only
+  FILTER NOT EXISTS { ?series dct:isReplacedBy ?newer }  # of a series still current
+
+  # Held: a verified copy of the file, or of a zip containing it.
+  BIND (EXISTS { ?file dct:isPartOf* ?container .
+                 ?copy def:of ?container ; def:verifiedAt ?when } AS ?held)
+}
+ORDER BY ?file

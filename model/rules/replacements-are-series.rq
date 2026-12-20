@@ -1,0 +1,16 @@
+# A replaced series and what replaces it are both series in the graph.
+# Catches a hand-written replacement whose identifier has drifted from the build.
+
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+
+SELECT ?series ?problem WHERE {
+  ?old dct:isReplacedBy ?new .
+  {
+    FILTER NOT EXISTS { ?old a dcat:DatasetSeries }
+    BIND(?old AS ?series) BIND("replaced series unknown" AS ?problem)
+  } UNION {
+    FILTER NOT EXISTS { ?new a dcat:DatasetSeries }
+    BIND(?new AS ?series) BIND("replacement unknown" AS ?problem)
+  }
+}

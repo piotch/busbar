@@ -1,0 +1,8 @@
+# Series that have ended, and what replaced them. Sample.
+
+@base <https://busbar.example/id/> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<uk/dno/nged/ltds-cim/emids/equipment> dct:isReplacedBy
+        <uk/dno/nged/ltds-cim/emids/fault-level-existing>,
+        <uk/dno/nged/ltds-cim/emids/system-capacity-existing> .

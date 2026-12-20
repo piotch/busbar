@@ -1,0 +1,95 @@
+"""The model's acceptance tests: docs/model.md as checks.
+
+Each question in model/questions/ is a SPARQL query. Each data folder holds the
+expected answers for its own data in expected/<question>.csv. Each rule in
+model/rules/ returns violations and must return none.
+
+Runs on model/sample/, and on model/data/ (the real graph built by
+model/build.py) when it has been built.
+"""
+import csv
+import os
+import unittest
+from pathlib import Path
+
+from rdflib import Dataset, Literal, URIRef
+
+MODEL = Path(__file__).resolve().parent.parent / "model"
+DATA = Path(os.environ["BUSBAR_MODEL_DATA"]) if "BUSBAR_MODEL_DATA" in os.environ else None
+SHORT = {
+    "https://busbar.example/id/": "",
+    "https://busbar.example/def#": "def:",
+    "http://iec.ch/TC57/CIM100#": "cim:",
+    "http://ofgem.gov.uk/ns/CIM/LTDS/Extensions#": "gb:",
+}
+
+
+def load(folder, include_private):
+    graph = Dataset(default_union=True)
+    graph.parse(MODEL / "def.ttl")
+    for path in sorted(folder.rglob("*")):
+        if path.suffix not in (".ttl", ".trig"):
+            continue
+        if "private" in path.relative_to(folder).parts and not include_private:
+            continue
+        graph.parse(path)
+    return graph
+
+
+def show(value):
+    if value is None:
+        return ""
+    if isinstance(value, URIRef):
+        text = str(value)
+        for long, short in SHORT.items():
+            if text.startswith(long):
+                return short + text[len(long):]
+        return text
+    if isinstance(value, Literal):
+        return str(value).lower() if isinstance(value.toPython(), bool) else str(value)
+    return str(value)
+
+
+def answer(graph, query_path):
+    result = graph.query(query_path.read_text())
+    return [[show(row[v]) for v in result.vars] for row in result]
+
+
+class ModelChecks:
+    """The questions return the expected answers, and every rule returns no violations."""
+
+    folder = None
+
+    @classmethod
+    def setUpClass(cls):
+        if not (cls.folder / "expected").is_dir():
+            raise unittest.SkipTest(f"{cls.folder} has not been built")
+        if not (cls.folder / "private").is_dir():
+            raise unittest.SkipTest(f"{cls.folder}/private is not here (git-ignored): held answers need it")
+        cls.full = load(cls.folder, include_private=True)
+        cls.public = load(cls.folder, include_private=False)
+
+    def test_questions(self):
+        for query in sorted((MODEL / "questions").glob("*.rq")):
+            with self.subTest(query.stem):
+                with (self.folder / "expected" / f"{query.stem}.csv").open(newline="") as f:
+                    expected = list(csv.reader(f))[1:]
+                self.assertEqual(sorted(answer(self.full, query)), sorted(expected))
+
+    def test_rules(self):
+        for query in sorted((MODEL / "rules").glob("*.rq")):
+            with self.subTest(query.stem):
+                graph = self.public if query.stem.startswith("public-") else self.full
+                self.assertEqual(answer(graph, query), [])
+
+
+class Sample(ModelChecks, unittest.TestCase):
+    folder = DATA or MODEL / "sample"
+
+
+class RealData(ModelChecks, unittest.TestCase):
+    folder = MODEL / "data"
+
+
+if __name__ == "__main__":
+    unittest.main()

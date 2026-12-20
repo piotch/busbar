@@ -1,0 +1,19 @@
+# Grid layer, sample: views, i.e. uses of the data described by the concepts they need.
+#
+# Both views are illustrative placeholders, to be replaced by the real lists.
+
+@base <https://busbar.example/id/> .
+@prefix cim:  <http://iec.ch/TC57/CIM100#> .
+@prefix def:  <https://busbar.example/def#> .
+@prefix gb:   <http://ofgem.gov.uk/ns/CIM/LTDS/Extensions#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<views/substation-table> a def:View ;
+    skos:prefLabel "Substation table" ;
+    # cim:Location is defined by the LTDS GeographicalLocation profile,
+    # which the Stage 2 zips do not contain (Annex 2 v7, section 5.2).
+    def:needs cim:Substation, cim:PowerTransformer, gb:GridSupplyPoint, cim:Location .
+
+<views/pandapower> a def:View ;
+    skos:prefLabel "pandapower network model" ;
+    def:needs cim:ACLineSegment, cim:PowerTransformer, cim:ConnectivityNode, cim:BusbarSection .

@@ -13,3 +13,4 @@ samconfig.toml
 
 # Generated static GitHub Pages artifact.
 /_site/
+model/data/private/

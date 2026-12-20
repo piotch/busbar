@@ -1,0 +1,17 @@
+# Findings, sample: one made-up finding on a sample file, to exercise Q5 and the findings rule.
+
+@base <https://busbar.example/id/> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix def:  <https://busbar.example/def#> .
+@prefix dqv:  <http://www.w3.org/ns/dqv#> .
+@prefix oa:   <http://www.w3.org/ns/oa#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<findings/nged-2026-02-older-eq-profile> a dqv:QualityAnnotation ;
+    oa:motivatedBy dqv:qualityAssessment ;
+    dct:title "November 2026 EQ declares an older profile than May 2026" ;
+    oa:bodyValue "Sample only." ;
+    oa:hasTarget <uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-02-v1/eq> ;
+    dqv:inDimension def:correctness ;
+    dct:created "2026-12-19"^^xsd:date ;
+    def:status def:reported .
