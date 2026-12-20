@@ -400,10 +400,6 @@
         csvw:Schema ;
     csvw:column ( [ csvw:name "licence_area" ] [ csvw:name "gsp_name" ] [ csvw:name "gsp_technical_export_limit_mw_at_all_times" ] [ csvw:name "gsp_technical_import_limit_winter_mw_01_dec_28_feb" ] [ csvw:name "gsp_technical_import_limit_access_period_mw_01_mar_31_may_01_sep_30_nov" ] [ csvw:name "gsp_technical_import_limit_summer_solar_max_mw_01_jun_31_aug" ] [ csvw:name "gsp_technical_import_limit_summer_solar_min_mw_01_jun_31_aug" ] ) .
 
-<https://busbar.example/id/uk/dno/spen/schemas/tfs-1> a dct:Standard,
-        csvw:Schema ;
-    csvw:column ( [ csvw:name "name" ] [ csvw:name "licence" ] [ csvw:name "type" ] [ csvw:name "min_transformer_flow" ] [ csvw:name "max_transformer_flow" ] ) .
-
 <https://busbar.example/id/uk/dno/ssen/schemas/bsp-groups-sepd-1> a dct:Standard,
         csvw:Schema ;
     csvw:column ( [ csvw:name "GSP_NAME" ] [ csvw:name "GSP_Alias" ] [ csvw:name "BSP_NAME" ] [ csvw:name "BSP_ALIAS" ] [ csvw:name "BSP 1" ] [ csvw:name "BSP 2" ] [ csvw:name "BSP1 %" ] [ csvw:name "BSP 2 %" ] [ csvw:name "BSP_VOLTAGE_STEP" ] [ csvw:name "geometry" ] ) .

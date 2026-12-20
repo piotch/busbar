@@ -49,7 +49,6 @@
 <uk/dno/spen/substations-gis/scotland> dct:source "neso.energy/spt/substations", "spenergynetworks.co.uk/spd/substations" .
 <uk/dno/spen/substations-gis/spm> dct:source "spenergynetworks.co.uk/spm/substations" .
 <uk/dno/spen/technical-limits/spm> dct:source "spenergynetworks.co.uk/gsp/spm/firm_capacity" .
-<uk/dno/spen/tfs> dct:source "spenergynetworks.co.uk/tfs" .
 <uk/dno/ssen/bsp-groups/sepd> dct:source "ssen.co.uk/bsp/southern/groups" .
 <uk/dno/ssen/bsp-gsp-substations-gis/shepd> dct:source "ssen.co.uk/bsp+gsp/scottish/substations" .
 <uk/dno/ssen/ecr> dct:source "ssen.co.uk/ecr" .

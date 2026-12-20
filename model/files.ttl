@@ -1004,15 +1004,6 @@
         dcat:downloadURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/spm-technical-limits/exports/csv>
     ] .
 
-<uk/dno/spen/tfs>
-    def:archiveFile [
-        dct:identifier "spen_transformer_flows_preprocessed.csv" ;
-        dcat:mediaType "text/csv" ;
-        dcat:byteSize 77684 ;
-        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "b15c1e3f8ecce0cf267cc2b03ea4be84a3b45369a3e1b1c586def3adb960aead" ] ;
-        def:firstSeen "2026-06-10"^^xsd:date
-    ] .
-
 <uk/dno/ssen/bsp-groups/sepd>
     def:archiveFile [
         dct:identifier "20261019_sepd_bsp_supply_areas_csv.csv" ;

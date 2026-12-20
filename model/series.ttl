@@ -181,9 +181,6 @@
 <uk/dno/spen/technical-limits/spm> def:kind def:table ;
     dct:title "SPEN SP Manweb technical limits" .
 
-<uk/dno/spen/tfs> def:kind def:table ;
-    dct:title "SPEN transformer flows (preprocessed)" .
-
 # ── uk/dno/ssen ─────────────────────────────────────────────────
 
 <uk/dno/ssen/bsp-groups/sepd> def:kind def:table ;
