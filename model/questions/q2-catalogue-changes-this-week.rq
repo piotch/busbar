@@ -3,6 +3,10 @@
 # For each catalogue, compare the latest observation before the week with the
 # latest observation since. A dataset is added, removed, or modified (its
 # set of dct:modified values differs). Change the start of the week below to ask about another week.
+#
+# The graph keeps only the last observation before the build's --observations-since
+# (recorded in build-report.json), so a week starting earlier would compare against
+# the wrong baseline: tests/test_model.py fails if it does.
 
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
 PREFIX dct:  <http://purl.org/dc/terms/>

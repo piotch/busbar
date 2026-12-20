@@ -8,8 +8,11 @@ Runs on model/sample/, and on model/data/ (the real graph built by
 model/build.py) when it has been built.
 """
 import csv
+import json
 import os
+import re
 import unittest
+from datetime import datetime
 from pathlib import Path
 
 from rdflib import Dataset, Literal, URIRef
@@ -75,6 +78,17 @@ class ModelChecks:
                 with (self.folder / "expected" / f"{query.stem}.csv").open(newline="") as f:
                     expected = list(csv.reader(f))[1:]
                 self.assertEqual(sorted(answer(self.full, query)), sorted(expected))
+
+    def test_q2_week_is_within_the_stored_observations(self):
+        report = self.folder / "build-report.json"
+        if not report.is_file():
+            self.skipTest("no build report: observations were not cut by a build")
+        since = json.loads(report.read_text()).get("observations since")
+        query = (MODEL / "questions" / "q2-catalogue-changes-this-week.rq").read_text()
+        week = re.search(r'FILTER \(\?t < "([^"]+)"', query)[1]
+        self.assertIsNotNone(since, "build-report.json does not say from when observations were kept")
+        self.assertGreaterEqual(datetime.fromisoformat(week), datetime.fromisoformat(since),
+                                "Q2's week starts before the observations the build kept")
 
     def test_rules(self):
         for query in sorted((MODEL / "rules").glob("*.rq")):

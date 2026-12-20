@@ -715,7 +715,8 @@ def main():
     (OUT / "observations.trig").write_text(note + observations.serialize(format="trig", base=str(ID)))
     report = {"files held": len(held), "series": len(set(b.g.subjects(RDF.type, DCAT.DatasetSeries))),
               "editions": len(set(b.g.subjects(RDF.type, DCAT.Dataset))),
-              "profiles": sorted(b.profiles), "warnings": warnings}
+              "profiles": sorted(b.profiles), "observations since": args.observations_since,
+              "warnings": warnings}
     (OUT / "build-report.json").write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k != "warnings"}, indent=1), f"\n{len(warnings)} warnings")
 
