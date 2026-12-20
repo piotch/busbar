@@ -101,9 +101,6 @@
 <uk/dno/nged/primary-substations-gis> def:kind def:table ;
     dct:title "NGED primary substations (GIS)" .
 
-<uk/dno/nged/transformer-flows> def:kind def:table ;
-    dct:title "NGED transformer flows" .
-
 # ── uk/dno/npg ──────────────────────────────────────────────────
 
 <uk/dno/npg/dno-boundaries> def:kind def:table ;

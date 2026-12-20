@@ -283,11 +283,6 @@
     dcat:inSeries <https://busbar.example/id/uk/dno/nged/primary-substations-gis> ;
     def:firstSeen "2026-05-27"^^xsd:date .
 
-<https://busbar.example/id/uk/dno/nged/transformer-flows/2026-05-27> a dcat:Dataset ;
-    dcat:distribution <https://busbar.example/id/uk/dno/nged/transformer-flows/2026-05-27/csv> ;
-    dcat:inSeries <https://busbar.example/id/uk/dno/nged/transformer-flows> ;
-    def:firstSeen "2026-05-27"^^xsd:date .
-
 <https://busbar.example/id/uk/dno/npg/dno-boundaries/2025-05-06> a dcat:Dataset ;
     dct:issued "2025-05-06T13:10:53.350000+00:00"^^xsd:dateTime ;
     dcat:distribution <https://busbar.example/id/uk/dno/npg/dno-boundaries/2025-05-06/csv> ;
@@ -2127,18 +2122,6 @@
             spdx:checksumValue "3eb345c8e6fa2f1a8f9fe0408e5fea8d1a6cfdcb2cfabd88b27361110fb8a085" ] ;
     dcat:byteSize "385024"^^xsd:nonNegativeInteger ;
     dcat:mediaType "application/geopackage+sqlite3" .
-
-<https://busbar.example/id/uk/dno/nged/transformer-flows> a dcat:DatasetSeries ;
-    dct:publisher <https://busbar.example/id/uk/dno/nged> ;
-    dct:title "NGED transformer flows" .
-
-<https://busbar.example/id/uk/dno/nged/transformer-flows/2026-05-27/csv> a dcat:Distribution ;
-    dct:conformsTo <https://busbar.example/id/uk/dno/nged/schemas/transformer-flows-1> ;
-    dct:identifier "nged_transformer_flows_preprocessed.csv" ;
-    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-            spdx:checksumValue "70ea9ce5aab635c4177ab4be243c699871c9b9de6de2f30d59c7bb9167005532" ] ;
-    dcat:byteSize "83221"^^xsd:nonNegativeInteger ;
-    dcat:mediaType "text/csv" .
 
 <https://busbar.example/id/uk/dno/npg/dno-boundaries> a dcat:DatasetSeries ;
     dct:publisher <https://busbar.example/id/uk/dno/npg> ;

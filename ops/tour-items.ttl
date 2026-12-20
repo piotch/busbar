@@ -28,7 +28,6 @@
 <uk/dno/nged/ltds-cim/swest> dct:source "nationalgrid.co.uk/swest/cim" .
 <uk/dno/nged/ltds-cim/wmids> dct:source "nationalgrid.co.uk/wmids/cim" .
 <uk/dno/nged/primary-substations-gis> dct:source "nationalgrid.co.uk/pss/substations" .
-<uk/dno/nged/transformer-flows> dct:source "nationalgrid.co.uk/tfs" .
 <uk/dno/npg/dno-boundaries> dct:source "northernpowergrid.com/licence_area" .
 <uk/dno/npg/ecr> dct:source "northernpowergrid.com/ecr" .
 <uk/dno/npg/groups> dct:source "northernpowergrid.com/groups" .

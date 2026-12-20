@@ -188,10 +188,6 @@
         csvw:Schema ;
     csvw:column ( [ csvw:name "Licence	" ] [ csvw:name "GSP Group" ] [ csvw:name "BSP Group" ] [ csvw:name "Primary Substation" ] [ csvw:name "Node" ] [ csvw:name "Status" ] [ csvw:name "Operating Voltage" ] [ csvw:name "Current Year Max Demand" ] [ csvw:name "Current Year Power Factor" ] [ csvw:name "Forecast Year 1" ] [ csvw:name "Forecast Year 2" ] [ csvw:name "Forecast Year 3" ] [ csvw:name "Forecast Year 4" ] [ csvw:name "Forecast Year 5" ] [ csvw:name "Firm Capacity of Substation" ] [ csvw:name "Minimum demand Scaling Factor (%)" ] [ csvw:name "" ] ) .
 
-<https://busbar.example/id/uk/dno/nged/schemas/transformer-flows-1> a dct:Standard,
-        csvw:Schema ;
-    csvw:column ( [ csvw:name "name" ] [ csvw:name "voltage" ] [ csvw:name "type" ] [ csvw:name "licence" ] [ csvw:name "min_transformer_flow" ] [ csvw:name "max_transformer_flow" ] [ csvw:name "source" ] ) .
-
 <https://busbar.example/id/uk/dno/npg/schemas/dno-boundaries-1> a dct:Standard,
         csvw:Schema ;
     csvw:column ( [ csvw:name "geo_point_2d" ] [ csvw:name "geo_shape" ] [ csvw:name "longname" ] ) .

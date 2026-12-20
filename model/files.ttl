@@ -533,15 +533,6 @@
         def:firstSeen "2026-05-27"^^xsd:date
     ] .
 
-<uk/dno/nged/transformer-flows>
-    def:archiveFile [
-        dct:identifier "nged_transformer_flows_preprocessed.csv" ;
-        dcat:mediaType "text/csv" ;
-        dcat:byteSize 83221 ;
-        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "70ea9ce5aab635c4177ab4be243c699871c9b9de6de2f30d59c7bb9167005532" ] ;
-        def:firstSeen "2026-05-27"^^xsd:date
-    ] .
-
 <uk/dno/npg/dno-boundaries>
     def:archiveFile [
         dct:identifier "all_dno_boundaries.csv" ;
