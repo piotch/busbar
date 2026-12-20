@@ -370,7 +370,12 @@ def build_release(b, series, key, files, s3, bucket):
     published = next((h.published for h in files if h.published is not None), None)
     edition = b.edition(series, key, key, published, min(h.first_seen for h in files))
     for h in sorted(files, key=lambda h: h.name):
-        conforms = b.schema(series, csv_header(h.read(s3, bucket))) if h.ext == "csv" and h.kind == "table" else None
+        conforms = None
+        if h.ext == "csv" and h.kind == "table":
+            try:
+                conforms = b.schema(series, csv_header(h.read(s3, bucket)))
+            except Exception as e:  # one unreadable file must not stop the build
+                warn(f"{h.name} ({series}): header not read ({type(e).__name__}: {e}); no schema recorded")
         leaf = h.ext if len(files) == 1 else slug(h.name)
         iri = b.unique(f"{path_of(edition)}/{leaf}")
         b.file(iri, h.size, h.sha, h.ext, edition=edition, conforms=conforms, url=h.url, name=h.name)
@@ -436,8 +441,12 @@ def build_cim(b, items, s3, bucket):
             b.g.add((package, DEF.firstSeen, Literal(h.first_seen, datatype=XSD.date)))
         yield h, path_of(package)
 
-        data = h.read(s3, bucket)
-        entries = list(walk(data, h.name, None)) if h.ext == "zip" else [("xml", h.name, data, None)]
+        try:
+            data = h.read(s3, bucket)
+            entries = list(walk(data, h.name, None)) if h.ext == "zip" else [("xml", h.name, data, None)]
+        except Exception as e:  # one unreadable package must not stop the build
+            warn(f"{h.name} ({area_path}): package not read ({type(e).__name__}: {e}); kept as a file, without its parts")
+            continue
         zips = {path: inner for kind, path, inner, _ in entries if kind == "zip"}
         # The same XML can sit in several places. Keep one entry per case it belongs to;
         # a copy whose path names no case is kept only when no copy names one.
@@ -543,16 +552,20 @@ def build_observations(s3, bucket, since):
         records.sort(key=lambda r: r["observed_at"])  # the baseline is the latest in time, whatever the key order
         before = [r for r in records if r["observed_at"] < since]
         for r in before[-1:] + [r for r in records if r["observed_at"] >= since]:
+            snapshot = Graph()
+            if "rdf" in (r.get("content_type") or ""):
+                try:
+                    body = s3.get_object(Bucket=bucket, Key="catalogue-history/" + r["artifact_path"])["Body"].read()
+                    snapshot.parse(data=body, format="xml")
+                except Exception as e:  # one unreadable snapshot must not stop the build
+                    warn(f"{slug} observation {r['observed_at']}: snapshot not read ({type(e).__name__}: {e}); left out")
+                    continue
             stamp = datetime.fromisoformat(r["observed_at"]).strftime("%Y%m%dT%H%M%SZ")
             obs = ID[f"{slug}/observations/{stamp}"]
             data.add((obs, RDF.type, DEF.CatalogueObservation))
             data.add((obs, DEF.ofCatalogue, ID[slug]))
             data.add((obs, PROV.generatedAtTime, parse_date(r["observed_at"])))
             graph = data.graph(obs)
-            snapshot = Graph()
-            if "rdf" in (r.get("content_type") or ""):
-                body = s3.get_object(Bucket=bucket, Key="catalogue-history/" + r["artifact_path"])["Body"].read()
-                snapshot.parse(data=body, format="xml")
             listed = set(snapshot.subject_objects(DCAT.dataset))
             for c, d in listed:
                 graph.add((c, DCAT.dataset, d))
