@@ -117,6 +117,9 @@ def from_tour(tour, items):
             "from inventory_inventoryfile f join inventory_inventoryitem i on f.item_id = i.id "
             "where i.key = ? and f.download_status = 'success'", (str(key),)).fetchall()
         for path, name, modified, downloaded, url in rows:
+            if not downloaded:
+                print(f"  ! {path}: Tour has no download time, so no first-seen date; skipped")
+                continue
             local = next((r / path for r in roots if (r / path).is_file()), None)
             if local is None:
                 print(f"  ! Tour file missing on disk: {path}")
