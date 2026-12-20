@@ -5,9 +5,7 @@ The rebuilt model described in [docs/model.md](../docs/model.md).
 | Folder | What it holds |
 |---|---|
 | `def.ttl` | The few local terms the model needs |
-| `sources.csv` | Where our files come from (Tour items, or files held only in our archive) and which series each feeds. Edit this to rename or regroup series |
-| `archive-only.csv` | Files held only in the bucket archive (no Tour copy): checksum, name, where we first got them, dates |
-| `date-overrides.csv` | Publisher dates we know to be wrong, with the reason; first-seen dates are used instead |
+| `sources.ttl` | Each series and where its files come from: Tour items, files held only in our archive, publisher dates we know to be wrong. Edit this to rename or regroup series. Read by the build, not published as is |
 | `build.py` | Builds `data/` from the sources; `--upload` archives held files in the bucket |
 | `data/` | The real graph. `reference.ttl`, `bridge.ttl`, `grid.ttl`, `findings.ttl` and `replacements.ttl` are hand-written; the rest is generated, with a `build-report.json` |
 | `findings.py` | Writes [docs/producer-findings.md](../docs/producer-findings.md) from `data/findings.ttl` |
@@ -35,9 +33,8 @@ is (series, edition, original name) is in the graph; the original file name and
 source URL are also kept as object metadata. A copy counts as held only once it
 has been read back and its checksum matched (`def:verifiedAt`).
 
-Files that are not in Tour exist only in the archive. `archive-only.csv` lists them,
-with the original location we first got each from (`origin`), so `sources.csv` can map
-them to series. It also keeps the publisher dates we recorded at download time
+Files that are not in Tour exist only in the archive. `sources.ttl` lists them under
+their series (`def:archiveFile`), with the publisher dates we recorded at download time
 (HTTP `Last-Modified`, NGED's CKAN metadata), which are not in the archive objects.
 
 The expected answers for `data/` are derived without the SPARQL queries, so the tests

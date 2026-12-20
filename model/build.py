@@ -1,9 +1,7 @@
 """Build the real Busbar graph from everything we hold.
 
-Sources, listed in model/sources.csv:
-  tour:<item key>        files in Tour's inventory (read-only: SQLite and files)
-  archive:<pattern>      files held only in our bucket archive, listed in model/archive-only.csv
-                         (matched against their origin: where we first got them)
+Sources, in model/sources.ttl: for each series, its Tour items (files in Tour's
+inventory, read-only: SQLite and files) and the files held only in our bucket archive;
 plus editions/grid/uk/dno/enwl/ecr.ttl (an ENWL edition known only by checksum) and the
 catalogue observations the VM job stores under catalogue-history/.
 
@@ -17,7 +15,6 @@ build-report.json}.
 """
 import argparse
 import csv
-import fnmatch
 import hashlib
 import io
 import json
@@ -49,6 +46,7 @@ CSVW = Namespace("http://www.w3.org/ns/csvw#")
 SPDX = Namespace("http://spdx.org/rdf/terms#")
 GRID = Namespace("https://busbar.example/grid#")
 NOW = datetime.now(timezone.utc).replace(microsecond=0)
+KIND = {DEF.table: "table", DEF.document: "document", DEF.cimPackages: "ltds-cim"}  # def:kind in sources.ttl
 LTDS_PROFILE = "http://ofgem.gov.uk/ns/CIM/LTDS/"
 
 AREAS = {"spenw", "emids", "wmids", "swales", "swest", "npgn", "npgy", "spd", "spm", "shepd", "sepd", "epn", "lpn", "spn"}
@@ -150,12 +148,9 @@ def collect(sources, s3, bucket):
             held[h.sha] = h
 
     con = sqlite3.connect(f"file:{TOUR_DB}?mode=ro", uri=True)
-    with open(REPO / "model" / "archive-only.csv", newline="") as f:
-        archive_only = list(csv.DictReader(f))
-
-    for row in sources:
-        origin, ref = row["source"].split(":", 1)
-        if origin == "tour":
+    for s in sorted(sources.subjects(DEF.kind, None)):
+        series, kind, title = path_of(s), KIND[sources.value(s, DEF.kind)], str(sources.value(s, DCT.title))
+        for ref in sorted(map(str, sources.objects(s, DEF.tourItem))):
             rows = con.execute(
                 "select f.file, f.original_filename, f.date_modified, f.downloaded_at, f.file_url, f.file_hash "
                 "from inventory_inventoryfile f join inventory_inventoryitem i on f.item_id = i.id "
@@ -177,24 +172,26 @@ def collect(sources, s3, bucket):
                 if published is not None and url is None and day(published) == downloaded[:10]:
                     published = None  # manual upload: its "publisher date" is the upload date
                 ext = (PurePosixPath(name).suffix if name else "").lstrip(".").lower() or PurePosixPath(path).suffix.lstrip(".").lower()
-                add(Held(sha, ext, name or PurePosixPath(path).name, len(data), row["series"], row["kind"],
-                         row["title"], downloaded[:10], published, url, tour=copies))
-        else:
-            matches = [a for a in archive_only if fnmatch.fnmatch(a["origin"], ref)]
-            if not matches:
-                warn(f"no archived files match {ref}")
-            for a in matches:
-                add(Held(a["sha256"], a["ext"], a["name"], int(a["size"]), row["series"], row["kind"],
-                         row["title"], a["first_seen"], parse_date(a["publisher_date"])))
+                add(Held(sha, ext, name or PurePosixPath(path).name, len(data), series, kind,
+                         title, downloaded[:10], published, url, tour=copies))
+        for f in sources.objects(s, DEF.archiveFile):
+            name, issued = str(sources.value(f, DCT.identifier)), sources.value(f, DCT.issued)
+            add(Held(checksum_of(sources, f), PurePosixPath(name).suffix.lstrip(".").lower(), name,
+                     int(sources.value(f, DCAT.byteSize)), series, kind, title,
+                     str(sources.value(f, DEF.firstSeen)), parse_date(str(issued)) if issued else None))
     return held
 
 
-def reject_dates(held, overrides):
-    """Publisher dates we know to be wrong (model/date-overrides.csv): use first-seen dates instead."""
+def checksum_of(g, node):
+    return str(g.value(g.value(node, SPDX.checksum), SPDX.checksumValue))
+
+
+def reject_dates(held, sources):
+    """Publisher dates we know to be wrong (def:wrongIssued in model/sources.ttl): use first-seen dates instead."""
+    wrong = {(path_of(s), str(d)) for s, d in sources.subject_objects(DEF.wrongIssued)}
     for h in held.values():
-        for row in overrides:
-            if h.series == row["series"] and h.published is not None and day(h.published) == row["publisher_date"]:
-                h.published = None
+        if h.published is not None and (h.series, day(h.published)) in wrong:
+            h.published = None
 
 
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june", "july", "august",
@@ -616,13 +613,11 @@ def main():
     parser.add_argument("--observations-since", default="2026-12-07T00:00:00+00:00")
     args = parser.parse_args()
 
-    with open(REPO / "model" / "sources.csv", newline="") as f:
-        sources = list(csv.DictReader(f))
+    sources = Graph().parse(REPO / "model" / "sources.ttl")
     s3, bucket = bucket_client()
     print("Collecting")
     held = collect(sources, s3, bucket)
-    with open(REPO / "model" / "date-overrides.csv", newline="") as f:
-        reject_dates(held, list(csv.DictReader(f)))
+    reject_dates(held, sources)
 
     print("Building")
     b = Builder()

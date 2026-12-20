@@ -57,6 +57,47 @@ def:ltdsVersion a rdf:Property ;
     rdfs:comment "1 for the first zip of a cycle, plus 1 for each correction in that cycle."@en ;
     rdfs:range xsd:positiveInteger .
 
+# ── Build inputs (model/sources.ttl) ──────────────────────────────
+# Hand-written statements model/build.py reads. They reach the published graph only
+# through what the build makes of them.
+
+def:kind a rdf:Property ;
+    rdfs:label "kind"@en ;
+    rdfs:comment "How the build reads a series' files: def:table, def:document or def:cimPackages."@en .
+
+def:table a rdfs:Resource ;
+    rdfs:label "table"@en ;
+    rdfs:comment "Files whose rows are data (CSV, workbook, GIS). A CSV's header gives its schema."@en .
+
+def:document a rdfs:Resource ;
+    rdfs:label "document"@en ;
+    rdfs:comment "Files read by people: statements, notes, manuals."@en .
+
+def:cimPackages a rdfs:Resource ;
+    rdfs:label "LTDS CIM packages"@en ;
+    rdfs:comment "Zipped CIM files for one licence area. The build opens them and files each XML under the series of its case."@en .
+
+def:tourItem a rdf:Property ;
+    rdfs:label "Tour item"@en ;
+    rdfs:comment "An item key in Tour's inventory. Every file Tour downloaded for it belongs to the series."@en .
+
+def:archiveFile a rdf:Property ;
+    rdfs:label "archive file"@en ;
+    rdfs:comment "A file of the series held only in our archive, described by name, size, checksum, first-seen date and, when known, the publisher's date."@en .
+
+def:knownFile a rdf:Property ;
+    rdfs:label "known file"@en ;
+    rdfs:comment "A file of the series we know by checksum and header but never archived."@en .
+
+def:header a rdf:Property ;
+    rdfs:label "header"@en ;
+    rdfs:comment "The column names of a known CSV file, as a list."@en .
+
+def:wrongIssued a rdf:Property ;
+    rdfs:label "wrong publisher date"@en ;
+    rdfs:comment "A publisher date we know to be wrong for files of this series. The build uses first-seen dates instead; skos:note gives the reason."@en ;
+    rdfs:range xsd:date .
+
 # ── Grid layer ────────────────────────────────────────────────────
 
 def:View a rdfs:Class ;

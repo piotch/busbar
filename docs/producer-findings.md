@@ -101,7 +101,7 @@ About:
 
 *dating · open · found 2026-12-19* · `findings/npg-portal-date-predates-packages`
 
-NPG's portal gave 2023-11-08 as the date of both the December 2025 and the May 2026 CIM packages, for both licence areas. The packages differ, and the date predates both. We use the date we first saw each package instead (model/date-overrides.csv).
+NPG's portal gave 2023-11-08 as the date of both the December 2025 and the May 2026 CIM packages, for both licence areas. The packages differ, and the date predates both. We use the date we first saw each package instead (def:wrongIssued in model/sources.ttl).
 
 About:
 

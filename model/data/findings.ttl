@@ -34,7 +34,7 @@
 <findings/npg-portal-date-predates-packages> a dqv:QualityAnnotation ;
     oa:motivatedBy dqv:qualityAssessment ;
     dct:title "The portal gives the same 2023 date to two different packages" ;
-    oa:bodyValue "NPG's portal gave 2023-11-08 as the date of both the December 2025 and the May 2026 CIM packages, for both licence areas. The packages differ, and the date predates both. We use the date we first saw each package instead (model/date-overrides.csv)." ;
+    oa:bodyValue "NPG's portal gave 2023-11-08 as the date of both the December 2025 and the May 2026 CIM packages, for both licence areas. The packages differ, and the date predates both. We use the date we first saw each package instead (def:wrongIssued in model/sources.ttl)." ;
     oa:hasTarget <uk/dno/npg/ltds-cim/npgn/packages/2026-05-27/northeast-cim-files-dec-25-zip>,
         <uk/dno/npg/ltds-cim/npgy/packages/2026-05-27/yorkshire-cim-files-dec-25-zip>,
         <uk/dno/npg/ltds-cim/npgn/packages/2026-05-28/ltds-cim-northeast-may26-zip>,
