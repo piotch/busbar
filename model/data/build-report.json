@@ -13,5 +13,6 @@
   "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/3.0",
   "http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/4.0"
  ],
+ "observations since": "2026-12-07T00:00:00+00:00",
  "warnings": []
 }
