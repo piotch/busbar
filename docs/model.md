@@ -1,6 +1,6 @@
 # The Busbar model on one page
 
-**Status: decisions 1 to 9 settled (December 2026). Implemented in [model/](../model/README.md) on the real archive; the old structure is still in the repository.**
+**Status: decisions 1 to 9 settled (December 2026). Implemented in [model/](../model/README.md) on the real archive. The earlier model was removed in December 2026; its CIM/LTDS notes are kept in [reference/](reference/README.md).**
 
 ## What Busbar is for
 

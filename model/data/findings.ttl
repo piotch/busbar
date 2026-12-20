@@ -119,3 +119,14 @@
     dqv:inDimension def:dating ;
     dct:created "2026-12-19"^^xsd:date ;
     def:status def:open .
+
+# ── SSEN ──────────────────────────────────────────────────────────
+
+<findings/ssen-2026-11-ecr-voltage-levels-not-kv> a dqv:QualityAnnotation ;
+    oa:motivatedBy dqv:qualityAssessment ;
+    dct:title "Connection voltage given as a level, not in kV" ;
+    oa:bodyValue "In the ECR of 13 November 2026 (Part 1, 1 MW and above), the column \"Point of Connection (POC) Voltage (kV)\" holds a voltage level instead of a number in 11 of 1,318 rows: \"HV\" (7 rows) and \"EHV\" (4 rows). Those rows cannot be filtered or compared by voltage." ;
+    oa:hasTarget <uk/dno/ssen/ecr/2026-11-13/csv> ;
+    dqv:inDimension def:correctness ;
+    dct:created "2026-12-20"^^xsd:date ;
+    def:status def:open .

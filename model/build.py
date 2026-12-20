@@ -2,7 +2,7 @@
 
 Sources, in model/sources.ttl: for each series, its Tour items (files in Tour's
 inventory, read-only: SQLite and files) and the files held only in our bucket archive;
-plus editions/grid/uk/dno/enwl/ecr.ttl (an ENWL edition known only by checksum) and the
+plus model/known-not-held.csv (files known by checksum only) and the
 catalogue observations the VM job stores under catalogue-history/.
 
 Writes model/data/{documents.ttl, schemas.ttl, observations.trig, private/copies.ttl,
@@ -44,7 +44,6 @@ DEF = Namespace("https://busbar.example/def#")
 DCAT = Namespace("http://www.w3.org/ns/dcat#")  # rdflib's closed DCAT namespace lacks DCAT 3 terms
 CSVW = Namespace("http://www.w3.org/ns/csvw#")
 SPDX = Namespace("http://spdx.org/rdf/terms#")
-GRID = Namespace("https://busbar.example/grid#")
 NOW = datetime.now(timezone.utc).replace(microsecond=0)
 KIND = {DEF.table: "table", DEF.document: "document", DEF.cimPackages: "ltds-cim"}  # def:kind in sources.ttl
 LTDS_PROFILE = "http://ofgem.gov.uk/ns/CIM/LTDS/"
@@ -59,16 +58,18 @@ PART = {"Equipment": "eq", "ShortCircuit": "sc", "ShortCircuitResult": "scr", "S
 LTDS_NAME = re.compile(r"ltds_[a-z]+_(\d{4})[-_](0[12])_.*?_v(\d+)", re.I)
 PROFILE = re.compile(rb'<(?:dcterms:conformsTo|dcat:conformsTo|md:Model\.profile)[^>]*?(?:rdf:resource="([^"]+)"|>([^<]+)<)')
 
-# ECR columns whose concept we know, by field name. Applied to ECR series only.
-ECR_CONCEPTS = {
-    "customer_name": DEF.CustomerName, "address_line_1": DEF.AddressLine1,
-    "address_line_2": DEF.AddressLine2, "postcode": DEF.Postcode,
-    "grid_supply_point": DEF.UpstreamGridSupplyPoint,
-    "point_of_connection_poc_voltage_kv": DEF.ConnectionVoltage,
-    "maximum_export_capacity_mva": DEF.ConnectedExportCapacity,
-}
-OLD_TO_NEW = {GRID[k]: DEF[k] for k in ("CustomerName", "AddressLine1", "AddressLine2", "Postcode",
-                                        "UpstreamGridSupplyPoint", "ConnectionVoltage", "ConnectedExportCapacity")}
+# ECR columns whose concept we know (model/ecr-columns.csv), matched on letters and digits
+# only, so "customer_name" and "Customer Name " are one column. Applied to ECR series only.
+QUDT = Namespace("http://qudt.org/schema/qudt/")
+UNIT = Namespace("http://qudt.org/vocab/unit/")
+
+
+def column_key(name):
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+with open(REPO / "model" / "ecr-columns.csv", newline="") as f:
+    ECR_COLUMNS = {column_key(row["column"]): row for row in csv.DictReader(f)}
 
 warnings = []
 
@@ -293,8 +294,12 @@ class Builder:
         for name in header:
             column = BNode()
             g.add((column, CSVW.name, Literal(name)))
-            if series_path.endswith("/ecr") and name.lower() in ECR_CONCEPTS:
-                g.add((column, DCT.subject, ECR_CONCEPTS[name.lower()]))
+            known = ECR_COLUMNS.get(column_key(name)) if series_path.endswith("/ecr") else None
+            if known:
+                g.add((column, DCT.subject, DEF[known["concept"]]))
+                g.add((column, CSVW.datatype, XSD[known["datatype"]]))
+                if known["unit"]:
+                    g.add((column, QUDT.hasUnit, UNIT[known["unit"]]))
             columns.append(column)
         head = BNode()
         Collection(g, head, columns)
@@ -543,36 +548,18 @@ def build_cim(b, items, s3, bucket):
             warn(f"{h.name} ({area_path}): {unclassified} XML files without a readable LTDS profile or case, left in the package only")
 
 
-# ── ENWL ECR: the edition known only by checksum, and its layout ──
+# ── Files we know of but do not hold ───────────────────────────
 
-def enwl_known_edition(b):
-    old = Graph().parse(REPO / "editions/grid/uk/dno/enwl/ecr.ttl")
-    for edition_old in old.subjects(RDF.type, DCAT.Dataset):
-        published = parse_date(str(old.value(edition_old, DCT.modified)))
-        edition = b.edition("uk/dno/enwl/ecr", day(published), day(published), published, None)
-        dist = old.value(edition_old, DCAT.distribution)
-        sha = str(old.value(old.value(dist, SPDX.checksum), SPDX.checksumValue))
-        url = old.value(old.value(dist, PROV.wasDerivedFrom), DCAT.downloadURL)
-        b.file(b.unique(f"uk/dno/enwl/ecr/{day(published)}/csv"), int(old.value(dist, DCAT.byteSize)), sha, "csv",
-               edition=edition, conforms=ID["uk/dno/enwl/schemas/ecr-labels-1"], url=str(url))
-
-    legacy = Graph().parse(REPO / "definitions/grid/uk/dno/enwl/schemas/ecr.ttl")
-    old_schema = next(legacy.subjects(RDF.type, CSVW.Schema))
-    s = ID["uk/dno/enwl/schemas/ecr-labels-1"]
-    g = b.schemas
-    g.add((s, RDF.type, CSVW.Schema))
-    g.add((s, RDF.type, DCT.Standard))
-    columns = []
-    for old_column in Collection(legacy, legacy.value(old_schema, CSVW.column)):
-        column = BNode()
-        g.add((column, CSVW.titles, legacy.value(old_column, CSVW.titles)))
-        subject = OLD_TO_NEW.get(legacy.value(old_column, DCT.subject))
-        if subject:
-            g.add((column, DCT.subject, subject))
-        columns.append(column)
-    head = BNode()
-    Collection(g, head, columns)
-    g.add((s, CSVW.column, head))
+def known_not_held(b):
+    """Files listed in model/known-not-held.csv: known by checksum and header, never archived."""
+    with open(REPO / "model" / "known-not-held.csv", newline="") as f:
+        for row in csv.DictReader(f):
+            published = parse_date(row["published"])
+            key = day(published)
+            edition = b.edition(row["series"], key, key, published, None)
+            conforms = b.schema(row["series"], row["header"].split("|")) if row["ext"] == "csv" else None
+            b.file(b.unique(f"{row['series']}/{key}/{row['ext']}"), int(row["size"]), row["sha256"], row["ext"],
+                   edition=edition, conforms=conforms, url=row["url"])
 
 
 # ── Catalogue observations ────────────────────────────────────────
@@ -698,7 +685,7 @@ def main():
         file_of[h.sha] = path
     for h, path in build_cim(b, [h for h in held.values() if h.kind == "ltds-cim"], s3, bucket):
         file_of[h.sha] = path
-    enwl_known_edition(b)
+    known_not_held(b)
     b.chain()
 
     print("Archiving")

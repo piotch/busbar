@@ -114,7 +114,7 @@ def:personal a rdf:Property ;
     rdfs:range xsd:boolean .
 
 # Busbar grid concepts, only where CIM/LTDS has none.
-# Definitions carried over from vocabulary/grid-attributes/project.ttl.
+# Definitions carried over from the earlier model (vocabulary/grid-attributes/project.ttl).
 
 def:CustomerName a skos:Concept ;
     skos:prefLabel "Customer name"@en ;
@@ -147,6 +147,69 @@ def:ConnectionVoltage a skos:Concept ;
 def:ConnectedExportCapacity a skos:Concept ;
     skos:prefLabel "Connected export capacity"@en ;
     skos:definition "Maximum export capacity already connected, in MVA."@en .
+
+# Carried over from the earlier model's ECR layouts (definitions/grid/uk/dno/*/schemas, December 2026).
+# Customer site, easting and northing are marked personal as a precaution: with the
+# customer's name they locate one person's installation. For the data-protection owner to confirm.
+
+def:CustomerSite a skos:Concept ;
+    skos:prefLabel "Customer site"@en ;
+    skos:definition "Name of the site where the project is located."@en ;
+    def:personal true .
+
+def:City a skos:Concept ;
+    skos:prefLabel "Town or city"@en ;
+    skos:definition "Town or city of the site address."@en .
+
+def:County a skos:Concept ;
+    skos:prefLabel "County"@en ;
+    skos:definition "County of the site address."@en .
+
+def:Easting a skos:Concept ;
+    skos:prefLabel "Easting"@en ;
+    skos:definition "Easting of the site on the British National Grid (EPSG:27700), in metres."@en ;
+    def:personal true .
+
+def:Northing a skos:Concept ;
+    skos:prefLabel "Northing"@en ;
+    skos:definition "Northing of the site on the British National Grid (EPSG:27700), in metres."@en ;
+    def:personal true .
+
+def:LicenceArea a skos:Concept ;
+    skos:prefLabel "Licence area"@en ;
+    skos:definition "The distribution licence area the project is in."@en .
+
+def:UpstreamBulkSupplyPoint a skos:Concept ;
+    skos:prefLabel "Upstream bulk supply point"@en ;
+    skos:definition "The bulk supply point upstream of the project."@en .
+
+def:UpstreamPrimarySubstation a skos:Concept ;
+    skos:prefLabel "Upstream primary substation"@en ;
+    skos:definition "The primary substation the project connects at or below."@en .
+
+def:ConnectionStatus a skos:Concept ;
+    skos:prefLabel "Connection status"@en ;
+    skos:definition "Whether the project is connected or has accepted a connection offer."@en .
+
+def:EnergySource a skos:Concept ;
+    skos:prefLabel "Energy source"@en ;
+    skos:definition "The project's main energy source."@en .
+
+def:AcceptedExportCapacity a skos:Concept ;
+    skos:prefLabel "Accepted export capacity"@en ;
+    skos:definition "Change to maximum export capacity accepted but not yet connected, in MVA."@en .
+
+def:AcceptedImportCapacity a skos:Concept ;
+    skos:prefLabel "Accepted import capacity"@en ;
+    skos:definition "Change to maximum import capacity accepted but not yet connected, in MVA."@en .
+
+def:DateAccepted a skos:Concept ;
+    skos:prefLabel "Date accepted"@en ;
+    skos:definition "Date the connection offer was accepted."@en .
+
+def:DateConnected a skos:Concept ;
+    skos:prefLabel "Date connected"@en ;
+    skos:definition "Date the project was connected."@en .
 
 # ── Findings about publishers' data ───────────────────────────────
 # A finding is a dqv:QualityAnnotation (W3C Data Quality Vocabulary): it targets a

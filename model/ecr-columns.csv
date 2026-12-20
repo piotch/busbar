@@ -1,0 +1,22 @@
+column,concept,datatype,unit
+change to maximum export capacity (mva),AcceptedExportCapacity,decimal,MegaV-A
+change to maximum import capacity (mva),AcceptedImportCapacity,decimal,MegaV-A
+address line 1,AddressLine1,string,
+address line 2,AddressLine2,string,
+town/ city,City,string,
+maximum export capacity (mva),ConnectedExportCapacity,decimal,MegaV-A
+connection status,ConnectionStatus,string,
+point of connection (poc) voltage (kv),ConnectionVoltage,decimal,KiloV
+county,County,string,
+customer name,CustomerName,string,
+customer site,CustomerSite,string,
+date accepted,DateAccepted,date,
+date connected,DateConnected,date,
+location (x-coordinate): eastings (where data is held),Easting,decimal,M
+energy source 1,EnergySource,string,
+licence area,LicenceArea,string,
+location (y-coordinate): northings (where data is held),Northing,decimal,M
+postcode,Postcode,string,
+bulk supply point,UpstreamBulkSupplyPoint,string,
+grid supply point,UpstreamGridSupplyPoint,string,
+primary,UpstreamPrimarySubstation,string,

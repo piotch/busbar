@@ -110,6 +110,18 @@ About:
 - `uk/dno/npg/ltds-cim/npgy/packages/2026-05-27/yorkshire-cim-files-dec-25-zip`
 - `uk/dno/npg/ltds-cim/npgy/packages/2026-05-28/ltds-cim-yorkshire-may-26-zip`
 
+## Scottish and Southern Electricity Networks
+
+### Connection voltage given as a level, not in kV
+
+*correctness · open · found 2026-12-20* · `findings/ssen-2026-11-ecr-voltage-levels-not-kv`
+
+In the ECR of 13 November 2026 (Part 1, 1 MW and above), the column "Point of Connection (POC) Voltage (kV)" holds a voltage level instead of a number in 11 of 1,318 rows: "HV" (7 rows) and "EHV" (4 rows). Those rows cannot be filtered or compared by voltage.
+
+About:
+
+- `uk/dno/ssen/ecr/2026-11-13/csv`
+
 ## UK Power Networks
 
 ### Two different files with the same name and date

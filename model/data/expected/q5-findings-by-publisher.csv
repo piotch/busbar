@@ -7,4 +7,5 @@ uk/dno/npg,findings/npg-2026-11-every-file-twice,def:consistency,def:open,2026-1
 uk/dno/npg,findings/npg-2026-11-no-future-year-case,def:completeness,def:open,2026-12-19
 uk/dno/npg,findings/npg-file-names-ignore-ltds-rule,def:consistency,def:open,2026-12-19
 uk/dno/npg,findings/npg-portal-date-predates-packages,def:dating,def:open,2026-12-19
+uk/dno/ssen,findings/ssen-2026-11-ecr-voltage-levels-not-kv,def:correctness,def:open,2026-12-20
 uk/dno/ukpn,findings/ukpn-2026-11-30-table-3a-two-versions,def:dating,def:open,2026-12-19

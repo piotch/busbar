@@ -1065,7 +1065,7 @@
     dcat:prev <https://busbar.example/id/uk/dno/enwl/ecr/2026-09-17> .
 
 <https://busbar.example/id/uk/dno/enwl/ecr/2026-10-20/csv> a dcat:Distribution ;
-    dct:conformsTo <https://busbar.example/id/uk/dno/enwl/schemas/ecr-labels-1> ;
+    dct:conformsTo <https://busbar.example/id/uk/dno/enwl/schemas/ecr-2> ;
     spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
             spdx:checksumValue "80c56d1b4c600095ea80ff735ee83abfb132e144713d11d0b89bfc9b34c12e97" ] ;
     dcat:byteSize "267212"^^xsd:nonNegativeInteger ;
