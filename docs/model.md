@@ -119,7 +119,7 @@ These questions are the model's acceptance tests.
 
 ## Decisions taken
 
-1. **An edition is one release by the publisher** (December 2026). A correction is a new edition, linked to the one before it with `dcat:prev`. Identical bytes seen twice are one file, not two editions. Files of one series released the same day form one edition (a CSV and its manual), unless two share a name: then each is its own edition, keyed by the publisher's time when known (`2026-11-30T1716`), else by the order we saw them (`2026-11-30-2`).
+1. **An edition is one release by the publisher** (December 2026). A correction is a new edition, linked to the one before it with `dcat:prev`. Identical bytes seen twice are one file, not two editions. Files of one series released the same day form one edition (a CSV and its manual), unless two share a name: then each file whose name repeats is its own edition, keyed by the publisher's time when known (`2026-11-30T1716`), else by the order we saw them (`2026-11-30-2`), and the day's other files (the manual) join the latest of them.
 2. **LTDS period codes are publication labels, not data periods** (fact, from *LTDS Grid Modelling Annex 2 – Data Exchange Specifications v7*, section 5.2, ".zip file naming"):
    - zip names follow `LTDS_<licence area>_<publication year>-<period>_<case>_v<version number>.zip`;
    - `<period>` is the publication cycle within the year: `01` is the May cycle, `02` the November cycle;

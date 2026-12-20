@@ -354,16 +354,25 @@ def build_files(b, items, s3, bucket):
 
 
 def releases(day_key, group):
-    """Files of one series and day form one release (e.g. a CSV and its manual), unless two
-    of them share a name: then the publisher re-published that day, and each file is its own
-    release, keyed by the publisher's time when known, else by the order we saw them."""
-    if len({h.name for h in group}) == len(group):
+    """Files of one series and day form one release (e.g. a CSV and its manual), unless some
+    of them share a name: then the publisher re-published that day. Each file whose name
+    repeats is its own release, keyed by the publisher's time when known, else by the order
+    we saw them; the files whose names do not repeat (a manual) join the latest release."""
+    count = {}
+    for h in group:
+        count[h.name] = count.get(h.name, 0) + 1
+    if all(n == 1 for n in count.values()):
         return [(day_key, group)]
-    ordered = sorted(group, key=lambda h: (str(h.published or ""), h.first_seen, h.sha))
+    repeated = [h for h in group if count[h.name] > 1]
+    companions = [h for h in group if count[h.name] == 1]
+    ordered = sorted(repeated, key=lambda h: (str(h.published or ""), h.first_seen, h.sha))
     times = [str(h.published)[11:16].replace(":", "") if h.published is not None else "" for h in ordered]
     if all(times) and len(set(times)) == len(times):
-        return [(f"{day_key}T{t}", [h]) for t, h in zip(times, ordered)]
-    return [(day_key if i == 0 else f"{day_key}-{i + 1}", [h]) for i, h in enumerate(ordered)]
+        result = [(f"{day_key}T{t}", [h]) for t, h in zip(times, ordered)]
+    else:
+        result = [(day_key if i == 0 else f"{day_key}-{i + 1}", [h]) for i, h in enumerate(ordered)]
+    result[-1][1].extend(companions)
+    return result
 
 
 def build_release(b, series, key, files, s3, bucket):

@@ -49,8 +49,9 @@ observations (Q2). Rerun both after a rebuild, and review the differences.
 - Other files: by the publisher's date; else a month in the file name
   (`ecr-september-2026`); else the date we first had the file (`def:firstSeen`).
 - Files of one series with the same date form one edition with several files.
-  Unless two share a name (a same-day re-publication): then each is its own edition,
-  keyed by the publisher's time (`2026-11-30T1716`) or the order we saw them (`2026-11-30-2`).
+  Unless two share a name (a same-day re-publication): then each file whose name repeats
+  is its own edition, keyed by the publisher's time (`2026-11-30T1716`) or the order we saw
+  them (`2026-11-30-2`), and the other files of that day (a manual) join the latest one.
 - A series replaced by others (`dct:isReplacedBy`, in `data/replacements.ttl`) has no latest edition.
 - A CIM file belongs to the case and profile it declares, not the one its name suggests.
 
