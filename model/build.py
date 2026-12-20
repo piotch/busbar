@@ -384,18 +384,33 @@ def build_release(b, series, key, files, s3, bucket):
 
 # ── LTDS CIM packages ─────────────────────────────────────────────
 
-def walk(data, path, container):
+# Limits on what a package may unpack to: far above any real LTDS package (the largest
+# file we hold is about 70 MB), low enough that a zip bomb cannot exhaust memory.
+MAX_MEMBER = 1 << 30      # bytes, one unpacked file
+MAX_PACKAGE = 4 << 30     # bytes, everything unpacked from one package
+MAX_DEPTH = 4             # zips within zips
+
+
+def walk(data, path, container, depth=0, budget=None):
     """Every zip and XML in a package, with its path and the innermost zip holding it (None: the package)."""
+    budget = budget if budget is not None else [MAX_PACKAGE]
     z = zipfile.ZipFile(io.BytesIO(data))
     for info in z.infolist():
         name = info.filename
         if name.endswith("/") or "__MACOSX" in name:
             continue
-        inner = z.read(name)
         full = f"{path}/{name}"
+        if info.file_size > MAX_MEMBER or info.file_size > budget[0]:
+            warn(f"{full}: unpacks to {info.file_size} bytes, over the limit; skipped")
+            continue
+        budget[0] -= info.file_size
+        inner = z.read(name)
         if name.lower().endswith(".zip"):
+            if depth + 1 >= MAX_DEPTH:
+                warn(f"{full}: zips nested more than {MAX_DEPTH} deep; skipped")
+                continue
             yield ("zip", full, inner, container)
-            yield from walk(inner, full, full)
+            yield from walk(inner, full, full, depth + 1, budget)
         elif name.lower().endswith(".xml"):
             yield ("xml", full, inner, container)
 
