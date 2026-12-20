@@ -1,14 +1,15 @@
 """Write docs/producer-findings.md from the findings in model/data/findings.ttl.
 
 The page is a view of the graph: Q5 gives each finding's publisher; the rest is read
-from the finding itself. Edit findings.ttl, never the page.
+from the finding itself. Edit findings.ttl, never the page. Fails if a finding reaches
+no publisher, rather than leave it off the page.
 
     uv run python model/findings.py
 """
 from pathlib import Path
 
 from rdflib import Dataset, Namespace
-from rdflib.namespace import DCTERMS as DCT, SKOS
+from rdflib.namespace import DCTERMS as DCT, RDF, SKOS
 
 MODEL = Path(__file__).resolve().parent
 DATA = MODEL / "data"
@@ -30,6 +31,13 @@ def label(term):
 by_publisher = {}
 for row in g.query((MODEL / "questions" / "q5-findings-by-publisher.rq").read_text()):
     by_publisher.setdefault(row.publisher, []).append(row.finding)
+
+# A finding Q5 cannot place under a publisher would be left off the page: refuse instead.
+placed = {f for found in by_publisher.values() for f in found}
+missing = sorted(set(g.subjects(RDF.type, DQV.QualityAnnotation)) - placed)
+if missing:
+    raise SystemExit("findings that reach no publisher, so would be left off the page:\n"
+                     + "\n".join(f"  {str(f)[len(ID):]}" for f in missing))
 
 lines = [
     "# What we found in publishers' data",
