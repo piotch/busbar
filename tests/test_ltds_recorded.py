@@ -5,8 +5,11 @@ from unittest.mock import patch
 import warnings
 from zipfile import ZipFile
 from io import BytesIO
+import sys
 
-from conformance.ltds import recorded, run, tour_coverage
+# The runner lives in the repository, not the package: import it from the checkout.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from conformance.ltds import recorded, run, tour_coverage  # noqa: E402
 
 
 def xml(profile, version=None):
