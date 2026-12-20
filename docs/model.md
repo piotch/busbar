@@ -45,7 +45,7 @@ The bridge is **the only place where the two layers meet**. Every question that 
 | **Series** | A dataset a publisher releases repeatedly | ENWL Embedded Capacity Register |
 | **Edition** | One release of a series | ENWL ECR updated on 2026-10-20 |
 | **File** | One file of an edition, identified by its bytes (SHA-256) | `sha256:80c56d1b…` |
-| **Copy** | Where we hold a file: bucket, local disk, Tour | `s3://busbar/…` |
+| **Copy** | Where we hold a file: the bucket archive | `s3://busbar/archive/sha256/…` |
 | **Catalogue observation** | What a DNO catalogue listed when we looked | The NPG catalogue as captured on a given day |
 
 Rules:
@@ -91,7 +91,7 @@ uk/dno/nged/ltds-cim/emids/system-capacity-future-year-1         series; its FY 
 
 **LTDS CIM series.** One series per licence area and case, because the LTDS version number counts per case zip. A correction to one case is the next edition of that series only. "All of the November 2026 LTDS" is a query on the cycle across series.
 
-A file also has a content identity, `sha256:<hash>`. It is what links our catalogue, the bucket and Tour, whatever their own paths are.
+A file also has a content identity, `sha256:<hash>`. It is what links our catalogue and the bucket, and any other copy, whatever its path.
 
 ## Dates
 
@@ -134,7 +134,7 @@ These questions are the model's acceptance tests.
 
 5. **Public and private** (December 2026):
    - public: the model, catalogue metadata (editions, checksums, publisher URLs), whether we hold a file (yes/no), DNO catalogue observations (licence to be checked), data-quality results;
-   - private: where we hold files (bucket keys, local and Tour paths);
+   - private: where we hold files (bucket keys);
    - never in the graph: file contents.
 
    Enforced by one list of properties allowed in the public output and one test that fails the build otherwise. Redistribution rights and personal data in source files are for the ReferenceWorks owner of licensing and data protection to confirm: Pierre Schmidt.

@@ -1,6 +1,6 @@
 # LTDS rollout: six DNO groups, 14 licence areas
 
-Snapshot checked **15 December 2026**. [Tour coverage TSV](tour-coverage.tsv) records the latest selected original in Tour's local inventory for each area. All 14 original ZIPs were present and matched the SHA-256 in Tour. This is evidence of local availability, **not** that the ZIP is the publisher's latest or that the entire edition is covered. The observed XML header sets are not a case count: in particular, some NPG archives contain both nested ZIPs and loose copies.
+Snapshot checked **15 December 2026**. [Tour coverage TSV](tour-coverage.tsv) (made with a script since removed: [tour_coverage.py](https://github.com/piotch/busbar/blob/31a05e71cb242d121835ae3037e0eeb14f5782da/conformance/ltds/tour_coverage.py)) records the latest selected original in Tour's local inventory for each area. All 14 original ZIPs were present and matched the SHA-256 in Tour. This is evidence of local availability, **not** that the ZIP is the publisher's latest or that the entire edition is covered. The observed XML header sets are not a case count: in particular, some NPG archives contain both nested ZIPs and loose copies.
 
 | DNO group | Licence areas and original evidence | Documentary evidence and next action |
 | --- | --- | --- |
@@ -28,11 +28,9 @@ The two Blyth cases share one `EQ.xml` (same SHA-256), so their EQ results are t
 
 Numbers are sums of distinct focus nodes **per shape**, not counts of unique objects across rules. All three NPG and SHEPD results retain the shipped `RegulatingControl-RegulatingEquipment` shape, which lacks the documented tap changer exemption. Their EQ verdicts are still failures if that shape is set aside; results from that shape should be reviewed before attributing them to the producer. The SHEPD run took about two minutes with Jena 6.3.0.
 
-**Find originals in Tour**, not `data/intermediate/`: `../tour/backend/apps/inventory/models.py` describes the `InventoryItem` / `InventoryFile` relationship. Use the inventory key and pinned hash to find its `InventoryFile.file` pointer in `../tour/backend/db.sqlite3` with a read-only connection; resolve it under `../tour/data/`. That includes both `inventory/` and the opaque `inventory-dev/` snapshot. Use the manifest's publisher URL as a fallback when authorised; downloads on rolling links still have to match the recorded bytes. Don't substitute a newer download or a derived Parquet. The scan intentionally excludes database IDs, storage paths, credentials and signed URLs from its export.
+**Find originals in our archive by checksum**, not in `data/intermediate/`: every original we hold is in the bucket at `archive/sha256/<sha256>.<ext>`, and `model/files.ttl` lists it with its name, dates and source URL. Use the manifest's pinned hash to fetch the exact bytes. Use the manifest's publisher URL as a fallback when authorised; downloads on rolling links still have to match the recorded bytes. Don't substitute a newer download or a derived Parquet.
 
 ```bash
-uv run --locked python -m conformance.ltds.tour_coverage --tour ../tour
-
 uv run --locked python -m conformance.ltds.recorded \
   conformance/ltds/rollout/manifests/npg-blyth-capacity.json \
   --package /local/path/to/original.zip \

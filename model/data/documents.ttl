@@ -6560,7 +6560,7 @@
 
 <https://busbar.example/id/uk/dno/spen/tfs> a dcat:DatasetSeries ;
     dct:publisher <https://busbar.example/id/uk/dno/spen> ;
-    dct:title "SPEN transformer table (Tour item tfs)" .
+    dct:title "SPEN transformer flows (preprocessed)" .
 
 <https://busbar.example/id/uk/dno/spen/tfs/2026-06-10/csv> a dcat:Distribution ;
     dct:conformsTo <https://busbar.example/id/uk/dno/spen/schemas/tfs-1> ;

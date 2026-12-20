@@ -1,17 +1,16 @@
 """Build the real Busbar graph from everything we hold.
 
-Sources, in model/sources.ttl: for each series, its Tour items (files in Tour's
-inventory, read-only: SQLite and files), the files held only in our bucket archive,
-and the files we know by checksum only. Plus the catalogue observations the VM job
-stores under catalogue-history/.
+Reads model/series.ttl (the series and how to read their files), model/files.ttl (every
+file we hold or know by checksum), the held files' bytes from the bucket archive, and
+the catalogue observations the VM job stores under catalogue-history/. Nothing else:
+new files are added to files.ttl and the archive first (ops/tour_import.py does this
+for files Tour downloaded).
 
 Writes model/data/{documents.ttl, schemas.ttl, observations.trig, private/copies.ttl,
-build-report.json}.
+build-report.json}. Files read from the bucket are cached, checked by checksum, in
+model/data/private/cache/.
 
-  --upload           put every file we hold into the bucket under archive/sha256/<sha256>.<ext>
-                     and verify it (the bucket's MD5 ETag and our SHA-256 must both match)
-
-    uv run --extra s3 python model/build.py [--upload]
+    uv run --extra s3 python model/build.py
 """
 import argparse
 import csv
@@ -20,9 +19,8 @@ import io
 import json
 import logging
 import re
-import sqlite3
 import zipfile
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
@@ -34,9 +32,7 @@ logging.getLogger("rdflib").setLevel(logging.ERROR)  # publishers' DCAT holds ma
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "model" / "data"
-TOUR = REPO.parent / "tour"
-TOUR_DB = TOUR / "backend" / "db.sqlite3"
-TOUR_ROOTS = {"tour/data": TOUR / "data", "tour/backend/data": TOUR / "backend" / "data"}
+CACHE = OUT / "private" / "cache"
 ARCHIVE = "archive/sha256/"
 
 ID = Namespace("https://busbar.example/id/")
@@ -45,7 +41,7 @@ DCAT = Namespace("http://www.w3.org/ns/dcat#")  # rdflib's closed DCAT namespace
 CSVW = Namespace("http://www.w3.org/ns/csvw#")
 SPDX = Namespace("http://spdx.org/rdf/terms#")
 NOW = datetime.now(timezone.utc).replace(microsecond=0)
-KIND = {DEF.table: "table", DEF.document: "document", DEF.cimPackages: "ltds-cim"}  # def:kind in sources.ttl
+KIND = {DEF.table: "table", DEF.document: "document", DEF.cimPackages: "ltds-cim"}  # def:kind in series.ttl
 LTDS_PROFILE = "http://ofgem.gov.uk/ns/CIM/LTDS/"
 
 AREAS = {"spenw", "emids", "wmids", "swales", "swest", "npgn", "npgy", "spd", "spm", "shepd", "sepd", "epn", "lpn", "spn"}
@@ -117,7 +113,7 @@ def day(literal):
 
 @dataclass
 class Held:
-    """One file we hold, whatever its source: identified by its bytes."""
+    """One file we hold: identified by its bytes, stored in the bucket archive."""
     sha: str
     ext: str
     name: str
@@ -128,62 +124,42 @@ class Held:
     first_seen: str                      # date we first had it
     published: Literal = None            # the publisher's date, if any
     url: str = None
-    tour: list = field(default_factory=list)       # (root, relative path)
 
-    def read(self, s3=None, bucket=None):
-        if self.tour:
-            root, path = self.tour[0]
-            return (TOUR_ROOTS[root] / path).read_bytes()
-        return s3.get_object(Bucket=bucket, Key=f"{ARCHIVE}{self.sha}.{self.ext}")["Body"].read()
+    def read(self, s3, bucket):
+        """The file's bytes: from the local cache, else from the bucket. Always checked."""
+        cached = CACHE / f"{self.sha}.{self.ext}"
+        if cached.is_file():
+            data = cached.read_bytes()
+            if hashlib.sha256(data).hexdigest() == self.sha:
+                return data
+        data = s3.get_object(Bucket=bucket, Key=f"{ARCHIVE}{self.sha}.{self.ext}")["Body"].read()
+        if hashlib.sha256(data).hexdigest() != self.sha:
+            raise ValueError(f"bucket bytes of {self.name} do not match its checksum {self.sha}")
+        CACHE.mkdir(parents=True, exist_ok=True)
+        cached.write_bytes(data)
+        return data
 
 
-def collect(sources, s3, bucket):
+EXT = {media: ext for ext, media in MEDIA.items()}
+
+
+def collect(series, files):
+    """Every file listed with def:archiveFile in model/files.ttl, with its series' kind and title."""
     held = {}
-
-    def add(h):
+    for s, f in sorted(files.subject_objects(DEF.archiveFile), key=lambda x: (str(x[0]), checksum_of(files, x[1]))):
+        path = path_of(s)
+        if series.value(s, DEF.kind) is None:
+            warn(f"files.ttl lists files under {path}, which series.ttl does not describe")
+            continue
+        issued = files.value(f, DCT.issued)
+        h = Held(checksum_of(files, f), EXT[str(files.value(f, DCAT.mediaType))], str(files.value(f, DCT.identifier)),
+                 int(files.value(f, DCAT.byteSize)), path, KIND[series.value(s, DEF.kind)], str(series.value(s, DCT.title)),
+                 str(files.value(f, DEF.firstSeen)), parse_date(str(issued)) if issued is not None else None,
+                 str(files.value(f, DCAT.downloadURL) or "") or None)
         if h.sha in held:
-            known = held[h.sha]
-            if known.series != h.series:
-                warn(f"{h.name}: same bytes listed under {known.series} and {h.series}; kept {known.series}")
-            known.tour += h.tour
-            known.first_seen = min(known.first_seen, h.first_seen)
-            known.published = known.published or h.published
-            known.url = known.url or h.url
-        else:
-            held[h.sha] = h
-
-    con = sqlite3.connect(f"file:{TOUR_DB}?mode=ro", uri=True)
-    for s in sorted(sources.subjects(DEF.kind, None)):
-        series, kind, title = path_of(s), KIND[sources.value(s, DEF.kind)], str(sources.value(s, DCT.title))
-        for ref in sorted(map(str, sources.objects(s, DEF.tourItem))):
-            rows = con.execute(
-                "select f.file, f.original_filename, f.date_modified, f.downloaded_at, f.file_url, f.file_hash "
-                "from inventory_inventoryfile f join inventory_inventoryitem i on f.item_id = i.id "
-                "where i.key = ? and f.download_status = 'success'", (ref,)).fetchall()
-            if not rows:
-                warn(f"no files in Tour for {ref}")
-            for path, name, modified, downloaded, url, recorded in rows:
-                copies = [(root, path) for root, base in TOUR_ROOTS.items() if (base / path).is_file()]
-                if not copies:
-                    warn(f"Tour file missing on disk: {path}")
-                    continue
-                data = (TOUR_ROOTS[copies[0][0]] / path).read_bytes()
-                sha = hashlib.sha256(data).hexdigest()
-                if recorded and recorded != sha:
-                    warn(f"Tour checksum differs from its record for {path}; using the bytes")
-                published = parse_date(modified)
-                if modified and published is None:
-                    warn(f"unreadable publisher date {modified!r} for {path}")
-                if published is not None and url is None and day(published) == downloaded[:10]:
-                    published = None  # manual upload: its "publisher date" is the upload date
-                ext = (PurePosixPath(name).suffix if name else "").lstrip(".").lower() or PurePosixPath(path).suffix.lstrip(".").lower()
-                add(Held(sha, ext, name or PurePosixPath(path).name, len(data), series, kind,
-                         title, downloaded[:10], published, url, tour=copies))
-        for f in sources.objects(s, DEF.archiveFile):
-            name, issued = str(sources.value(f, DCT.identifier)), sources.value(f, DCT.issued)
-            add(Held(checksum_of(sources, f), PurePosixPath(name).suffix.lstrip(".").lower(), name,
-                     int(sources.value(f, DCAT.byteSize)), series, kind, title,
-                     str(sources.value(f, DEF.firstSeen)), parse_date(str(issued)) if issued else None))
+            warn(f"{h.name}: same bytes listed under {held[h.sha].series} and {path}; kept {held[h.sha].series}")
+            continue
+        held[h.sha] = h
     return held
 
 
@@ -191,9 +167,9 @@ def checksum_of(g, node):
     return str(g.value(g.value(node, SPDX.checksum), SPDX.checksumValue))
 
 
-def reject_dates(held, sources):
-    """Publisher dates we know to be wrong (def:wrongIssued in model/sources.ttl): use first-seen dates instead."""
-    wrong = {(path_of(s), str(d)) for s, d in sources.subject_objects(DEF.wrongIssued)}
+def reject_dates(held, series):
+    """Publisher dates we know to be wrong (def:wrongIssued in model/series.ttl): use first-seen dates instead."""
+    wrong = {(path_of(s), str(d)) for s, d in series.subject_objects(DEF.wrongIssued)}
     for h in held.values():
         if h.published is not None and (h.series, day(h.published)) in wrong:
             h.published = None
@@ -381,7 +357,10 @@ def releases(day_key, group):
 
 
 def build_release(b, series, key, files, s3, bucket):
-    published = next((h.published for h in files if h.published is not None), None)
+    # The edition's date: the most precise publisher date among its files, the earliest if several.
+    dates = sorted((h.published for h in files if h.published is not None),
+                   key=lambda d: (d.datatype != XSD.dateTime, str(d)))
+    published = dates[0] if dates else None
     edition = b.edition(series, key, key, published, min(h.first_seen for h in files))
     for h in sorted(files, key=lambda h: h.name):
         conforms = None
@@ -550,18 +529,18 @@ def build_cim(b, items, s3, bucket):
 
 # ── Files we know of but do not hold ───────────────────────────
 
-def known_not_held(b, sources):
-    """Files listed with def:knownFile in model/sources.ttl: known by checksum and header, never archived."""
-    for s, f in sources.subject_objects(DEF.knownFile):
+def known_not_held(b, files):
+    """Files listed with def:knownFile in model/files.ttl: known by checksum and header, never archived."""
+    for s, f in files.subject_objects(DEF.knownFile):
         series = path_of(s)
-        ext = {v: k for k, v in MEDIA.items()}[str(sources.value(f, DCAT.mediaType))]
-        published = parse_date(str(sources.value(f, DCT.issued)))
+        ext = EXT[str(files.value(f, DCAT.mediaType))]
+        published = parse_date(str(files.value(f, DCT.issued)))
         key = day(published)
         edition = b.edition(series, key, key, published, None)
-        header = [str(h) for h in Collection(sources, sources.value(f, DEF.header))]
+        header = [str(h) for h in Collection(files, files.value(f, DEF.header))]
         conforms = b.schema(series, header) if ext == "csv" else None
-        b.file(b.unique(f"{path_of(edition)}/{ext}"), int(sources.value(f, DCAT.byteSize)), checksum_of(sources, f), ext,
-               edition=edition, conforms=conforms, url=str(sources.value(f, DCAT.downloadURL)))
+        b.file(b.unique(f"{path_of(edition)}/{ext}"), int(files.value(f, DCAT.byteSize)), checksum_of(files, f), ext,
+               edition=edition, conforms=conforms, url=str(files.value(f, DCAT.downloadURL)))
 
 
 # ── Catalogue observations ────────────────────────────────────────
@@ -622,63 +601,40 @@ def bucket_client():
     return s3, env.get("BUCKET_NAME", "busbar")
 
 
-def archive(held, file_of, private, s3, bucket, upload):
+def archive(held, file_of, private, s3, bucket):
+    """Record each file's bucket copy; verified when the bucket's MD5 ETag and our SHA-256 both match."""
     from botocore.exceptions import ClientError
     stamp = Literal(NOW.isoformat().replace("+00:00", "Z"), datatype=XSD.dateTime)
-
-    def copy(iri, archive_id, location, verified):
-        c = BNode()
-        private.add((c, RDF.type, DEF.Copy))
-        private.add((c, DEF["of"], iri))
-        private.add((c, DEF["in"], ID[archive_id]))
-        private.add((c, DEF.location, Literal(location)))
-        if verified:
-            private.add((c, DEF.verifiedAt, stamp))
-
-    uploaded = 0
     for sha, h in held.items():
-        iri = ID[file_of[sha]]
-        for root, path in h.tour:
-            copy(iri, "archives/tour", f"{root}/{path}", True)  # hashed when collected
         key = f"{ARCHIVE}{sha}.{h.ext}"
-        data = None
         try:
             etag = s3.head_object(Bucket=bucket, Key=key)["ETag"].strip('"')
         except ClientError:
-            etag = None
-        if etag is None and upload:
-            data = h.read(s3, bucket)
-            if hashlib.sha256(data).hexdigest() != sha:
-                warn(f"bytes of {h.name} do not match {sha}; not uploaded")
-                continue
-            metadata = {"sha256": sha, "original-filename": h.name.encode("ascii", "replace").decode()}
-            if h.url:
-                metadata["source-url"] = h.url
-            s3.put_object(Bucket=bucket, Key=key, Body=data, Metadata=metadata,
-                          ContentType=MEDIA.get(h.ext, "application/octet-stream"))
-            etag = s3.head_object(Bucket=bucket, Key=key)["ETag"].strip('"')
-            uploaded += 1
-        if etag is None:
+            warn(f"{h.name} is listed in files.ttl but not in the bucket ({key})")
             continue
-        data = data if data is not None else h.read(s3, bucket)
+        data = h.read(s3, bucket)
         verified = hashlib.md5(data).hexdigest() == etag and hashlib.sha256(data).hexdigest() == sha
         if not verified:
             warn(f"bucket object {key} does not match {h.name}")
-        copy(iri, "archives/bucket", f"s3://{bucket}/{key}", verified)
-    print(f"  uploaded {uploaded}")
+        c = BNode()
+        private.add((c, RDF.type, DEF.Copy))
+        private.add((c, DEF["of"], ID[file_of[sha]]))
+        private.add((c, DEF["in"], ID["archives/bucket"]))
+        private.add((c, DEF.location, Literal(f"s3://{bucket}/{key}")))
+        if verified:
+            private.add((c, DEF.verifiedAt, stamp))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--upload", action="store_true")
     parser.add_argument("--observations-since", default="2026-12-07T00:00:00+00:00")
     args = parser.parse_args()
 
-    sources = Graph().parse(REPO / "model" / "sources.ttl")
+    series = Graph().parse(REPO / "model" / "series.ttl")
+    files = Graph().parse(REPO / "model" / "files.ttl")
     s3, bucket = bucket_client()
-    print("Collecting")
-    held = collect(sources, s3, bucket)
-    reject_dates(held, sources)
+    held = collect(series, files)
+    reject_dates(held, series)
 
     print("Building")
     b = Builder()
@@ -687,13 +643,13 @@ def main():
         file_of[h.sha] = path
     for h, path in build_cim(b, [h for h in held.values() if h.kind == "ltds-cim"], s3, bucket):
         file_of[h.sha] = path
-    known_not_held(b, sources)
+    known_not_held(b, files)
     b.chain()
 
     print("Archiving")
     private = Graph()
     private.bind("def", DEF)
-    archive(held, file_of, private, s3, bucket, args.upload)
+    archive(held, file_of, private, s3, bucket)
     print("Catalogue observations")
     observations = build_observations(s3, bucket, args.observations_since)
 

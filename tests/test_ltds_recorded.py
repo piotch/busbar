@@ -9,7 +9,7 @@ import sys
 
 # The runner lives in the repository, not the package: import it from the checkout.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from conformance.ltds import recorded, run, tour_coverage  # noqa: E402
+from conformance.ltds import profile_sets, recorded, run  # noqa: E402
 
 
 def xml(profile, version=None):
@@ -117,5 +117,5 @@ class RecordedTests(unittest.TestCase):
     def test_inventory_reads_profile_sets_from_nested_case(self):
         content = archive([("nested.zip", archive([self.eq, self.syscap])), self.eq])
         with ZipFile(BytesIO(content)) as package:
-            self.assertEqual(tour_coverage.observed_profile_sets(package),
+            self.assertEqual(profile_sets.observed_profile_sets(package),
                              {("Equipment/8.0",), ("Equipment/8.0", "SYSCAP/6.0")})

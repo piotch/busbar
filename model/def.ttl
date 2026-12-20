@@ -13,7 +13,7 @@
 
 def:Archive a rdfs:Class ;
     rdfs:label "Archive"@en ;
-    rdfs:comment "A place where we keep files: the bucket, a local disk, Tour."@en .
+    rdfs:comment "A place where we keep files, such as the bucket."@en .
 
 def:Copy a rdfs:Class ;
     rdfs:label "Copy"@en ;
@@ -57,7 +57,7 @@ def:ltdsVersion a rdf:Property ;
     rdfs:comment "1 for the first zip of a cycle, plus 1 for each correction in that cycle."@en ;
     rdfs:range xsd:positiveInteger .
 
-# ── Build inputs (model/sources.ttl) ──────────────────────────────
+# ── Build inputs (model/series.ttl, model/files.ttl) ─────────────
 # Hand-written statements model/build.py reads. They reach the published graph only
 # through what the build makes of them.
 
@@ -77,13 +77,9 @@ def:cimPackages a rdfs:Resource ;
     rdfs:label "LTDS CIM packages"@en ;
     rdfs:comment "Zipped CIM files for one licence area. The build opens them and files each XML under the series of its case."@en .
 
-def:tourItem a rdf:Property ;
-    rdfs:label "Tour item"@en ;
-    rdfs:comment "An item key in Tour's inventory. Every file Tour downloaded for it belongs to the series."@en .
-
 def:archiveFile a rdf:Property ;
     rdfs:label "archive file"@en ;
-    rdfs:comment "A file of the series held only in our archive, described by name, size, checksum, first-seen date and, when known, the publisher's date."@en .
+    rdfs:comment "A file of the series held in our archive, described by name, media type, size, checksum, first-seen date and, when known, the publisher's date and download URL."@en .
 
 def:knownFile a rdf:Property ;
     rdfs:label "known file"@en ;

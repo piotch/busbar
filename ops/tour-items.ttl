@@ -1,0 +1,76 @@
+# Which series each Tour inventory item feeds: dct:source is the item's key in Tour.
+# Used only by ops/tour_import.py, never by the model's build.
+
+@base <https://busbar.example/id/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<uk/dno/enwl/boundary-flow-gsp-xy> dct:source "enwl.co.uk/gsp/flow_referential" .
+<uk/dno/enwl/boundary-flow-merge> dct:source "enwl.co.uk/gsp/flow_values" .
+<uk/dno/enwl/bsp-groups> dct:source "enwl.co.uk/bsp/groups" .
+<uk/dno/enwl/ecr> dct:source "enwl.co.uk/ecr" .
+<uk/dno/enwl/gsp-groups> dct:source "enwl.co.uk/gsp/groups" .
+<uk/dno/enwl/ltds-cim/spenw> dct:source "enwl.co.uk/cim" .
+<uk/dno/enwl/ltds-table-3> dct:source "enwl.co.uk/bsp/tfs", "enwl.co.uk/primary/tfs" .
+<uk/dno/enwl/substation-numbers> dct:source "enwl.co.uk/substation_numbers" .
+<uk/dno/enwl/substations-gis> dct:source "enwl.co.uk/substations" .
+<uk/dno/nged/bsp-groups/emids> dct:source "nationalgrid.co.uk/bsp/east_midlands/groups" .
+<uk/dno/nged/bsp-groups/swales> dct:source "nationalgrid.co.uk/bsp/south_wales/groups" .
+<uk/dno/nged/bsp-groups/swest> dct:source "nationalgrid.co.uk/bsp/south_west/groups" .
+<uk/dno/nged/bsp-groups/wmids> dct:source "nationalgrid.co.uk/bsp/west_midlands/groups" .
+<uk/dno/nged/ecr> dct:source "nationalgrid.co.uk/ecr" .
+<uk/dno/nged/firm-capacity> dct:source "nationalgrid.co.uk/firm_capacity" .
+<uk/dno/nged/gsp-groups/emids> dct:source "nationalgrid.co.uk/gsp/east_midlands/groups" .
+<uk/dno/nged/gsp-groups/swales> dct:source "nationalgrid.co.uk/gsp/south_wales/groups" .
+<uk/dno/nged/gsp-groups/swest> dct:source "nationalgrid.co.uk/gsp/south_west/groups" .
+<uk/dno/nged/gsp-groups/wmids> dct:source "nationalgrid.co.uk/gsp/west_midlands/groups" .
+<uk/dno/nged/ltds-cim/emids> dct:source "nationalgrid.co.uk/emids/cim" .
+<uk/dno/nged/ltds-cim/swales> dct:source "nationalgrid.co.uk/swales/cim" .
+<uk/dno/nged/ltds-cim/swest> dct:source "nationalgrid.co.uk/swest/cim" .
+<uk/dno/nged/ltds-cim/wmids> dct:source "nationalgrid.co.uk/wmids/cim" .
+<uk/dno/nged/primary-substations-gis> dct:source "nationalgrid.co.uk/pss/substations" .
+<uk/dno/nged/transformer-flows> dct:source "nationalgrid.co.uk/tfs" .
+<uk/dno/npg/dno-boundaries> dct:source "northernpowergrid.com/licence_area" .
+<uk/dno/npg/ecr> dct:source "northernpowergrid.com/ecr" .
+<uk/dno/npg/groups> dct:source "northernpowergrid.com/groups" .
+<uk/dno/npg/heatmap-substation-areas> dct:source "northernpowergrid.com/tfs" .
+<uk/dno/npg/ltds-cim/npgn> dct:source "northernpowergrid.com/northeast/cim" .
+<uk/dno/npg/ltds-cim/npgy> dct:source "northernpowergrid.com/yorkshire/cim" .
+<uk/dno/npg/substations> dct:source "northernpowergrid.com/substations" .
+<uk/dno/spen/bsp-groups/spm> dct:source "spenergynetworks.co.uk/bsp/spm/groups" .
+<uk/dno/spen/dg-connections-network-info/spd> dct:source "spenergynetworks.co.uk/gsp/spd/firm_capacity" .
+<uk/dno/spen/ecr> dct:source "spenergynetworks.co.uk/ecr" .
+<uk/dno/spen/gsp-groups/spd> dct:source "spenergynetworks.co.uk/gsp/spd/groups" .
+<uk/dno/spen/gsp-groups/spm> dct:source "spenergynetworks.co.uk/gsp/spm/groups" .
+<uk/dno/spen/historic-substation-utilisation/spd> dct:source "spenergynetworks.co.uk/spd/firm_capacity" .
+<uk/dno/spen/historic-substation-utilisation/spm> dct:source "spenergynetworks.co.uk/spm/firm_capacity" .
+<uk/dno/spen/ltds-cim/spd> dct:source "spenergynetworks.co.uk/spd/cim" .
+<uk/dno/spen/ltds-cim/spm> dct:source "spenergynetworks.co.uk/spm/cim" .
+<uk/dno/spen/substations> dct:source "spenergynetworks.co.uk/substations" .
+<uk/dno/spen/substations-gis/scotland> dct:source "neso.energy/spt/substations", "spenergynetworks.co.uk/spd/substations" .
+<uk/dno/spen/substations-gis/spm> dct:source "spenergynetworks.co.uk/spm/substations" .
+<uk/dno/spen/technical-limits/spm> dct:source "spenergynetworks.co.uk/gsp/spm/firm_capacity" .
+<uk/dno/spen/tfs> dct:source "spenergynetworks.co.uk/tfs" .
+<uk/dno/ssen/bsp-groups/sepd> dct:source "ssen.co.uk/bsp/southern/groups" .
+<uk/dno/ssen/bsp-gsp-substations-gis/shepd> dct:source "ssen.co.uk/bsp+gsp/scottish/substations" .
+<uk/dno/ssen/ecr> dct:source "ssen.co.uk/ecr" .
+<uk/dno/ssen/generation-availability-and-network-capacity> dct:source "ssen.co.uk/tfs" .
+<uk/dno/ssen/gsp-groups/sepd> dct:source "ssen.co.uk/gsp/southern/groups" .
+<uk/dno/ssen/gsp-groups/shepd> dct:source "ssen.co.uk/gsp/scottish/groups" .
+<uk/dno/ssen/ltds-cim/sepd> dct:source "ssen.co.uk/southern/cim" .
+<uk/dno/ssen/ltds-cim/shepd> dct:source "ssen.co.uk/scottish/cim" .
+<uk/dno/ssen/primary-substations-gis/shepd> dct:source "ssen.co.uk/pss/scottish/substations" .
+<uk/dno/ssen/substations-gis/sepd> dct:source "ssen.co.uk/southern/substations" .
+<uk/dno/ukpn/bsp-groups> dct:source "ukpowernetworks.co.uk/bsp/groups" .
+<uk/dno/ukpn/ecr> dct:source "ukpowernetworks.co.uk/ecr" .
+<uk/dno/ukpn/grid-supply-points-overview> dct:source "ukpowernetworks.co.uk/gsp/tfs" .
+<uk/dno/ukpn/gsp-groups> dct:source "ukpowernetworks.co.uk/gsp/groups" .
+<uk/dno/ukpn/ltds-cim/epn> dct:source "ukpowernetworks.co.uk/epn/cim" .
+<uk/dno/ukpn/ltds-cim/lpn> dct:source "ukpowernetworks.co.uk/lpn/cim" .
+<uk/dno/ukpn/ltds-cim/spn> dct:source "ukpowernetworks.co.uk/spn/cim" .
+<uk/dno/ukpn/ltds-table-3a-load-data-observed> dct:source "ukpowernetworks.co.uk/primary+bsp/tfs" .
+<uk/dno/ukpn/substations> dct:source "ukpowernetworks.co.uk/substations" .
+<uk/gov/desnz/repd> dct:source "gov.uk/repd" .
+<uk/so/neso/etys> dct:source "neso.energy/etys" .
+<uk/so/neso/substations/nget> dct:source "neso.energy/nget/substations" .
+<uk/so/neso/substations/she> dct:source "neso.energy/she/substations" .
+<uk/so/neso/tec> dct:source "neso.energy/tec" .
