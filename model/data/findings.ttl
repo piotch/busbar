@@ -34,7 +34,7 @@
 <findings/npg-portal-date-predates-packages> a dqv:QualityAnnotation ;
     oa:motivatedBy dqv:qualityAssessment ;
     dct:title "The portal gives the same 2023 date to two different packages" ;
-    oa:bodyValue "NPG's portal gave 2023-11-08 as the date of both the December 2025 and the May 2026 CIM packages, for both licence areas. The packages differ, and the date predates both. We use the date we first saw each package instead (def:wrongIssued in model/sources.ttl)." ;
+    oa:bodyValue "NPG's portal gave 2023-11-08 as the date of both the December 2025 and the May 2026 CIM packages, for both licence areas. The packages differ, and the date predates both. We use the date we first saw each package instead (def:wrongIssued in model/series.ttl)." ;
     oa:hasTarget <uk/dno/npg/ltds-cim/npgn/packages/2026-05-27/northeast-cim-files-dec-25-zip>,
         <uk/dno/npg/ltds-cim/npgy/packages/2026-05-27/yorkshire-cim-files-dec-25-zip>,
         <uk/dno/npg/ltds-cim/npgn/packages/2026-05-28/ltds-cim-northeast-may26-zip>,
@@ -118,4 +118,15 @@
         <uk/dno/ukpn/ltds-table-3a-load-data-observed/2026-11-30T1729/csv> ;
     dqv:inDimension def:dating ;
     dct:created "2026-12-19"^^xsd:date ;
+    def:status def:open .
+
+# ── SSEN ──────────────────────────────────────────────────────────
+
+<findings/ssen-2026-11-ecr-voltage-levels-not-kv> a dqv:QualityAnnotation ;
+    oa:motivatedBy dqv:qualityAssessment ;
+    dct:title "Connection voltage given as a level, not in kV" ;
+    oa:bodyValue "In the ECR of 13 November 2026 (Part 1, 1 MW and above), the column \"Point of Connection (POC) Voltage (kV)\" holds a voltage level instead of a number in 11 of 1,318 rows: \"HV\" (7 rows) and \"EHV\" (4 rows). Those rows cannot be filtered or compared by voltage." ;
+    oa:hasTarget <uk/dno/ssen/ecr/2026-11-13/csv> ;
+    dqv:inDimension def:correctness ;
+    dct:created "2026-12-20"^^xsd:date ;
     def:status def:open .

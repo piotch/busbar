@@ -1,0 +1,1760 @@
+# Every file we hold (def:archiveFile) or know by checksum only (def:knownFile), under
+# its series. Read by model/build.py; the series themselves are in model/series.ttl.
+# A held file's bytes are in the bucket archive at archive/sha256/<sha256>.<ext>.
+#
+# Add files with ops/tour_import.py, or by hand. Rewritten in this order by that script.
+
+@base <https://busbar.example/id/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix def:  <https://busbar.example/def#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<uk/bsi/ltds-grid-modelling>
+    def:archiveFile [
+        dct:identifier "LTDS-Grid-Modelling-v2-1-1.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 52524665 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "24975e75ca83dbc60f1fa4fce2fcb38ea4e780855b0492eb56b8c3396f72e86d" ] ;
+        def:firstSeen "2026-12-16"^^xsd:date
+    ] .
+
+<uk/bsi/ltds-stage-2-publication-notes>
+    def:archiveFile [
+        dct:identifier "LTDS-Stage-2-Publication-Notes-v1.pdf" ;
+        dcat:mediaType "application/pdf" ;
+        dcat:byteSize 192220 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "69692bb166cf0c5e9c4e68dadd6d996c66357b900f399ab60b0a88c0b9d33c06" ] ;
+        def:firstSeen "2026-12-16"^^xsd:date
+    ] .
+
+<uk/dno/enwl/boundary-flow-gsp-xy>
+    def:archiveFile [
+        dct:identifier "enwl-boundary-flow-gsp-xy.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 1557 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "8888192a7d42a99d9a4d8205eda9b6e74dc4dde8c721ae46a9e9da074dfada22" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2026-03-19T08:43:09+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://electricitynorthwest.opendatasoft.com/api/explore/v2.1/catalog/datasets/enwl-boundary-flow-gsp-xy/exports/csv>
+    ] .
+
+<uk/dno/enwl/boundary-flow-merge>
+    def:archiveFile [
+        dct:identifier "enwl-boundary-flow-merge.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 70531959 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "cc13807c8426cc936b0131a497a8eb55dfbca72448f2ee46f19999cfae2a7126" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2026-03-19T09:01:10+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://electricitynorthwest.opendatasoft.com/api/explore/v2.1/catalog/datasets/enwl-boundary-flow-merge/exports/csv>
+    ] .
+
+<uk/dno/enwl/bsp-groups>
+    def:archiveFile [
+        dct:identifier "enwl-substation-bsp-polygons.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 1875447 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "f1454b01dea848ea8d669811097f638c174da423536fdafe327c43a95c4e5988" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2026-03-19T08:22:26+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://electricitynorthwest.opendatasoft.com/api/explore/v2.1/catalog/datasets/enwl-substation-bsp-polygons/exports/csv>
+    ] .
+
+<uk/dno/enwl/ecr>
+    def:archiveFile [
+        dct:identifier "enwl-embedded-capacity-register-2-1mw-and-above" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 261894 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "ac8ce35e8b1512659dc47eb213676f77fdf0c007e391063b8396271a9bf5d1ef" ] ;
+        def:firstSeen "2026-04-03"^^xsd:date ;
+        dct:issued "2026-03-17"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "enwl-embedded-capacity-register-2-1mw-and-above (10)" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 247874 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "3fea34865b52748d1e48478b48d5a9cb4a8d68af32b466855e83412f96783040" ] ;
+        def:firstSeen "2026-01-20"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "enwl-embedded-capacity-register-2-1mw-and-above.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 267111 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "332a6d06e92b5201c760dbec2e044706aea0f9aca99279a753c1227ce802f75b" ] ;
+        def:firstSeen "2026-09-27"^^xsd:date ;
+        dct:issued "2026-09-17T08:10:25+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://electricitynorthwest.opendatasoft.com/api/explore/v2.1/catalog/datasets/enwl-embedded-capacity-register-2-1mw-and-above/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "enwl-embedded-capacity-register-2-1mw-and-above.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 266138 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "434c3f3cdd805de467f46bf173206581945e385c9cccf6d8b92e5b799014d87d" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-12-04T10:03:02+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://electricitynorthwest.opendatasoft.com/api/explore/v2.1/catalog/datasets/enwl-embedded-capacity-register-2-1mw-and-above/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "enwl-embedded-capacity-register-2-1mw-and-above.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 265152 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "5fbc8f067063a2aea6614995603bb36740806277eb0d42141707949401a20b9b" ] ;
+        def:firstSeen "2026-07-13"^^xsd:date ;
+        dct:issued "2026-07-13T06:54:27+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://electricitynorthwest.opendatasoft.com/api/explore/v2.1/catalog/datasets/enwl-embedded-capacity-register-2-1mw-and-above/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "enwl-embedded-capacity-register-2-1mw-and-above.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 264703 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "c7c6175e1f0f75f448c430d86144a80387182de04083603f63b830173e3df5da" ] ;
+        def:firstSeen "2026-08-16"^^xsd:date ;
+        dct:issued "2026-08-14T15:20:18+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://electricitynorthwest.opendatasoft.com/api/explore/v2.1/catalog/datasets/enwl-embedded-capacity-register-2-1mw-and-above/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "enwl-embedded-capacity-register-2-1mw-and-above.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 264805 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "e9eef1c49db72c616ff7e557560c25e5f643cf12cf20df93fc76a37c3db49734" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2026-04-17T06:41:50+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://electricitynorthwest.opendatasoft.com/api/explore/v2.1/catalog/datasets/enwl-embedded-capacity-register-2-1mw-and-above/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "enwl-embedded-capacity-register-2-1mw-and-above.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 265250 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "f885f7e4e5f3f3916d01b80fc897c08b28e364186b60c3b86b8e0b36c2e1124f" ] ;
+        def:firstSeen "2026-06-23"^^xsd:date ;
+        dct:issued "2026-06-23T06:00:56+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://electricitynorthwest.opendatasoft.com/api/explore/v2.1/catalog/datasets/enwl-embedded-capacity-register-2-1mw-and-above/exports/csv>
+    ] ;
+    def:knownFile [
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 267212 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "80c56d1b4c600095ea80ff735ee83abfb132e144713d11d0b89bfc9b34c12e97" ] ;
+        dct:issued "2026-10-20T06:33:03+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://electricitynorthwest.opendatasoft.com/api/explore/v2.1/catalog/datasets/enwl-embedded-capacity-register-2-1mw-and-above/exports/csv?use_labels=true> ;
+        def:header (
+            "Customer Name"
+            "Customer Site"
+            "Address Line 1"
+            "Address Line 2"
+            "Town/ City"
+            "County"
+            "Postcode"
+            "Location (X-coordinate): Eastings (where data is held)"
+            "Location (y-coordinate): Northings (where data is held)"
+            "Grid Supply Point"
+            "Bulk Supply Point"
+            "Primary"
+            "Point of Connection (POC) Voltage (kV)"
+            "Energy Source 1"
+            "Connection Status"
+            "Maximum Export Capacity (MVA)"
+            "Date Connected"
+            "Change to Maximum Export Capacity (MVA)"
+            "Change to Maximum Import Capacity (MVA)"
+            "Date Accepted"
+        )
+    ] .
+
+<uk/dno/enwl/gsp-groups>
+    def:archiveFile [
+        dct:identifier "enwl-substation-gsp-polygons.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 1682125 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "22f8ca5c90dd6a90d6c9ba2c648ab01e68d2d74199bd7b292638cfd19fed80b5" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2026-03-19T08:19:24+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://electricitynorthwest.opendatasoft.com/api/explore/v2.1/catalog/datasets/enwl-substation-gsp-polygons/exports/csv>
+    ] .
+
+<uk/dno/enwl/ltds-cim/spenw>
+    def:archiveFile [
+        dct:identifier "CIM.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 3682897 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "c13a182baa80c9a072b15d2770c4e162aefe9ec96cc33048de1b883a92bde1e8" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date
+    ] .
+
+<uk/dno/enwl/ltds-table-3>
+    def:archiveFile [
+        dct:identifier "table-3---load-data.xlsm" ;
+        dcat:mediaType "application/vnd.ms-excel.sheet.macroEnabled.12" ;
+        dcat:byteSize 166566 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "5af279d528225bdbfa562a9b95c62cf6fa6d1ae33561f48371beeaaa98a52d4e" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date
+    ] .
+
+<uk/dno/enwl/substation-numbers>
+    def:archiveFile [
+        dct:identifier "enwl-substation.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 7905608 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "38e0bb5cab611e31cce741385b5d8331c511a9f072508582ca88d9f0b72dbf0c" ] ;
+        def:firstSeen "2026-07-26"^^xsd:date ;
+        dct:issued "2026-07-23T10:00:18+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://electricitynorthwest.opendatasoft.com/api/explore/v2.1/catalog/datasets/enwl-substation/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "enwl-substation.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 5673463 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "486f91f6d8ea9775163848eb185b7417c5269a166f1840141a39435dd048f12b" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2026-03-19T08:49:35+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://electricitynorthwest.opendatasoft.com/api/explore/v2.1/catalog/datasets/enwl-substation/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "enwl-substation.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 7292720 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "8c7dc262c8ffef5a684c608ccfbdb26fca00c8084bc6685702620b3a5c04300b" ] ;
+        def:firstSeen "2026-07-31"^^xsd:date ;
+        dct:issued "2026-07-29T10:20:58+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://electricitynorthwest.opendatasoft.com/api/explore/v2.1/catalog/datasets/enwl-substation/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "enwl-substation.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 7663878 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "e5c816174ed527cc0888fc44b31ba853c88de3919771e55f46a4b53c1144aaf3" ] ;
+        def:firstSeen "2026-08-08"^^xsd:date ;
+        dct:issued "2026-08-07T07:12:21+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://electricitynorthwest.opendatasoft.com/api/explore/v2.1/catalog/datasets/enwl-substation/exports/csv>
+    ] .
+
+<uk/dno/enwl/substations-gis>
+    def:archiveFile [
+        dct:identifier "ENW Substations.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 176128 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "b724c381fa07feb163f56d82e97e29ab5b859227fe99f5262f4bc80203da196c" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date
+    ] .
+
+<uk/dno/nged/bsp-groups/emids>
+    def:archiveFile [
+        dct:identifier "east-midlands-bsp.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 3403776 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "5594629014b4380fe245d91e7c58ca04b0ab207e83cc06a3ce0a0016fe363d93" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2023-11-27T15:20:13.658886+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/d8e73301-e26a-4b5f-8eb5-e9a2f1b61338/resource/8c0c2076-dfa8-46dd-8404-891cf8d6bf6f/download/east-midlands-bsp.gpkg>
+    ] .
+
+<uk/dno/nged/bsp-groups/swales>
+    def:archiveFile [
+        dct:identifier "south-wales-bsp.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 2621440 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "b857acc4c30a9d7643a955373f8aeb134a0865be865b012fc79680d062b16a5e" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2023-11-27T15:21:19.658439+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/d8e73301-e26a-4b5f-8eb5-e9a2f1b61338/resource/53e31967-527e-4d4b-8a13-ea21772ad12e/download/south-wales-bsp.gpkg>
+    ] .
+
+<uk/dno/nged/bsp-groups/swest>
+    def:archiveFile [
+        dct:identifier "south-west-bsp.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 3616768 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "5a6f1d36c096242f1bdfbb9c5d1dd2a7b1cd6ae9e1a966a8fc6bfbba8457be18" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2023-11-27T15:21:41.570155+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/d8e73301-e26a-4b5f-8eb5-e9a2f1b61338/resource/70d0270f-7329-466b-8f8e-192795af75cd/download/south-west-bsp.gpkg>
+    ] .
+
+<uk/dno/nged/bsp-groups/wmids>
+    def:archiveFile [
+        dct:identifier "west-midlands-bsp.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 4161536 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "a23b83c8286c2b5cd78a0feeb1c5bb1bac58a9f7ce69050e7da0f70891fcf5df" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2023-11-27T15:21:39.418841+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/d8e73301-e26a-4b5f-8eb5-e9a2f1b61338/resource/2344e0b3-e38b-4283-b38a-0e9d441e947c/download/west-midlands-bsp.gpkg>
+    ] .
+
+<uk/dno/nged/ecr>
+    def:archiveFile [
+        dct:identifier "nged_ecr_apr_2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 5795829 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "a611cd71df9114b46436c36f7f26660982c1599c49cd6f38c04fe4acb951af44" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2026-04-09T13:22:56.909476+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/55621879-bd56-48d8-8179-36daa38ede99/resource/82a4ae83-77a3-4e7b-9060-8072ed96de9d/download/nged_ecr_apr_2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "nged_ecr_aug_2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 5915173 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "d2b5606f15eb968f3f6cf2160338010bf0a038eac0820e8050cc7022c022e10a" ] ;
+        def:firstSeen "2026-08-16"^^xsd:date ;
+        dct:issued "2026-08-14T12:05:21.619581+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/55621879-bd56-48d8-8179-36daa38ede99/resource/82a4ae83-77a3-4e7b-9060-8072ed96de9d/download/nged_ecr_aug_2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "nged_ecr_dec_2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 6180770 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "287611d97737e5dab493d2640d153d98aa1d4e9873262000c17a67519468a7d0" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-12-09T15:07:28.157899+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/55621879-bd56-48d8-8179-36daa38ede99/resource/82a4ae83-77a3-4e7b-9060-8072ed96de9d/download/nged_ecr_dec_2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "nged_ecr_feb_2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 2192686 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "c7064cad26a7745b1e224ce4f5d531e30af07fff6ba71226d344803ffbb3d79e" ] ;
+        def:firstSeen "2026-02-10"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "nged_ecr_mar_2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 2175318 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "0e5510666e3a5e8052a30821ebe71ab1b527fc35573deba8d0b31cf6a0849790" ] ;
+        def:firstSeen "2026-03-13"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "nged_ecr_nov_2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 6113835 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "df3a2faae774dac80b54dd8e7844c1060abbe3c076162089590d5732d97458a1" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-12-04T09:12:38.461847+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/55621879-bd56-48d8-8179-36daa38ede99/resource/82a4ae83-77a3-4e7b-9060-8072ed96de9d/download/nged_ecr_nov_2026.csv>
+    ] .
+
+<uk/dno/nged/firm-capacity>
+    def:archiveFile [
+        dct:identifier "ltds-table-3-demand.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 309962 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "cc068ce94f2f045a8aa5021fd9498b019725922080e93b93980cbe2a42ff3d5f" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2025-12-03T16:32:55.089267+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/5c3c9ca0-5c57-4cdc-99be-f31e38d1e825/resource/0ac103b3-5ee0-44e0-be31-51cea65aac7c/download/ltds-table-3-demand.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "table-3-2025.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 331397 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "532539afc692ce5b384a5fb2aaefd5564688760e1120ed05a2952aac55137151" ] ;
+        def:firstSeen "2026-06-24"^^xsd:date ;
+        dct:issued "2026-06-19T10:11:26.478262+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/5c3c9ca0-5c57-4cdc-99be-f31e38d1e825/resource/0ac103b3-5ee0-44e0-be31-51cea65aac7c/download/table-3-2025.csv>
+    ] .
+
+<uk/dno/nged/gsp-groups/emids>
+    def:archiveFile [
+        dct:identifier "east-midlands-gsp.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 1531904 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "a71469629fa00a937c12d315e1cf7a8ef5de6e13f37d5b51332dd7b715fc0174" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2023-11-27T15:22:54.880824+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/d8e73301-e26a-4b5f-8eb5-e9a2f1b61338/resource/2aadf9de-0371-4b31-b5c8-99d01a888c5d/download/east-midlands-gsp.gpkg>
+    ] .
+
+<uk/dno/nged/gsp-groups/swales>
+    def:archiveFile [
+        dct:identifier "south-wales-gsp.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 1818624 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "9c76254cdba2c373a96aafe29f3a0895ad6a4c4b6d078ea41b7634f008c89daa" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2023-11-27T15:23:05.552379+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/d8e73301-e26a-4b5f-8eb5-e9a2f1b61338/resource/3643d0d2-6f84-4455-b27f-4e6521855876/download/south-wales-gsp.gpkg>
+    ] .
+
+<uk/dno/nged/gsp-groups/swest>
+    def:archiveFile [
+        dct:identifier "south-west-gsp.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 3010560 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "3cbc766a54fb536efc35ba55e9f8c023266159004046381d6697b14e5142e379" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2023-11-27T15:23:16.639523+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/d8e73301-e26a-4b5f-8eb5-e9a2f1b61338/resource/b892d615-1d7a-4ee4-97e9-57be6d19e2aa/download/south-west-gsp.gpkg>
+    ] .
+
+<uk/dno/nged/gsp-groups/wmids>
+    def:archiveFile [
+        dct:identifier "west-midlands-gsp.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 2281472 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "bf6cfd7788137570af9558acc66364d22b6fce873084819cc37044573a587dd2" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2023-11-27T15:23:23.046038+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/d8e73301-e26a-4b5f-8eb5-e9a2f1b61338/resource/e641e882-0fa7-4159-94a7-cb99d3a29801/download/west-midlands-gsp.gpkg>
+    ] .
+
+<uk/dno/nged/ltds-cim/emids>
+    def:archiveFile [
+        dct:identifier "emids.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 11166470 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "71ef0e5d369ec3644ef50013703c8152f6e524b0c02fa5d8c0614ca8570ee14d" ] ;
+        def:firstSeen "2026-05-28"^^xsd:date ;
+        dct:issued "2026-05-28T16:19:50.315782+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78/resource/2ef4b5ac-3e57-4f84-a376-9014c146c1de/download/emids.zip>
+    ] ;
+    def:archiveFile [
+        dct:identifier "emids.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 10354220 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "b5462eece71f8c806e1b7f32f3a40b90ff1e47d2955c9fd8812ed22ae988eb65" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-11-30T15:01:23.838912+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78/resource/2ef4b5ac-3e57-4f84-a376-9014c146c1de/download/emids.zip>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ltds-cim-east-midlands.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 3533545 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "433a5e9b2dcbeb5c0bac55ed3d8dfd6e572134c27cdc1f18791b76fd4377b081" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2025-12-03T15:41:28.092335+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78/resource/2ef4b5ac-3e57-4f84-a376-9014c146c1de/download/ltds-cim-east-midlands.zip>
+    ] .
+
+<uk/dno/nged/ltds-cim/swales>
+    def:archiveFile [
+        dct:identifier "ltds-cim-south-wales.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 1677711 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "697cd154e4b0af3b7187650bf4b8c4667b1c30e04071624d5501b1cbc3242f1d" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2025-12-03T15:42:01.000540+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78/resource/46575bac-99cf-4edd-933e-9df58c2b95e0/download/ltds-cim-south-wales.zip>
+    ] ;
+    def:archiveFile [
+        dct:identifier "swales.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 4919563 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "bfd97ca6141a31b4190c09751c44b1094f1848a5898efa0b0949d642c0d1271a" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-11-30T15:20:06.943344+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78/resource/46575bac-99cf-4edd-933e-9df58c2b95e0/download/swales.zip>
+    ] ;
+    def:archiveFile [
+        dct:identifier "swales.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 5305393 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "ed187ecc5a5df899be8944f4ed10ccc630af87fd14661a36a61e7d2499a080b7" ] ;
+        def:firstSeen "2026-05-28"^^xsd:date ;
+        dct:issued "2026-05-28T16:25:04.010924+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78/resource/46575bac-99cf-4edd-933e-9df58c2b95e0/download/swales.zip>
+    ] .
+
+<uk/dno/nged/ltds-cim/swest>
+    def:archiveFile [
+        dct:identifier "ltds-cim-south-west.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 2605680 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "802f46ea707cb23e779562c7a4163a1cb0ffec58b9bd46c76c11ba3e4d223d66" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2025-12-03T15:44:41.591792+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78/resource/38dbec57-e1ff-48c3-b4dc-c9759ebed3c0/download/ltds-cim-south-west.zip>
+    ] ;
+    def:archiveFile [
+        dct:identifier "swest.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 7654070 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "7797384e10b55026e6990970262992013b165fec876685aa78eeb9116d812c87" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-11-30T15:20:51.013194+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78/resource/38dbec57-e1ff-48c3-b4dc-c9759ebed3c0/download/swest.zip>
+    ] ;
+    def:archiveFile [
+        dct:identifier "swest.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 8297269 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "adf260a0d4afb70d78038c3ca020905375ebefc34aaf289486bb7bc3b361b056" ] ;
+        def:firstSeen "2026-05-28"^^xsd:date ;
+        dct:issued "2026-05-28T16:26:08.874153+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78/resource/38dbec57-e1ff-48c3-b4dc-c9759ebed3c0/download/swest.zip>
+    ] .
+
+<uk/dno/nged/ltds-cim/wmids>
+    def:archiveFile [
+        dct:identifier "ltds-cim-west-midlands.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 2538074 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "a5615c60549201e3101046b81c6b20417c4eadfe90c4da8f186994e126b75e91" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2025-12-03T16:03:52.084266+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78/resource/ab83d544-7a2a-4801-9d2a-4dbec5c8efbf/download/ltds-cim-west-midlands.zip>
+    ] ;
+    def:archiveFile [
+        dct:identifier "wmids.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 7414763 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "b08918699f9bbb4b30d64402ea772f3580f3b4731485382659c0d770e405f79c" ] ;
+        def:firstSeen "2026-05-28"^^xsd:date ;
+        dct:issued "2026-05-28T16:27:22.528332+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78/resource/ab83d544-7a2a-4801-9d2a-4dbec5c8efbf/download/wmids.zip>
+    ] ;
+    def:archiveFile [
+        dct:identifier "wmids.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 6857112 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "f243c42adf0f43961674bbaab4af65317179ddd8828ecbe40b2c01a76f64a07c" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-11-30T15:21:30.488926+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78/resource/ab83d544-7a2a-4801-9d2a-4dbec5c8efbf/download/wmids.zip>
+    ] .
+
+<uk/dno/nged/ltds-publication-notes>
+    def:archiveFile [
+        dct:identifier "nged-ltds-cim-stage-2-supplementary-publication-notes-v2.pdf" ;
+        dcat:mediaType "application/pdf" ;
+        dcat:byteSize 284393 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "b1d7b3d7f3fb497dfe4a17bd45a7efe7ffc426c5f4b7895a2901a046da4183df" ] ;
+        def:firstSeen "2026-12-15"^^xsd:date ;
+        dct:issued "2026-11-30T15:21:56.105323+00:00"^^xsd:dateTime
+    ] .
+
+<uk/dno/nged/primary-substations-gis>
+    def:archiveFile [
+        dct:identifier "NGED Substations.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 385024 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "3eb345c8e6fa2f1a8f9fe0408e5fea8d1a6cfdcb2cfabd88b27361110fb8a085" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date
+    ] .
+
+<uk/dno/npg/dno-boundaries>
+    def:archiveFile [
+        dct:identifier "all_dno_boundaries.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 2453108 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "140a5b82d074cca1e175f1ed12469acd64098ad786a44dfe9dace7b1498593bd" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2025-05-06T13:10:53.350000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/all_dno_boundaries/exports/csv>
+    ] .
+
+<uk/dno/npg/ecr>
+    def:archiveFile [
+        dct:identifier "embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 949605 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "049a1953f2cd3e25b5a94021292b717cb85652702a106da7f733ad6b9061abba" ] ;
+        def:firstSeen "2026-09-27"^^xsd:date ;
+        dct:issued "2026-09-14T13:55:38.196000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 955998 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "1954274772ffe848172189ea5212821cde84650668763e1eaaa00ae928120a52" ] ;
+        def:firstSeen "2026-08-16"^^xsd:date ;
+        dct:issued "2026-08-14T17:35:10.543000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 955416 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "570c30f33101142d0e80820550300e05305a5c101047d09c5c9c1439d2a4d14c" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-11-13T16:54:55.099000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 962970 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "63cce357b27ff1a829f61755ea714524164e58425d71f96ccfaf82eb8e70f55d" ] ;
+        def:firstSeen "2026-05-28"^^xsd:date ;
+        dct:issued "2026-05-15T09:59:54.352000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 956197 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "7a28c108b9bac94982e89f9b0b1400b2d46a012ca7f6cbedbf757cce65075b69" ] ;
+        def:firstSeen "2026-09-06"^^xsd:date ;
+        dct:issued "2026-09-01T13:55:15.955000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 954366 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "c5aa3df813bc6960d8a1b2070bc255a3fcd19a67be358749d70e00157e36c355" ] ;
+        def:firstSeen "2026-07-20"^^xsd:date ;
+        dct:issued "2026-07-15T09:39:34.223000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 963811 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "cb0357656c139e6fab4777069bcb5dbd74a4004c200835a934c2cff2d224406e" ] ;
+        def:firstSeen "2026-06-15"^^xsd:date ;
+        dct:issued "2026-06-12T17:02:23.092000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "embedded-capacity-register_2026-01-20" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 975534 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "53ea2199e495ee64c33ed7f60acfcbfb517793e9d5f166d409c397a038428b72" ] ;
+        def:firstSeen "2026-01-28"^^xsd:date ;
+        dct:issued "2026-01-20"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "embedded-capacity-register_2026-03-13 17_11-test" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 960242 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "5ec2a27592a1a49fbb08e1056ac1caa227581144ad2f5f16067385ca646addcd" ] ;
+        def:firstSeen "2026-03-28"^^xsd:date ;
+        dct:issued "2026-03-13"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "embedded-capacity-register_2026-04-16 15_31_test" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 959063 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "39338e90158fae0669553b2e55a51f0e84ae2db224257e87b6c4d03d17574cd2" ] ;
+        def:firstSeen "2026-04-21"^^xsd:date ;
+        dct:issued "2026-04-16"^^xsd:date
+    ] .
+
+<uk/dno/npg/ecr-monthly>
+    def:archiveFile [
+        dct:identifier "ecr-october-20260.xlsx" ;
+        dcat:mediaType "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ;
+        dcat:byteSize 4999531 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "ecf67beed085f91e48d5188eec2253ed089bc643b6a9ef4697da20df24d1e2ff" ] ;
+        def:firstSeen "2026-12-16"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "ecr-september-20260.xlsx" ;
+        dcat:mediaType "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ;
+        dcat:byteSize 4027861 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "818e2614c02fccdf0e7b1edd12b5fa565f6b28f23fa60b2ef3f5a38d12be79a9" ] ;
+        def:firstSeen "2026-12-16"^^xsd:date
+    ] .
+
+<uk/dno/npg/groups>
+    def:archiveFile [
+        dct:identifier "substation_combined_service_areas.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 5296020 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "046b484559db6a742b45fd6324d40f74f370a78070f67623772b2c70d122f3b8" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2026-01-15T10:51:05.786000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/substation_combined_service_areas/exports/csv>
+    ] .
+
+<uk/dno/npg/heatmap-substation-areas>
+    def:archiveFile [
+        dct:identifier "heatmapsubstationareas.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 5506441 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "521c0fddae539bf70ef19cec3c7ce98be2617020b93d3bfecbe6e67a0e8094a7" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-12-02T00:05:26.832000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/heatmapsubstationareas/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "heatmapsubstationareas.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 5506214 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "656fff42699cf19b1cc7ddfe71624c4311fa38bc73d576e7adbd301aab8c771b" ] ;
+        def:firstSeen "2026-06-09"^^xsd:date ;
+        dct:issued "2026-06-03T23:05:15.937000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/heatmapsubstationareas/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "heatmapsubstationareas.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 5507166 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "99b04a7f2c6344085484d382ad84f09a1f7455fa8d9f4e1a9476bf14bcfbfd5e" ] ;
+        def:firstSeen "2026-07-28"^^xsd:date ;
+        dct:issued "2026-07-27T15:09:18.887000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/heatmapsubstationareas/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "heatmapsubstationareas.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 5505714 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "baf66c25390f24646b2bb998e50f0caeb325a50f444c3511a26083853257e7dc" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2026-01-29T12:02:32.614000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/heatmapsubstationareas/exports/csv>
+    ] .
+
+<uk/dno/npg/ltds-cim/npgn>
+    def:archiveFile [
+        dct:identifier "ltds-cim-northeast-may26.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 7427000 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "4861d2cd3fd4cfd0b43a2f6789777b96bc0974a0787cbba8659f37baa8bfee38" ] ;
+        def:firstSeen "2026-05-28"^^xsd:date ;
+        dct:issued "2023-11-08T11:13:15+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-zips/alternative_exports/ltds_cim_northeast_may26_zip>
+    ] ;
+    def:archiveFile [
+        dct:identifier "northeast-cim-files-dec-25.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 2269817 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "836852121934dda0ee1a330f59e0a6af599b134c4a50dc1ecfaee724a853ffc2" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2023-11-08T11:13:15+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-zips/alternative_exports/northeast_cim_files_dec_25_zip>
+    ] ;
+    def:archiveFile [
+        dct:identifier "northern-powergrid-northeast-cim.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 7671818 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "a3dc79413defdc7f0bfb21edc5058b7dbea936698547bd89c938c4642edd38d0" ] ;
+        def:firstSeen "2026-12-15"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "northern-powergrid-northeast-november-2026-cim0.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 15523493 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "09ac8f89e53d064d6ec2909b958e7d41f10901a1ec79088b7b46a6fdc34134a0" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-11-30T22:13:15+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-zips/alternative_exports/northern_powergrid_northeast_november_2026_cim_zip>
+    ] .
+
+<uk/dno/npg/ltds-cim/npgy>
+    def:archiveFile [
+        dct:identifier "ltds-cim-yorkshire-may-26.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 18650764 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "11142ee5a85529c731c8a3711f0a456e68c54e97d584276e813e2bf63ffa6dc8" ] ;
+        def:firstSeen "2026-05-28"^^xsd:date ;
+        dct:issued "2023-11-08T11:13:15+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-zips/alternative_exports/ltds_cim_yorkshire_may_26_zip>
+    ] ;
+    def:archiveFile [
+        dct:identifier "northern-powergrid-yorkshire-november-2026-cim0.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 34381626 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "00a4cee4c38cb5011544d98cbcb3db510b2d7f33e4b0ee93ba5243a973142714" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-11-30T22:13:15+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-zips/alternative_exports/northern_powergrid_yorkshire_november_2026_cim_zip>
+    ] ;
+    def:archiveFile [
+        dct:identifier "yorkshire-cim-files-dec-25.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 5219409 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "71911bbccf16c3358d7ba4d6d553f2304761d437d7e02cc7831eb5d98290c338" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2023-11-08T11:13:15+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-zips/alternative_exports/yorkshire_cim_files_dec_25_zip>
+    ] .
+
+<uk/dno/npg/ltds-statement/npgn>
+    def:archiveFile [
+        dct:identifier "northern-powergrid-northeast-ltds-november-2026.pdf" ;
+        dcat:mediaType "application/pdf" ;
+        dcat:byteSize 1059026 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "b04e9f8cd5b5b7dce5ad0e0a3329e19fc4ff9789d027995c82956beed3cadc49" ] ;
+        def:firstSeen "2026-12-15"^^xsd:date
+    ] .
+
+<uk/dno/npg/ltds-statement/npgy>
+    def:archiveFile [
+        dct:identifier "northern-powergrid-yorkshire-ltds-november-2026.pdf" ;
+        dcat:mediaType "application/pdf" ;
+        dcat:byteSize 1042212 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "065f7db470bff61e14d88a8402ba474b127fe2f3790bc0615f34e486e8058fb6" ] ;
+        def:firstSeen "2026-12-15"^^xsd:date
+    ] .
+
+<uk/dno/npg/substations>
+    def:archiveFile [
+        dct:identifier "NPG Substations.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 253952 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "98fb46e4e533ff67faf1d9aef40da17c6741183201c20960b63bd1e667cfe000" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "substation_sites_list.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 16745998 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "286eb8309a659f33212ae40cbc0d8d1e031ba2359de105e195fbd4ee9222a6ea" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-07-23T10:23:55.521000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/substation_sites_list/exports/csv>
+    ] .
+
+<uk/dno/spen/bsp-groups/spm>
+    def:archiveFile [
+        dct:identifier "ndp-spm-grid-group-polygons.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 2246903 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "671dca7456b7c1aa97492bf25f717d324956233861ccf43515c36ec185ec4441" ] ;
+        def:firstSeen "2026-06-09"^^xsd:date ;
+        dct:issued "2024-04-30T07:58:10+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ndp-spm-grid-group-polygons/exports/csv>
+    ] .
+
+<uk/dno/spen/dg-connections-network-info/spd>
+    def:archiveFile [
+        dct:identifier "spd-dg-connections-network-info.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 22815 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "81bd6194bee1a20929745f081451c42ea096d9eebd677767c9cf7209b63d9996" ] ;
+        def:firstSeen "2026-06-09"^^xsd:date ;
+        dct:issued "2025-10-08T07:00:00+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/spd-dg-connections-network-info/exports/csv>
+    ] .
+
+<uk/dno/spen/ecr>
+    def:archiveFile [
+        dct:identifier "embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 602226 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "057997dbcb10d372d017acad43f1b9e0600d66887b9dfa350f28afd11c537e90" ] ;
+        def:firstSeen "2026-06-09"^^xsd:date ;
+        dct:issued "2026-06-04T14:42:38+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 1168341 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "33824f6e3651387037828bcd02b2de4385d397a95e2e2921af37874878ecc275" ] ;
+        def:firstSeen "2026-08-30"^^xsd:date ;
+        dct:issued "2026-08-28T09:32:00+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 606432 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "55c23d799fa1eb7e36f4e6c7ff89fa9764e93a965447774084c7ab7f9cfb0b5c" ] ;
+        def:firstSeen "2026-09-28"^^xsd:date ;
+        dct:issued "2026-09-28T14:56:49+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 828925 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "8de1df30e758862b6216d5953f51698f0df3e539b257d6030168a102f1c19c20" ] ;
+        def:firstSeen "2026-06-26"^^xsd:date ;
+        dct:issued "2026-06-26T14:47:52+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 596714 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "a0fd81fbad90e6219d2f58a1ff02678c2bb79b19e0c8e431b8474112169ce821" ] ;
+        def:firstSeen "2026-07-31"^^xsd:date ;
+        dct:issued "2026-07-29T11:38:22+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 669318 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "d32f2824ff8146a1510950acd1177878d489fc336cb7bdcda70408c123d9bf19" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-11-30T14:54:16+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "embedded_capacity_register_april_2026" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 603903 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "a6d2f7df8987e1e12a3756def0ce5d11f6e8261c88be68750873774d35447fbb" ] ;
+        def:firstSeen "2026-04-24"^^xsd:date ;
+        dct:issued "2026-04-04"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "embedded_capacity_register_june_2026" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 614050 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "36121ff74b1c6d9d84920a7f2aba4f9536a70124b8e97350cfc7e35784b3bd3e" ] ;
+        def:firstSeen "2026-06-27"^^xsd:date ;
+        dct:issued "2026-06-26"^^xsd:date
+    ] .
+
+<uk/dno/spen/gsp-groups/spd>
+    def:archiveFile [
+        dct:identifier "spd-dfes-substation-polygons-gsp.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 5046898 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "e103f558db0d4bd74231e5edca729a5a4940eca8e02356d67e1e91ee81e27f86" ] ;
+        def:firstSeen "2026-06-09"^^xsd:date ;
+        dct:issued "2026-05-20T15:55:35+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/spd-dfes-substation-polygons-gsp/exports/csv>
+    ] .
+
+<uk/dno/spen/gsp-groups/spm>
+    def:archiveFile [
+        dct:identifier "spm-dfes-substation-polygons-gsp.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 2143735 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "7a6dab6e5bca0e01c07e4b360cf1ba7eadfd64fe3353c764a4024e731408cb0f" ] ;
+        def:firstSeen "2026-06-09"^^xsd:date ;
+        dct:issued "2026-05-20T15:49:28+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/spm-dfes-substation-polygons-gsp/exports/csv>
+    ] .
+
+<uk/dno/spen/historic-substation-utilisation/spd>
+    def:archiveFile [
+        dct:identifier "historic_substation_utilisation_spd.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 81637 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "6761c9f4bb435b78fb7d35e6d48a2d88502f88dda1ac3b1363cb817d28c7dd01" ] ;
+        def:firstSeen "2026-06-09"^^xsd:date ;
+        dct:issued "2025-12-15T15:42:59+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/historic_substation_utilisation_spd/exports/csv>
+    ] .
+
+<uk/dno/spen/historic-substation-utilisation/spm>
+    def:archiveFile [
+        dct:identifier "historic_substation_utilisation_spm.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 141272 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "de3701e48de905c8e40e540cbc40f837b561b5c21b6faf0aaccb2f616070a387" ] ;
+        def:firstSeen "2026-06-09"^^xsd:date ;
+        dct:issued "2025-12-15T15:41:08+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/historic_substation_utilisation_spm/exports/csv>
+    ] .
+
+<uk/dno/spen/ltds-cim/spd>
+    def:archiveFile [
+        dct:identifier "SPD_CIM.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 2861719 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "462ad7616e37d7e81d42c6df32a3c4eaf904ea38ce935c8bbe5c9d0cdbb33b07" ] ;
+        def:firstSeen "2026-06-10"^^xsd:date
+    ] .
+
+<uk/dno/spen/ltds-cim/spm>
+    def:archiveFile [
+        dct:identifier "SPM_CIM.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 2901065 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "15b0f0fc4e0deaa347c490cbb69942abbb5820aa4f6fe3faf7e5410cd1fcae47" ] ;
+        def:firstSeen "2026-06-10"^^xsd:date
+    ] .
+
+<uk/dno/spen/substations>
+    def:archiveFile [
+        dct:identifier "distributed-generation-sp-distribution-heat-maps-spd-grid-substations.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 11693 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "d02b608d0edcb72dea6a9fd82e215959526d4b62d4e763bbd59070d9e0d9d5fc" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2025-10-08T07:00:00+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/distributed-generation-sp-distribution-heat-maps-spd-grid-substations/exports/csv>
+    ] .
+
+<uk/dno/spen/substations-gis/scotland>
+    def:archiveFile [
+        dct:identifier "SPEN Scotland Substations.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 208896 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "9362a3265dac2166e4bc31c6c1539d770ac23192ca6a5323ebc218edcf79aadf" ] ;
+        def:firstSeen "2026-06-10"^^xsd:date
+    ] .
+
+<uk/dno/spen/substations-gis/spm>
+    def:archiveFile [
+        dct:identifier "SPEN South Substations.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 229376 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "2fe2f00f250eb795b7ec064f99df2a56a2aae37c596825a2c47666ba2792f494" ] ;
+        def:firstSeen "2026-06-10"^^xsd:date
+    ] .
+
+<uk/dno/spen/technical-limits/spm>
+    def:archiveFile [
+        dct:identifier "spm-technical-limits.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 981 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "8dd9cc502af15e4b33e418ddc978a686003a4ecb1b685d66c8543e086f5af606" ] ;
+        def:firstSeen "2026-06-09"^^xsd:date ;
+        dct:issued "2024-04-10T10:20:01+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/spm-technical-limits/exports/csv>
+    ] .
+
+<uk/dno/ssen/bsp-groups/sepd>
+    def:archiveFile [
+        dct:identifier "20261019_sepd_bsp_supply_areas_csv.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 4884559 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "cec3e831e5b90985cd0a9593d61612a2aba2d4ff2ea4e9336c031e1d8030f905" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-10-19T13:15:39.905506+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/096a406b-b807-49a4-89cf-a377a055c31c/resource/6dd180f2-65f9-40a6-ad0a-a63302d16080/download/20261019_sepd_bsp_supply_areas_csv.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "sepd_bulksupplypoint_esa_2025.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 8829480 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "d3957028ebc64fcd8d31c3e2b64a4d88ee413d1de23218ff1814c1125afe843c" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2025-12-23T09:52:22.949484+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/915ba157-79b5-4d80-a0f0-c900959f51a6/resource/90e9062d-325c-4ebc-ba90-4cb25650b329/download/sepd_bulksupplypoint_esa_2025.csv>
+    ] .
+
+<uk/dno/ssen/bsp-gsp-substations-gis/shepd>
+    def:archiveFile [
+        dct:identifier "SSE Scotland Substations GSP_BSP.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 122880 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "a45ab69641c5a447a4497535806ae1c9dde012bf70a2f50a1ba4fb53d4a92879" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date
+    ] .
+
+<uk/dno/ssen/ecr>
+    def:archiveFile [
+        dct:identifier "ssen_ecr_part_1_1mw_august_2026_csv.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 1266085 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "9f30bcce64345f1cd9d81d60054099e1e90591ac1336da27d78aa82d9bbe02b0" ] ;
+        def:firstSeen "2026-08-08"^^xsd:date ;
+        dct:issued "2026-08-07T11:30:34.417079+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/655eb750-7b3f-4c55-93b6-9bc4c26a57ab/resource/bbae6797-364a-4b2d-a01a-8395e21bee76/download/ssen_ecr_part_1_1mw_august_2026_csv.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ssen_ecr_part_1_1mw_july_2026_csv.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 1291912 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "edf883aed726493b61622537c32fbdb797c1c7a4916384a1e5d3fe822753fbd0" ] ;
+        def:firstSeen "2026-07-15"^^xsd:date ;
+        dct:issued "2026-07-14T15:52:28.504777+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/655eb750-7b3f-4c55-93b6-9bc4c26a57ab/resource/bbae6797-364a-4b2d-a01a-8395e21bee76/download/ssen_ecr_part_1_1mw_july_2026_csv.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ssen_ecr_part_1_1mw_june_2026_csv.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 1282715 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "1e21ed02ae8dd14d4a7fb937454daf46b71ddd4b499c9f2c1851e498533fc642" ] ;
+        def:firstSeen "2026-06-15"^^xsd:date ;
+        dct:issued "2026-06-12T14:18:27.597784+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/655eb750-7b3f-4c55-93b6-9bc4c26a57ab/resource/bbae6797-364a-4b2d-a01a-8395e21bee76/download/ssen_ecr_part_1_1mw_june_2026_csv.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ssen_ecr_part_1_1mw_june_2026_csv.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 1275644 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "7e8caf5d5bde8c5d55cf8293529fe678d2e53b5c219e9cbd68a4a7c081ea73ad" ] ;
+        def:firstSeen "2026-06-30"^^xsd:date ;
+        dct:issued "2026-06-29T09:52:13.430502+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/655eb750-7b3f-4c55-93b6-9bc4c26a57ab/resource/bbae6797-364a-4b2d-a01a-8395e21bee76/download/ssen_ecr_part_1_1mw_june_2026_csv.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ssen_ecr_part_1_1mw_march_2026" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 1341900 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "69dab4206cb103daa5f8b688edd1df82a951bed147ebccae8241578bc1955008" ] ;
+        def:firstSeen "2026-03-27"^^xsd:date ;
+        dct:issued "2026-03-15"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "ssen_ecr_part_1_1mw_may_2026_csv.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 1307069 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "fc1a56bffbc3ad14cd51cbc2bd8023c184255c93808506c7dd2d432de1c2c1af" ] ;
+        def:firstSeen "2026-05-28"^^xsd:date ;
+        dct:issued "2026-05-15T11:23:16.190061+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/655eb750-7b3f-4c55-93b6-9bc4c26a57ab/resource/bbae6797-364a-4b2d-a01a-8395e21bee76/download/ssen_ecr_part_1_1mw_may_2026_csv.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ssen_ecr_part_1_1mw_november_2026_csv.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 1279047 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "31821a445366b2f97e0fa18ce92723ac6d54cb9f29abd61e5b514192644844af" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-11-13T10:33:35.355884+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/655eb750-7b3f-4c55-93b6-9bc4c26a57ab/resource/64e13718-ae36-4752-965c-eba466c6b622/download/ssen_ecr_part_1_1mw_november_2026_csv.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ssen_ecr_part_1_1mw_september_2026_csv.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 1286970 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "1222ad9d9bcd6831267f0e84acfe8932e8d3fd6ce4b23a12e7ee612fd8ffb862" ] ;
+        def:firstSeen "2026-09-27"^^xsd:date ;
+        dct:issued "2026-09-21T10:13:15.559979+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/655eb750-7b3f-4c55-93b6-9bc4c26a57ab/resource/bbae6797-364a-4b2d-a01a-8395e21bee76/download/ssen_ecr_part_1_1mw_september_2026_csv.csv>
+    ] .
+
+<uk/dno/ssen/generation-availability-and-network-capacity>
+    def:archiveFile [
+        dct:identifier "headroom-dashboard-data-march-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 342983 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "34a1558f986a629ee907923c63bf3ccb5d90e5e9a3d7e0495f40f1884fc05324" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2026-03-11T12:12:32.113749+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/93f6890a-4bd4-4b75-9955-6deace56decb/resource/52e9a305-ad90-4c81-9175-20a40ef57894/download/headroom-dashboard-data-march-2026.csv>
+    ] .
+
+<uk/dno/ssen/gsp-groups/sepd>
+    def:archiveFile [
+        dct:identifier "20261019_sepd_gsp_supply_areas_csv.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 2541252 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "ad077be5e5d468aacf3bdc9b48d1046aded9d6dfb0a1485ca8f849a1b8488b89" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-10-19T13:16:14.762879+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/096a406b-b807-49a4-89cf-a377a055c31c/resource/4c9905b2-2bcd-4558-9583-9f27987982e9/download/20261019_sepd_gsp_supply_areas_csv.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "sepd_gridsupplypoint_esa_2025.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 4969697 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "c0fe54784fe2009e4ab6f29be099a3eee87d7667ccafcb7c69f18f4a026c7b47" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2025-12-23T09:47:10.233048+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/915ba157-79b5-4d80-a0f0-c900959f51a6/resource/e9159fc5-1245-4af9-be80-804931bbc7fd/download/sepd_gridsupplypoint_esa_2025.csv>
+    ] .
+
+<uk/dno/ssen/gsp-groups/shepd>
+    def:archiveFile [
+        dct:identifier "20261019_shepd_gsp_supply_areas_csv.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 24177587 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "5b0593f83ed410d8b4341c15308c387f8bf671255b5448bb9ed3ba9abbf9b594" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-10-19T13:16:41.945264+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/096a406b-b807-49a4-89cf-a377a055c31c/resource/58bf7b02-47cc-4f55-859a-e6de22313586/download/20261019_shepd_gsp_supply_areas_csv.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "shepd_gridsupplypoint_esa_2025.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 46158234 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "7f8510b89b64b38bdc57e1bb33fb39f173fe92bebc48d0fa610d119273d9195e" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2025-12-23T09:43:33.145417+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/915ba157-79b5-4d80-a0f0-c900959f51a6/resource/47c6f315-4a20-4de6-9757-41fe5bc404d6/download/shepd_gridsupplypoint_esa_2025.csv>
+    ] .
+
+<uk/dno/ssen/ltds-cim/sepd>
+    def:archiveFile [
+        dct:identifier "ltds_sepd_2025-02_eq_2025-10-20_v1.0.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 5599633 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "b0441cc3fa892305d2f81b3080a34aa4c420bc9f95ec3261e20afce0cf5aeb54" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2025-11-28T16:37:28.292305+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/695078a0-bbd8-420b-8383-ee6bf7fc0045/resource/d56de5a2-4150-48e9-986a-7c315f570a7b/download/ltds_sepd_2025-02_eq_2025-10-20_v1.0.zip>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ltds_sepd_2026-02_faultlevel_existing_v1.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 7124115 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "0247994ee632e1f0b25eb8ab8b5fb6a27de612acfcac4af74b0677a0efc6e3f0" ] ;
+        def:firstSeen "2026-12-15"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "ltds_sepd_2026-02_systemcapacity_existing_v1.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 6628625 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "3d1ad8b74c4700e60340a6a1b4c0e81573b1b0544ab0d327b9cac3e114706cc9" ] ;
+        def:firstSeen "2026-12-15"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "ltds_sepd_2026-02_systemcapacity_fy2026to2027_v1.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 6712266 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "13cc325cb588ed0415c3ae6b5e6b948705f945ec7bd654d819a4863e7d6371de" ] ;
+        def:firstSeen "2026-12-15"^^xsd:date
+    ] .
+
+<uk/dno/ssen/ltds-cim/shepd>
+    def:archiveFile [
+        dct:identifier "ltds_shepd_2025-02_eq_2025-10-20_v1.0.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 3356913 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "c4b2f2fde70d290bdd78fa99655bb3ed701242ce2a4a7bc88bf955ad23109c00" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2025-11-28T16:23:30.976584+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/17d2aee2-5248-45d7-a4ce-d09bdfa77b3c/resource/545550ef-955d-41cd-9982-df3ce68474d0/download/ltds_shepd_2025-02_eq_2025-10-20_v1.0.zip>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ltds_shepd_2026-01_systemcapacity_existing_v1.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 3460268 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "43bae4b8175e0382b6617363a085949a27cdcc45a708e66ff2aad8c22ee48a91" ] ;
+        def:firstSeen "2026-06-10"^^xsd:date ;
+        dct:issued "2026-05-29T08:49:57.670959+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://data-api.ssen.co.uk/dataset/17d2aee2-5248-45d7-a4ce-d09bdfa77b3c/resource/42a25c60-8149-4ce2-ac21-24d24aa8dee1/download/ltds_shepd_2026-01_systemcapacity_existing_v1.zip>
+    ] .
+
+<uk/dno/ssen/ltds-statement/sepd>
+    def:archiveFile [
+        dct:identifier "southern-electric-power-distribution-ltds-nov-2026.pdf" ;
+        dcat:mediaType "application/pdf" ;
+        dcat:byteSize 1624125 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "dc2b62ff0cb6bd46501f90d0203688f7ba2f8d54564b24ff84787db9a6b86450" ] ;
+        def:firstSeen "2026-12-15"^^xsd:date
+    ] .
+
+<uk/dno/ssen/primary-substations-gis/shepd>
+    def:archiveFile [
+        dct:identifier "SSE Scotland Substations PSS.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 151552 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "ce5d0894d2c8d67fb6a575c36387507d7695eb77f78c96a683e88561c3edecd4" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date
+    ] .
+
+<uk/dno/ssen/substations-gis/sepd>
+    def:archiveFile [
+        dct:identifier "SSE South Substations.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 180224 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "5c9eb1dc157b788d7359e5513033dbd547c4d21d9822f1059ee1b8e21e42e1ea" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date
+    ] .
+
+<uk/dno/ukpn/bsp-groups>
+    def:archiveFile [
+        dct:identifier "ukpn-grid-postcode-area.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 32354037 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "56ac674d201fffbca38cd1576ff182ae9c275d05b812573fb8a1cd3be210416a" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2025-03-31T14:20:29+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-grid-postcode-area/exports/csv>
+    ] .
+
+<uk/dno/ukpn/ecr>
+    def:archiveFile [
+        dct:identifier "ukpn-embedded-capacity-register-april" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 548054 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "3509d0b17032e4e13638414ee8932baa7e94b2d034bdf34c490f3eb311b861ed" ] ;
+        def:firstSeen "2026-04-21"^^xsd:date ;
+        dct:issued "2026-04-20"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "ukpn-embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 510264 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "00da40ca9fd5f191075c66bef5349ebf28dccd931b5ad4e7a0c4c13e13a142be" ] ;
+        def:firstSeen "2026-08-16"^^xsd:date ;
+        dct:issued "2026-08-14T09:01:31.584000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ukpn-embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 561957 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "0e2385be652811acdcecdc3fdab350913fa7a4b2875575045f578fcd2bbf59dd" ] ;
+        def:firstSeen "2026-06-17"^^xsd:date ;
+        dct:issued "2026-06-16T08:23:15.865000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ukpn-embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 556194 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "16a8cf05de8d642db72e0cae0adab7d4ea5975865f928bf5124d738f5a362552" ] ;
+        def:firstSeen "2026-05-28"^^xsd:date ;
+        dct:issued "2026-05-15T10:05:19.148000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ukpn-embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 512665 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "3ce921012799a30d0b61ba27cb77eeff34fc2319116e9f14450c11c57f718ebe" ] ;
+        def:firstSeen "2026-10-04"^^xsd:date ;
+        dct:issued "2026-10-01T11:31:19.188000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ukpn-embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 513417 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "59dbe6d77de2579f169ce27c9fa6a03dc6aa6d49184a262784e78202133871b2" ] ;
+        def:firstSeen "2026-07-15"^^xsd:date ;
+        dct:issued "2026-07-14T08:52:24.822000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ukpn-embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 564315 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "8f212133a8a3779d479b7f9eadec0140b2cddbabd8e822606e31c80956b3b207" ] ;
+        def:firstSeen "2026-06-15"^^xsd:date ;
+        dct:issued "2026-06-12T08:24:28.993000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ukpn-embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 510177 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "a0f70e8839b26f7e237a475681ee15e69eda6ef99d92c69af3928814ec6f9599" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-11-13T11:07:15.990000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-embedded-capacity-register/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ukpn-embedded-capacity-register.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 512665 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "c46fdbc61696cf2ae9a0482c2bffd1fcd0393c400596716bac955e37f73ed0a4" ] ;
+        def:firstSeen "2026-09-27"^^xsd:date ;
+        dct:issued "2026-09-14T09:13:07.620000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-embedded-capacity-register/exports/csv>
+    ] .
+
+<uk/dno/ukpn/grid-supply-points-overview>
+    def:archiveFile [
+        dct:identifier "ukpn-grid-supply-points-overview.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 8362 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "26e83632517345a24118b51dfa65c59c816c4deef9023fb844d73c46deb48b3b" ] ;
+        def:firstSeen "2026-09-27"^^xsd:date ;
+        dct:issued "2026-09-10T14:39:02.020000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-grid-supply-points-overview/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ukpn-grid-supply-points-overview.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 8362 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "cf2a138d9e056daa4ae4410b06310683c1833e244b5bc8cc06622b845828bc8f" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2026-03-06T23:00:10.527000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-grid-supply-points-overview/exports/csv>
+    ] .
+
+<uk/dno/ukpn/gsp-groups>
+    def:archiveFile [
+        dct:identifier "ukpn-grid-supply-points.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 1850498 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "21aeed816810713a3306a4556cc0794933fdb39ff62136d98911b328cc7c2041" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2025-07-16T09:39:23.855000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-grid-supply-points/exports/csv>
+    ] .
+
+<uk/dno/ukpn/ltds-cim/epn>
+    def:archiveFile [
+        dct:identifier "epn.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 6059476 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "df72c591e2a8c42007ba23754f4a0d6cfdb3c51e41a4bf3e352b12ee8979afb1" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date
+    ] .
+
+<uk/dno/ukpn/ltds-cim/lpn>
+    def:archiveFile [
+        dct:identifier "lpn.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 5187276 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "38fcdcb63e64661aa5bcc97023a925b70ac796d37e0e9563c3ad627857ac1591" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date
+    ] .
+
+<uk/dno/ukpn/ltds-cim/spn>
+    def:archiveFile [
+        dct:identifier "spn.zip" ;
+        dcat:mediaType "application/zip" ;
+        dcat:byteSize 3029140 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "455468f89e1cdb937b069c535c3aa26b7b7cc6769aaa185b1fbc5c48158655c6" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date
+    ] .
+
+<uk/dno/ukpn/ltds-table-3a-load-data-observed>
+    def:archiveFile [
+        dct:identifier "ltds-table-3a-load-data-observed.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 370689 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "2bb757b4fafee1fed676cc75c0ca0c263a32fd33a493af1f6ecc4295accaebdb" ] ;
+        def:firstSeen "2026-06-02"^^xsd:date ;
+        dct:issued "2026-06-01T08:55:42.557000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-table-3a-load-data-observed/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ltds-table-3a-load-data-observed.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 371321 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "ccb8f7cc780695e0c87baa9bcc145e4530efde25173cb644dc24492b1ed7eefd" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2026-04-20T13:12:40.668000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ltds-table-3a-load-data-observed/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ukpn-ltds-table-3a-load-data-observed.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 370502 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "7cf9111de8e405d662a85d507d1cfa94d73a0e6befad7d8732835f254e9e2a4b" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-11-30T17:16:09+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-ltds-table-3a-load-data-observed/exports/csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ukpn-ltds-table-3a-load-data-observed.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 370468 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "c4f55b4c3afbccc204c32a158b35b1a656b27fd62c88d60c6a71b920e5891108" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-11-30T17:29:26.143000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-ltds-table-3a-load-data-observed/exports/csv>
+    ] .
+
+<uk/dno/ukpn/substations>
+    def:archiveFile [
+        dct:identifier "UKPN Substations.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 741376 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "1b25b5a740baa0f5b9c5597d6c8d313b1b0c6cc5dd20b70553f2ddb1ea1a335a" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "grid-and-primary-sites.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 442054 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "8b5deb3d9b8a08ead1cc4632235eddec2893e44eed8c6f0a680bc55bfceb423d" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-12-01T14:20:43.157000+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/grid-and-primary-sites/exports/csv>
+    ] .
+
+<uk/gov/desnz/repd>
+    def:archiveFile [
+        dct:identifier "REPD_Publication_Q2_2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 5087389 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "84c1b5f958a934d8b4b86ec88f50bdcf43830ded7ff2efc27bffca0c98695035" ] ;
+        def:firstSeen "2026-08-03"^^xsd:date ;
+        dct:issued "2026-08-03T09:00:03+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://assets.publishing.service.gov.uk/media/6a6cbdc00c36759b5ccaa305/REPD_Publication_Q2_2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "REPD_Publication_Q3_2025" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 4766210 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "04a1b060a0671b4192676a5d83588a7e87e87d5e4d22234cae1d1678905a0e81" ] ;
+        def:firstSeen "2026-02-02"^^xsd:date ;
+        dct:issued "2025-10-01"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "REPD_Publication_Q3_2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 5219160 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "48e76c49f33a1090e78108d1ea9bfe689b35963ea3be1bb4f6516d038a5ff862" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-11-13T12:00:02+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://assets.publishing.service.gov.uk/media/6af42ff0a4004bdbe54e54a5/REPD_Publication_Q3_2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "REPD_publication_Q1_2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 4951077 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "3aa6752bfdc6b5275f8be0585ad8bd00a8646bd522d686cfb57d95cc9d8688a3" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2026-05-06T09:00:07+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://assets.publishing.service.gov.uk/media/69fc56908cc72d2f863ea58d/REPD_publication_Q1_2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "repd-q1-apr-2025" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 4297486 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "d666255513af13c908bf73b00c1fa6fb0c8ff2596bd8960f6dc9c27003eeab4a" ] ;
+        def:firstSeen "2025-04-01"^^xsd:date ;
+        dct:issued "2025-05-06"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "repd-q2-jul-2025" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 4487712 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "00a8eef40a9e24513af7982fbee93f5131b20038bcf655e50131fab17d8a7139" ] ;
+        def:firstSeen "2025-07-01"^^xsd:date
+    ] .
+
+<uk/so/neso/etys>
+    def:archiveFile [
+        dct:identifier "2025 ETYS Appendix B V2 MANUAL.xlsx" ;
+        dcat:mediaType "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ;
+        dcat:byteSize 762344 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "bd316ad56299885a08166b9f704b44d47fa872cc523ce734f0f7dc36ce1991eb" ] ;
+        def:firstSeen "2026-08-17"^^xsd:date ;
+        dct:issued "2026-06-30"^^xsd:date
+    ] ;
+    def:archiveFile [
+        dct:identifier "2025 ETYS Appendix B V2.xlsx" ;
+        dcat:mediaType "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ;
+        dcat:byteSize 1237005 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "d5cacf238292e8c78af989a5ee3a0c9bd8619acc6e6e67f451d6b44c71fa5e0c" ] ;
+        def:firstSeen "2026-08-17"^^xsd:date ;
+        dct:issued "2026-06-30"^^xsd:date ;
+        dcat:downloadURL <https://www.neso.energy/document/383936/download>
+    ] ;
+    def:archiveFile [
+        dct:identifier "ETYS 2024 Appendix-B V1.xlsx" ;
+        dcat:mediaType "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ;
+        dcat:byteSize 946362 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "753719a297f89c1f43f8e9793d4e34f36ef41bbbd5ca0cfca74aae243e33b53d" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2025-01-28"^^xsd:date ;
+        dcat:downloadURL <https://www.neso.energy/document/351916/download>
+    ] .
+
+<uk/so/neso/substations/nget>
+    def:archiveFile [
+        dct:identifier "NGET Substations.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 196608 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "1b34e58325ab21ec149571c2e55f27a39a38af386917633f65c2674b75d65426" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date
+    ] .
+
+<uk/so/neso/substations/she>
+    def:archiveFile [
+        dct:identifier "SSE Scotland Substations GSP_BSP.gpkg" ;
+        dcat:mediaType "application/geopackage+sqlite3" ;
+        dcat:byteSize 122880 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "1c5291852ba0973571e8233e440e962cea8af89f289a9aa8d94f4ed2c61f427a" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date
+    ] .
+
+<uk/so/neso/tec>
+    def:archiveFile [
+        dct:identifier "tec-register-01-october-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 440649 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "608bac089ceb3fb74f111ee68b68a6f6e44189007e48e8d6ab5410cc48b12480" ] ;
+        def:firstSeen "2026-10-04"^^xsd:date ;
+        dct:issued "2026-10-02T08:49:16.048086+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-01-october-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-02-june-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 423533 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "c7079e944189cb23e325d84cdfbd6b09049d7a88a30dfa968a2a02e7cf86d865" ] ;
+        def:firstSeen "2026-06-03"^^xsd:date ;
+        dct:issued "2026-06-02T14:55:45.485375+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-02-june-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-03-july-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 443129 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "1750fa697b1c044a4d652f02deb94454e5a649e19d34629c2dbe16f4667c2441" ] ;
+        def:firstSeen "2026-07-07"^^xsd:date ;
+        dct:issued "2026-07-03T14:21:09.078772+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-03-july-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-04-september-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 440310 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "ca00e087d529dcfa8d215aac692a681c4654dfd5bcd496110c73ce7bee70b1ea" ] ;
+        def:firstSeen "2026-09-06"^^xsd:date ;
+        dct:issued "2026-09-04T20:36:43.476502+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-04-september-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-07-august-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 442193 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "05856f0af082b7ae142b826cc65cc6c733f93c3847186d792ef8502782300efe" ] ;
+        def:firstSeen "2026-08-08"^^xsd:date ;
+        dct:issued "2026-08-07T13:57:14.144765+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-07-august-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-07-december-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 418402 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "05607c20254be6038cff55d496525996866c65e6ea686c1a329e3a424c58c1a8" ] ;
+        def:firstSeen "2026-12-09"^^xsd:date ;
+        dct:issued "2026-12-08T09:16:06.959816+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-07-december-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-07-july-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 443047 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "9242cba234fdc59734359d535d532528c318a8631ca0d97edb379f7e02944333" ] ;
+        def:firstSeen "2026-07-08"^^xsd:date ;
+        dct:issued "2026-07-07T15:24:05.626360+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-07-july-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-09-june-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 424014 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "2f3847e2326abb3fedb7001ccbb66ae0a9410a17272073bbea1b52c1dfea3c89" ] ;
+        def:firstSeen "2026-06-09"^^xsd:date ;
+        dct:issued "2026-06-09T13:28:10.596829+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-09-june-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-10-july-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 442979 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "d66cb91ff1636a8d446274291619a0f5891df8807e032663a41639d785058383" ] ;
+        def:firstSeen "2026-07-13"^^xsd:date ;
+        dct:issued "2026-07-10T16:54:25.152582+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-10-july-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-12-june-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 424286 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "006f2b88a7d191132363873b7b21f7f56e00cf087fc69b44299f8691317c5479" ] ;
+        def:firstSeen "2026-06-16"^^xsd:date ;
+        dct:issued "2026-06-15T14:01:20.071805+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-12-june-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-14-august-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 440876 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "a0ad0360de3e5b6dd706b9a1ecbcc51f9c4a7705910b2d358d1f6546f921e0a4" ] ;
+        def:firstSeen "2026-08-16"^^xsd:date ;
+        dct:issued "2026-08-14T11:49:48.678552+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-14-august-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-14-july-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 443068 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "5dda1c8c12f0004cceb90a20c0416bc87645e22126134dd090cd99fc3a79fcc8" ] ;
+        def:firstSeen "2026-07-15"^^xsd:date ;
+        dct:issued "2026-07-14T16:49:41.625200+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-14-july-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-16-june-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 424241 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "846eab65aeabcff0beaa1ec5858d82d75339617be35d529212333c57b7a7c2ba" ] ;
+        def:firstSeen "2026-06-17"^^xsd:date ;
+        dct:issued "2026-06-16T16:00:39.274893+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-16-june-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-17-july-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 443434 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "931c9474bf9cad5ebc1e128587968afacac8b4388eb9d87314163edd8cfcf964" ] ;
+        def:firstSeen "2026-07-20"^^xsd:date ;
+        dct:issued "2026-07-17T22:44:06.198071+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-17-july-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-21-august-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 438526 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "76a47e6c584a727300bcaa36ff3ecf21aacfca367320ab6b78c81623dc4b14b2" ] ;
+        def:firstSeen "2026-08-23"^^xsd:date ;
+        dct:issued "2026-08-21T20:02:43.284695+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-21-august-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-23-june-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 443181 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "547ab50f532da887cb64ff9aae9dd2e4b86b798ebe6db2014a92934fda17c61f" ] ;
+        def:firstSeen "2026-06-24"^^xsd:date ;
+        dct:issued "2026-06-23T17:04:09.580718+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-23-june-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-24-july-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 443513 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "a8edceaebb7c3cddee181685e6147b6cb6c06e559721065a6fb108731f974637" ] ;
+        def:firstSeen "2026-07-26"^^xsd:date ;
+        dct:issued "2026-07-24T09:36:53.607028+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-24-july-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-24-september-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 422292 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "da0b67b5ea34a85606f3a98269916f647c32a0f3b496f91a1136e80069175a6c" ] ;
+        def:firstSeen "2026-09-27"^^xsd:date ;
+        dct:issued "2026-09-25T09:06:59.612526+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-24-september-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-26-june-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 442943 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "f8665014057bafccc0144de99b316482d59848434ec82b17869158b43dac8181" ] ;
+        def:firstSeen "2026-06-30"^^xsd:date ;
+        dct:issued "2026-06-26T15:49:38.734407+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-26-june-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-26-may-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 423531 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "04a0e839e8267c017cf96e5e91f29dd9dd7cce0a262873c88cb649cd0771171a" ] ;
+        def:firstSeen "2026-05-27"^^xsd:date ;
+        dct:issued "2026-05-26T15:17:02.949849+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-26-may-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-28-august-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 439925 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "0c7d6fa45b46dc231715625bc8eb35d42f4f39a2502a4a84890e8e80410f7cb0" ] ;
+        def:firstSeen "2026-08-30"^^xsd:date ;
+        dct:issued "2026-08-28T20:59:02.323273+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-28-august-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-28-july-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 442886 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "c382fd4f5f3ba33277a5f0aa7b1984fbc4f3e367ce335adfc37bad1f40903467" ] ;
+        def:firstSeen "2026-07-31"^^xsd:date ;
+        dct:issued "2026-07-28T17:30:44.031327+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-28-july-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-29-may-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 423511 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "c24119c2eebf5dcbbd1fe5afeef029ae0e5803095f098bdcc80fdc8323a3be8c" ] ;
+        def:firstSeen "2026-06-02"^^xsd:date ;
+        dct:issued "2026-05-29T18:51:45.295022+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-29-may-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-30-june-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 443154 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "9bb94edba43183f263a03f4878fa13a713979b01448d6919205edcfe637a8d85" ] ;
+        def:firstSeen "2026-07-03"^^xsd:date ;
+        dct:issued "2026-06-30T20:55:00.068438+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-30-june-2026.csv>
+    ] ;
+    def:archiveFile [
+        dct:identifier "tec-register-31-july-2026.csv" ;
+        dcat:mediaType "text/csv" ;
+        dcat:byteSize 442906 ;
+        spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "a63cb3302f3eefae9b35a7ed7f6de67de6ff0ef25ae7e2b5be9ed8ae3011ed10" ] ;
+        def:firstSeen "2026-08-02"^^xsd:date ;
+        dct:issued "2026-07-31T09:21:59.652889+00:00"^^xsd:dateTime ;
+        dcat:downloadURL <https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-31-july-2026.csv>
+    ] .

@@ -1,6 +1,6 @@
 # The Busbar model on one page
 
-**Status: decisions 1 to 9 settled (December 2026). Implemented in [model/](../model/README.md) on the real archive; the old structure is still in the repository.**
+**Status: decisions 1 to 9 settled (December 2026). Implemented in [model/](../model/README.md) on the real archive. The earlier model was removed in December 2026; its CIM/LTDS notes are kept in [reference/](reference/README.md).**
 
 ## What Busbar is for
 
@@ -30,7 +30,8 @@ flowchart LR
   end
   subgraph D[Document layer: what is published and what we hold]
     SE[Series] --> E[Edition] --> F[File] --> CP[Copy]
-    O[Catalogue observation] -- lists --> SE
+    O[Catalogue observation<br/>latest capture] -- lists --> PD[Publisher's dataset]
+    SE -- source --> PD
   end
   S -- carries --> C
   F -- conforms to --> S
@@ -45,7 +46,7 @@ The bridge is **the only place where the two layers meet**. Every question that 
 | **Series** | A dataset a publisher releases repeatedly | ENWL Embedded Capacity Register |
 | **Edition** | One release of a series | ENWL ECR updated on 2026-10-20 |
 | **File** | One file of an edition, identified by its bytes (SHA-256) | `sha256:80c56d1b…` |
-| **Copy** | Where we hold a file: bucket, local disk, Tour | `s3://busbar/…` |
+| **Copy** | Where we hold a file: the bucket archive | `s3://busbar/archive/sha256/…` |
 | **Catalogue observation** | What a DNO catalogue listed when we looked | The NPG catalogue as captured on a given day |
 
 Rules:
@@ -53,6 +54,7 @@ Rules:
 - Knowing an edition is not the same as holding its file. We hold a file only when a copy is recorded **and** has been checked.
 - Copying a file to another location adds a copy. It does not create a new edition or a new file.
 - An observation is not an edition. One observation can show several editions, and many observations can show the same one.
+- A series names the dataset it comes from in its publisher's catalogue (`dct:source`), when we have evidence for it. A series without one is not a problem: many are published outside the catalogue.
 
 Standard terms: `dcat:DatasetSeries`, `dcat:Dataset` (edition), `dcat:Distribution` with `spdx:checksum` (file). Copies and observations are the only local terms.
 
@@ -91,7 +93,7 @@ uk/dno/nged/ltds-cim/emids/system-capacity-future-year-1         series; its FY 
 
 **LTDS CIM series.** One series per licence area and case, because the LTDS version number counts per case zip. A correction to one case is the next edition of that series only. "All of the November 2026 LTDS" is a query on the cycle across series.
 
-A file also has a content identity, `sha256:<hash>`. It is what links our catalogue, the bucket and Tour, whatever their own paths are.
+A file also has a content identity, `sha256:<hash>`. It is what links our catalogue and the bucket, and any other copy, whatever its path.
 
 ## Dates
 
@@ -134,7 +136,7 @@ These questions are the model's acceptance tests.
 
 5. **Public and private** (December 2026):
    - public: the model, catalogue metadata (editions, checksums, publisher URLs), whether we hold a file (yes/no), DNO catalogue observations (licence to be checked), data-quality results;
-   - private: where we hold files (bucket keys, local and Tour paths);
+   - private: where we hold files (bucket keys);
    - never in the graph: file contents.
 
    Enforced by one list of properties allowed in the public output and one test that fails the build otherwise. Redistribution rights and personal data in source files are for the ReferenceWorks owner of licensing and data protection to confirm: Pierre Schmidt.
@@ -147,6 +149,8 @@ These questions are the model's acceptance tests.
 
 9. **Ended series** (December 2026): when a series stops and others take over, we say so with `dct:isReplacedBy` (hand-written, `model/data/replacements.ttl`). A replaced series' editions no longer count as latest. First use: the 2025 equipment-only LTDS CIM series, replaced by the per-case series.
 
+10. **Series and the publishers' catalogues** (December 2026): a series points at the dataset its files come from in the publisher's own catalogue, with `dct:source` and the catalogue's own IRI for that dataset. It is written by hand in `model/series.ttl`, and only with evidence: our download URL names the dataset, or one of our files is listed under it by name. Several series can share one dataset (NGED publishes all four licence areas' BSP and GSP groups as one dataset). When a publisher moves a series to a new dataset, the source follows the current one; older files keep their own download URLs. The build writes what each catalogue listed in its latest capture to `model/data/catalogues.trig` (one graph per catalogue, replaced on every build), and a rule checks each source against it, so a dataset a publisher removes or renames shows up. That file, not the observation history, is the catalogues' current state. Series published outside the catalogue (LTDS CIM files at several DNOs, publishers whose catalogues we do not observe) have no source and are not checked.
+
 ## Decisions still open
 
-10. **Whether pandapower needs more than a view**, for example unit or naming conversions. Decide this once the first view is written.
+11. **Whether pandapower needs more than a view**, for example unit or naming conversions. Decide this once the first view is written.

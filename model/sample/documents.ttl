@@ -16,6 +16,7 @@
 
 <uk/dno/enwl> a org:Organization ; skos:prefLabel "Electricity North West" .
 <uk/dno/nged> a org:Organization ; skos:prefLabel "National Grid Electricity Distribution" .
+<uk/dno/enwl/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/enwl> .
 
 # Codes from LTDS Grid Modelling Annex 2 v7, section 5.2.
 <uk/licence-areas/spenw> a dct:Location ; skos:notation "SPENW" ; skos:prefLabel "North West England" .
@@ -26,7 +27,9 @@
 <uk/dno/enwl/ecr> a dcat:DatasetSeries ;
     dct:title "ENWL Embedded Capacity Register, 1 MW and above" ;
     dct:publisher <uk/dno/enwl> ;
-    dct:spatial <uk/licence-areas/spenw> .
+    dct:spatial <uk/licence-areas/spenw> ;
+    # Real: the dataset in ENWL's catalogue, listed in observations.trig.
+    dct:source <https://electricitynorthwest.opendatasoft.com/explore/dataset/enwl-embedded-capacity-register-2-1mw-and-above> .
 
 # Real: listed in catalogue.ttl, but no checksum was ever recorded.
 <uk/dno/enwl/ecr/2026-07-13> a dcat:Dataset ;

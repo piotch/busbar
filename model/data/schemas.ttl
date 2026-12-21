@@ -3,7 +3,9 @@
 @prefix csvw: <http://www.w3.org/ns/csvw#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix def: <https://busbar.example/def#> .
+@prefix ns1: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://busbar.example/id/uk/dno/enwl/schemas/boundary-flow-gsp-xy-1> a dct:Standard,
         csvw:Schema ;
@@ -20,24 +22,104 @@
 <https://busbar.example/id/uk/dno/enwl/schemas/ecr-1> a dct:Standard,
         csvw:Schema ;
     csvw:column ( [ csvw:name "export_mpan_msid" ] [ csvw:name "import_mpan_msid" ] [ dct:subject def:CustomerName ;
-                csvw:name "customer_name" ] [ csvw:name "customer_site" ] [ dct:subject def:AddressLine1 ;
+                csvw:datatype xsd:string ;
+                csvw:name "customer_name" ] [ dct:subject def:CustomerSite ;
+                csvw:datatype xsd:string ;
+                csvw:name "customer_site" ] [ dct:subject def:AddressLine1 ;
+                csvw:datatype xsd:string ;
                 csvw:name "address_line_1" ] [ dct:subject def:AddressLine2 ;
-                csvw:name "address_line_2" ] [ csvw:name "town_city" ] [ csvw:name "county" ] [ dct:subject def:Postcode ;
-                csvw:name "postcode" ] [ csvw:name "country" ] [ csvw:name "location_x_coordinate_eastings_where_data_is_held" ] [ csvw:name "location_y_coordinate_northings_where_data_is_held" ] [ dct:subject def:UpstreamGridSupplyPoint ;
-                csvw:name "grid_supply_point" ] [ csvw:name "bulk_supply_point" ] [ csvw:name "primary" ] [ dct:subject def:ConnectionVoltage ;
-                csvw:name "point_of_connection_poc_voltage_kv" ] [ csvw:name "licence_area" ] [ csvw:name "energy_source_1" ] [ csvw:name "energy_conversion_technology_1" ] [ csvw:name "chp_cogeneration_yes_no" ] [ csvw:name "storage_capacity_1_mwh" ] [ csvw:name "storage_duration_1_hours" ] [ csvw:name "energy_source_energy_conversion_technology_1_registered_capacity_mw" ] [ csvw:name "energy_source_2" ] [ csvw:name "energy_conversion_technology_2" ] [ csvw:name "chp_cogeneration_2_yes_no" ] [ csvw:name "storage_capacity_2_mwh" ] [ csvw:name "storage_duration_2_hours" ] [ csvw:name "energy_source_energy_conversion_technology_2_registered_capacity_mw" ] [ csvw:name "energy_source_3" ] [ csvw:name "energy_conversion_technology_3" ] [ csvw:name "chp_cogeneration_3_yes_no" ] [ csvw:name "storage_capacity_3_mwh" ] [ csvw:name "storage_duration_3_hours" ] [ csvw:name "energy_source_energy_conversion_technology_3_registered_capacity_mw" ] [ csvw:name "flexible_connection_yes_no" ] [ csvw:name "connection_status" ] [ csvw:name "already_connected_registered_capacity_mw" ] [ csvw:name "maximum_export_capacity_mw" ] [ dct:subject def:ConnectedExportCapacity ;
-                csvw:name "maximum_export_capacity_mva" ] [ csvw:name "maximum_import_capacity_mw" ] [ csvw:name "maximum_import_capacity_mva" ] [ csvw:name "date_connected" ] [ csvw:name "accepted_to_connect_registered_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mva" ] [ csvw:name "change_to_maximum_import_capacity_mw" ] [ csvw:name "change_to_maximum_import_capacity_mva" ] [ csvw:name "date_accepted" ] [ csvw:name "target_energisation_date" ] [ csvw:name "distribution_service_provider_y_n" ] [ csvw:name "transmission_service_provider_y_n" ] [ csvw:name "reference" ] [ csvw:name "in_a_connection_queue_y_n" ] [ csvw:name "distribution_reinforcement_reference" ] [ csvw:name "transmission_reinforcement_reference" ] [ csvw:name "last_updated" ] [ csvw:name "geopoint" ] ) .
+                csvw:datatype xsd:string ;
+                csvw:name "address_line_2" ] [ dct:subject def:City ;
+                csvw:datatype xsd:string ;
+                csvw:name "town_city" ] [ dct:subject def:County ;
+                csvw:datatype xsd:string ;
+                csvw:name "county" ] [ dct:subject def:Postcode ;
+                csvw:datatype xsd:string ;
+                csvw:name "postcode" ] [ csvw:name "country" ] [ dct:subject def:Easting ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/M> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "location_x_coordinate_eastings_where_data_is_held" ] [ dct:subject def:Northing ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/M> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "location_y_coordinate_northings_where_data_is_held" ] [ dct:subject def:UpstreamGridSupplyPoint ;
+                csvw:datatype xsd:string ;
+                csvw:name "grid_supply_point" ] [ dct:subject def:UpstreamBulkSupplyPoint ;
+                csvw:datatype xsd:string ;
+                csvw:name "bulk_supply_point" ] [ dct:subject def:UpstreamPrimarySubstation ;
+                csvw:datatype xsd:string ;
+                csvw:name "primary" ] [ dct:subject def:ConnectionVoltage ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/KiloV> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "point_of_connection_poc_voltage_kv" ] [ dct:subject def:LicenceArea ;
+                csvw:datatype xsd:string ;
+                csvw:name "licence_area" ] [ dct:subject def:EnergySource ;
+                csvw:datatype xsd:string ;
+                csvw:name "energy_source_1" ] [ csvw:name "energy_conversion_technology_1" ] [ csvw:name "chp_cogeneration_yes_no" ] [ csvw:name "storage_capacity_1_mwh" ] [ csvw:name "storage_duration_1_hours" ] [ csvw:name "energy_source_energy_conversion_technology_1_registered_capacity_mw" ] [ csvw:name "energy_source_2" ] [ csvw:name "energy_conversion_technology_2" ] [ csvw:name "chp_cogeneration_2_yes_no" ] [ csvw:name "storage_capacity_2_mwh" ] [ csvw:name "storage_duration_2_hours" ] [ csvw:name "energy_source_energy_conversion_technology_2_registered_capacity_mw" ] [ csvw:name "energy_source_3" ] [ csvw:name "energy_conversion_technology_3" ] [ csvw:name "chp_cogeneration_3_yes_no" ] [ csvw:name "storage_capacity_3_mwh" ] [ csvw:name "storage_duration_3_hours" ] [ csvw:name "energy_source_energy_conversion_technology_3_registered_capacity_mw" ] [ csvw:name "flexible_connection_yes_no" ] [ dct:subject def:ConnectionStatus ;
+                csvw:datatype xsd:string ;
+                csvw:name "connection_status" ] [ csvw:name "already_connected_registered_capacity_mw" ] [ csvw:name "maximum_export_capacity_mw" ] [ dct:subject def:ConnectedExportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "maximum_export_capacity_mva" ] [ csvw:name "maximum_import_capacity_mw" ] [ csvw:name "maximum_import_capacity_mva" ] [ dct:subject def:DateConnected ;
+                csvw:datatype xsd:date ;
+                csvw:name "date_connected" ] [ csvw:name "accepted_to_connect_registered_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mw" ] [ dct:subject def:AcceptedExportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "change_to_maximum_export_capacity_mva" ] [ csvw:name "change_to_maximum_import_capacity_mw" ] [ dct:subject def:AcceptedImportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "change_to_maximum_import_capacity_mva" ] [ dct:subject def:DateAccepted ;
+                csvw:datatype xsd:date ;
+                csvw:name "date_accepted" ] [ csvw:name "target_energisation_date" ] [ csvw:name "distribution_service_provider_y_n" ] [ csvw:name "transmission_service_provider_y_n" ] [ csvw:name "reference" ] [ csvw:name "in_a_connection_queue_y_n" ] [ csvw:name "distribution_reinforcement_reference" ] [ csvw:name "transmission_reinforcement_reference" ] [ csvw:name "last_updated" ] [ csvw:name "geopoint" ] ) .
 
-<https://busbar.example/id/uk/dno/enwl/schemas/ecr-labels-1> a dct:Standard,
+<https://busbar.example/id/uk/dno/enwl/schemas/ecr-2> a dct:Standard,
         csvw:Schema ;
     csvw:column ( [ dct:subject def:CustomerName ;
-                csvw:titles "Customer Name" ] [ csvw:titles "Customer Site" ] [ dct:subject def:AddressLine1 ;
-                csvw:titles "Address Line 1" ] [ dct:subject def:AddressLine2 ;
-                csvw:titles "Address Line 2" ] [ csvw:titles "Town/ City" ] [ csvw:titles "County" ] [ dct:subject def:Postcode ;
-                csvw:titles "Postcode" ] [ csvw:titles "Location (X-coordinate): Eastings (where data is held)" ] [ csvw:titles "Location (y-coordinate): Northings (where data is held)" ] [ dct:subject def:UpstreamGridSupplyPoint ;
-                csvw:titles "Grid Supply Point" ] [ csvw:titles "Bulk Supply Point" ] [ csvw:titles "Primary" ] [ dct:subject def:ConnectionVoltage ;
-                csvw:titles "Point of Connection (POC) Voltage (kV)" ] [ csvw:titles "Energy Source 1" ] [ csvw:titles "Connection Status" ] [ dct:subject def:ConnectedExportCapacity ;
-                csvw:titles "Maximum Export Capacity (MVA)" ] [ csvw:titles "Date Connected" ] [ csvw:titles "Change to Maximum Export Capacity (MVA)" ] [ csvw:titles "Change to Maximum Import Capacity (MVA)" ] [ csvw:titles "Date Accepted" ] ) .
+                csvw:datatype xsd:string ;
+                csvw:name "Customer Name" ] [ dct:subject def:CustomerSite ;
+                csvw:datatype xsd:string ;
+                csvw:name "Customer Site" ] [ dct:subject def:AddressLine1 ;
+                csvw:datatype xsd:string ;
+                csvw:name "Address Line 1" ] [ dct:subject def:AddressLine2 ;
+                csvw:datatype xsd:string ;
+                csvw:name "Address Line 2" ] [ dct:subject def:City ;
+                csvw:datatype xsd:string ;
+                csvw:name "Town/ City" ] [ dct:subject def:County ;
+                csvw:datatype xsd:string ;
+                csvw:name "County" ] [ dct:subject def:Postcode ;
+                csvw:datatype xsd:string ;
+                csvw:name "Postcode" ] [ dct:subject def:Easting ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/M> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "Location (X-coordinate): Eastings (where data is held)" ] [ dct:subject def:Northing ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/M> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "Location (y-coordinate): Northings (where data is held)" ] [ dct:subject def:UpstreamGridSupplyPoint ;
+                csvw:datatype xsd:string ;
+                csvw:name "Grid Supply Point" ] [ dct:subject def:UpstreamBulkSupplyPoint ;
+                csvw:datatype xsd:string ;
+                csvw:name "Bulk Supply Point" ] [ dct:subject def:UpstreamPrimarySubstation ;
+                csvw:datatype xsd:string ;
+                csvw:name "Primary" ] [ dct:subject def:ConnectionVoltage ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/KiloV> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "Point of Connection (POC) Voltage (kV)" ] [ dct:subject def:EnergySource ;
+                csvw:datatype xsd:string ;
+                csvw:name "Energy Source 1" ] [ dct:subject def:ConnectionStatus ;
+                csvw:datatype xsd:string ;
+                csvw:name "Connection Status" ] [ dct:subject def:ConnectedExportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "Maximum Export Capacity (MVA)" ] [ dct:subject def:DateConnected ;
+                csvw:datatype xsd:date ;
+                csvw:name "Date Connected" ] [ dct:subject def:AcceptedExportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "Change to Maximum Export Capacity (MVA)" ] [ dct:subject def:AcceptedImportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "Change to Maximum Import Capacity (MVA)" ] [ dct:subject def:DateAccepted ;
+                csvw:datatype xsd:date ;
+                csvw:name "Date Accepted" ] ) .
 
 <https://busbar.example/id/uk/dno/enwl/schemas/gsp-groups-1> a dct:Standard,
         csvw:Schema ;
@@ -62,19 +144,49 @@
 <https://busbar.example/id/uk/dno/nged/schemas/ecr-1> a dct:Standard,
         csvw:Schema ;
     csvw:column ( [ csvw:name "export_mpan/msid" ] [ csvw:name "import_mpan/msid" ] [ dct:subject def:CustomerName ;
-                csvw:name "customer_name" ] [ csvw:name "customer_site" ] [ dct:subject def:AddressLine1 ;
+                csvw:datatype xsd:string ;
+                csvw:name "customer_name" ] [ dct:subject def:CustomerSite ;
+                csvw:datatype xsd:string ;
+                csvw:name "customer_site" ] [ dct:subject def:AddressLine1 ;
+                csvw:datatype xsd:string ;
                 csvw:name "address_line_1" ] [ dct:subject def:AddressLine2 ;
-                csvw:name "address_line_2" ] [ csvw:name "Town/City" ] [ csvw:name "county" ] [ dct:subject def:Postcode ;
-                csvw:name "postcode" ] [ csvw:name "country" ] [ csvw:name "location(x-coordinate):_eastings_(where_data_is_held)" ] [ csvw:name "location(y-coordinate):_northings_(where_data_is_held)" ] [ dct:subject def:UpstreamGridSupplyPoint ;
-                csvw:name "grid_supply_point" ] [ csvw:name "bulk_supply_point" ] [ csvw:name "primary" ] [ csvw:name "point_of_connection(poc)_voltage(kv)" ] [ csvw:name "licence_area" ] [ csvw:name "energy_source_1" ] [ csvw:name "Energy Conversion Technology 1" ] [ csvw:name "chp_cogeneration(yes/no)" ] [ csvw:name "storage_capacity_1(mwh)" ] [ csvw:name "storage_duration_1(hours)" ] [ csvw:name "energy_source_&_conversion_tech_1_reg_capacity_mw" ] [ csvw:name "energy_source_2" ] [ csvw:name "Energy Conversion Technology 2" ] [ csvw:name "chp_cogeneration2(yes/no)" ] [ csvw:name "storage_capacity_2(mwh)" ] [ csvw:name "storage_duration_2(hours)" ] [ csvw:name "energy_source_&_conversion_tech_2_reg_capacity_mw" ] [ csvw:name "energy_source_3" ] [ csvw:name "Energy Conversion Technology 3" ] [ csvw:name "chp_cogeneration3(yes/no)" ] [ csvw:name "storage_capacity_3(mwh)" ] [ csvw:name "storage_duration_3(hours)" ] [ csvw:name "energy_source_&_conversion_tech_3_reg_capacity_mw" ] [ csvw:name "flexible_connection (Yes/No)" ] [ csvw:name "connection_status" ] [ csvw:name "already_connected_registered_capacity(mw)" ] [ csvw:name "connected_maximum_export_capacity(mw)" ] [ csvw:name "connected_maximum_export_capacity(mva)" ] [ csvw:name "connected_maximum_import_capacity(mw)" ] [ csvw:name "connected_maximum_import_capacity(mva)" ] [ csvw:name "date_connected" ] [ csvw:name "accepted_to_connect_registered_capacity(mw)" ] [ csvw:name "accepted_change_to_maximum_export_capacity(mw)" ] [ csvw:name "accepted_change_to_maximum_export_capacity(mva)" ] [ csvw:name "accepted_change_to_maximum_import_capacity(mw)" ] [ csvw:name "accepted_change_to_maximum_import_capacity(mva)" ] [ csvw:name "date_accepted" ] [ csvw:name "target_energisation_date" ] [ csvw:name "distribution_service_provider(y/n)" ] [ csvw:name "transmission_service_provider(y/n)" ] [ csvw:name "reference" ] [ csvw:name "in_a_connection_queue(y/n)" ] [ csvw:name "distribution_reinforcement_reference" ] [ csvw:name "transmission_reinforcement_reference" ] [ csvw:name "last_updated" ] [ csvw:name "lon" ] [ csvw:name "lat" ] [ csvw:name "local_authority" ] ) .
+                csvw:datatype xsd:string ;
+                csvw:name "address_line_2" ] [ dct:subject def:City ;
+                csvw:datatype xsd:string ;
+                csvw:name "Town/City" ] [ dct:subject def:County ;
+                csvw:datatype xsd:string ;
+                csvw:name "county" ] [ dct:subject def:Postcode ;
+                csvw:datatype xsd:string ;
+                csvw:name "postcode" ] [ csvw:name "country" ] [ dct:subject def:Easting ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/M> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "location(x-coordinate):_eastings_(where_data_is_held)" ] [ dct:subject def:Northing ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/M> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "location(y-coordinate):_northings_(where_data_is_held)" ] [ dct:subject def:UpstreamGridSupplyPoint ;
+                csvw:datatype xsd:string ;
+                csvw:name "grid_supply_point" ] [ dct:subject def:UpstreamBulkSupplyPoint ;
+                csvw:datatype xsd:string ;
+                csvw:name "bulk_supply_point" ] [ dct:subject def:UpstreamPrimarySubstation ;
+                csvw:datatype xsd:string ;
+                csvw:name "primary" ] [ dct:subject def:ConnectionVoltage ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/KiloV> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "point_of_connection(poc)_voltage(kv)" ] [ dct:subject def:LicenceArea ;
+                csvw:datatype xsd:string ;
+                csvw:name "licence_area" ] [ dct:subject def:EnergySource ;
+                csvw:datatype xsd:string ;
+                csvw:name "energy_source_1" ] [ csvw:name "Energy Conversion Technology 1" ] [ csvw:name "chp_cogeneration(yes/no)" ] [ csvw:name "storage_capacity_1(mwh)" ] [ csvw:name "storage_duration_1(hours)" ] [ csvw:name "energy_source_&_conversion_tech_1_reg_capacity_mw" ] [ csvw:name "energy_source_2" ] [ csvw:name "Energy Conversion Technology 2" ] [ csvw:name "chp_cogeneration2(yes/no)" ] [ csvw:name "storage_capacity_2(mwh)" ] [ csvw:name "storage_duration_2(hours)" ] [ csvw:name "energy_source_&_conversion_tech_2_reg_capacity_mw" ] [ csvw:name "energy_source_3" ] [ csvw:name "Energy Conversion Technology 3" ] [ csvw:name "chp_cogeneration3(yes/no)" ] [ csvw:name "storage_capacity_3(mwh)" ] [ csvw:name "storage_duration_3(hours)" ] [ csvw:name "energy_source_&_conversion_tech_3_reg_capacity_mw" ] [ csvw:name "flexible_connection (Yes/No)" ] [ dct:subject def:ConnectionStatus ;
+                csvw:datatype xsd:string ;
+                csvw:name "connection_status" ] [ csvw:name "already_connected_registered_capacity(mw)" ] [ csvw:name "connected_maximum_export_capacity(mw)" ] [ csvw:name "connected_maximum_export_capacity(mva)" ] [ csvw:name "connected_maximum_import_capacity(mw)" ] [ csvw:name "connected_maximum_import_capacity(mva)" ] [ dct:subject def:DateConnected ;
+                csvw:datatype xsd:date ;
+                csvw:name "date_connected" ] [ csvw:name "accepted_to_connect_registered_capacity(mw)" ] [ csvw:name "accepted_change_to_maximum_export_capacity(mw)" ] [ csvw:name "accepted_change_to_maximum_export_capacity(mva)" ] [ csvw:name "accepted_change_to_maximum_import_capacity(mw)" ] [ csvw:name "accepted_change_to_maximum_import_capacity(mva)" ] [ dct:subject def:DateAccepted ;
+                csvw:datatype xsd:date ;
+                csvw:name "date_accepted" ] [ csvw:name "target_energisation_date" ] [ csvw:name "distribution_service_provider(y/n)" ] [ csvw:name "transmission_service_provider(y/n)" ] [ csvw:name "reference" ] [ csvw:name "in_a_connection_queue(y/n)" ] [ csvw:name "distribution_reinforcement_reference" ] [ csvw:name "transmission_reinforcement_reference" ] [ csvw:name "last_updated" ] [ csvw:name "lon" ] [ csvw:name "lat" ] [ csvw:name "local_authority" ] ) .
 
 <https://busbar.example/id/uk/dno/nged/schemas/firm-capacity-1> a dct:Standard,
         csvw:Schema ;
     csvw:column ( [ csvw:name "Licence	" ] [ csvw:name "GSP Group" ] [ csvw:name "BSP Group" ] [ csvw:name "Primary Substation" ] [ csvw:name "Node" ] [ csvw:name "Status" ] [ csvw:name "Operating Voltage" ] [ csvw:name "Current Year Max Demand" ] [ csvw:name "Current Year Power Factor" ] [ csvw:name "Forecast Year 1" ] [ csvw:name "Forecast Year 2" ] [ csvw:name "Forecast Year 3" ] [ csvw:name "Forecast Year 4" ] [ csvw:name "Forecast Year 5" ] [ csvw:name "Firm Capacity of Substation" ] [ csvw:name "Minimum demand Scaling Factor (%)" ] [ csvw:name "" ] ) .
-
-<https://busbar.example/id/uk/dno/nged/schemas/transformer-flows-1> a dct:Standard,
-        csvw:Schema ;
-    csvw:column ( [ csvw:name "name" ] [ csvw:name "voltage" ] [ csvw:name "type" ] [ csvw:name "licence" ] [ csvw:name "min_transformer_flow" ] [ csvw:name "max_transformer_flow" ] [ csvw:name "source" ] ) .
 
 <https://busbar.example/id/uk/dno/npg/schemas/dno-boundaries-1> a dct:Standard,
         csvw:Schema ;
@@ -83,13 +195,54 @@
 <https://busbar.example/id/uk/dno/npg/schemas/ecr-1> a dct:Standard,
         csvw:Schema ;
     csvw:column ( [ csvw:name "ecrid" ] [ csvw:name "export_mpan_msid" ] [ csvw:name "import_mpan_msid" ] [ dct:subject def:CustomerName ;
-                csvw:name "customer_name" ] [ csvw:name "customer_site" ] [ dct:subject def:AddressLine1 ;
+                csvw:datatype xsd:string ;
+                csvw:name "customer_name" ] [ dct:subject def:CustomerSite ;
+                csvw:datatype xsd:string ;
+                csvw:name "customer_site" ] [ dct:subject def:AddressLine1 ;
+                csvw:datatype xsd:string ;
                 csvw:name "address_line_1" ] [ dct:subject def:AddressLine2 ;
-                csvw:name "address_line_2" ] [ csvw:name "town_city" ] [ csvw:name "county" ] [ dct:subject def:Postcode ;
-                csvw:name "postcode" ] [ csvw:name "country" ] [ csvw:name "location_x_coordinate_eastings_where_data_is_held" ] [ csvw:name "location_y_coordinate_northings_where_data_is_held" ] [ dct:subject def:UpstreamGridSupplyPoint ;
-                csvw:name "grid_supply_point" ] [ csvw:name "bulk_supply_point" ] [ csvw:name "primary" ] [ dct:subject def:ConnectionVoltage ;
-                csvw:name "point_of_connection_poc_voltage_kv" ] [ csvw:name "licence_area" ] [ csvw:name "energy_source_1" ] [ csvw:name "energy_conversion_technology_1" ] [ csvw:name "chp_cogeneration_yes_no" ] [ csvw:name "storage_capacity_1_mwh" ] [ csvw:name "storage_duration_1_hours" ] [ csvw:name "energy_source_energy_conversion_technology_1_registered_capacity_mw" ] [ csvw:name "energy_source_2" ] [ csvw:name "energy_conversion_technology_2" ] [ csvw:name "chp_cogeneration_2_yes_no" ] [ csvw:name "storage_capacity_2_mwh" ] [ csvw:name "storage_duration_2_hours" ] [ csvw:name "energy_source_energy_conversion_technology_2_registered_capacity_mw" ] [ csvw:name "energy_source_3" ] [ csvw:name "energy_conversion_technology_3" ] [ csvw:name "chp_cogeneration_3_yes_no" ] [ csvw:name "storage_capacity_3_mwh" ] [ csvw:name "storage_duration_3_hours" ] [ csvw:name "energy_source_energy_conversion_technology_3_registered_capacity_mw" ] [ csvw:name "flexible_connection_yes_no" ] [ csvw:name "connection_status" ] [ csvw:name "already_connected_registered_capacity_mw" ] [ csvw:name "maximum_export_capacity_mw" ] [ dct:subject def:ConnectedExportCapacity ;
-                csvw:name "maximum_export_capacity_mva" ] [ csvw:name "maximum_import_capacity_mw" ] [ csvw:name "maximum_import_capacity_mva" ] [ csvw:name "date_connected" ] [ csvw:name "accepted_to_connect_registered_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mva" ] [ csvw:name "change_to_maximum_import_capacity_mw" ] [ csvw:name "change_to_maximum_import_capacity_mva" ] [ csvw:name "date_accepted" ] [ csvw:name "target_energisation_date" ] [ csvw:name "distribution_service_provider_y_n" ] [ csvw:name "transmission_service_provider_y_n" ] [ csvw:name "reference" ] [ csvw:name "in_a_connection_queue_y_n" ] [ csvw:name "distribution_reinforcement_reference" ] [ csvw:name "transmission_reinforcement_reference" ] [ csvw:name "last_updated" ] [ csvw:name "geopoint" ] [ csvw:name "date_accepted_date_format" ] [ csvw:name "date_connected_date_format" ] [ csvw:name "local_authority" ] [ csvw:name "msoa" ] ) .
+                csvw:datatype xsd:string ;
+                csvw:name "address_line_2" ] [ dct:subject def:City ;
+                csvw:datatype xsd:string ;
+                csvw:name "town_city" ] [ dct:subject def:County ;
+                csvw:datatype xsd:string ;
+                csvw:name "county" ] [ dct:subject def:Postcode ;
+                csvw:datatype xsd:string ;
+                csvw:name "postcode" ] [ csvw:name "country" ] [ dct:subject def:Easting ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/M> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "location_x_coordinate_eastings_where_data_is_held" ] [ dct:subject def:Northing ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/M> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "location_y_coordinate_northings_where_data_is_held" ] [ dct:subject def:UpstreamGridSupplyPoint ;
+                csvw:datatype xsd:string ;
+                csvw:name "grid_supply_point" ] [ dct:subject def:UpstreamBulkSupplyPoint ;
+                csvw:datatype xsd:string ;
+                csvw:name "bulk_supply_point" ] [ dct:subject def:UpstreamPrimarySubstation ;
+                csvw:datatype xsd:string ;
+                csvw:name "primary" ] [ dct:subject def:ConnectionVoltage ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/KiloV> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "point_of_connection_poc_voltage_kv" ] [ dct:subject def:LicenceArea ;
+                csvw:datatype xsd:string ;
+                csvw:name "licence_area" ] [ dct:subject def:EnergySource ;
+                csvw:datatype xsd:string ;
+                csvw:name "energy_source_1" ] [ csvw:name "energy_conversion_technology_1" ] [ csvw:name "chp_cogeneration_yes_no" ] [ csvw:name "storage_capacity_1_mwh" ] [ csvw:name "storage_duration_1_hours" ] [ csvw:name "energy_source_energy_conversion_technology_1_registered_capacity_mw" ] [ csvw:name "energy_source_2" ] [ csvw:name "energy_conversion_technology_2" ] [ csvw:name "chp_cogeneration_2_yes_no" ] [ csvw:name "storage_capacity_2_mwh" ] [ csvw:name "storage_duration_2_hours" ] [ csvw:name "energy_source_energy_conversion_technology_2_registered_capacity_mw" ] [ csvw:name "energy_source_3" ] [ csvw:name "energy_conversion_technology_3" ] [ csvw:name "chp_cogeneration_3_yes_no" ] [ csvw:name "storage_capacity_3_mwh" ] [ csvw:name "storage_duration_3_hours" ] [ csvw:name "energy_source_energy_conversion_technology_3_registered_capacity_mw" ] [ csvw:name "flexible_connection_yes_no" ] [ dct:subject def:ConnectionStatus ;
+                csvw:datatype xsd:string ;
+                csvw:name "connection_status" ] [ csvw:name "already_connected_registered_capacity_mw" ] [ csvw:name "maximum_export_capacity_mw" ] [ dct:subject def:ConnectedExportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "maximum_export_capacity_mva" ] [ csvw:name "maximum_import_capacity_mw" ] [ csvw:name "maximum_import_capacity_mva" ] [ dct:subject def:DateConnected ;
+                csvw:datatype xsd:date ;
+                csvw:name "date_connected" ] [ csvw:name "accepted_to_connect_registered_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mw" ] [ dct:subject def:AcceptedExportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "change_to_maximum_export_capacity_mva" ] [ csvw:name "change_to_maximum_import_capacity_mw" ] [ dct:subject def:AcceptedImportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "change_to_maximum_import_capacity_mva" ] [ dct:subject def:DateAccepted ;
+                csvw:datatype xsd:date ;
+                csvw:name "date_accepted" ] [ csvw:name "target_energisation_date" ] [ csvw:name "distribution_service_provider_y_n" ] [ csvw:name "transmission_service_provider_y_n" ] [ csvw:name "reference" ] [ csvw:name "in_a_connection_queue_y_n" ] [ csvw:name "distribution_reinforcement_reference" ] [ csvw:name "transmission_reinforcement_reference" ] [ csvw:name "last_updated" ] [ csvw:name "geopoint" ] [ csvw:name "date_accepted_date_format" ] [ csvw:name "date_connected_date_format" ] [ csvw:name "local_authority" ] [ csvw:name "msoa" ] ) .
 
 <https://busbar.example/id/uk/dno/npg/schemas/groups-1> a dct:Standard,
         csvw:Schema ;
@@ -118,24 +271,106 @@
 <https://busbar.example/id/uk/dno/spen/schemas/ecr-1> a dct:Standard,
         csvw:Schema ;
     csvw:column ( [ csvw:name "export_mpan_msid" ] [ csvw:name "import_mpan_msid" ] [ dct:subject def:CustomerName ;
-                csvw:name "customer_name" ] [ csvw:name "customer_site" ] [ dct:subject def:AddressLine1 ;
+                csvw:datatype xsd:string ;
+                csvw:name "customer_name" ] [ dct:subject def:CustomerSite ;
+                csvw:datatype xsd:string ;
+                csvw:name "customer_site" ] [ dct:subject def:AddressLine1 ;
+                csvw:datatype xsd:string ;
                 csvw:name "address_line_1" ] [ dct:subject def:AddressLine2 ;
-                csvw:name "address_line_2" ] [ csvw:name "town_city" ] [ csvw:name "county" ] [ dct:subject def:Postcode ;
-                csvw:name "postcode" ] [ csvw:name "country" ] [ csvw:name "location_xcoordinate_eastings_where_data_is_held" ] [ csvw:name "location_ycoordinate_northings_where_data_is_held" ] [ dct:subject def:UpstreamGridSupplyPoint ;
-                csvw:name "grid_supply_point" ] [ csvw:name "bulk_supply_point" ] [ csvw:name "primary" ] [ dct:subject def:ConnectionVoltage ;
-                csvw:name "point_of_connection_poc_voltage_kv" ] [ csvw:name "licence_area" ] [ csvw:name "energy_source_1" ] [ csvw:name "energy_conversion_technology_1" ] [ csvw:name "chp_cogeneration_yes_no" ] [ csvw:name "storage_capacity_1_mwh" ] [ csvw:name "storage_duration_1_hours" ] [ csvw:name "energy_source_energy_conversion_technology_1_registered_capacity_mw" ] [ csvw:name "energy_source_2" ] [ csvw:name "energy_conversion_technology_2" ] [ csvw:name "chp_cogeneration_2_yes_no" ] [ csvw:name "storage_capacity_2_mwh" ] [ csvw:name "storage_duration_2_hours" ] [ csvw:name "energy_source_energy_conversion_technology_2_registered_capacity_mw" ] [ csvw:name "energy_source_3" ] [ csvw:name "energy_conversion_technology_3" ] [ csvw:name "chp_cogeneration_3_yes_no" ] [ csvw:name "storage_capacity_3_mwh" ] [ csvw:name "storage_duration_3_hours" ] [ csvw:name "energy_source_energy_conversion_technology_3_registered_capacity_mw" ] [ csvw:name "flexible_connection_yes_no" ] [ csvw:name "connection_status" ] [ csvw:name "already_connected_registered_capacity_mw" ] [ csvw:name "maximum_export_capacity_mw" ] [ dct:subject def:ConnectedExportCapacity ;
-                csvw:name "maximum_export_capacity_mva" ] [ csvw:name "maximum_import_capacity_mw" ] [ csvw:name "maximum_import_capacity_mva" ] [ csvw:name "date_connected" ] [ csvw:name "accepted_to_connect_registered_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mva" ] [ csvw:name "change_to_maximum_import_capacity_mw" ] [ csvw:name "change_to_maximum_import_capacity_mva" ] [ csvw:name "date_accepted" ] [ csvw:name "target_energisation_date" ] [ csvw:name "distribution_service_provider_y_n" ] [ csvw:name "transmission_service_provider_y_n" ] [ csvw:name "reference" ] [ csvw:name "in_a_connection_queue_y_n" ] [ csvw:name "distribution_reinforcement_reference" ] [ csvw:name "transmission_reinforcement_reference" ] [ csvw:name "last_updated" ] [ csvw:name "query_disconnection" ] [ csvw:name "unique_id" ] [ csvw:name "coordinates" ] ) .
+                csvw:datatype xsd:string ;
+                csvw:name "address_line_2" ] [ dct:subject def:City ;
+                csvw:datatype xsd:string ;
+                csvw:name "town_city" ] [ dct:subject def:County ;
+                csvw:datatype xsd:string ;
+                csvw:name "county" ] [ dct:subject def:Postcode ;
+                csvw:datatype xsd:string ;
+                csvw:name "postcode" ] [ csvw:name "country" ] [ dct:subject def:Easting ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/M> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "location_xcoordinate_eastings_where_data_is_held" ] [ dct:subject def:Northing ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/M> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "location_ycoordinate_northings_where_data_is_held" ] [ dct:subject def:UpstreamGridSupplyPoint ;
+                csvw:datatype xsd:string ;
+                csvw:name "grid_supply_point" ] [ dct:subject def:UpstreamBulkSupplyPoint ;
+                csvw:datatype xsd:string ;
+                csvw:name "bulk_supply_point" ] [ dct:subject def:UpstreamPrimarySubstation ;
+                csvw:datatype xsd:string ;
+                csvw:name "primary" ] [ dct:subject def:ConnectionVoltage ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/KiloV> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "point_of_connection_poc_voltage_kv" ] [ dct:subject def:LicenceArea ;
+                csvw:datatype xsd:string ;
+                csvw:name "licence_area" ] [ dct:subject def:EnergySource ;
+                csvw:datatype xsd:string ;
+                csvw:name "energy_source_1" ] [ csvw:name "energy_conversion_technology_1" ] [ csvw:name "chp_cogeneration_yes_no" ] [ csvw:name "storage_capacity_1_mwh" ] [ csvw:name "storage_duration_1_hours" ] [ csvw:name "energy_source_energy_conversion_technology_1_registered_capacity_mw" ] [ csvw:name "energy_source_2" ] [ csvw:name "energy_conversion_technology_2" ] [ csvw:name "chp_cogeneration_2_yes_no" ] [ csvw:name "storage_capacity_2_mwh" ] [ csvw:name "storage_duration_2_hours" ] [ csvw:name "energy_source_energy_conversion_technology_2_registered_capacity_mw" ] [ csvw:name "energy_source_3" ] [ csvw:name "energy_conversion_technology_3" ] [ csvw:name "chp_cogeneration_3_yes_no" ] [ csvw:name "storage_capacity_3_mwh" ] [ csvw:name "storage_duration_3_hours" ] [ csvw:name "energy_source_energy_conversion_technology_3_registered_capacity_mw" ] [ csvw:name "flexible_connection_yes_no" ] [ dct:subject def:ConnectionStatus ;
+                csvw:datatype xsd:string ;
+                csvw:name "connection_status" ] [ csvw:name "already_connected_registered_capacity_mw" ] [ csvw:name "maximum_export_capacity_mw" ] [ dct:subject def:ConnectedExportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "maximum_export_capacity_mva" ] [ csvw:name "maximum_import_capacity_mw" ] [ csvw:name "maximum_import_capacity_mva" ] [ dct:subject def:DateConnected ;
+                csvw:datatype xsd:date ;
+                csvw:name "date_connected" ] [ csvw:name "accepted_to_connect_registered_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mw" ] [ dct:subject def:AcceptedExportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "change_to_maximum_export_capacity_mva" ] [ csvw:name "change_to_maximum_import_capacity_mw" ] [ dct:subject def:AcceptedImportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "change_to_maximum_import_capacity_mva" ] [ dct:subject def:DateAccepted ;
+                csvw:datatype xsd:date ;
+                csvw:name "date_accepted" ] [ csvw:name "target_energisation_date" ] [ csvw:name "distribution_service_provider_y_n" ] [ csvw:name "transmission_service_provider_y_n" ] [ csvw:name "reference" ] [ csvw:name "in_a_connection_queue_y_n" ] [ csvw:name "distribution_reinforcement_reference" ] [ csvw:name "transmission_reinforcement_reference" ] [ csvw:name "last_updated" ] [ csvw:name "query_disconnection" ] [ csvw:name "unique_id" ] [ csvw:name "coordinates" ] ) .
 
 <https://busbar.example/id/uk/dno/spen/schemas/ecr-2> a dct:Standard,
         csvw:Schema ;
     csvw:column ( [ csvw:name "export_mpan_msid" ] [ csvw:name "import_mpan_msid" ] [ dct:subject def:CustomerName ;
-                csvw:name "customer_name" ] [ csvw:name "customer_site" ] [ dct:subject def:AddressLine1 ;
+                csvw:datatype xsd:string ;
+                csvw:name "customer_name" ] [ dct:subject def:CustomerSite ;
+                csvw:datatype xsd:string ;
+                csvw:name "customer_site" ] [ dct:subject def:AddressLine1 ;
+                csvw:datatype xsd:string ;
                 csvw:name "address_line_1" ] [ dct:subject def:AddressLine2 ;
-                csvw:name "address_line_2" ] [ csvw:name "town_city" ] [ csvw:name "county" ] [ dct:subject def:Postcode ;
-                csvw:name "postcode" ] [ csvw:name "country" ] [ csvw:name "location_xcoordinate_eastings_where_data_is_held" ] [ csvw:name "location_ycoordinate_northings_where_data_is_held" ] [ dct:subject def:UpstreamGridSupplyPoint ;
-                csvw:name "grid_supply_point" ] [ csvw:name "bulk_supply_point" ] [ csvw:name "primary" ] [ dct:subject def:ConnectionVoltage ;
-                csvw:name "point_of_connection_poc_voltage_kv" ] [ csvw:name "licence_area" ] [ csvw:name "energy_source_1" ] [ csvw:name "energy_conversion_technology_1" ] [ csvw:name "chp_cogeneration_yes_no" ] [ csvw:name "storage_capacity_1_mwh" ] [ csvw:name "storage_duration_1_hours" ] [ csvw:name "energy_source_energy_conversion_technology_1_registered_capacity_mw" ] [ csvw:name "energy_source_2" ] [ csvw:name "energy_conversion_technology_2" ] [ csvw:name "chp_cogeneration_2_yes_no" ] [ csvw:name "storage_capacity_2_mwh" ] [ csvw:name "storage_duration_2_hours" ] [ csvw:name "energy_source_energy_conversion_technology_2_registered_capacity_mw" ] [ csvw:name "energy_source_3" ] [ csvw:name "energy_conversion_technology_3" ] [ csvw:name "chp_cogeneration_3_yes_no" ] [ csvw:name "storage_capacity_3_mwh" ] [ csvw:name "storage_duration_3_hours" ] [ csvw:name "energy_source_energy_conversion_technology_3_registered_capacity_mw" ] [ csvw:name "flexible_connection_yes_no" ] [ csvw:name "connection_status" ] [ csvw:name "already_connected_registered_capacity_mw" ] [ csvw:name "maximum_export_capacity_mw" ] [ dct:subject def:ConnectedExportCapacity ;
-                csvw:name "maximum_export_capacity_mva" ] [ csvw:name "maximum_import_capacity_mw" ] [ csvw:name "maximum_import_capacity_mva" ] [ csvw:name "date_connected" ] [ csvw:name "accepted_to_connect_registered_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mva" ] [ csvw:name "change_to_maximum_import_capacity_mw" ] [ csvw:name "change_to_maximum_import_capacity_mva" ] [ csvw:name "date_accepted" ] [ csvw:name "target_energisation_date" ] [ csvw:name "distribution_service_provider_y_n" ] [ csvw:name "transmission_service_provider_y_n" ] [ csvw:name "reference" ] [ csvw:name "in_a_connection_queue_y_n" ] [ csvw:name "distribution_reinforcement_reference" ] [ csvw:name "transmission_reinforcement_reference" ] [ csvw:name "last_updated" ] [ csvw:name "query_disconnection" ] [ csvw:name "unique_id" ] [ csvw:name "coordinates" ] [ csvw:name "connection_date" ] [ csvw:name "registered_capacity_mw" ] ) .
+                csvw:datatype xsd:string ;
+                csvw:name "address_line_2" ] [ dct:subject def:City ;
+                csvw:datatype xsd:string ;
+                csvw:name "town_city" ] [ dct:subject def:County ;
+                csvw:datatype xsd:string ;
+                csvw:name "county" ] [ dct:subject def:Postcode ;
+                csvw:datatype xsd:string ;
+                csvw:name "postcode" ] [ csvw:name "country" ] [ dct:subject def:Easting ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/M> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "location_xcoordinate_eastings_where_data_is_held" ] [ dct:subject def:Northing ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/M> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "location_ycoordinate_northings_where_data_is_held" ] [ dct:subject def:UpstreamGridSupplyPoint ;
+                csvw:datatype xsd:string ;
+                csvw:name "grid_supply_point" ] [ dct:subject def:UpstreamBulkSupplyPoint ;
+                csvw:datatype xsd:string ;
+                csvw:name "bulk_supply_point" ] [ dct:subject def:UpstreamPrimarySubstation ;
+                csvw:datatype xsd:string ;
+                csvw:name "primary" ] [ dct:subject def:ConnectionVoltage ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/KiloV> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "point_of_connection_poc_voltage_kv" ] [ dct:subject def:LicenceArea ;
+                csvw:datatype xsd:string ;
+                csvw:name "licence_area" ] [ dct:subject def:EnergySource ;
+                csvw:datatype xsd:string ;
+                csvw:name "energy_source_1" ] [ csvw:name "energy_conversion_technology_1" ] [ csvw:name "chp_cogeneration_yes_no" ] [ csvw:name "storage_capacity_1_mwh" ] [ csvw:name "storage_duration_1_hours" ] [ csvw:name "energy_source_energy_conversion_technology_1_registered_capacity_mw" ] [ csvw:name "energy_source_2" ] [ csvw:name "energy_conversion_technology_2" ] [ csvw:name "chp_cogeneration_2_yes_no" ] [ csvw:name "storage_capacity_2_mwh" ] [ csvw:name "storage_duration_2_hours" ] [ csvw:name "energy_source_energy_conversion_technology_2_registered_capacity_mw" ] [ csvw:name "energy_source_3" ] [ csvw:name "energy_conversion_technology_3" ] [ csvw:name "chp_cogeneration_3_yes_no" ] [ csvw:name "storage_capacity_3_mwh" ] [ csvw:name "storage_duration_3_hours" ] [ csvw:name "energy_source_energy_conversion_technology_3_registered_capacity_mw" ] [ csvw:name "flexible_connection_yes_no" ] [ dct:subject def:ConnectionStatus ;
+                csvw:datatype xsd:string ;
+                csvw:name "connection_status" ] [ csvw:name "already_connected_registered_capacity_mw" ] [ csvw:name "maximum_export_capacity_mw" ] [ dct:subject def:ConnectedExportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "maximum_export_capacity_mva" ] [ csvw:name "maximum_import_capacity_mw" ] [ csvw:name "maximum_import_capacity_mva" ] [ dct:subject def:DateConnected ;
+                csvw:datatype xsd:date ;
+                csvw:name "date_connected" ] [ csvw:name "accepted_to_connect_registered_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mw" ] [ dct:subject def:AcceptedExportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "change_to_maximum_export_capacity_mva" ] [ csvw:name "change_to_maximum_import_capacity_mw" ] [ dct:subject def:AcceptedImportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "change_to_maximum_import_capacity_mva" ] [ dct:subject def:DateAccepted ;
+                csvw:datatype xsd:date ;
+                csvw:name "date_accepted" ] [ csvw:name "target_energisation_date" ] [ csvw:name "distribution_service_provider_y_n" ] [ csvw:name "transmission_service_provider_y_n" ] [ csvw:name "reference" ] [ csvw:name "in_a_connection_queue_y_n" ] [ csvw:name "distribution_reinforcement_reference" ] [ csvw:name "transmission_reinforcement_reference" ] [ csvw:name "last_updated" ] [ csvw:name "query_disconnection" ] [ csvw:name "unique_id" ] [ csvw:name "coordinates" ] [ csvw:name "connection_date" ] [ csvw:name "registered_capacity_mw" ] ) .
 
 <https://busbar.example/id/uk/dno/spen/schemas/gsp-groups-spd-1> a dct:Standard,
         csvw:Schema ;
@@ -161,10 +396,6 @@
         csvw:Schema ;
     csvw:column ( [ csvw:name "licence_area" ] [ csvw:name "gsp_name" ] [ csvw:name "gsp_technical_export_limit_mw_at_all_times" ] [ csvw:name "gsp_technical_import_limit_winter_mw_01_dec_28_feb" ] [ csvw:name "gsp_technical_import_limit_access_period_mw_01_mar_31_may_01_sep_30_nov" ] [ csvw:name "gsp_technical_import_limit_summer_solar_max_mw_01_jun_31_aug" ] [ csvw:name "gsp_technical_import_limit_summer_solar_min_mw_01_jun_31_aug" ] ) .
 
-<https://busbar.example/id/uk/dno/spen/schemas/tfs-1> a dct:Standard,
-        csvw:Schema ;
-    csvw:column ( [ csvw:name "name" ] [ csvw:name "licence" ] [ csvw:name "type" ] [ csvw:name "min_transformer_flow" ] [ csvw:name "max_transformer_flow" ] ) .
-
 <https://busbar.example/id/uk/dno/ssen/schemas/bsp-groups-sepd-1> a dct:Standard,
         csvw:Schema ;
     csvw:column ( [ csvw:name "GSP_NAME" ] [ csvw:name "GSP_Alias" ] [ csvw:name "BSP_NAME" ] [ csvw:name "BSP_ALIAS" ] [ csvw:name "BSP 1" ] [ csvw:name "BSP 2" ] [ csvw:name "BSP1 %" ] [ csvw:name "BSP 2 %" ] [ csvw:name "BSP_VOLTAGE_STEP" ] [ csvw:name "geometry" ] ) .
@@ -175,7 +406,21 @@
 
 <https://busbar.example/id/uk/dno/ssen/schemas/ecr-1> a dct:Standard,
         csvw:Schema ;
-    csvw:column ( [ csvw:name "Export MPAN / MSID" ] [ csvw:name "Import MPAN / MSID" ] [ csvw:name "Customer Name " ] [ csvw:name "Customer Site " ] [ csvw:name "Address Line 1" ] [ csvw:name "Address Line 2" ] [ csvw:name "Town/ City " ] [ csvw:name "County " ] [ csvw:name "Postcode " ] [ csvw:name "Country" ] [ csvw:name "Location (X-coordinate):" ] ) .
+    csvw:column ( [ csvw:name "Export MPAN / MSID" ] [ csvw:name "Import MPAN / MSID" ] [ dct:subject def:CustomerName ;
+                csvw:datatype xsd:string ;
+                csvw:name "Customer Name " ] [ dct:subject def:CustomerSite ;
+                csvw:datatype xsd:string ;
+                csvw:name "Customer Site " ] [ dct:subject def:AddressLine1 ;
+                csvw:datatype xsd:string ;
+                csvw:name "Address Line 1" ] [ dct:subject def:AddressLine2 ;
+                csvw:datatype xsd:string ;
+                csvw:name "Address Line 2" ] [ dct:subject def:City ;
+                csvw:datatype xsd:string ;
+                csvw:name "Town/ City " ] [ dct:subject def:County ;
+                csvw:datatype xsd:string ;
+                csvw:name "County " ] [ dct:subject def:Postcode ;
+                csvw:datatype xsd:string ;
+                csvw:name "Postcode " ] [ csvw:name "Country" ] [ csvw:name "Location (X-coordinate):" ] ) .
 
 <https://busbar.example/id/uk/dno/ssen/schemas/generation-availability-and-network-capacity-1> a dct:Standard,
         csvw:Schema ;
@@ -204,24 +449,106 @@
 <https://busbar.example/id/uk/dno/ukpn/schemas/ecr-1> a dct:Standard,
         csvw:Schema ;
     csvw:column ( [ csvw:name "export_mpan_msid" ] [ csvw:name "import_mpan_msid" ] [ dct:subject def:CustomerName ;
-                csvw:name "customer_name" ] [ csvw:name "customer_site" ] [ dct:subject def:AddressLine1 ;
+                csvw:datatype xsd:string ;
+                csvw:name "customer_name" ] [ dct:subject def:CustomerSite ;
+                csvw:datatype xsd:string ;
+                csvw:name "customer_site" ] [ dct:subject def:AddressLine1 ;
+                csvw:datatype xsd:string ;
                 csvw:name "address_line_1" ] [ dct:subject def:AddressLine2 ;
-                csvw:name "address_line_2" ] [ csvw:name "town_city" ] [ csvw:name "county" ] [ dct:subject def:Postcode ;
-                csvw:name "postcode" ] [ csvw:name "country" ] [ csvw:name "location_x_coordinate_eastings_where_data_is_held" ] [ csvw:name "location_y_coordinate_northings_where_data_is_held" ] [ dct:subject def:UpstreamGridSupplyPoint ;
-                csvw:name "grid_supply_point" ] [ csvw:name "bulk_supply_point" ] [ csvw:name "primary" ] [ dct:subject def:ConnectionVoltage ;
-                csvw:name "point_of_connection_poc_voltage_kv" ] [ csvw:name "licence_area" ] [ csvw:name "energy_source_1" ] [ csvw:name "energy_conversion_technology_1" ] [ csvw:name "chp_cogeneration_yes_no" ] [ csvw:name "storage_capacity_1_mwh" ] [ csvw:name "storage_duration_1_hours" ] [ csvw:name "energy_source_energy_conversion_technology_1_registered_capacity_mw" ] [ csvw:name "energy_source_2" ] [ csvw:name "energy_conversion_technology_2" ] [ csvw:name "chp_cogeneration_2_yes_no" ] [ csvw:name "storage_capacity_2_mwh" ] [ csvw:name "storage_duration_2_hours" ] [ csvw:name "energy_source_energy_conversion_technology_2_registered_capacity_mw" ] [ csvw:name "energy_source_3" ] [ csvw:name "energy_conversion_technology_3" ] [ csvw:name "chp_cogeneration_3_yes_no" ] [ csvw:name "storage_capacity_3_mwh" ] [ csvw:name "storage_duration_3_hours" ] [ csvw:name "energy_source_energy_conversion_technology_3_registered_capacity_mw" ] [ csvw:name "flexible_connection_yes_no" ] [ csvw:name "connection_status" ] [ csvw:name "already_connected_registered_capacity_mw" ] [ csvw:name "maximum_export_capacity_mw" ] [ dct:subject def:ConnectedExportCapacity ;
-                csvw:name "maximum_export_capacity_mva" ] [ csvw:name "maximum_import_capacity_mw" ] [ csvw:name "maximum_import_capacity_mva" ] [ csvw:name "date_connected" ] [ csvw:name "accepted_to_connect_registered_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mva" ] [ csvw:name "change_to_maximum_import_capacity_mw" ] [ csvw:name "change_to_maximum_import_capacity_mva" ] [ csvw:name "date_accepted" ] [ csvw:name "target_energisation_date" ] [ csvw:name "distribution_service_provider_y_n" ] [ csvw:name "transmission_service_provider_y_n" ] [ csvw:name "reference" ] [ csvw:name "in_a_connection_queue_y_n" ] [ csvw:name "distribution_reinforcement_reference" ] [ csvw:name "transmission_reinforcement_reference" ] [ csvw:name "last_updated" ] [ csvw:name "longitude" ] [ csvw:name "latitude" ] [ csvw:name "spatialcoordinates_customer" ] [ csvw:name "sitefunctionallocation" ] [ csvw:name "primary_resource_type_group" ] [ csvw:name "local_authority" ] ) .
+                csvw:datatype xsd:string ;
+                csvw:name "address_line_2" ] [ dct:subject def:City ;
+                csvw:datatype xsd:string ;
+                csvw:name "town_city" ] [ dct:subject def:County ;
+                csvw:datatype xsd:string ;
+                csvw:name "county" ] [ dct:subject def:Postcode ;
+                csvw:datatype xsd:string ;
+                csvw:name "postcode" ] [ csvw:name "country" ] [ dct:subject def:Easting ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/M> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "location_x_coordinate_eastings_where_data_is_held" ] [ dct:subject def:Northing ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/M> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "location_y_coordinate_northings_where_data_is_held" ] [ dct:subject def:UpstreamGridSupplyPoint ;
+                csvw:datatype xsd:string ;
+                csvw:name "grid_supply_point" ] [ dct:subject def:UpstreamBulkSupplyPoint ;
+                csvw:datatype xsd:string ;
+                csvw:name "bulk_supply_point" ] [ dct:subject def:UpstreamPrimarySubstation ;
+                csvw:datatype xsd:string ;
+                csvw:name "primary" ] [ dct:subject def:ConnectionVoltage ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/KiloV> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "point_of_connection_poc_voltage_kv" ] [ dct:subject def:LicenceArea ;
+                csvw:datatype xsd:string ;
+                csvw:name "licence_area" ] [ dct:subject def:EnergySource ;
+                csvw:datatype xsd:string ;
+                csvw:name "energy_source_1" ] [ csvw:name "energy_conversion_technology_1" ] [ csvw:name "chp_cogeneration_yes_no" ] [ csvw:name "storage_capacity_1_mwh" ] [ csvw:name "storage_duration_1_hours" ] [ csvw:name "energy_source_energy_conversion_technology_1_registered_capacity_mw" ] [ csvw:name "energy_source_2" ] [ csvw:name "energy_conversion_technology_2" ] [ csvw:name "chp_cogeneration_2_yes_no" ] [ csvw:name "storage_capacity_2_mwh" ] [ csvw:name "storage_duration_2_hours" ] [ csvw:name "energy_source_energy_conversion_technology_2_registered_capacity_mw" ] [ csvw:name "energy_source_3" ] [ csvw:name "energy_conversion_technology_3" ] [ csvw:name "chp_cogeneration_3_yes_no" ] [ csvw:name "storage_capacity_3_mwh" ] [ csvw:name "storage_duration_3_hours" ] [ csvw:name "energy_source_energy_conversion_technology_3_registered_capacity_mw" ] [ csvw:name "flexible_connection_yes_no" ] [ dct:subject def:ConnectionStatus ;
+                csvw:datatype xsd:string ;
+                csvw:name "connection_status" ] [ csvw:name "already_connected_registered_capacity_mw" ] [ csvw:name "maximum_export_capacity_mw" ] [ dct:subject def:ConnectedExportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "maximum_export_capacity_mva" ] [ csvw:name "maximum_import_capacity_mw" ] [ csvw:name "maximum_import_capacity_mva" ] [ dct:subject def:DateConnected ;
+                csvw:datatype xsd:date ;
+                csvw:name "date_connected" ] [ csvw:name "accepted_to_connect_registered_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mw" ] [ dct:subject def:AcceptedExportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "change_to_maximum_export_capacity_mva" ] [ csvw:name "change_to_maximum_import_capacity_mw" ] [ dct:subject def:AcceptedImportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "change_to_maximum_import_capacity_mva" ] [ dct:subject def:DateAccepted ;
+                csvw:datatype xsd:date ;
+                csvw:name "date_accepted" ] [ csvw:name "target_energisation_date" ] [ csvw:name "distribution_service_provider_y_n" ] [ csvw:name "transmission_service_provider_y_n" ] [ csvw:name "reference" ] [ csvw:name "in_a_connection_queue_y_n" ] [ csvw:name "distribution_reinforcement_reference" ] [ csvw:name "transmission_reinforcement_reference" ] [ csvw:name "last_updated" ] [ csvw:name "longitude" ] [ csvw:name "latitude" ] [ csvw:name "spatialcoordinates_customer" ] [ csvw:name "sitefunctionallocation" ] [ csvw:name "primary_resource_type_group" ] [ csvw:name "local_authority" ] ) .
 
 <https://busbar.example/id/uk/dno/ukpn/schemas/ecr-2> a dct:Standard,
         csvw:Schema ;
     csvw:column ( [ csvw:name "export_mpan_msid" ] [ csvw:name "import_mpan_msid" ] [ dct:subject def:CustomerName ;
-                csvw:name "customer_name" ] [ csvw:name "customer_site" ] [ dct:subject def:AddressLine1 ;
+                csvw:datatype xsd:string ;
+                csvw:name "customer_name" ] [ dct:subject def:CustomerSite ;
+                csvw:datatype xsd:string ;
+                csvw:name "customer_site" ] [ dct:subject def:AddressLine1 ;
+                csvw:datatype xsd:string ;
                 csvw:name "address_line_1" ] [ dct:subject def:AddressLine2 ;
-                csvw:name "address_line_2" ] [ csvw:name "town_city" ] [ csvw:name "county" ] [ dct:subject def:Postcode ;
-                csvw:name "postcode" ] [ csvw:name "country" ] [ csvw:name "location_x_coordinate_eastings_where_data_is_held" ] [ csvw:name "location_y_coordinate_northings_where_data_is_held" ] [ dct:subject def:UpstreamGridSupplyPoint ;
-                csvw:name "grid_supply_point" ] [ csvw:name "bulk_supply_point" ] [ csvw:name "primary" ] [ dct:subject def:ConnectionVoltage ;
-                csvw:name "point_of_connection_poc_voltage_kv" ] [ csvw:name "licence_area" ] [ csvw:name "energy_source_1" ] [ csvw:name "energy_conversion_technology_1" ] [ csvw:name "chp_cogeneration_yes_no" ] [ csvw:name "storage_capacity_1_mwh" ] [ csvw:name "storage_duration_1_hours" ] [ csvw:name "energy_source_energy_conversion_technology_1_registered_capacity_mw" ] [ csvw:name "energy_source_2" ] [ csvw:name "energy_conversion_technology_2" ] [ csvw:name "chp_cogeneration_2_yes_no" ] [ csvw:name "storage_capacity_2_mwh" ] [ csvw:name "storage_duration_2_hours" ] [ csvw:name "energy_source_energy_conversion_technology_2_registered_capacity_mw" ] [ csvw:name "energy_source_3" ] [ csvw:name "energy_conversion_technology_3" ] [ csvw:name "chp_cogeneration_3_yes_no" ] [ csvw:name "storage_capacity_3_mwh" ] [ csvw:name "storage_duration_3_hours" ] [ csvw:name "energy_source_energy_conversion_technology_3_registered_capacity_mw" ] [ csvw:name "flexible_connection_yes_no" ] [ csvw:name "connection_status" ] [ csvw:name "already_connected_registered_capacity_mw" ] [ csvw:name "maximum_export_capacity_mw" ] [ dct:subject def:ConnectedExportCapacity ;
-                csvw:name "maximum_export_capacity_mva" ] [ csvw:name "maximum_import_capacity_mw" ] [ csvw:name "maximum_import_capacity_mva" ] [ csvw:name "date_connected" ] [ csvw:name "accepted_to_connect_registered_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mva" ] [ csvw:name "change_to_maximum_import_capacity_mw" ] [ csvw:name "change_to_maximum_import_capacity_mva" ] [ csvw:name "date_accepted" ] [ csvw:name "target_energisation_date" ] [ csvw:name "distribution_service_provider_y_n" ] [ csvw:name "transmission_service_provider_y_n" ] [ csvw:name "reference" ] [ csvw:name "in_a_connection_queue_y_n" ] [ csvw:name "distribution_reinforcement_reference" ] [ csvw:name "transmission_reinforcement_reference" ] [ csvw:name "last_updated" ] [ csvw:name "longitude" ] [ csvw:name "latitude" ] [ csvw:name "spatialcoordinates_customer" ] [ csvw:name "sitefunctionallocation" ] [ csvw:name "primary_resource_type_group" ] [ csvw:name "local_authority" ] [ csvw:name "local_authority_county" ] ) .
+                csvw:datatype xsd:string ;
+                csvw:name "address_line_2" ] [ dct:subject def:City ;
+                csvw:datatype xsd:string ;
+                csvw:name "town_city" ] [ dct:subject def:County ;
+                csvw:datatype xsd:string ;
+                csvw:name "county" ] [ dct:subject def:Postcode ;
+                csvw:datatype xsd:string ;
+                csvw:name "postcode" ] [ csvw:name "country" ] [ dct:subject def:Easting ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/M> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "location_x_coordinate_eastings_where_data_is_held" ] [ dct:subject def:Northing ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/M> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "location_y_coordinate_northings_where_data_is_held" ] [ dct:subject def:UpstreamGridSupplyPoint ;
+                csvw:datatype xsd:string ;
+                csvw:name "grid_supply_point" ] [ dct:subject def:UpstreamBulkSupplyPoint ;
+                csvw:datatype xsd:string ;
+                csvw:name "bulk_supply_point" ] [ dct:subject def:UpstreamPrimarySubstation ;
+                csvw:datatype xsd:string ;
+                csvw:name "primary" ] [ dct:subject def:ConnectionVoltage ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/KiloV> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "point_of_connection_poc_voltage_kv" ] [ dct:subject def:LicenceArea ;
+                csvw:datatype xsd:string ;
+                csvw:name "licence_area" ] [ dct:subject def:EnergySource ;
+                csvw:datatype xsd:string ;
+                csvw:name "energy_source_1" ] [ csvw:name "energy_conversion_technology_1" ] [ csvw:name "chp_cogeneration_yes_no" ] [ csvw:name "storage_capacity_1_mwh" ] [ csvw:name "storage_duration_1_hours" ] [ csvw:name "energy_source_energy_conversion_technology_1_registered_capacity_mw" ] [ csvw:name "energy_source_2" ] [ csvw:name "energy_conversion_technology_2" ] [ csvw:name "chp_cogeneration_2_yes_no" ] [ csvw:name "storage_capacity_2_mwh" ] [ csvw:name "storage_duration_2_hours" ] [ csvw:name "energy_source_energy_conversion_technology_2_registered_capacity_mw" ] [ csvw:name "energy_source_3" ] [ csvw:name "energy_conversion_technology_3" ] [ csvw:name "chp_cogeneration_3_yes_no" ] [ csvw:name "storage_capacity_3_mwh" ] [ csvw:name "storage_duration_3_hours" ] [ csvw:name "energy_source_energy_conversion_technology_3_registered_capacity_mw" ] [ csvw:name "flexible_connection_yes_no" ] [ dct:subject def:ConnectionStatus ;
+                csvw:datatype xsd:string ;
+                csvw:name "connection_status" ] [ csvw:name "already_connected_registered_capacity_mw" ] [ csvw:name "maximum_export_capacity_mw" ] [ dct:subject def:ConnectedExportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "maximum_export_capacity_mva" ] [ csvw:name "maximum_import_capacity_mw" ] [ csvw:name "maximum_import_capacity_mva" ] [ dct:subject def:DateConnected ;
+                csvw:datatype xsd:date ;
+                csvw:name "date_connected" ] [ csvw:name "accepted_to_connect_registered_capacity_mw" ] [ csvw:name "change_to_maximum_export_capacity_mw" ] [ dct:subject def:AcceptedExportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "change_to_maximum_export_capacity_mva" ] [ csvw:name "change_to_maximum_import_capacity_mw" ] [ dct:subject def:AcceptedImportCapacity ;
+                ns1:hasUnit <http://qudt.org/vocab/unit/MegaV-A> ;
+                csvw:datatype xsd:decimal ;
+                csvw:name "change_to_maximum_import_capacity_mva" ] [ dct:subject def:DateAccepted ;
+                csvw:datatype xsd:date ;
+                csvw:name "date_accepted" ] [ csvw:name "target_energisation_date" ] [ csvw:name "distribution_service_provider_y_n" ] [ csvw:name "transmission_service_provider_y_n" ] [ csvw:name "reference" ] [ csvw:name "in_a_connection_queue_y_n" ] [ csvw:name "distribution_reinforcement_reference" ] [ csvw:name "transmission_reinforcement_reference" ] [ csvw:name "last_updated" ] [ csvw:name "longitude" ] [ csvw:name "latitude" ] [ csvw:name "spatialcoordinates_customer" ] [ csvw:name "sitefunctionallocation" ] [ csvw:name "primary_resource_type_group" ] [ csvw:name "local_authority" ] [ csvw:name "local_authority_county" ] ) .
 
 <https://busbar.example/id/uk/dno/ukpn/schemas/grid-supply-points-overview-1> a dct:Standard,
         csvw:Schema ;

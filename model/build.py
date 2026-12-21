@@ -1,17 +1,16 @@
 """Build the real Busbar graph from everything we hold.
 
-Sources, in model/sources.ttl: for each series, its Tour items (files in Tour's
-inventory, read-only: SQLite and files) and the files held only in our bucket archive;
-plus editions/grid/uk/dno/enwl/ecr.ttl (an ENWL edition known only by checksum) and the
-catalogue observations the VM job stores under catalogue-history/.
+Reads model/series.ttl (the series and how to read their files), model/files.ttl (every
+file we hold or know by checksum), the held files' bytes from the bucket archive, and
+the catalogue observations the VM job stores under catalogue-history/. Nothing else:
+new files are added to files.ttl and the archive first (ops/tour_import.py does this
+for files Tour downloaded).
 
-Writes model/data/{documents.ttl, schemas.ttl, observations.trig, private/copies.ttl,
-build-report.json}.
+Writes model/data/{documents.ttl, schemas.ttl, observations.trig, catalogues.trig, private/copies.ttl,
+build-report.json}. Files read from the bucket are cached, checked by checksum, in
+model/data/private/cache/.
 
-  --upload           put every file we hold into the bucket under archive/sha256/<sha256>.<ext>
-                     and verify it (the bucket's MD5 ETag and our SHA-256 must both match)
-
-    uv run --extra s3 python model/build.py [--upload]
+    uv run --extra s3 python model/build.py
 """
 import argparse
 import csv
@@ -20,9 +19,8 @@ import io
 import json
 import logging
 import re
-import sqlite3
 import zipfile
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
@@ -34,9 +32,7 @@ logging.getLogger("rdflib").setLevel(logging.ERROR)  # publishers' DCAT holds ma
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "model" / "data"
-TOUR = REPO.parent / "tour"
-TOUR_DB = TOUR / "backend" / "db.sqlite3"
-TOUR_ROOTS = {"tour/data": TOUR / "data", "tour/backend/data": TOUR / "backend" / "data"}
+CACHE = OUT / "private" / "cache"
 ARCHIVE = "archive/sha256/"
 
 ID = Namespace("https://busbar.example/id/")
@@ -44,9 +40,8 @@ DEF = Namespace("https://busbar.example/def#")
 DCAT = Namespace("http://www.w3.org/ns/dcat#")  # rdflib's closed DCAT namespace lacks DCAT 3 terms
 CSVW = Namespace("http://www.w3.org/ns/csvw#")
 SPDX = Namespace("http://spdx.org/rdf/terms#")
-GRID = Namespace("https://busbar.example/grid#")
 NOW = datetime.now(timezone.utc).replace(microsecond=0)
-KIND = {DEF.table: "table", DEF.document: "document", DEF.cimPackages: "ltds-cim"}  # def:kind in sources.ttl
+KIND = {DEF.table: "table", DEF.document: "document", DEF.cimPackages: "ltds-cim"}  # def:kind in series.ttl
 LTDS_PROFILE = "http://ofgem.gov.uk/ns/CIM/LTDS/"
 
 AREAS = {"spenw", "emids", "wmids", "swales", "swest", "npgn", "npgy", "spd", "spm", "shepd", "sepd", "epn", "lpn", "spn"}
@@ -59,16 +54,22 @@ PART = {"Equipment": "eq", "ShortCircuit": "sc", "ShortCircuitResult": "scr", "S
 LTDS_NAME = re.compile(r"ltds_[a-z]+_(\d{4})[-_](0[12])_.*?_v(\d+)", re.I)
 PROFILE = re.compile(rb'<(?:dcterms:conformsTo|dcat:conformsTo|md:Model\.profile)[^>]*?(?:rdf:resource="([^"]+)"|>([^<]+)<)')
 
-# ECR columns whose concept we know, by field name. Applied to ECR series only.
-ECR_CONCEPTS = {
-    "customer_name": DEF.CustomerName, "address_line_1": DEF.AddressLine1,
-    "address_line_2": DEF.AddressLine2, "postcode": DEF.Postcode,
-    "grid_supply_point": DEF.UpstreamGridSupplyPoint,
-    "point_of_connection_poc_voltage_kv": DEF.ConnectionVoltage,
-    "maximum_export_capacity_mva": DEF.ConnectedExportCapacity,
-}
-OLD_TO_NEW = {GRID[k]: DEF[k] for k in ("CustomerName", "AddressLine1", "AddressLine2", "Postcode",
-                                        "UpstreamGridSupplyPoint", "ConnectionVoltage", "ConnectedExportCapacity")}
+# ECR columns whose meaning we know (model/ecr-columns.ttl), matched on letters and digits
+# only, so "customer_name" and "Customer Name " are one column. Applied to ECR series only.
+
+
+def column_key(name):
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+def ecr_columns():
+    """Column name key -> the statements to add to a column of that name."""
+    g = Graph().parse(REPO / "model" / "ecr-columns.ttl")
+    return {column_key(str(g.value(c, CSVW.name))): [(p, o) for p, o in g.predicate_objects(c) if p not in (RDF.type, CSVW.name)]
+            for c in g.subjects(RDF.type, CSVW.Column)}
+
+
+ECR_COLUMNS = ecr_columns()
 
 warnings = []
 
@@ -112,7 +113,7 @@ def day(literal):
 
 @dataclass
 class Held:
-    """One file we hold, whatever its source: identified by its bytes."""
+    """One file we hold: identified by its bytes, stored in the bucket archive."""
     sha: str
     ext: str
     name: str
@@ -123,62 +124,42 @@ class Held:
     first_seen: str                      # date we first had it
     published: Literal = None            # the publisher's date, if any
     url: str = None
-    tour: list = field(default_factory=list)       # (root, relative path)
 
-    def read(self, s3=None, bucket=None):
-        if self.tour:
-            root, path = self.tour[0]
-            return (TOUR_ROOTS[root] / path).read_bytes()
-        return s3.get_object(Bucket=bucket, Key=f"{ARCHIVE}{self.sha}.{self.ext}")["Body"].read()
+    def read(self, s3, bucket):
+        """The file's bytes: from the local cache, else from the bucket. Always checked."""
+        cached = CACHE / f"{self.sha}.{self.ext}"
+        if cached.is_file():
+            data = cached.read_bytes()
+            if hashlib.sha256(data).hexdigest() == self.sha:
+                return data
+        data = s3.get_object(Bucket=bucket, Key=f"{ARCHIVE}{self.sha}.{self.ext}")["Body"].read()
+        if hashlib.sha256(data).hexdigest() != self.sha:
+            raise ValueError(f"bucket bytes of {self.name} do not match its checksum {self.sha}")
+        CACHE.mkdir(parents=True, exist_ok=True)
+        cached.write_bytes(data)
+        return data
 
 
-def collect(sources, s3, bucket):
+EXT = {media: ext for ext, media in MEDIA.items()}
+
+
+def collect(series, files):
+    """Every file listed with def:archiveFile in model/files.ttl, with its series' kind and title."""
     held = {}
-
-    def add(h):
+    for s, f in sorted(files.subject_objects(DEF.archiveFile), key=lambda x: (str(x[0]), checksum_of(files, x[1]))):
+        path = path_of(s)
+        if series.value(s, DEF.kind) is None:
+            warn(f"files.ttl lists files under {path}, which series.ttl does not describe")
+            continue
+        issued = files.value(f, DCT.issued)
+        h = Held(checksum_of(files, f), EXT[str(files.value(f, DCAT.mediaType))], str(files.value(f, DCT.identifier)),
+                 int(files.value(f, DCAT.byteSize)), path, KIND[series.value(s, DEF.kind)], str(series.value(s, DCT.title)),
+                 str(files.value(f, DEF.firstSeen)), parse_date(str(issued)) if issued is not None else None,
+                 str(files.value(f, DCAT.downloadURL) or "") or None)
         if h.sha in held:
-            known = held[h.sha]
-            if known.series != h.series:
-                warn(f"{h.name}: same bytes listed under {known.series} and {h.series}; kept {known.series}")
-            known.tour += h.tour
-            known.first_seen = min(known.first_seen, h.first_seen)
-            known.published = known.published or h.published
-            known.url = known.url or h.url
-        else:
-            held[h.sha] = h
-
-    con = sqlite3.connect(f"file:{TOUR_DB}?mode=ro", uri=True)
-    for s in sorted(sources.subjects(DEF.kind, None)):
-        series, kind, title = path_of(s), KIND[sources.value(s, DEF.kind)], str(sources.value(s, DCT.title))
-        for ref in sorted(map(str, sources.objects(s, DEF.tourItem))):
-            rows = con.execute(
-                "select f.file, f.original_filename, f.date_modified, f.downloaded_at, f.file_url, f.file_hash "
-                "from inventory_inventoryfile f join inventory_inventoryitem i on f.item_id = i.id "
-                "where i.key = ? and f.download_status = 'success'", (ref,)).fetchall()
-            if not rows:
-                warn(f"no files in Tour for {ref}")
-            for path, name, modified, downloaded, url, recorded in rows:
-                copies = [(root, path) for root, base in TOUR_ROOTS.items() if (base / path).is_file()]
-                if not copies:
-                    warn(f"Tour file missing on disk: {path}")
-                    continue
-                data = (TOUR_ROOTS[copies[0][0]] / path).read_bytes()
-                sha = hashlib.sha256(data).hexdigest()
-                if recorded and recorded != sha:
-                    warn(f"Tour checksum differs from its record for {path}; using the bytes")
-                published = parse_date(modified)
-                if modified and published is None:
-                    warn(f"unreadable publisher date {modified!r} for {path}")
-                if published is not None and url is None and day(published) == downloaded[:10]:
-                    published = None  # manual upload: its "publisher date" is the upload date
-                ext = (PurePosixPath(name).suffix if name else "").lstrip(".").lower() or PurePosixPath(path).suffix.lstrip(".").lower()
-                add(Held(sha, ext, name or PurePosixPath(path).name, len(data), series, kind,
-                         title, downloaded[:10], published, url, tour=copies))
-        for f in sources.objects(s, DEF.archiveFile):
-            name, issued = str(sources.value(f, DCT.identifier)), sources.value(f, DCT.issued)
-            add(Held(checksum_of(sources, f), PurePosixPath(name).suffix.lstrip(".").lower(), name,
-                     int(sources.value(f, DCAT.byteSize)), series, kind, title,
-                     str(sources.value(f, DEF.firstSeen)), parse_date(str(issued)) if issued else None))
+            warn(f"{h.name}: same bytes listed under {held[h.sha].series} and {path}; kept {held[h.sha].series}")
+            continue
+        held[h.sha] = h
     return held
 
 
@@ -186,9 +167,9 @@ def checksum_of(g, node):
     return str(g.value(g.value(node, SPDX.checksum), SPDX.checksumValue))
 
 
-def reject_dates(held, sources):
-    """Publisher dates we know to be wrong (def:wrongIssued in model/sources.ttl): use first-seen dates instead."""
-    wrong = {(path_of(s), str(d)) for s, d in sources.subject_objects(DEF.wrongIssued)}
+def reject_dates(held, series):
+    """Publisher dates we know to be wrong (def:wrongIssued in model/series.ttl): use first-seen dates instead."""
+    wrong = {(path_of(s), str(d)) for s, d in series.subject_objects(DEF.wrongIssued)}
     for h in held.values():
         if h.published is not None and (h.series, day(h.published)) in wrong:
             h.published = None
@@ -222,7 +203,8 @@ class Builder:
             self.schemas.bind(prefix, ns)
         self.schema_ids = {}
         self.taken = set()
-        self.editions = {}   # series path -> [(date, iri text, iri)]
+        self.editions = {}   # series path -> [(date, natural key, iri)]
+        self.by_key = {}     # (series path, key) -> edition, across packages and file lists
         self.profiles = set()
 
     def unique(self, path):
@@ -255,7 +237,8 @@ class Builder:
             self.g.add((iri, DCT.issued, published))
         else:
             self.g.add((iri, DEF.firstSeen, Literal(first_seen, datatype=XSD.date)))
-        self.editions.setdefault(series_path, []).append((date, str(iri), iri))
+        self.editions.setdefault(series_path, []).append((date, natural(str(iri)), iri))
+        self.by_key[(series_path, key)] = iri
         return iri
 
     def file(self, iri, size, sha, ext, edition=None, part_of=None, conforms=None, url=None, name=None):
@@ -293,8 +276,8 @@ class Builder:
         for name in header:
             column = BNode()
             g.add((column, CSVW.name, Literal(name)))
-            if series_path.endswith("/ecr") and name.lower() in ECR_CONCEPTS:
-                g.add((column, DCT.subject, ECR_CONCEPTS[name.lower()]))
+            for p, o in ECR_COLUMNS.get(column_key(name), []) if series_path.endswith("/ecr") else []:
+                g.add((column, p, o))
             columns.append(column)
         head = BNode()
         Collection(g, head, columns)
@@ -307,6 +290,11 @@ class Builder:
             items.sort()
             for (_, _, earlier), (_, _, later) in zip(items, items[1:]):
                 self.g.add((later, DCAT.prev, earlier))
+
+
+def natural(text):
+    """A sort key that orders numbers by value: "...-v2" before "...-v10"."""
+    return [(0, int(t), "") if t.isdigit() else (1, 0, t) for t in re.split(r"(\d+)", text) if t]
 
 
 def publishers():
@@ -370,13 +358,20 @@ def releases(day_key, group):
     if all(times) and len(set(times)) == len(times):
         result = [(f"{day_key}T{t}", [h]) for t, h in zip(times, ordered)]
     else:
+        for a, c in zip(ordered, ordered[1:]):
+            if (str(a.published or ""), a.first_seen) == (str(c.published or ""), c.first_seen):
+                warn(f"{c.name} ({c.series}, {day_key}): re-published with no time to order the copies by; "
+                     "ordered by checksum, so which is latest may be wrong")
         result = [(day_key if i == 0 else f"{day_key}-{i + 1}", [h]) for i, h in enumerate(ordered)]
     result[-1][1].extend(companions)
     return result
 
 
 def build_release(b, series, key, files, s3, bucket):
-    published = next((h.published for h in files if h.published is not None), None)
+    # The edition's date: the most precise publisher date among its files, the earliest if several.
+    dates = sorted((h.published for h in files if h.published is not None),
+                   key=lambda d: (d.datatype != XSD.dateTime, str(d)))
+    published = dates[0] if dates else None
     edition = b.edition(series, key, key, published, min(h.first_seen for h in files))
     for h in sorted(files, key=lambda h: h.name):
         conforms = None
@@ -448,8 +443,8 @@ def site_of(path):
 
 def profile_of(xml):
     found = {(a or b).decode() for a, b in PROFILE.findall(xml[:20000])}
-    found = [p for p in found if p.startswith(LTDS_PROFILE)]
-    return found[0] if len(found) == 1 else None
+    known = sorted(p for p in found if p.startswith(LTDS_PROFILE) and p[len(LTDS_PROFILE):].split("/")[0] in PART)
+    return known[0] if len({p[len(LTDS_PROFILE):].split("/")[0] for p in known}) == 1 else None
 
 
 def build_cim(b, items, s3, bucket):
@@ -485,7 +480,7 @@ def build_cim(b, items, s3, bucket):
                 best[slot] = (score, path, inner, container)
         cased = {sha for sha, case in best if case is not None}
         best = {slot: v for slot, v in best.items() if slot[1] is not None or slot[0] not in cased}
-        unclassified, editions, placed = 0, {}, []
+        unclassified, placed = 0, []
         for (sha, _), (_, path, inner, container) in sorted(best.items(), key=lambda x: x[1][1]):
             profile = profile_of(inner)
             part = PART.get(profile[len(LTDS_PROFILE):].split("/")[0]) if profile else None
@@ -498,7 +493,7 @@ def build_cim(b, items, s3, bucket):
             b.series(series_path, f"{h.title}, {case.replace('-', ' ')}", "ltds-cim")
             name = LTDS_NAME.search(path)
             key = f"{name[1]}-{name[2]}-v{int(name[3])}" if name else date
-            if (series_path, key) not in editions:
+            if (series_path, key) not in b.by_key:
                 edition = b.edition(series_path, key, date, h.published, h.first_seen)
                 if name:
                     b.g.add((edition, DEF.ltdsCycle, Literal(f"{name[1]}-{name[2]}")))
@@ -506,8 +501,7 @@ def build_cim(b, items, s3, bucket):
                 fy = re.search(r"FY ?(\d{4}) ?to ?(\d{4})", path, re.I)
                 if fy:
                     b.g.add((edition, DCT.temporal, Literal(f"{fy[1]}-04-01/{fy[2]}-03-31")))
-                editions[(series_path, key)] = edition
-            edition = editions[(series_path, key)]
+            edition = b.by_key[(series_path, key)]
             site = site_of(path) if npg else None
             if npg and site is None:
                 warn(f"{path}: no GSP group found in the path")
@@ -543,44 +537,40 @@ def build_cim(b, items, s3, bucket):
             warn(f"{h.name} ({area_path}): {unclassified} XML files without a readable LTDS profile or case, left in the package only")
 
 
-# ── ENWL ECR: the edition known only by checksum, and its layout ──
+# ── Files we know of but do not hold ───────────────────────────
 
-def enwl_known_edition(b):
-    old = Graph().parse(REPO / "editions/grid/uk/dno/enwl/ecr.ttl")
-    for edition_old in old.subjects(RDF.type, DCAT.Dataset):
-        published = parse_date(str(old.value(edition_old, DCT.modified)))
-        edition = b.edition("uk/dno/enwl/ecr", day(published), day(published), published, None)
-        dist = old.value(edition_old, DCAT.distribution)
-        sha = str(old.value(old.value(dist, SPDX.checksum), SPDX.checksumValue))
-        url = old.value(old.value(dist, PROV.wasDerivedFrom), DCAT.downloadURL)
-        b.file(b.unique(f"uk/dno/enwl/ecr/{day(published)}/csv"), int(old.value(dist, DCAT.byteSize)), sha, "csv",
-               edition=edition, conforms=ID["uk/dno/enwl/schemas/ecr-labels-1"], url=str(url))
+def known_not_held(b, files):
+    """Files listed with def:knownFile in model/files.ttl: known by checksum and header, never archived."""
+    for s, f in files.subject_objects(DEF.knownFile):
+        series = path_of(s)
+        ext = EXT[str(files.value(f, DCAT.mediaType))]
+        published = parse_date(str(files.value(f, DCT.issued)))
+        key = day(published)
+        edition = b.by_key.get((series, key)) or b.edition(series, key, key, published, None)
+        header = [str(h) for h in Collection(files, files.value(f, DEF.header))]
+        conforms = b.schema(series, header) if ext == "csv" else None
+        b.file(b.unique(f"{path_of(edition)}/{ext}"), int(files.value(f, DCAT.byteSize)), checksum_of(files, f), ext,
+               edition=edition, conforms=conforms, url=str(files.value(f, DCAT.downloadURL)))
 
-    legacy = Graph().parse(REPO / "definitions/grid/uk/dno/enwl/schemas/ecr.ttl")
-    old_schema = next(legacy.subjects(RDF.type, CSVW.Schema))
-    s = ID["uk/dno/enwl/schemas/ecr-labels-1"]
-    g = b.schemas
-    g.add((s, RDF.type, CSVW.Schema))
-    g.add((s, RDF.type, DCT.Standard))
-    columns = []
-    for old_column in Collection(legacy, legacy.value(old_schema, CSVW.column)):
-        column = BNode()
-        g.add((column, CSVW.titles, legacy.value(old_column, CSVW.titles)))
-        subject = OLD_TO_NEW.get(legacy.value(old_column, DCT.subject))
-        if subject:
-            g.add((column, DCT.subject, subject))
-        columns.append(column)
-    head = BNode()
-    Collection(g, head, columns)
-    g.add((s, CSVW.column, head))
+
+# ── Where series are listed in their publishers' catalogues ──────
+
+def sources(b, series):
+    """dct:source from series.ttl onto the built series: the same series, or for LTDS CIM
+    each case series the build made under the licence-area entry."""
+    built = set(b.g.subjects(RDF.type, DCAT.DatasetSeries))
+    for s, source in series.subject_objects(DCT.source):
+        targets = [s] if s in built else [x for x in built if str(x).startswith(f"{s}/")]
+        if not targets:
+            warn(f"series.ttl gives a source for {path_of(s)}, which has no files")
+        for t in targets:
+            b.g.add((t, DCT.source, source))
 
 
 # ── Catalogue observations ────────────────────────────────────────
 
-def build_observations(s3, bucket, since):
-    data = Dataset()
-    for prefix, ns in (("def", DEF), ("dcat", DCAT), ("dct", DCT), ("prov", PROV)):
-        data.bind(prefix, ns)
+def capture_records(s3, bucket):
+    """The successful catalogue captures in the bucket, per catalogue path, oldest first."""
     keys = []
     for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix="catalogue-history/observations/"):
         keys += [o["Key"] for o in page.get("Contents", [])]
@@ -589,33 +579,103 @@ def build_observations(s3, bucket, since):
         record = json.loads(s3.get_object(Bucket=bucket, Key=key)["Body"].read())
         if record.get("status") == "success":
             by_catalogue.setdefault(record["catalog"].split("/id/grid/")[-1], []).append(record)
+    for records in by_catalogue.values():
+        records.sort(key=lambda r: r["observed_at"])  # by time, whatever the key order
+    return by_catalogue
+
+
+def listing(s3, bucket, r):
+    """What one capture listed: (catalogue, dataset) pairs, and the capture's own graph (empty if not RDF)."""
+    snapshot = Graph()
+    if "rdf" in (r.get("content_type") or ""):
+        body = s3.get_object(Bucket=bucket, Key="catalogue-history/" + r["artifact_path"])["Body"].read()
+        snapshot.parse(data=body, format="xml")
+    listed = set(snapshot.subject_objects(DCAT.dataset))
+    if not listed:
+        listed = {(URIRef(r["source_url"]), URIRef(iri)) for iri in r.get("dataset_iris", [])}
+    return listed, snapshot
+
+
+def build_observations(by_catalogue, s3, bucket, since):
+    data = Dataset()
+    for prefix, ns in (("def", DEF), ("dcat", DCAT), ("dct", DCT), ("prov", PROV)):
+        data.bind(prefix, ns)
     for slug, records in by_catalogue.items():
-        records.sort(key=lambda r: r["observed_at"])  # the baseline is the latest in time, whatever the key order
         before = [r for r in records if r["observed_at"] < since]
         for r in before[-1:] + [r for r in records if r["observed_at"] >= since]:
-            snapshot = Graph()
-            if "rdf" in (r.get("content_type") or ""):
-                try:
-                    body = s3.get_object(Bucket=bucket, Key="catalogue-history/" + r["artifact_path"])["Body"].read()
-                    snapshot.parse(data=body, format="xml")
-                except Exception as e:  # one unreadable snapshot must not stop the build
-                    warn(f"{slug} observation {r['observed_at']}: snapshot not read ({type(e).__name__}: {e}); left out")
-                    continue
-            stamp = datetime.fromisoformat(r["observed_at"]).strftime("%Y%m%dT%H%M%SZ")
-            obs = ID[f"{slug}/observations/{stamp}"]
+            try:
+                listed, snapshot = listing(s3, bucket, r)
+            except Exception as e:  # one unreadable snapshot must not stop the build
+                warn(f"{slug} observation {r['observed_at']}: snapshot not read ({type(e).__name__}: {e}); left out")
+                continue
+            moment = datetime.fromisoformat(r["observed_at"])
+            moment = (moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)).astimezone(timezone.utc)
+            # To the second; the fraction is added only when another capture took that second.
+            obs = ID[f"{slug}/observations/{moment.strftime('%Y%m%dT%H%M%SZ')}"]
+            if (obs, RDF.type, DEF.CatalogueObservation) in data:
+                obs = ID[f"{slug}/observations/{moment.strftime('%Y%m%dT%H%M%S.%fZ')}"]
+            if (obs, RDF.type, DEF.CatalogueObservation) in data:
+                warn(f"{slug} observation {r['observed_at']}: another capture has the same time; left out")
+                continue
             data.add((obs, RDF.type, DEF.CatalogueObservation))
             data.add((obs, DEF.ofCatalogue, ID[slug]))
             data.add((obs, PROV.generatedAtTime, parse_date(r["observed_at"])))
             graph = data.graph(obs)
-            listed = set(snapshot.subject_objects(DCAT.dataset))
             for c, d in listed:
                 graph.add((c, DCAT.dataset, d))
                 for m in snapshot.objects(d, DCT.modified):
                     graph.add((d, DCT.modified, m))
-            if not listed:
-                for iri in r.get("dataset_iris", []):
-                    graph.add((URIRef(r["source_url"]), DCAT.dataset, URIRef(iri)))
     return data
+
+
+def sorted_trig(data):
+    """A Dataset as TriG, sorted by graph, subject, predicate and object, so a rebuild
+    changes only what changed (rdflib writes graphs in a different order every run)."""
+    nm = data.namespace_manager
+    lines = [f"@prefix {p}: <{ns}> ." for p, ns in sorted(nm.namespaces()) if p in ("dcat", "dct", "def", "prov", "xsd")] + [""]
+
+    def statements(triples, indent):
+        out = []
+        for subject in sorted({t[0] for t in triples}):
+            parts = []
+            for predicate in sorted({p for s2, p, _ in triples if s2 == subject}):
+                objects = sorted(o.n3(nm) for s2, p, o in triples if s2 == subject and p == predicate)
+                name = "a" if predicate == RDF.type else predicate.n3(nm)
+                parts.append(f"{name} " + f",\n{indent}        ".join(objects))
+            out.append(f"{indent}{subject.n3(nm)} " + f" ;\n{indent}    ".join(parts) + " .")
+        return out
+
+    lines += statements(list(data.default_graph), "") + [""]
+    for graph in sorted((g for g in data.graphs() if g.identifier != data.default_graph.identifier), key=lambda g: g.identifier):
+        if len(graph):
+            lines += [f"{graph.identifier.n3(nm)} {{"] + statements(list(graph), "    ") + ["}", ""]
+    return "\n".join(lines)
+
+
+def latest_listings(by_catalogue, s3, bucket):
+    """model/data/catalogues.trig: what each catalogue listed in its latest readable capture.
+    One graph per catalogue, <catalogue>/latest, holding the publisher's statements; replaced
+    on every build. Written by hand, sorted, so a rebuild changes only what changed."""
+    lines = [f"@base <{ID}> .", "@prefix dcat: <http://www.w3.org/ns/dcat#> .", "@prefix dct: <http://purl.org/dc/terms/> .",
+             "@prefix prov: <http://www.w3.org/ns/prov#> .", "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .", ""]
+    for slug in sorted(by_catalogue):
+        for r in reversed(by_catalogue[slug]):
+            try:
+                listed, _ = listing(s3, bucket, r)
+                break
+            except Exception as e:
+                warn(f"{slug} capture {r['observed_at']}: not read ({type(e).__name__}: {e}); trying the one before")
+        else:
+            warn(f"{slug}: no readable capture; no listing written")
+            continue
+        graph = f"<{slug}/latest>"
+        lines += [f"{graph} dct:isVersionOf <{slug}> ;",
+                  f'    prov:generatedAtTime "{parse_date(r["observed_at"])}"^^xsd:dateTime .', "", f"{graph} {{"]
+        for c in sorted({c for c, _ in listed}):
+            datasets = sorted(d for c2, d in listed if c2 == c)
+            lines.append(f"    {c.n3()} dcat:dataset\n        " + ",\n        ".join(d.n3() for d in datasets) + " .")
+        lines += ["}", ""]
+    return "\n".join(lines)
 
 
 # ── Bucket ────────────────────────────────────────────────────────
@@ -633,63 +693,47 @@ def bucket_client():
     return s3, env.get("BUCKET_NAME", "busbar")
 
 
-def archive(held, file_of, private, s3, bucket, upload):
+def archive(held, file_of, private, s3, bucket):
+    """Record each file's bucket copy; verified when our SHA-256 matches, and the bucket's ETag
+    too when it is a plain MD5 (a multipart upload's ETag, "<md5>-N", is not)."""
     from botocore.exceptions import ClientError
     stamp = Literal(NOW.isoformat().replace("+00:00", "Z"), datatype=XSD.dateTime)
-
-    def copy(iri, archive_id, location, verified):
-        c = BNode()
-        private.add((c, RDF.type, DEF.Copy))
-        private.add((c, DEF["of"], iri))
-        private.add((c, DEF["in"], ID[archive_id]))
-        private.add((c, DEF.location, Literal(location)))
-        if verified:
-            private.add((c, DEF.verifiedAt, stamp))
-
-    uploaded = 0
     for sha, h in held.items():
-        iri = ID[file_of[sha]]
-        for root, path in h.tour:
-            copy(iri, "archives/tour", f"{root}/{path}", True)  # hashed when collected
         key = f"{ARCHIVE}{sha}.{h.ext}"
-        data = None
         try:
             etag = s3.head_object(Bucket=bucket, Key=key)["ETag"].strip('"')
         except ClientError:
-            etag = None
-        if etag is None and upload:
-            data = h.read(s3, bucket)
-            if hashlib.sha256(data).hexdigest() != sha:
-                warn(f"bytes of {h.name} do not match {sha}; not uploaded")
-                continue
-            metadata = {"sha256": sha, "original-filename": h.name.encode("ascii", "replace").decode()}
-            if h.url:
-                metadata["source-url"] = h.url
-            s3.put_object(Bucket=bucket, Key=key, Body=data, Metadata=metadata,
-                          ContentType=MEDIA.get(h.ext, "application/octet-stream"))
-            etag = s3.head_object(Bucket=bucket, Key=key)["ETag"].strip('"')
-            uploaded += 1
-        if etag is None:
+            warn(f"{h.name} is listed in files.ttl but not in the bucket ({key})")
             continue
-        data = data if data is not None else h.read(s3, bucket)
-        verified = hashlib.md5(data).hexdigest() == etag and hashlib.sha256(data).hexdigest() == sha
-        if not verified:
-            warn(f"bucket object {key} does not match {h.name}")
-        copy(iri, "archives/bucket", f"s3://{bucket}/{key}", verified)
-    print(f"  uploaded {uploaded}")
+        try:
+            data = h.read(s3, bucket)
+            md5_ok = "-" in etag or hashlib.md5(data).hexdigest() == etag
+            verified = md5_ok and hashlib.sha256(data).hexdigest() == sha
+        except Exception as e:  # e.g. the bucket's bytes do not match the checksum: a copy, not verified
+            warn(f"{h.name}: bucket object {key} not read ({type(e).__name__}: {e})")
+            verified = False
+        else:
+            if not verified:
+                warn(f"bucket object {key} does not match {h.name}")
+        c = BNode()
+        private.add((c, RDF.type, DEF.Copy))
+        private.add((c, DEF["of"], ID[file_of[sha]]))
+        private.add((c, DEF["in"], ID["archives/bucket"]))
+        private.add((c, DEF.location, Literal(f"s3://{bucket}/{key}")))
+        if verified:
+            private.add((c, DEF.verifiedAt, stamp))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--upload", action="store_true")
     parser.add_argument("--observations-since", default="2026-12-07T00:00:00+00:00")
     args = parser.parse_args()
 
-    sources = Graph().parse(REPO / "model" / "sources.ttl")
+    series = Graph().parse(REPO / "model" / "series.ttl")
+    files = Graph().parse(REPO / "model" / "files.ttl")
     s3, bucket = bucket_client()
-    print("Collecting")
-    held = collect(sources, s3, bucket)
-    reject_dates(held, sources)
+    held = collect(series, files)
+    reject_dates(held, series)
 
     print("Building")
     b = Builder()
@@ -698,21 +742,25 @@ def main():
         file_of[h.sha] = path
     for h, path in build_cim(b, [h for h in held.values() if h.kind == "ltds-cim"], s3, bucket):
         file_of[h.sha] = path
-    enwl_known_edition(b)
+    known_not_held(b, files)
+    sources(b, series)
     b.chain()
 
     print("Archiving")
     private = Graph()
     private.bind("def", DEF)
-    archive(held, file_of, private, s3, bucket, args.upload)
+    archive(held, file_of, private, s3, bucket)
     print("Catalogue observations")
-    observations = build_observations(s3, bucket, args.observations_since)
+    captures = capture_records(s3, bucket)
+    observations = build_observations(captures, s3, bucket, args.observations_since)
+    listings = latest_listings(captures, s3, bucket)
 
     (OUT / "private").mkdir(parents=True, exist_ok=True)
     note = f"# Generated by model/build.py on {NOW.date()}. Do not edit.\n"
     for graph, name in ((b.g, "documents.ttl"), (b.schemas, "schemas.ttl"), (private, "private/copies.ttl")):
         (OUT / name).write_text(note + graph.serialize(format="turtle", base=str(ID)))
-    (OUT / "observations.trig").write_text(note + observations.serialize(format="trig", base=str(ID)))
+    (OUT / "observations.trig").write_text(note + sorted_trig(observations))
+    (OUT / "catalogues.trig").write_text(note + listings)
     report = {"files held": len(held), "series": len(set(b.g.subjects(RDF.type, DCAT.DatasetSeries))),
               "editions": len(set(b.g.subjects(RDF.type, DCAT.Dataset))),
               "profiles": sorted(b.profiles), "observations since": args.observations_since,
