@@ -6,7 +6,7 @@ the catalogue observations the VM job stores under catalogue-history/. Nothing e
 new files are added to files.ttl and the archive first (ops/tour_import.py does this
 for files Tour downloaded).
 
-Writes model/data/{documents.ttl, schemas.ttl, observations.trig, private/copies.ttl,
+Writes model/data/{documents.ttl, schemas.ttl, observations.trig, catalogues.trig, private/copies.ttl,
 build-report.json}. Files read from the bucket are cached, checked by checksum, in
 model/data/private/cache/.
 
@@ -559,10 +559,8 @@ def sources(b, series):
 
 # ── Catalogue observations ────────────────────────────────────────
 
-def build_observations(s3, bucket, since):
-    data = Dataset()
-    for prefix, ns in (("def", DEF), ("dcat", DCAT), ("dct", DCT), ("prov", PROV)):
-        data.bind(prefix, ns)
+def capture_records(s3, bucket):
+    """The successful catalogue captures in the bucket, per catalogue path, oldest first."""
     keys = []
     for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix="catalogue-history/observations/"):
         keys += [o["Key"] for o in page.get("Contents", [])]
@@ -571,33 +569,72 @@ def build_observations(s3, bucket, since):
         record = json.loads(s3.get_object(Bucket=bucket, Key=key)["Body"].read())
         if record.get("status") == "success":
             by_catalogue.setdefault(record["catalog"].split("/id/grid/")[-1], []).append(record)
+    for records in by_catalogue.values():
+        records.sort(key=lambda r: r["observed_at"])  # by time, whatever the key order
+    return by_catalogue
+
+
+def listing(s3, bucket, r):
+    """What one capture listed: (catalogue, dataset) pairs, and the capture's own graph (empty if not RDF)."""
+    snapshot = Graph()
+    if "rdf" in (r.get("content_type") or ""):
+        body = s3.get_object(Bucket=bucket, Key="catalogue-history/" + r["artifact_path"])["Body"].read()
+        snapshot.parse(data=body, format="xml")
+    listed = set(snapshot.subject_objects(DCAT.dataset))
+    if not listed:
+        listed = {(URIRef(r["source_url"]), URIRef(iri)) for iri in r.get("dataset_iris", [])}
+    return listed, snapshot
+
+
+def build_observations(by_catalogue, s3, bucket, since):
+    data = Dataset()
+    for prefix, ns in (("def", DEF), ("dcat", DCAT), ("dct", DCT), ("prov", PROV)):
+        data.bind(prefix, ns)
     for slug, records in by_catalogue.items():
-        records.sort(key=lambda r: r["observed_at"])  # the baseline is the latest in time, whatever the key order
         before = [r for r in records if r["observed_at"] < since]
         for r in before[-1:] + [r for r in records if r["observed_at"] >= since]:
-            snapshot = Graph()
-            if "rdf" in (r.get("content_type") or ""):
-                try:
-                    body = s3.get_object(Bucket=bucket, Key="catalogue-history/" + r["artifact_path"])["Body"].read()
-                    snapshot.parse(data=body, format="xml")
-                except Exception as e:  # one unreadable snapshot must not stop the build
-                    warn(f"{slug} observation {r['observed_at']}: snapshot not read ({type(e).__name__}: {e}); left out")
-                    continue
+            try:
+                listed, snapshot = listing(s3, bucket, r)
+            except Exception as e:  # one unreadable snapshot must not stop the build
+                warn(f"{slug} observation {r['observed_at']}: snapshot not read ({type(e).__name__}: {e}); left out")
+                continue
             stamp = datetime.fromisoformat(r["observed_at"]).strftime("%Y%m%dT%H%M%SZ")
             obs = ID[f"{slug}/observations/{stamp}"]
             data.add((obs, RDF.type, DEF.CatalogueObservation))
             data.add((obs, DEF.ofCatalogue, ID[slug]))
             data.add((obs, PROV.generatedAtTime, parse_date(r["observed_at"])))
             graph = data.graph(obs)
-            listed = set(snapshot.subject_objects(DCAT.dataset))
             for c, d in listed:
                 graph.add((c, DCAT.dataset, d))
                 for m in snapshot.objects(d, DCT.modified):
                     graph.add((d, DCT.modified, m))
-            if not listed:
-                for iri in r.get("dataset_iris", []):
-                    graph.add((URIRef(r["source_url"]), DCAT.dataset, URIRef(iri)))
     return data
+
+
+def latest_listings(by_catalogue, s3, bucket):
+    """model/data/catalogues.trig: what each catalogue listed in its latest readable capture.
+    One graph per catalogue, <catalogue>/latest, holding the publisher's statements; replaced
+    on every build. Written by hand, sorted, so a rebuild changes only what changed."""
+    lines = [f"@base <{ID}> .", "@prefix dcat: <http://www.w3.org/ns/dcat#> .", "@prefix dct: <http://purl.org/dc/terms/> .",
+             "@prefix prov: <http://www.w3.org/ns/prov#> .", "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .", ""]
+    for slug in sorted(by_catalogue):
+        for r in reversed(by_catalogue[slug]):
+            try:
+                listed, _ = listing(s3, bucket, r)
+                break
+            except Exception as e:
+                warn(f"{slug} capture {r['observed_at']}: not read ({type(e).__name__}: {e}); trying the one before")
+        else:
+            warn(f"{slug}: no readable capture; no listing written")
+            continue
+        graph = f"<{slug}/latest>"
+        lines += [f"{graph} dct:isVersionOf <{slug}> ;",
+                  f'    prov:generatedAtTime "{parse_date(r["observed_at"])}"^^xsd:dateTime .', "", f"{graph} {{"]
+        for c in sorted({c for c, _ in listed}):
+            datasets = sorted(d for c2, d in listed if c2 == c)
+            lines.append(f"    {c.n3()} dcat:dataset\n        " + ",\n        ".join(d.n3() for d in datasets) + " .")
+        lines += ["}", ""]
+    return "\n".join(lines)
 
 
 # ── Bucket ────────────────────────────────────────────────────────
@@ -671,13 +708,16 @@ def main():
     private.bind("def", DEF)
     archive(held, file_of, private, s3, bucket)
     print("Catalogue observations")
-    observations = build_observations(s3, bucket, args.observations_since)
+    captures = capture_records(s3, bucket)
+    observations = build_observations(captures, s3, bucket, args.observations_since)
+    listings = latest_listings(captures, s3, bucket)
 
     (OUT / "private").mkdir(parents=True, exist_ok=True)
     note = f"# Generated by model/build.py on {NOW.date()}. Do not edit.\n"
     for graph, name in ((b.g, "documents.ttl"), (b.schemas, "schemas.ttl"), (private, "private/copies.ttl")):
         (OUT / name).write_text(note + graph.serialize(format="turtle", base=str(ID)))
     (OUT / "observations.trig").write_text(note + observations.serialize(format="trig", base=str(ID)))
+    (OUT / "catalogues.trig").write_text(note + listings)
     report = {"files held": len(held), "series": len(set(b.g.subjects(RDF.type, DCAT.DatasetSeries))),
               "editions": len(set(b.g.subjects(RDF.type, DCAT.Dataset))),
               "profiles": sorted(b.profiles), "observations since": args.observations_since,

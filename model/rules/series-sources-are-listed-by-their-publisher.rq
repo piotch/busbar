@@ -1,26 +1,19 @@
 # A series' source (dct:source, given in model/series.ttl) is a dataset its publisher's
-# catalogue lists in our latest observation of that catalogue. A series without a source
-# is not checked: it may be published outside the catalogue.
+# catalogue lists in our latest capture of it (model/data/catalogues.trig). A series without
+# a source is not checked: it may be published outside the catalogue.
 # Returns violations; the expected answer is none.
 
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
 PREFIX dct:  <http://purl.org/dc/terms/>
-PREFIX def:  <https://busbar.example/def#>
-PREFIX prov: <http://www.w3.org/ns/prov#>
 
 SELECT ?series ?source ?problem WHERE {
   ?series a dcat:DatasetSeries ; dct:source ?source ; dct:publisher ?publisher .
   OPTIONAL { ?catalogue a dcat:Catalog ; dct:publisher ?publisher . }
-
-  # Listed in the latest observation of the catalogue: one with no later one.
-  BIND (EXISTS {
-          ?observation def:ofCatalogue ?catalogue ; prov:generatedAtTime ?t .
-          FILTER NOT EXISTS { ?later def:ofCatalogue ?catalogue ; prov:generatedAtTime ?t2 . FILTER (?t2 > ?t) }
-          GRAPH ?observation { ?c dcat:dataset ?source }
-        } AS ?listed)
-
+  BIND (EXISTS { ?latest dct:isVersionOf ?catalogue . } AS ?captured)
+  BIND (EXISTS { ?latest dct:isVersionOf ?catalogue . GRAPH ?latest { ?c dcat:dataset ?source } } AS ?listed)
   BIND (IF (!BOUND(?catalogue), "its publisher has no catalogue we observe",
-        IF (!?listed, "not listed in the latest observation of its publisher's catalogue", ""))
+        IF (!?captured, "no capture of its publisher's catalogue",
+        IF (!?listed,   "not listed in the latest capture of its publisher's catalogue", "")))
         AS ?problem)
   FILTER (?problem != "")
 }

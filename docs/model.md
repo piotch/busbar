@@ -30,7 +30,7 @@ flowchart LR
   end
   subgraph D[Document layer: what is published and what we hold]
     SE[Series] --> E[Edition] --> F[File] --> CP[Copy]
-    O[Catalogue observation] -- lists --> PD[Publisher's dataset]
+    O[Catalogue observation<br/>latest capture] -- lists --> PD[Publisher's dataset]
     SE -- source --> PD
   end
   S -- carries --> C
@@ -149,7 +149,7 @@ These questions are the model's acceptance tests.
 
 9. **Ended series** (December 2026): when a series stops and others take over, we say so with `dct:isReplacedBy` (hand-written, `model/data/replacements.ttl`). A replaced series' editions no longer count as latest. First use: the 2025 equipment-only LTDS CIM series, replaced by the per-case series.
 
-10. **Series and the publishers' catalogues** (December 2026): a series points at the dataset its files come from in the publisher's own catalogue, with `dct:source` and the catalogue's own IRI for that dataset. It is written by hand in `model/series.ttl`, and only with evidence: our download URL names the dataset, or one of our files is listed under it by name. Several series can share one dataset (NGED publishes all four licence areas' BSP and GSP groups as one dataset). When a publisher moves a series to a new dataset, the source follows the current one; older files keep their own download URLs. A rule checks that each source is listed in the latest observation of its publisher's catalogue, so a dataset a publisher removes or renames shows up. Series published outside the catalogue (LTDS CIM files at several DNOs, publishers whose catalogues we do not observe) have no source and are not checked.
+10. **Series and the publishers' catalogues** (December 2026): a series points at the dataset its files come from in the publisher's own catalogue, with `dct:source` and the catalogue's own IRI for that dataset. It is written by hand in `model/series.ttl`, and only with evidence: our download URL names the dataset, or one of our files is listed under it by name. Several series can share one dataset (NGED publishes all four licence areas' BSP and GSP groups as one dataset). When a publisher moves a series to a new dataset, the source follows the current one; older files keep their own download URLs. The build writes what each catalogue listed in its latest capture to `model/data/catalogues.trig` (one graph per catalogue, replaced on every build), and a rule checks each source against it, so a dataset a publisher removes or renames shows up. That file, not the observation history, is the catalogues' current state. Series published outside the catalogue (LTDS CIM files at several DNOs, publishers whose catalogues we do not observe) have no source and are not checked.
 
 ## Decisions still open
 
