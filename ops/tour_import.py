@@ -16,6 +16,7 @@ import hashlib
 import sqlite3
 import sys
 from pathlib import Path, PurePosixPath
+from urllib.parse import quote
 
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
@@ -163,7 +164,8 @@ def store(s3, bucket, r):
         s3.put_object(Bucket=bucket, Key=key, Body=data, Metadata=metadata, ContentType=r["media"])
     etag = s3.head_object(Bucket=bucket, Key=key)["ETag"].strip('"')
     stored = s3.get_object(Bucket=bucket, Key=key)["Body"].read()
-    if hashlib.md5(data).hexdigest() != etag or hashlib.sha256(stored).hexdigest() != r["sha"]:
+    # A multipart upload's ETag ("<md5>-N") is not an MD5: the SHA-256 of the stored bytes decides.
+    if ("-" not in etag and hashlib.md5(data).hexdigest() != etag) or hashlib.sha256(stored).hexdigest() != r["sha"]:
         raise RuntimeError(f"stored copy of {r['name']} does not match ({key})")
 
 
@@ -183,10 +185,18 @@ def main():
     if not new or not args.apply:
         return
     s3, bucket = bucket_client()
+    stored = []
     for r in new:
-        store(s3, bucket, r)
-    write_files(records + new, args.files)
-    print(f"stored {len(new)} files in the bucket and added them to {args.files.relative_to(REPO)}")
+        if r["url"]:
+            r["url"] = quote(r["url"], safe=":/?#[]@!$&'()*+,;=%~")  # e.g. a space in a publisher's URL
+        try:
+            store(s3, bucket, r)
+        except Exception as e:  # one file must not keep the others out of files.ttl
+            print(f"  ! {r['name']}: not stored ({type(e).__name__}: {e}); left out of files.ttl")
+            continue
+        stored.append(r)
+    write_files(records + stored, args.files)
+    print(f"stored {len(stored)} of {len(new)} files in the bucket and added them to {args.files.relative_to(REPO)}")
 
 
 if __name__ == "__main__":
