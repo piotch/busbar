@@ -606,8 +606,10 @@ def build_observations(by_catalogue, s3, bucket, since):
                 continue
             moment = datetime.fromisoformat(r["observed_at"])
             moment = (moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)).astimezone(timezone.utc)
-            stamp = moment.strftime("%Y%m%dT%H%M%S") + (f".{moment.microsecond:06d}" if moment.microsecond else "") + "Z"
-            obs = ID[f"{slug}/observations/{stamp}"]
+            # To the second; the fraction is added only when another capture took that second.
+            obs = ID[f"{slug}/observations/{moment.strftime('%Y%m%dT%H%M%SZ')}"]
+            if (obs, RDF.type, DEF.CatalogueObservation) in data:
+                obs = ID[f"{slug}/observations/{moment.strftime('%Y%m%dT%H%M%S.%fZ')}"]
             if (obs, RDF.type, DEF.CatalogueObservation) in data:
                 warn(f"{slug} observation {r['observed_at']}: another capture has the same time; left out")
                 continue
