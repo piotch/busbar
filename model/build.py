@@ -358,6 +358,10 @@ def releases(day_key, group):
     if all(times) and len(set(times)) == len(times):
         result = [(f"{day_key}T{t}", [h]) for t, h in zip(times, ordered)]
     else:
+        for a, c in zip(ordered, ordered[1:]):
+            if (str(a.published or ""), a.first_seen) == (str(c.published or ""), c.first_seen):
+                warn(f"{c.name} ({c.series}, {day_key}): re-published with no time to order the copies by; "
+                     "ordered by checksum, so which is latest may be wrong")
         result = [(day_key if i == 0 else f"{day_key}-{i + 1}", [h]) for i, h in enumerate(ordered)]
     result[-1][1].extend(companions)
     return result
