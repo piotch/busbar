@@ -543,6 +543,20 @@ def known_not_held(b, files):
                edition=edition, conforms=conforms, url=str(files.value(f, DCAT.downloadURL)))
 
 
+# ── Where series are listed in their publishers' catalogues ──────
+
+def sources(b, series):
+    """dct:source from series.ttl onto the built series: the same series, or for LTDS CIM
+    each case series the build made under the licence-area entry."""
+    built = set(b.g.subjects(RDF.type, DCAT.DatasetSeries))
+    for s, source in series.subject_objects(DCT.source):
+        targets = [s] if s in built else [x for x in built if str(x).startswith(f"{s}/")]
+        if not targets:
+            warn(f"series.ttl gives a source for {path_of(s)}, which has no files")
+        for t in targets:
+            b.g.add((t, DCT.source, source))
+
+
 # ── Catalogue observations ────────────────────────────────────────
 
 def build_observations(s3, bucket, since):
@@ -649,6 +663,7 @@ def main():
     for h, path in build_cim(b, [h for h in held.values() if h.kind == "ltds-cim"], s3, bucket):
         file_of[h.sha] = path
     known_not_held(b, files)
+    sources(b, series)
     b.chain()
 
     print("Archiving")
