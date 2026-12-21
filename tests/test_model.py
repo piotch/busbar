@@ -67,17 +67,18 @@ class ModelChecks:
     def setUpClass(cls):
         if not (cls.folder / "expected").is_dir():
             raise unittest.SkipTest(f"{cls.folder} has not been built")
-        if not (cls.folder / "private").is_dir():
-            raise unittest.SkipTest(f"{cls.folder}/private is not here (git-ignored): held answers need it")
-        cls.full = load(cls.folder, include_private=True)
         cls.public = load(cls.folder, include_private=False)
+        # private/ is git-ignored: without it only the answers about what we hold are skipped.
+        cls.full = load(cls.folder, include_private=True) if (cls.folder / "private").is_dir() else None
 
     def test_questions(self):
         for query in sorted((MODEL / "questions").glob("*.rq")):
             with self.subTest(query.stem):
+                if self.full is None and "def:verifiedAt" in query.read_text():
+                    self.skipTest(f"{self.folder}/private is not here (git-ignored): {query.stem} needs it")
                 with (self.folder / "expected" / f"{query.stem}.csv").open(newline="") as f:
                     expected = list(csv.reader(f))[1:]
-                self.assertEqual(sorted(answer(self.full, query)), sorted(expected))
+                self.assertEqual(sorted(answer(self.full or self.public, query)), sorted(expected))
 
     def test_q2_week_is_within_the_stored_observations(self):
         report = self.folder / "build-report.json"
@@ -93,7 +94,7 @@ class ModelChecks:
     def test_rules(self):
         for query in sorted((MODEL / "rules").glob("*.rq")):
             with self.subTest(query.stem):
-                graph = self.public if query.stem.startswith("public-") else self.full
+                graph = self.public if query.stem.startswith("public-") or self.full is None else self.full
                 self.assertEqual(answer(graph, query), [])
 
 
