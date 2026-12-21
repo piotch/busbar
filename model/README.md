@@ -5,12 +5,13 @@ The rebuilt model described in [docs/model.md](../docs/model.md).
 | Folder | What it holds |
 |---|---|
 | `def.ttl` | The few local terms the model needs |
-| `sources.ttl` | Each series and where its files come from: Tour items, files held only in our archive, files we know by checksum but do not hold, publisher dates we know to be wrong. Edit this to rename or regroup series. Read by the build, not published as is |
+| `series.ttl` | The series we keep, how the build reads their files, and publisher dates we know to be wrong. Edit this to rename or regroup series. Read by the build, not published as is |
+| `files.ttl` | Every file we hold, under its series: name, media type, size, checksum, dates, source URL; and files we know by checksum only. Read by the build |
 | `ecr-columns.ttl` | The ECR columns whose meaning we know: concept, datatype and unit (matched on letters and digits only). Read by the build |
-| `build.py` | Builds `data/` from the sources; `--upload` archives held files in the bucket |
+| `build.py` | Builds `data/` from `series.ttl`, `files.ttl`, `ecr-columns.ttl` and the bucket |
 | `data/` | The real graph. `reference.ttl`, `bridge.ttl`, `grid.ttl`, `findings.ttl` and `replacements.ttl` are hand-written; the rest is generated, with a `build-report.json` |
 | `findings.py` | Writes [docs/producer-findings.md](../docs/producer-findings.md) from `data/findings.ttl` |
-| `data/private/` | Where files are held. Generated, git-ignored, never published |
+| `data/private/` | Where files are held, and a local cache of their bytes. Generated, git-ignored, never published |
 | `sample/` | A small hand-written graph used to explain and test the model |
 | `questions/` | The questions as SPARQL |
 | `*/expected/` | The expected answer to each question, for that folder's data |
@@ -19,7 +20,7 @@ The rebuilt model described in [docs/model.md](../docs/model.md).
 Build the real graph, then run the checks on both folders, from the repository root:
 
 ```bash
-uv run --extra s3 python model/build.py            # add --upload to archive new files
+uv run --extra s3 python model/build.py            # needs bucket access, nothing else
 uv run python -m unittest tests.test_model -v
 uv run python model/findings.py                    # after editing data/findings.ttl
 ```
@@ -34,9 +35,17 @@ is (series, edition, original name) is in the graph; the original file name and
 source URL are also kept as object metadata. A copy counts as held only once it
 has been read back and its checksum matched (`def:verifiedAt`).
 
-Files that are not in Tour exist only in the archive. `sources.ttl` lists them under
-their series (`def:archiveFile`), with the publisher dates we recorded at download time
-(HTTP `Last-Modified`, NGED's CKAN metadata), which are not in the archive objects.
+`files.ttl` lists every file in the archive under its series (`def:archiveFile`), with
+the dates we recorded when it was downloaded (the publisher's date: HTTP `Last-Modified`,
+catalogue metadata; and the date we first had it), which are not in the archive objects.
+The build reads only this list and the bucket, and caches the bytes it reads in
+`data/private/cache/`, checked by checksum.
+
+New files come in through `files.ttl` and the archive together. For files downloaded by
+Tour, a separate project, `ops/tour_import.py` does both: it finds what `files.ttl` does
+not list yet, stores it in the bucket, checks the stored copy and adds it to the list
+(`--apply`; without it, it only reports). `ops/tour-items.ttl` says which series each
+Tour item feeds. Nothing else in Busbar reads Tour.
 
 The expected answers for `data/` are derived without the SPARQL queries, so the tests
 check that the queries say what we mean: `data/expected/derive.py` walks the graph in

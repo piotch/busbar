@@ -33,4 +33,3 @@
 <uk/licence-areas/npgy>   a dct:Location ; skos:notation "NPgY" ;   skos:prefLabel "Yorkshire (NPG)" .
 
 <archives/bucket> a def:Archive ; skos:prefLabel "Busbar bucket, archive/ prefix" .
-<archives/tour>   a def:Archive ; skos:prefLabel "Tour inventory files" .

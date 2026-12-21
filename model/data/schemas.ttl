@@ -188,10 +188,6 @@
         csvw:Schema ;
     csvw:column ( [ csvw:name "Licence	" ] [ csvw:name "GSP Group" ] [ csvw:name "BSP Group" ] [ csvw:name "Primary Substation" ] [ csvw:name "Node" ] [ csvw:name "Status" ] [ csvw:name "Operating Voltage" ] [ csvw:name "Current Year Max Demand" ] [ csvw:name "Current Year Power Factor" ] [ csvw:name "Forecast Year 1" ] [ csvw:name "Forecast Year 2" ] [ csvw:name "Forecast Year 3" ] [ csvw:name "Forecast Year 4" ] [ csvw:name "Forecast Year 5" ] [ csvw:name "Firm Capacity of Substation" ] [ csvw:name "Minimum demand Scaling Factor (%)" ] [ csvw:name "" ] ) .
 
-<https://busbar.example/id/uk/dno/nged/schemas/transformer-flows-1> a dct:Standard,
-        csvw:Schema ;
-    csvw:column ( [ csvw:name "name" ] [ csvw:name "voltage" ] [ csvw:name "type" ] [ csvw:name "licence" ] [ csvw:name "min_transformer_flow" ] [ csvw:name "max_transformer_flow" ] [ csvw:name "source" ] ) .
-
 <https://busbar.example/id/uk/dno/npg/schemas/dno-boundaries-1> a dct:Standard,
         csvw:Schema ;
     csvw:column ( [ csvw:name "geo_point_2d" ] [ csvw:name "geo_shape" ] [ csvw:name "longname" ] ) .
@@ -399,10 +395,6 @@
 <https://busbar.example/id/uk/dno/spen/schemas/technical-limits-spm-1> a dct:Standard,
         csvw:Schema ;
     csvw:column ( [ csvw:name "licence_area" ] [ csvw:name "gsp_name" ] [ csvw:name "gsp_technical_export_limit_mw_at_all_times" ] [ csvw:name "gsp_technical_import_limit_winter_mw_01_dec_28_feb" ] [ csvw:name "gsp_technical_import_limit_access_period_mw_01_mar_31_may_01_sep_30_nov" ] [ csvw:name "gsp_technical_import_limit_summer_solar_max_mw_01_jun_31_aug" ] [ csvw:name "gsp_technical_import_limit_summer_solar_min_mw_01_jun_31_aug" ] ) .
-
-<https://busbar.example/id/uk/dno/spen/schemas/tfs-1> a dct:Standard,
-        csvw:Schema ;
-    csvw:column ( [ csvw:name "name" ] [ csvw:name "licence" ] [ csvw:name "type" ] [ csvw:name "min_transformer_flow" ] [ csvw:name "max_transformer_flow" ] ) .
 
 <https://busbar.example/id/uk/dno/ssen/schemas/bsp-groups-sepd-1> a dct:Standard,
         csvw:Schema ;

@@ -34,7 +34,8 @@ wrong in this publisher's latest release?*
 
 ```bash
 uv run python -m unittest discover -s tests       # all checks
-uv run --extra s3 python model/build.py           # rebuild the graph (needs bucket access and Tour)
+uv run --extra s3 python model/build.py           # rebuild the graph (needs bucket access)
+uv run --extra s3 python ops/tour_import.py       # list new files downloaded by Tour; --apply to archive them
 ```
 
 ## Standards

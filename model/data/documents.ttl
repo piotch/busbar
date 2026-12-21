@@ -283,11 +283,6 @@
     dcat:inSeries <https://busbar.example/id/uk/dno/nged/primary-substations-gis> ;
     def:firstSeen "2026-05-27"^^xsd:date .
 
-<https://busbar.example/id/uk/dno/nged/transformer-flows/2026-05-27> a dcat:Dataset ;
-    dcat:distribution <https://busbar.example/id/uk/dno/nged/transformer-flows/2026-05-27/csv> ;
-    dcat:inSeries <https://busbar.example/id/uk/dno/nged/transformer-flows> ;
-    def:firstSeen "2026-05-27"^^xsd:date .
-
 <https://busbar.example/id/uk/dno/npg/dno-boundaries/2025-05-06> a dcat:Dataset ;
     dct:issued "2025-05-06T13:10:53.350000+00:00"^^xsd:dateTime ;
     dcat:distribution <https://busbar.example/id/uk/dno/npg/dno-boundaries/2025-05-06/csv> ;
@@ -710,11 +705,6 @@
     dct:issued "2024-04-10T10:20:01+00:00"^^xsd:dateTime ;
     dcat:distribution <https://busbar.example/id/uk/dno/spen/technical-limits/spm/2024-04-10/csv> ;
     dcat:inSeries <https://busbar.example/id/uk/dno/spen/technical-limits/spm> .
-
-<https://busbar.example/id/uk/dno/spen/tfs/2026-06-10> a dcat:Dataset ;
-    dcat:distribution <https://busbar.example/id/uk/dno/spen/tfs/2026-06-10/csv> ;
-    dcat:inSeries <https://busbar.example/id/uk/dno/spen/tfs> ;
-    def:firstSeen "2026-06-10"^^xsd:date .
 
 <https://busbar.example/id/uk/dno/ssen/bsp-groups/sepd/2026-10-19> a dcat:Dataset ;
     dct:issued "2026-10-19T13:15:39.905506+00:00"^^xsd:dateTime ;
@@ -2132,18 +2122,6 @@
             spdx:checksumValue "3eb345c8e6fa2f1a8f9fe0408e5fea8d1a6cfdcb2cfabd88b27361110fb8a085" ] ;
     dcat:byteSize "385024"^^xsd:nonNegativeInteger ;
     dcat:mediaType "application/geopackage+sqlite3" .
-
-<https://busbar.example/id/uk/dno/nged/transformer-flows> a dcat:DatasetSeries ;
-    dct:publisher <https://busbar.example/id/uk/dno/nged> ;
-    dct:title "NGED transformer flows" .
-
-<https://busbar.example/id/uk/dno/nged/transformer-flows/2026-05-27/csv> a dcat:Distribution ;
-    dct:conformsTo <https://busbar.example/id/uk/dno/nged/schemas/transformer-flows-1> ;
-    dct:identifier "nged_transformer_flows_preprocessed.csv" ;
-    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-            spdx:checksumValue "70ea9ce5aab635c4177ab4be243c699871c9b9de6de2f30d59c7bb9167005532" ] ;
-    dcat:byteSize "83221"^^xsd:nonNegativeInteger ;
-    dcat:mediaType "text/csv" .
 
 <https://busbar.example/id/uk/dno/npg/dno-boundaries> a dcat:DatasetSeries ;
     dct:publisher <https://busbar.example/id/uk/dno/npg> ;
@@ -6556,18 +6534,6 @@
             spdx:checksumValue "8dd9cc502af15e4b33e418ddc978a686003a4ecb1b685d66c8543e086f5af606" ] ;
     dcat:byteSize "981"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/spm-technical-limits/exports/csv> ;
-    dcat:mediaType "text/csv" .
-
-<https://busbar.example/id/uk/dno/spen/tfs> a dcat:DatasetSeries ;
-    dct:publisher <https://busbar.example/id/uk/dno/spen> ;
-    dct:title "SPEN transformer table (Tour item tfs)" .
-
-<https://busbar.example/id/uk/dno/spen/tfs/2026-06-10/csv> a dcat:Distribution ;
-    dct:conformsTo <https://busbar.example/id/uk/dno/spen/schemas/tfs-1> ;
-    dct:identifier "spen_transformer_flows_preprocessed.csv" ;
-    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-            spdx:checksumValue "b15c1e3f8ecce0cf267cc2b03ea4be84a3b45369a3e1b1c586def3adb960aead" ] ;
-    dcat:byteSize "77684"^^xsd:nonNegativeInteger ;
     dcat:mediaType "text/csv" .
 
 <https://busbar.example/id/uk/dno/ssen/bsp-groups/sepd/2025-12-23> a dcat:Dataset ;
