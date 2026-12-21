@@ -30,7 +30,8 @@ flowchart LR
   end
   subgraph D[Document layer: what is published and what we hold]
     SE[Series] --> E[Edition] --> F[File] --> CP[Copy]
-    O[Catalogue observation] -- lists --> SE
+    O[Catalogue observation<br/>latest capture] -- lists --> PD[Publisher's dataset]
+    SE -- source --> PD
   end
   S -- carries --> C
   F -- conforms to --> S
@@ -53,6 +54,7 @@ Rules:
 - Knowing an edition is not the same as holding its file. We hold a file only when a copy is recorded **and** has been checked.
 - Copying a file to another location adds a copy. It does not create a new edition or a new file.
 - An observation is not an edition. One observation can show several editions, and many observations can show the same one.
+- A series names the dataset it comes from in its publisher's catalogue (`dct:source`), when we have evidence for it. A series without one is not a problem: many are published outside the catalogue.
 
 Standard terms: `dcat:DatasetSeries`, `dcat:Dataset` (edition), `dcat:Distribution` with `spdx:checksum` (file). Copies and observations are the only local terms.
 
@@ -147,6 +149,8 @@ These questions are the model's acceptance tests.
 
 9. **Ended series** (December 2026): when a series stops and others take over, we say so with `dct:isReplacedBy` (hand-written, `model/data/replacements.ttl`). A replaced series' editions no longer count as latest. First use: the 2025 equipment-only LTDS CIM series, replaced by the per-case series.
 
+10. **Series and the publishers' catalogues** (December 2026): a series points at the dataset its files come from in the publisher's own catalogue, with `dct:source` and the catalogue's own IRI for that dataset. It is written by hand in `model/series.ttl`, and only with evidence: our download URL names the dataset, or one of our files is listed under it by name. Several series can share one dataset (NGED publishes all four licence areas' BSP and GSP groups as one dataset). When a publisher moves a series to a new dataset, the source follows the current one; older files keep their own download URLs. The build writes what each catalogue listed in its latest capture to `model/data/catalogues.trig` (one graph per catalogue, replaced on every build), and a rule checks each source against it, so a dataset a publisher removes or renames shows up. That file, not the observation history, is the catalogues' current state. Series published outside the catalogue (LTDS CIM files at several DNOs, publishers whose catalogues we do not observe) have no source and are not checked.
+
 ## Decisions still open
 
-10. **Whether pandapower needs more than a view**, for example unit or naming conversions. Decide this once the first view is written.
+11. **Whether pandapower needs more than a view**, for example unit or naming conversions. Decide this once the first view is written.

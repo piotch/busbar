@@ -5,7 +5,7 @@ The rebuilt model described in [docs/model.md](../docs/model.md).
 | Folder | What it holds |
 |---|---|
 | `def.ttl` | The few local terms the model needs |
-| `series.ttl` | The series we keep, how the build reads their files, and publisher dates we know to be wrong. Edit this to rename or regroup series. Read by the build, not published as is |
+| `series.ttl` | The series we keep, how the build reads their files, publisher dates we know to be wrong, and the dataset each comes from in its publisher's catalogue (`dct:source`). Edit this to rename or regroup series. Read by the build, not published as is |
 | `files.ttl` | Every file we hold, under its series: name, media type, size, checksum, dates, source URL; and files we know by checksum only. Read by the build |
 | `ecr-columns.ttl` | The ECR columns whose meaning we know: concept, datatype and unit (matched on letters and digits only). Read by the build |
 | `build.py` | Builds `data/` from `series.ttl`, `files.ttl`, `ecr-columns.ttl` and the bucket |

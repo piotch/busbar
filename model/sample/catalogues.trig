@@ -1,0 +1,19 @@
+# Document layer, sample: the latest capture of the ENWL catalogue, as model/build.py
+# writes it to model/data/catalogues.trig. The datasets match the last observation in
+# observations.trig; only the ECR dataset address is real.
+
+@base <https://busbar.example/id/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix enwl: <https://electricitynorthwest.opendatasoft.com/explore/dataset/> .
+
+<uk/dno/enwl/catalogue/latest> dct:isVersionOf <uk/dno/enwl/catalogue> ;
+    prov:generatedAtTime "2026-12-18T06:00:00Z"^^xsd:dateTime .
+
+<uk/dno/enwl/catalogue/latest> {
+    <https://electricitynorthwest.opendatasoft.com/explore/> dcat:dataset
+        enwl:enwl-embedded-capacity-register-2-1mw-and-above, enwl:example-heatmap,
+        enwl:example-substations, enwl:example-faults .
+}

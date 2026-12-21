@@ -1,0 +1,19 @@
+# A series' source (dct:source, given in model/series.ttl) is a dataset its publisher's
+# catalogue lists in our latest capture of it (model/data/catalogues.trig). A series without
+# a source is not checked: it may be published outside the catalogue.
+# Returns violations; the expected answer is none.
+
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+
+SELECT ?series ?source ?problem WHERE {
+  ?series a dcat:DatasetSeries ; dct:source ?source ; dct:publisher ?publisher .
+  OPTIONAL { ?catalogue a dcat:Catalog ; dct:publisher ?publisher . }
+  BIND (EXISTS { ?latest dct:isVersionOf ?catalogue . } AS ?captured)
+  BIND (EXISTS { ?latest dct:isVersionOf ?catalogue . GRAPH ?latest { ?c dcat:dataset ?source } } AS ?listed)
+  BIND (IF (!BOUND(?catalogue), "its publisher has no catalogue we observe",
+        IF (!?captured, "no capture of its publisher's catalogue",
+        IF (!?listed,   "not listed in the latest capture of its publisher's catalogue", "")))
+        AS ?problem)
+  FILTER (?problem != "")
+}

@@ -7,6 +7,11 @@
 #                  packages (an LTDS CIM entry names a licence area; the build splits its
 #                  packages into one series per case)
 # def:wrongIssued  a publisher date we know to be wrong: first-seen dates are used instead
+# dct:source       the dataset in the publisher's own catalogue that the series' files come
+#                  from, as that catalogue names it. Given only with evidence: our download
+#                  URL names the dataset, or our file is listed under it by name. A series
+#                  without one is published outside the catalogue (often LTDS CIM files or
+#                  other publishers' own pages) or not matched yet; neither is a problem.
 
 @base <https://busbar.example/id/> .
 @prefix dct:  <http://purl.org/dc/terms/> .
@@ -25,19 +30,24 @@
 # ── uk/dno/enwl ─────────────────────────────────────────────────
 
 <uk/dno/enwl/boundary-flow-gsp-xy> def:kind def:table ;
-    dct:title "ENWL GSP boundary flow locations" .
+    dct:title "ENWL GSP boundary flow locations" ;
+    dct:source <https://electricitynorthwest.opendatasoft.com/explore/dataset/enwl-boundary-flow-gsp-xy/> .
 
 <uk/dno/enwl/boundary-flow-merge> def:kind def:table ;
-    dct:title "ENWL GSP boundary flows" .
+    dct:title "ENWL GSP boundary flows" ;
+    dct:source <https://electricitynorthwest.opendatasoft.com/explore/dataset/enwl-boundary-flow-merge/> .
 
 <uk/dno/enwl/bsp-groups> def:kind def:table ;
-    dct:title "ENWL BSP groups" .
+    dct:title "ENWL BSP groups" ;
+    dct:source <https://electricitynorthwest.opendatasoft.com/explore/dataset/enwl-substation-bsp-polygons/> .
 
 <uk/dno/enwl/ecr> def:kind def:table ;
-    dct:title "ENWL Embedded Capacity Register 1 MW and above" .
+    dct:title "ENWL Embedded Capacity Register 1 MW and above" ;
+    dct:source <https://electricitynorthwest.opendatasoft.com/explore/dataset/enwl-embedded-capacity-register-2-1mw-and-above/> .
 
 <uk/dno/enwl/gsp-groups> def:kind def:table ;
-    dct:title "ENWL GSP groups" .
+    dct:title "ENWL GSP groups" ;
+    dct:source <https://electricitynorthwest.opendatasoft.com/explore/dataset/enwl-substation-gsp-polygons/> .
 
 <uk/dno/enwl/ltds-cim/spenw> def:kind def:cimPackages ;
     dct:title "ENWL LTDS CIM" .
@@ -46,7 +56,8 @@
     dct:title "ENWL LTDS table 3 load data workbook" .
 
 <uk/dno/enwl/substation-numbers> def:kind def:table ;
-    dct:title "ENWL substation numbers" .
+    dct:title "ENWL substation numbers" ;
+    dct:source <https://electricitynorthwest.opendatasoft.com/explore/dataset/enwl-substation/> .
 
 <uk/dno/enwl/substations-gis> def:kind def:table ;
     dct:title "ENWL substations (GIS)" .
@@ -54,49 +65,64 @@
 # ── uk/dno/nged ─────────────────────────────────────────────────
 
 <uk/dno/nged/bsp-groups/emids> def:kind def:table ;
-    dct:title "NGED East Midlands BSP groups" .
+    dct:title "NGED East Midlands BSP groups" ;
+    dct:source <https://connecteddata.nationalgrid.co.uk/dataset/d8e73301-e26a-4b5f-8eb5-e9a2f1b61338> .
 
 <uk/dno/nged/bsp-groups/swales> def:kind def:table ;
-    dct:title "NGED South Wales BSP groups" .
+    dct:title "NGED South Wales BSP groups" ;
+    dct:source <https://connecteddata.nationalgrid.co.uk/dataset/d8e73301-e26a-4b5f-8eb5-e9a2f1b61338> .
 
 <uk/dno/nged/bsp-groups/swest> def:kind def:table ;
-    dct:title "NGED South West BSP groups" .
+    dct:title "NGED South West BSP groups" ;
+    dct:source <https://connecteddata.nationalgrid.co.uk/dataset/d8e73301-e26a-4b5f-8eb5-e9a2f1b61338> .
 
 <uk/dno/nged/bsp-groups/wmids> def:kind def:table ;
-    dct:title "NGED West Midlands BSP groups" .
+    dct:title "NGED West Midlands BSP groups" ;
+    dct:source <https://connecteddata.nationalgrid.co.uk/dataset/d8e73301-e26a-4b5f-8eb5-e9a2f1b61338> .
 
 <uk/dno/nged/ecr> def:kind def:table ;
-    dct:title "NGED Embedded Capacity Register" .
+    dct:title "NGED Embedded Capacity Register" ;
+    dct:source <https://connecteddata.nationalgrid.co.uk/dataset/55621879-bd56-48d8-8179-36daa38ede99> .
 
 <uk/dno/nged/firm-capacity> def:kind def:table ;
-    dct:title "NGED LTDS tabular model firm capacity" .
+    dct:title "NGED LTDS tabular model firm capacity" ;
+    dct:source <https://connecteddata.nationalgrid.co.uk/dataset/5c3c9ca0-5c57-4cdc-99be-f31e38d1e825> .
 
 <uk/dno/nged/gsp-groups/emids> def:kind def:table ;
-    dct:title "NGED East Midlands GSP groups" .
+    dct:title "NGED East Midlands GSP groups" ;
+    dct:source <https://connecteddata.nationalgrid.co.uk/dataset/d8e73301-e26a-4b5f-8eb5-e9a2f1b61338> .
 
 <uk/dno/nged/gsp-groups/swales> def:kind def:table ;
-    dct:title "NGED South Wales GSP groups" .
+    dct:title "NGED South Wales GSP groups" ;
+    dct:source <https://connecteddata.nationalgrid.co.uk/dataset/d8e73301-e26a-4b5f-8eb5-e9a2f1b61338> .
 
 <uk/dno/nged/gsp-groups/swest> def:kind def:table ;
-    dct:title "NGED South West GSP groups" .
+    dct:title "NGED South West GSP groups" ;
+    dct:source <https://connecteddata.nationalgrid.co.uk/dataset/d8e73301-e26a-4b5f-8eb5-e9a2f1b61338> .
 
 <uk/dno/nged/gsp-groups/wmids> def:kind def:table ;
-    dct:title "NGED West Midlands GSP groups" .
+    dct:title "NGED West Midlands GSP groups" ;
+    dct:source <https://connecteddata.nationalgrid.co.uk/dataset/d8e73301-e26a-4b5f-8eb5-e9a2f1b61338> .
 
 <uk/dno/nged/ltds-cim/emids> def:kind def:cimPackages ;
-    dct:title "NGED East Midlands LTDS CIM" .
+    dct:title "NGED East Midlands LTDS CIM" ;
+    dct:source <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78> .
 
 <uk/dno/nged/ltds-cim/swales> def:kind def:cimPackages ;
-    dct:title "NGED South Wales LTDS CIM" .
+    dct:title "NGED South Wales LTDS CIM" ;
+    dct:source <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78> .
 
 <uk/dno/nged/ltds-cim/swest> def:kind def:cimPackages ;
-    dct:title "NGED South West LTDS CIM" .
+    dct:title "NGED South West LTDS CIM" ;
+    dct:source <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78> .
 
 <uk/dno/nged/ltds-cim/wmids> def:kind def:cimPackages ;
-    dct:title "NGED West Midlands LTDS CIM" .
+    dct:title "NGED West Midlands LTDS CIM" ;
+    dct:source <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78> .
 
 <uk/dno/nged/ltds-publication-notes> def:kind def:document ;
-    dct:title "NGED LTDS CIM supplementary publication notes" .
+    dct:title "NGED LTDS CIM supplementary publication notes" ;
+    dct:source <https://connecteddata.nationalgrid.co.uk/dataset/7367f8a5-7714-4647-84db-dc35119bea78> .
 
 <uk/dno/nged/primary-substations-gis> def:kind def:table ;
     dct:title "NGED primary substations (GIS)" .
@@ -104,61 +130,77 @@
 # ── uk/dno/npg ──────────────────────────────────────────────────
 
 <uk/dno/npg/dno-boundaries> def:kind def:table ;
-    dct:title "NPG DNO boundaries" .
+    dct:title "NPG DNO boundaries" ;
+    dct:source <https://northernpowergrid.opendatasoft.com/explore/dataset/all_dno_boundaries/> .
 
 <uk/dno/npg/ecr> def:kind def:table ;
-    dct:title "NPG Embedded Capacity Register" .
+    dct:title "NPG Embedded Capacity Register" ;
+    dct:source <https://northernpowergrid.opendatasoft.com/explore/dataset/embedded-capacity-register/> .
 
 <uk/dno/npg/ecr-monthly> def:kind def:table ;
     dct:title "NPG Embedded Capacity Register monthly workbook" .
 
 <uk/dno/npg/groups> def:kind def:table ;
-    dct:title "NPG substation groups" .
+    dct:title "NPG substation groups" ;
+    dct:source <https://northernpowergrid.opendatasoft.com/explore/dataset/substation_combined_service_areas/> .
 
 <uk/dno/npg/heatmap-substation-areas> def:kind def:table ;
-    dct:title "NPG heat map substation areas" .
+    dct:title "NPG heat map substation areas" ;
+    dct:source <https://northernpowergrid.opendatasoft.com/explore/dataset/heatmapsubstationareas/> .
 
 <uk/dno/npg/ltds-cim/npgn> def:kind def:cimPackages ;
     dct:title "NPG Northeast LTDS CIM" ;
     def:wrongIssued "2023-11-08"^^xsd:date ;
-    skos:note "NPG's portal gives this date to the Dec 2025 and May 2026 packages, which differ; it predates both" .
+    skos:note "NPG's portal gives this date to the Dec 2025 and May 2026 packages, which differ; it predates both" ;
+    dct:source <https://northernpowergrid.opendatasoft.com/explore/dataset/ltds-zips/> .
 
 <uk/dno/npg/ltds-cim/npgy> def:kind def:cimPackages ;
     dct:title "NPG Yorkshire LTDS CIM" ;
     def:wrongIssued "2023-11-08"^^xsd:date ;
-    skos:note "NPG's portal gives this date to the Dec 2025 and May 2026 packages, which differ; it predates both" .
+    skos:note "NPG's portal gives this date to the Dec 2025 and May 2026 packages, which differ; it predates both" ;
+    dct:source <https://northernpowergrid.opendatasoft.com/explore/dataset/ltds-zips/> .
 
 <uk/dno/npg/ltds-statement/npgn> def:kind def:document ;
-    dct:title "NPG Northeast LTDS statement" .
+    dct:title "NPG Northeast LTDS statement" ;
+    dct:source <https://northernpowergrid.opendatasoft.com/explore/dataset/ltds-documents/> .
 
 <uk/dno/npg/ltds-statement/npgy> def:kind def:document ;
-    dct:title "NPG Yorkshire LTDS statement" .
+    dct:title "NPG Yorkshire LTDS statement" ;
+    dct:source <https://northernpowergrid.opendatasoft.com/explore/dataset/ltds-documents/> .
 
 <uk/dno/npg/substations> def:kind def:table ;
-    dct:title "NPG substations" .
+    dct:title "NPG substations" ;
+    dct:source <https://northernpowergrid.opendatasoft.com/explore/dataset/substation_sites_list/> .
 
 # ── uk/dno/spen ─────────────────────────────────────────────────
 
 <uk/dno/spen/bsp-groups/spm> def:kind def:table ;
-    dct:title "SPEN SP Manweb BSP groups" .
+    dct:title "SPEN SP Manweb BSP groups" ;
+    dct:source <https://spenergynetworks.opendatasoft.com/explore/dataset/ndp-spm-grid-group-polygons/> .
 
 <uk/dno/spen/dg-connections-network-info/spd> def:kind def:table ;
-    dct:title "SPEN SP Distribution DG connections network information" .
+    dct:title "SPEN SP Distribution DG connections network information" ;
+    dct:source <https://spenergynetworks.opendatasoft.com/explore/dataset/spd-dg-connections-network-info/> .
 
 <uk/dno/spen/ecr> def:kind def:table ;
-    dct:title "SPEN Embedded Capacity Register" .
+    dct:title "SPEN Embedded Capacity Register" ;
+    dct:source <https://spenergynetworks.opendatasoft.com/explore/dataset/embedded-capacity-register/> .
 
 <uk/dno/spen/gsp-groups/spd> def:kind def:table ;
-    dct:title "SPEN SP Distribution GSP groups" .
+    dct:title "SPEN SP Distribution GSP groups" ;
+    dct:source <https://spenergynetworks.opendatasoft.com/explore/dataset/spd-dfes-substation-polygons-gsp/> .
 
 <uk/dno/spen/gsp-groups/spm> def:kind def:table ;
-    dct:title "SPEN SP Manweb GSP groups" .
+    dct:title "SPEN SP Manweb GSP groups" ;
+    dct:source <https://spenergynetworks.opendatasoft.com/explore/dataset/spm-dfes-substation-polygons-gsp/> .
 
 <uk/dno/spen/historic-substation-utilisation/spd> def:kind def:table ;
-    dct:title "SPEN SP Distribution historic substation utilisation" .
+    dct:title "SPEN SP Distribution historic substation utilisation" ;
+    dct:source <https://spenergynetworks.opendatasoft.com/explore/dataset/historic_substation_utilisation_spd/> .
 
 <uk/dno/spen/historic-substation-utilisation/spm> def:kind def:table ;
-    dct:title "SPEN SP Manweb historic substation utilisation" .
+    dct:title "SPEN SP Manweb historic substation utilisation" ;
+    dct:source <https://spenergynetworks.opendatasoft.com/explore/dataset/historic_substation_utilisation_spm/> .
 
 <uk/dno/spen/ltds-cim/spd> def:kind def:cimPackages ;
     dct:title "SPEN SP Distribution LTDS CIM" .
@@ -167,7 +209,8 @@
     dct:title "SPEN SP Manweb LTDS CIM" .
 
 <uk/dno/spen/substations> def:kind def:table ;
-    dct:title "SPEN substations" .
+    dct:title "SPEN substations" ;
+    dct:source <https://spenergynetworks.opendatasoft.com/explore/dataset/distributed-generation-sp-distribution-heat-maps-spd-grid-substations/> .
 
 <uk/dno/spen/substations-gis/scotland> def:kind def:table ;
     dct:title "SPEN Scotland substations (GIS)" .
@@ -176,36 +219,45 @@
     dct:title "SPEN SP Manweb substations (GIS)" .
 
 <uk/dno/spen/technical-limits/spm> def:kind def:table ;
-    dct:title "SPEN SP Manweb technical limits" .
+    dct:title "SPEN SP Manweb technical limits" ;
+    dct:source <https://spenergynetworks.opendatasoft.com/explore/dataset/spm-technical-limits/> .
 
 # ── uk/dno/ssen ─────────────────────────────────────────────────
 
 <uk/dno/ssen/bsp-groups/sepd> def:kind def:table ;
-    dct:title "SSEN SEPD BSP groups" .
+    dct:title "SSEN SEPD BSP groups" ;
+    dct:source <https://data.ssen.co.uk/dataset/096a406b-b807-49a4-89cf-a377a055c31c> .
 
 <uk/dno/ssen/bsp-gsp-substations-gis/shepd> def:kind def:table ;
     dct:title "SSEN SHEPD BSP and GSP substations (GIS)" .
 
 <uk/dno/ssen/ecr> def:kind def:table ;
-    dct:title "SSEN Embedded Capacity Register" .
+    dct:title "SSEN Embedded Capacity Register" ;
+    dct:source <https://data.ssen.co.uk/dataset/655eb750-7b3f-4c55-93b6-9bc4c26a57ab> .
 
 <uk/dno/ssen/generation-availability-and-network-capacity> def:kind def:table ;
-    dct:title "SSEN generation availability and network capacity" .
+    dct:title "SSEN generation availability and network capacity" ;
+    dct:source <https://data.ssen.co.uk/dataset/93f6890a-4bd4-4b75-9955-6deace56decb> .
 
 <uk/dno/ssen/gsp-groups/sepd> def:kind def:table ;
-    dct:title "SSEN SEPD GSP groups" .
+    dct:title "SSEN SEPD GSP groups" ;
+    dct:source <https://data.ssen.co.uk/dataset/096a406b-b807-49a4-89cf-a377a055c31c> .
 
 <uk/dno/ssen/gsp-groups/shepd> def:kind def:table ;
-    dct:title "SSEN SHEPD GSP groups" .
+    dct:title "SSEN SHEPD GSP groups" ;
+    dct:source <https://data.ssen.co.uk/dataset/096a406b-b807-49a4-89cf-a377a055c31c> .
 
 <uk/dno/ssen/ltds-cim/sepd> def:kind def:cimPackages ;
-    dct:title "SSEN SEPD LTDS CIM" .
+    dct:title "SSEN SEPD LTDS CIM" ;
+    dct:source <https://data.ssen.co.uk/dataset/695078a0-bbd8-420b-8383-ee6bf7fc0045> .
 
 <uk/dno/ssen/ltds-cim/shepd> def:kind def:cimPackages ;
-    dct:title "SSEN SHEPD LTDS CIM" .
+    dct:title "SSEN SHEPD LTDS CIM" ;
+    dct:source <https://data.ssen.co.uk/dataset/17d2aee2-5248-45d7-a4ce-d09bdfa77b3c> .
 
 <uk/dno/ssen/ltds-statement/sepd> def:kind def:document ;
-    dct:title "SSEN SEPD LTDS statement" .
+    dct:title "SSEN SEPD LTDS statement" ;
+    dct:source <https://data.ssen.co.uk/dataset/695078a0-bbd8-420b-8383-ee6bf7fc0045> .
 
 <uk/dno/ssen/primary-substations-gis/shepd> def:kind def:table ;
     dct:title "SSEN SHEPD primary substations (GIS)" .
@@ -216,16 +268,20 @@
 # ── uk/dno/ukpn ─────────────────────────────────────────────────
 
 <uk/dno/ukpn/bsp-groups> def:kind def:table ;
-    dct:title "UKPN BSP groups" .
+    dct:title "UKPN BSP groups" ;
+    dct:source <https://ukpowernetworks.opendatasoft.com/explore/dataset/ukpn-grid-postcode-area/> .
 
 <uk/dno/ukpn/ecr> def:kind def:table ;
-    dct:title "UKPN Embedded Capacity Register" .
+    dct:title "UKPN Embedded Capacity Register" ;
+    dct:source <https://ukpowernetworks.opendatasoft.com/explore/dataset/ukpn-embedded-capacity-register/> .
 
 <uk/dno/ukpn/grid-supply-points-overview> def:kind def:table ;
-    dct:title "UKPN grid supply points overview" .
+    dct:title "UKPN grid supply points overview" ;
+    dct:source <https://ukpowernetworks.opendatasoft.com/explore/dataset/ukpn-grid-supply-points-overview/> .
 
 <uk/dno/ukpn/gsp-groups> def:kind def:table ;
-    dct:title "UKPN GSP groups" .
+    dct:title "UKPN GSP groups" ;
+    dct:source <https://ukpowernetworks.opendatasoft.com/explore/dataset/ukpn-grid-supply-points/> .
 
 <uk/dno/ukpn/ltds-cim/epn> def:kind def:cimPackages ;
     dct:title "UKPN EPN LTDS CIM" .
@@ -237,10 +293,12 @@
     dct:title "UKPN SPN LTDS CIM" .
 
 <uk/dno/ukpn/ltds-table-3a-load-data-observed> def:kind def:table ;
-    dct:title "UKPN LTDS table 3a observed load" .
+    dct:title "UKPN LTDS table 3a observed load" ;
+    dct:source <https://ukpowernetworks.opendatasoft.com/explore/dataset/ukpn-ltds-table-3a-load-data-observed/> .
 
 <uk/dno/ukpn/substations> def:kind def:table ;
-    dct:title "UKPN substations" .
+    dct:title "UKPN substations" ;
+    dct:source <https://ukpowernetworks.opendatasoft.com/explore/dataset/grid-and-primary-sites/> .
 
 # ── uk/gov/desnz ────────────────────────────────────────────────
 
