@@ -1,0 +1,8 @@
+concept,file,held
+cim:Location,,
+cim:PowerTransformer,uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-02-v1/eq,true
+cim:PowerTransformer,uk/dno/nged/ltds-cim/emids/system-capacity-existing/2026-02-v1/eq,false
+cim:Substation,uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-02-v1/eq,true
+cim:Substation,uk/dno/nged/ltds-cim/emids/system-capacity-existing/2026-02-v1/eq,false
+gb:GridSupplyPoint,uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-02-v1/eq,true
+gb:GridSupplyPoint,uk/dno/nged/ltds-cim/emids/system-capacity-existing/2026-02-v1/eq,false

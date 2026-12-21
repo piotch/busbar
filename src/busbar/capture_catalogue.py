@@ -1,4 +1,4 @@
-"""Validate Git-managed declarations and archive a declared DCAT RDF/XML export.
+"""Validate the declared catalogues and archive a declared DCAT RDF/XML export.
 
 Usable as a library or through the Busbar CLI.
 No scheduling, messaging, database loading or dataset downloads are performed.
@@ -14,13 +14,12 @@ from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 import uuid
 
-from pyshacl import validate
 from rdflib import Graph, Namespace, RDF, URIRef
 
 from .artifact_store import storage_reference
 from .ssen_relay import relay_for, fetch as fetch_via_relay
 
-from .resources import data_root, load_graph, source_root, turtle_files
+from .resources import catalogues_file, source_root
 PUB = Namespace("https://busbar.example/publishing#")
 DCAT = Namespace("http://www.w3.org/ns/dcat#")
 DEFAULT_SPEC = "https://busbar.example/id/grid/uk/dno/ukpn/catalogue/captures/dcat"
@@ -49,30 +48,30 @@ def next_catalogue_page(graph, endpoint):
     return urlunsplit(parts._replace(query=urlencode(query, doseq=True)))
 
 
-def load_declarations(root=None):
-    """Load and validate bundled declarations, or a custom declaration directory."""
-    root = data_root() if root is None else Path(root)
-    graph = Graph()
-    hashes = {}
-    for directory in ("definitions", "vocabulary"):
-        for relative, resource in turtle_files(root.joinpath(directory)):
-            content = resource.read_bytes()
-            graph.parse(data=content, format="turtle")
-            hashes[f"{directory}/{relative}"] = hashlib.sha256(content).hexdigest()
-    shapes = load_graph("shapes/publishing.ttl", root=root)
-    conforms, _, report = validate(graph, shacl_graph=shapes, inference="none")
-    if not conforms:
-        raise ValueError(str(report))
-    return graph, hashes
+def load_declarations(path=None):
+    """Load the declared catalogues (catalogues.ttl) and check every capture specification."""
+    resource = catalogues_file() if path is None else Path(path)
+    content = resource.read_bytes()
+    graph = Graph().parse(data=content, format="turtle")
+    specifications = list(graph.subjects(RDF.type, PUB.CaptureSpecification))
+    if not specifications:
+        raise ValueError("No capture specification declared")
+    for spec in specifications:
+        capture_parameters(graph, str(spec))
+        catalog = graph.value(spec, PUB.catalog)
+        if (catalog, RDF.type, DCAT.Catalog) not in graph:
+            raise ValueError(f"{spec}: its catalogue is not declared as a dcat:Catalog")
+    return graph, {"catalogues.ttl": hashlib.sha256(content).hexdigest()}
 
 
 def capture_parameters(graph, spec):
     node = URIRef(spec)
     if (node, RDF.type, PUB.CaptureSpecification) not in graph:
         raise ValueError(f"Unknown capture specification: {spec}")
-    catalog = str(graph.value(node, PUB.catalog))
-    endpoint = str(graph.value(node, PUB.endpoint))
-    media_type = str(graph.value(node, PUB.mediaType))
+    values = [graph.value(node, term) for term in (PUB.catalog, PUB.endpoint, PUB.mediaType)]
+    if None in values:
+        raise ValueError(f"{spec}: needs pub:catalog, pub:endpoint and pub:mediaType")
+    catalog, endpoint, media_type = map(str, values)
     if not endpoint.startswith("https://") or media_type != "application/rdf+xml":
         raise ValueError("Only HTTPS RDF/XML catalogue exports are supported")
     return catalog, endpoint, media_type
@@ -262,7 +261,7 @@ def main(argv=None):
     graph, hashes = load_declarations()
     capture_parameters(graph, args.spec)
     if args.validate_only:
-        print(f"Validated {len(hashes)} declaration/vocabulary files")
+        print(f"Validated {len(set(graph.subjects(RDF.type, PUB.CaptureSpecification)))} catalogue declarations")
         return 0
     record, destination = capture(graph, hashes, args.spec, args.output, args.storage_uri)
     print(json.dumps({"observation": str(destination), **record}, indent=2))

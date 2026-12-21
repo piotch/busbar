@@ -1,0 +1,32 @@
+# A finding points at series, editions or files that exist in the graph,
+# and says what it is about, when we found it, in which dimension and where it stands.
+
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX def:  <https://busbar.example/def#>
+PREFIX dqv:  <http://www.w3.org/ns/dqv#>
+PREFIX oa:   <http://www.w3.org/ns/oa#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?finding ?problem WHERE {
+  ?finding a dqv:QualityAnnotation .
+  {
+    ?finding oa:hasTarget ?target .
+    FILTER NOT EXISTS { ?target a ?type }
+    BIND(CONCAT("unknown target ", STR(?target)) AS ?problem)
+  } UNION {
+    FILTER NOT EXISTS { ?finding oa:hasTarget ?any }
+    BIND("no target" AS ?problem)
+  } UNION {
+    FILTER NOT EXISTS { ?finding dct:title ?t ; oa:bodyValue ?b }
+    BIND("no title or text" AS ?problem)
+  } UNION {
+    FILTER NOT EXISTS { ?finding dct:created ?d FILTER(DATATYPE(?d) = xsd:date) }
+    BIND("no date found" AS ?problem)
+  } UNION {
+    FILTER NOT EXISTS { ?finding dqv:inDimension ?dim . ?dim a dqv:Dimension }
+    BIND("no known dimension" AS ?problem)
+  } UNION {
+    FILTER NOT EXISTS { ?finding def:status ?s FILTER(?s IN (def:open, def:reported, def:resolved)) }
+    BIND("no known status" AS ?problem)
+  }
+}

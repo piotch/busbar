@@ -52,14 +52,18 @@ class CaptureTests(unittest.TestCase):
         self.assertTrue(endpoint.startswith("https://"))
         self.assertEqual(media_type, "application/rdf+xml")
 
-    def test_missing_portal_operator_fails_validation(self):
-        graph = capture.Graph()
-        for triple in self.graph:
-            graph.add(triple)
-        graph.remove((None, capture.PUB.portalOperator, None))
-        shapes = capture.load_graph("shapes/publishing.ttl")
-        conforms, _, _ = capture.validate(graph, shacl_graph=shapes, inference="none")
-        self.assertFalse(conforms)
+    def test_six_catalogues_are_declared(self):
+        specs = set(self.graph.subjects(capture.RDF.type, capture.PUB.CaptureSpecification))
+        self.assertEqual(len(specs), 6)
+        self.assertIn(capture.URIRef(capture.DEFAULT_SPEC), specs)
+
+    def test_incomplete_declaration_fails_validation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "catalogues.ttl"
+            text = capture.catalogues_file().read_text()
+            path.write_text(text.replace('pub:mediaType "application/rdf+xml" .', ".", 1).replace(" ;\n    .", " ."))
+            with self.assertRaises(ValueError):
+                capture.load_declarations(path)
 
     def paged_rdf(self, next_page=None, total=2):
         paging = f'<hydra:totalItems>{total}</hydra:totalItems>'

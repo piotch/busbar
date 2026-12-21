@@ -1,0 +1,48 @@
+# Series that have ended, and what replaced them. Hand-written.
+#
+# The first LTDS CIM releases (2025, and NPG's December 2025 package) held an equipment
+# model only. Later releases publish one series per case, each with its own EQ file.
+# Where we hold those case series, the equipment-only series is replaced by them, so it
+# no longer counts as "latest" (Q3, Q4). Our judgement, from the files: the publishers
+# did not say so. ENWL SPENW and UKPN EPN, LPN and SPN are not listed: we hold nothing newer.
+
+@base <https://busbar.example/id/> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<uk/dno/nged/ltds-cim/emids/equipment> dct:isReplacedBy
+        <uk/dno/nged/ltds-cim/emids/fault-level-existing>,
+        <uk/dno/nged/ltds-cim/emids/system-capacity-existing>,
+        <uk/dno/nged/ltds-cim/emids/system-capacity-future-year-1> .
+
+<uk/dno/nged/ltds-cim/swales/equipment> dct:isReplacedBy
+        <uk/dno/nged/ltds-cim/swales/fault-level-existing>,
+        <uk/dno/nged/ltds-cim/swales/system-capacity-existing>,
+        <uk/dno/nged/ltds-cim/swales/system-capacity-future-year-1> .
+
+<uk/dno/nged/ltds-cim/swest/equipment> dct:isReplacedBy
+        <uk/dno/nged/ltds-cim/swest/fault-level-existing>,
+        <uk/dno/nged/ltds-cim/swest/system-capacity-existing>,
+        <uk/dno/nged/ltds-cim/swest/system-capacity-future-year-1> .
+
+<uk/dno/nged/ltds-cim/wmids/equipment> dct:isReplacedBy
+        <uk/dno/nged/ltds-cim/wmids/fault-level-existing>,
+        <uk/dno/nged/ltds-cim/wmids/system-capacity-existing>,
+        <uk/dno/nged/ltds-cim/wmids/system-capacity-future-year-1> .
+
+<uk/dno/npg/ltds-cim/npgn/equipment> dct:isReplacedBy
+        <uk/dno/npg/ltds-cim/npgn/fault-level-existing>,
+        <uk/dno/npg/ltds-cim/npgn/system-capacity-existing>,
+        <uk/dno/npg/ltds-cim/npgn/system-capacity-future-year-1> .
+
+<uk/dno/npg/ltds-cim/npgy/equipment> dct:isReplacedBy
+        <uk/dno/npg/ltds-cim/npgy/fault-level-existing>,
+        <uk/dno/npg/ltds-cim/npgy/system-capacity-existing>,
+        <uk/dno/npg/ltds-cim/npgy/system-capacity-future-year-1> .
+
+<uk/dno/ssen/ltds-cim/sepd/equipment> dct:isReplacedBy
+        <uk/dno/ssen/ltds-cim/sepd/fault-level-existing>,
+        <uk/dno/ssen/ltds-cim/sepd/system-capacity-existing>,
+        <uk/dno/ssen/ltds-cim/sepd/system-capacity-future-year-1> .
+
+<uk/dno/ssen/ltds-cim/shepd/equipment> dct:isReplacedBy
+        <uk/dno/ssen/ltds-cim/shepd/system-capacity-existing> .

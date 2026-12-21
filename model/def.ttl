@@ -1,0 +1,245 @@
+# Busbar vocabulary: the few local terms the model needs.
+# Everything else reuses DCAT, Dublin Core, SPDX, PROV, CSVW, SKOS, DQV, Web Annotation and CIM/LTDS.
+# See docs/model.md. The base becomes https://w3id.org/busbar/ before publication.
+
+@prefix def:  <https://busbar.example/def#> .
+@prefix dqv:  <http://www.w3.org/ns/dqv#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ── Document layer ────────────────────────────────────────────────
+
+def:Archive a rdfs:Class ;
+    rdfs:label "Archive"@en ;
+    rdfs:comment "A place where we keep files, such as the bucket."@en .
+
+def:Copy a rdfs:Class ;
+    rdfs:label "Copy"@en ;
+    rdfs:comment "One file held in one archive. Private: it says where the file is."@en .
+
+def:of a rdf:Property ;
+    rdfs:label "of"@en ;
+    rdfs:comment "The file (a dcat:Distribution) this copy holds."@en .
+
+def:in a rdf:Property ;
+    rdfs:label "in"@en ;
+    rdfs:comment "The archive holding this copy."@en .
+
+def:location a rdf:Property ;
+    rdfs:label "location"@en ;
+    rdfs:comment "Where the copy sits in its archive. Private, never published."@en .
+
+def:verifiedAt a rdf:Property ;
+    rdfs:label "verified at"@en ;
+    rdfs:comment "When the copy was last found present with the right checksum. A copy without it is known, not held."@en ;
+    rdfs:range xsd:dateTime .
+
+def:firstSeen a rdf:Property ;
+    rdfs:label "first seen"@en ;
+    rdfs:comment "When we first saw an edition. Used instead of dct:issued when the publisher's date is missing or not credible."@en ;
+    rdfs:range xsd:date .
+
+def:CatalogueObservation a rdfs:Class ;
+    rdfs:label "Catalogue observation"@en ;
+    rdfs:comment "What a publisher's catalogue listed when we looked. The publisher's own statements sit in a named graph with the observation's IRI."@en .
+
+def:ofCatalogue a rdf:Property ;
+    rdfs:label "of catalogue"@en .
+
+def:ltdsCycle a rdf:Property ;
+    rdfs:label "LTDS publication cycle"@en ;
+    rdfs:comment "<year>-<period> from the LTDS zip name: 01 is the May cycle, 02 the November cycle (LTDS Grid Modelling Annex 2 v7, section 5.2). A release label, not the period the data describes."@en .
+
+def:ltdsVersion a rdf:Property ;
+    rdfs:label "LTDS zip version"@en ;
+    rdfs:comment "1 for the first zip of a cycle, plus 1 for each correction in that cycle."@en ;
+    rdfs:range xsd:positiveInteger .
+
+# ── Build inputs (model/series.ttl, model/files.ttl) ─────────────
+# Hand-written statements model/build.py reads. They reach the published graph only
+# through what the build makes of them.
+
+def:kind a rdf:Property ;
+    rdfs:label "kind"@en ;
+    rdfs:comment "How the build reads a series' files: def:table, def:document or def:cimPackages."@en .
+
+def:table a rdfs:Resource ;
+    rdfs:label "table"@en ;
+    rdfs:comment "Files whose rows are data (CSV, workbook, GIS). A CSV's header gives its schema."@en .
+
+def:document a rdfs:Resource ;
+    rdfs:label "document"@en ;
+    rdfs:comment "Files read by people: statements, notes, manuals."@en .
+
+def:cimPackages a rdfs:Resource ;
+    rdfs:label "LTDS CIM packages"@en ;
+    rdfs:comment "Zipped CIM files for one licence area. The build opens them and files each XML under the series of its case."@en .
+
+def:archiveFile a rdf:Property ;
+    rdfs:label "archive file"@en ;
+    rdfs:comment "A file of the series held in our archive, described by name, media type, size, checksum, first-seen date and, when known, the publisher's date and download URL."@en .
+
+def:knownFile a rdf:Property ;
+    rdfs:label "known file"@en ;
+    rdfs:comment "A file of the series we know by checksum and header but never archived."@en .
+
+def:header a rdf:Property ;
+    rdfs:label "header"@en ;
+    rdfs:comment "The column names of a known CSV file, as a list."@en .
+
+def:wrongIssued a rdf:Property ;
+    rdfs:label "wrong publisher date"@en ;
+    rdfs:comment "A publisher date we know to be wrong for files of this series. The build uses first-seen dates instead; skos:note gives the reason."@en ;
+    rdfs:range xsd:date .
+
+# ── Grid layer ────────────────────────────────────────────────────
+
+def:View a rdfs:Class ;
+    rdfs:label "View"@en ;
+    rdfs:comment "A use of the data, described by the concepts it needs: a substation table, a pandapower model."@en .
+
+def:needs a rdf:Property ;
+    rdfs:label "needs"@en ;
+    rdfs:comment "A concept (CIM class or Busbar concept) the view cannot be built without."@en .
+
+def:personal a rdf:Property ;
+    rdfs:label "personal"@en ;
+    rdfs:comment "True when values of this concept can identify a person. Published data-quality results then give the row and the reason, not the value."@en ;
+    rdfs:range xsd:boolean .
+
+# Busbar grid concepts, only where CIM/LTDS has none.
+# Definitions carried over from the earlier model (vocabulary/grid-attributes/project.ttl).
+
+def:CustomerName a skos:Concept ;
+    skos:prefLabel "Customer name"@en ;
+    skos:definition "Name of the customer holding the connection agreement."@en ;
+    def:personal true .
+
+def:AddressLine1 a skos:Concept ;
+    skos:prefLabel "Address line 1"@en ;
+    skos:definition "First line of the site address."@en ;
+    def:personal true .
+
+def:AddressLine2 a skos:Concept ;
+    skos:prefLabel "Address line 2"@en ;
+    skos:definition "Second line of the site address."@en ;
+    def:personal true .
+
+def:Postcode a skos:Concept ;
+    skos:prefLabel "Postcode"@en ;
+    skos:definition "Postcode of the site address."@en ;
+    def:personal true .
+
+def:UpstreamGridSupplyPoint a skos:Concept ;
+    skos:prefLabel "Upstream grid supply point"@en ;
+    skos:definition "The grid supply point upstream of the project."@en .
+
+def:ConnectionVoltage a skos:Concept ;
+    skos:prefLabel "Connection voltage"@en ;
+    skos:definition "Voltage at the project's point of connection, in kV."@en .
+
+def:ConnectedExportCapacity a skos:Concept ;
+    skos:prefLabel "Connected export capacity"@en ;
+    skos:definition "Maximum export capacity already connected, in MVA."@en .
+
+# Carried over from the earlier model's ECR layouts (definitions/grid/uk/dno/*/schemas, December 2026).
+# Customer site, easting and northing are marked personal as a precaution: with the
+# customer's name they locate one person's installation. For the data-protection owner to confirm.
+
+def:CustomerSite a skos:Concept ;
+    skos:prefLabel "Customer site"@en ;
+    skos:definition "Name of the site where the project is located."@en ;
+    def:personal true .
+
+def:City a skos:Concept ;
+    skos:prefLabel "Town or city"@en ;
+    skos:definition "Town or city of the site address."@en .
+
+def:County a skos:Concept ;
+    skos:prefLabel "County"@en ;
+    skos:definition "County of the site address."@en .
+
+def:Easting a skos:Concept ;
+    skos:prefLabel "Easting"@en ;
+    skos:definition "Easting of the site on the British National Grid (EPSG:27700), in metres."@en ;
+    def:personal true .
+
+def:Northing a skos:Concept ;
+    skos:prefLabel "Northing"@en ;
+    skos:definition "Northing of the site on the British National Grid (EPSG:27700), in metres."@en ;
+    def:personal true .
+
+def:LicenceArea a skos:Concept ;
+    skos:prefLabel "Licence area"@en ;
+    skos:definition "The distribution licence area the project is in."@en .
+
+def:UpstreamBulkSupplyPoint a skos:Concept ;
+    skos:prefLabel "Upstream bulk supply point"@en ;
+    skos:definition "The bulk supply point upstream of the project."@en .
+
+def:UpstreamPrimarySubstation a skos:Concept ;
+    skos:prefLabel "Upstream primary substation"@en ;
+    skos:definition "The primary substation the project connects at or below."@en .
+
+def:ConnectionStatus a skos:Concept ;
+    skos:prefLabel "Connection status"@en ;
+    skos:definition "Whether the project is connected or has accepted a connection offer."@en .
+
+def:EnergySource a skos:Concept ;
+    skos:prefLabel "Energy source"@en ;
+    skos:definition "The project's main energy source."@en .
+
+def:AcceptedExportCapacity a skos:Concept ;
+    skos:prefLabel "Accepted export capacity"@en ;
+    skos:definition "Change to maximum export capacity accepted but not yet connected, in MVA."@en .
+
+def:AcceptedImportCapacity a skos:Concept ;
+    skos:prefLabel "Accepted import capacity"@en ;
+    skos:definition "Change to maximum import capacity accepted but not yet connected, in MVA."@en .
+
+def:DateAccepted a skos:Concept ;
+    skos:prefLabel "Date accepted"@en ;
+    skos:definition "Date the connection offer was accepted."@en .
+
+def:DateConnected a skos:Concept ;
+    skos:prefLabel "Date connected"@en ;
+    skos:definition "Date the project was connected."@en .
+
+# ── Findings about publishers' data ───────────────────────────────
+# A finding is a dqv:QualityAnnotation (W3C Data Quality Vocabulary): it targets a
+# series, edition or file (oa:hasTarget), says what we found (oa:bodyValue), when
+# (dct:created), in which dimension (dqv:inDimension) and where it stands (def:status).
+
+def:status a rdf:Property ;
+    rdfs:label "status"@en ;
+    rdfs:comment "Where a finding stands: def:open, def:reported or def:resolved."@en .
+
+def:open a skos:Concept ;
+    skos:prefLabel "open"@en ;
+    skos:definition "Found and checked by us; not yet raised with the publisher."@en .
+
+def:reported a skos:Concept ;
+    skos:prefLabel "reported"@en ;
+    skos:definition "Raised with the publisher; no fix seen yet."@en .
+
+def:resolved a skos:Concept ;
+    skos:prefLabel "resolved"@en ;
+    skos:definition "A later edition fixes it, or the publisher explained it."@en .
+
+def:correctness a dqv:Dimension ;
+    skos:prefLabel "correctness"@en ;
+    skos:definition "The file is what it says it is."@en .
+
+def:consistency a dqv:Dimension ;
+    skos:prefLabel "consistency"@en ;
+    skos:definition "The release follows the agreed conventions, the same way each time."@en .
+
+def:completeness a dqv:Dimension ;
+    skos:prefLabel "completeness"@en ;
+    skos:definition "The release contains everything it should."@en .
+
+def:dating a dqv:Dimension ;
+    skos:prefLabel "dating"@en ;
+    skos:definition "The dates given for a release can be trusted."@en .

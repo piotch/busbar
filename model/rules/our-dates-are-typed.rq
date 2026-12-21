@@ -1,0 +1,15 @@
+# Dates are always typed: xsd:date, xsd:dateTime, or xsd:gYearMonth.
+# Applies to our statements, not to publisher statements kept in observation graphs.
+# Returns violations; the expected answer is none.
+
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX def:  <https://busbar.example/def#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?thing ?property ?value WHERE {
+  VALUES ?property { dct:issued dct:modified prov:generatedAtTime def:verifiedAt }
+  ?thing ?property ?value .
+  FILTER NOT EXISTS { GRAPH ?publisher { ?thing ?property ?value } }
+  FILTER (DATATYPE(?value) NOT IN (xsd:date, xsd:dateTime, xsd:gYearMonth))
+}

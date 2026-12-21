@@ -1,0 +1,36 @@
+# Bridge: the LTDS CIM profiles our files declare, and the classes they carry. Hand-written.
+# ECR table schemas are generated into schemas.ttl.
+#
+# How the classes were established:
+#   EQ 8.0: checked against LTDS_Merged_EQ_RDFSv2020_v8-0-0.rdf (LTDS Grid Modelling v2-1-1),
+#           and found in NGED East Midlands files of cycle 2026-01.
+#   EQ 7.0, EQ 6.0: found in NGED East Midlands files (cycles 2026-02 and 2025-02).
+#           We do not hold the 7.0 or 6.0 profile definitions.
+#   SC, SCR, SYSCAP: classes not reviewed yet.
+
+@prefix cim:  <http://iec.ch/TC57/CIM100#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix gb:   <http://ofgem.gov.uk/ns/CIM/LTDS/Extensions#> .
+
+<http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> a dct:Standard ;
+    dct:title "LTDS Equipment profile 8.0" ;
+    dct:subject cim:Substation, cim:PowerTransformer, cim:ACLineSegment,
+                cim:ConnectivityNode, cim:BusbarSection, gb:GridSupplyPoint .
+
+<http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/7.0> a dct:Standard ;
+    dct:title "LTDS Equipment profile 7.0" ;
+    dct:subject cim:Substation, cim:PowerTransformer, cim:ACLineSegment,
+                cim:ConnectivityNode, cim:BusbarSection, gb:GridSupplyPoint .
+
+# No gb:GridSupplyPoint in the 2025-02 file.
+<http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/6.0> a dct:Standard ;
+    dct:title "LTDS Equipment profile 6.0" ;
+    dct:subject cim:Substation, cim:PowerTransformer, cim:ACLineSegment,
+                cim:ConnectivityNode, cim:BusbarSection .
+
+<http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/4.0>       a dct:Standard ; dct:title "LTDS Short Circuit profile 4.0" .
+<http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/3.0>       a dct:Standard ; dct:title "LTDS Short Circuit profile 3.0" .
+<http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/4.0> a dct:Standard ; dct:title "LTDS Short Circuit Result profile 4.0" .
+<http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/3.0> a dct:Standard ; dct:title "LTDS Short Circuit Result profile 3.0" .
+<http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0>             a dct:Standard ; dct:title "LTDS System Capacity profile 6.0" .
+<http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/5.0>             a dct:Standard ; dct:title "LTDS System Capacity profile 5.0" .

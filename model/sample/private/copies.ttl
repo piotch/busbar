@@ -1,0 +1,51 @@
+# Private, sample: where we hold files. Never published.
+#
+# A copy with def:verifiedAt was found present with the right checksum at that time.
+# A copy without it is known, not held. Locations are made up except where marked.
+
+@base <https://busbar.example/id/> .
+@prefix def: <https://busbar.example/def#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<archives/bucket> a def:Archive .
+<archives/capture-store> a def:Archive .
+<archives/legacy> a def:Archive .   # the unrecorded root behind catalogue.ttl's localPath
+
+# Real: catalogue.ttl lists this path, but its root is unknown and nothing was checked.
+[] a def:Copy ; def:of <uk/dno/enwl/ecr/2026-07-13/csv> ; def:in <archives/legacy> ;
+   def:location "enwl/ecr/enwl-embedded-capacity-register-2-1mw-and-above-2026-07-13.csv" .
+
+# Real: editions/grid/uk/dno/enwl/ecr.ttl.
+[] a def:Copy ; def:of <uk/dno/enwl/ecr/2026-10-20/csv> ; def:in <archives/capture-store> ;
+   def:location "objects/sha256/80c56d1b4c600095ea80ff735ee83abfb132e144713d11d0b89bfc9b34c12e97.csv" ;
+   def:verifiedAt "2026-11-06T18:11:25Z"^^xsd:dateTime .
+
+[] a def:Copy ; def:of <uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-01-v1/eq> ; def:in <archives/bucket> ;
+   def:location "s3://busbar/sample/fl-2026-01-v1/EQ.xml" ;
+   def:verifiedAt "2026-12-15T09:00:00Z"^^xsd:dateTime .
+
+[] a def:Copy ; def:of <uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-01-v2/eq> ; def:in <archives/bucket> ;
+   def:location "s3://busbar/sample/fl-2026-01-v2/EQ.xml" ;
+   def:verifiedAt "2026-12-15T09:00:00Z"^^xsd:dateTime .
+
+[] a def:Copy ; def:of <uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-01-v2/sc> ; def:in <archives/bucket> ;
+   def:location "s3://busbar/sample/fl-2026-01-v2/SC.xml" ;
+   def:verifiedAt "2026-12-15T09:00:00Z"^^xsd:dateTime .
+
+# Known, never verified: not held.
+[] a def:Copy ; def:of <uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-01-v2/scr> ; def:in <archives/bucket> ;
+   def:location "s3://busbar/sample/fl-2026-01-v2/SCR.xml" .
+
+[] a def:Copy ; def:of <uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-02-v1/eq> ; def:in <archives/bucket> ;
+   def:location "s3://busbar/sample/fl-2026-02-v1/EQ.xml" ;
+   def:verifiedAt "2026-12-15T09:00:00Z"^^xsd:dateTime .
+
+[] a def:Copy ; def:of <uk/dno/nged/ltds-cim/emids/system-capacity-existing/2026-01-v1/eq> ; def:in <archives/bucket> ;
+   def:location "s3://busbar/sample/sc-2026-01-v1/EQ.xml" ;
+   def:verifiedAt "2026-12-15T09:00:00Z"^^xsd:dateTime .
+
+[] a def:Copy ; def:of <uk/dno/nged/ltds-cim/emids/system-capacity-existing/2026-01-v1/syscap> ; def:in <archives/bucket> ;
+   def:location "s3://busbar/sample/sc-2026-01-v1/SYSCAP.xml" ;
+   def:verifiedAt "2026-12-15T09:00:00Z"^^xsd:dateTime .
+
+# System capacity 2026-02-v1: no copy at all.

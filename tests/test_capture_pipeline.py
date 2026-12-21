@@ -6,11 +6,8 @@ import unittest
 from unittest.mock import patch
 
 from busbar import artifact_store
-from busbar import build_observations
-from busbar import build_ontology
 from busbar import capture_all
 from busbar import capture_catalogue as capture
-from rdflib import URIRef
 
 RDF_XML = b'''<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
  xmlns:dcat="http://www.w3.org/ns/dcat#">
@@ -50,12 +47,8 @@ class CapturePipelineTests(unittest.TestCase):
             restored = root / "runner-two/observations" / path.name
             shutil.rmtree(root / "runner-one")
             self.assertEqual(artifact_store.artifact_bytes(record, restored), RDF_XML)
-            viewer, _ = build_ontology.build(restored)
-            history, _ = build_observations.build([restored])
-            for graph in [viewer, *history.graphs()]:
-                self.assertFalse(any(str(term).startswith("file://") for triple in graph for term in triple))
-            metadata = history.graph(build_observations.METADATA)
-            self.assertIn((None, build_observations.PROV.wasDerivedFrom, URIRef(record["manifest_uri"])), metadata)
+            manifest = json.loads(restored.read_text())
+            self.assertFalse(any(str(value).startswith("file://") for value in manifest.values()))
 
     def test_artifact_path_traversal_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "artifact path"):

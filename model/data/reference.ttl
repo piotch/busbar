@@ -1,0 +1,44 @@
+# Publishers, their catalogues, licence areas and archives. Hand-written.
+
+@base <https://busbar.example/id/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix def:  <https://busbar.example/def#> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<uk/dno/enwl> a org:Organization ; skos:prefLabel "Electricity North West" .
+<uk/dno/nged> a org:Organization ; skos:prefLabel "National Grid Electricity Distribution" .
+<uk/dno/npg>  a org:Organization ; skos:prefLabel "Northern Powergrid" .
+<uk/dno/spen> a org:Organization ; skos:prefLabel "SP Energy Networks" .
+<uk/dno/ssen> a org:Organization ; skos:prefLabel "Scottish and Southern Electricity Networks" .
+<uk/dno/ukpn> a org:Organization ; skos:prefLabel "UK Power Networks" .
+<uk/so/neso>  a org:Organization ; skos:prefLabel "National Energy System Operator" .
+<uk/gov/desnz> a org:Organization ; skos:prefLabel "Department for Energy Security and Net Zero" .
+<uk/bsi>      a org:Organization ; skos:prefLabel "BSI" .
+
+# Licence areas, with their LTDS codes (LTDS Grid Modelling Annex 2 v7, section 5.2).
+<uk/licence-areas/epn>    a dct:Location ; skos:notation "EPN" ;    skos:prefLabel "East England (UKPN)" .
+<uk/licence-areas/emids>  a dct:Location ; skos:notation "EMIDS" ;  skos:prefLabel "East Midlands (NGED)" .
+<uk/licence-areas/lpn>    a dct:Location ; skos:notation "LPN" ;    skos:prefLabel "London (UKPN)" .
+<uk/licence-areas/spm>    a dct:Location ; skos:notation "SPM" ;    skos:prefLabel "North Wales, Merseyside and Cheshire (SPEN)" .
+<uk/licence-areas/wmids>  a dct:Location ; skos:notation "WMIDS" ;  skos:prefLabel "West Midlands (NGED)" .
+<uk/licence-areas/npgn>   a dct:Location ; skos:notation "NPgN" ;   skos:prefLabel "North East England (NPG)" .
+<uk/licence-areas/spenw>  a dct:Location ; skos:notation "SPENW" ;  skos:prefLabel "North West England (ENWL)" .
+<uk/licence-areas/shepd>  a dct:Location ; skos:notation "SHEPD" ;  skos:prefLabel "North Scotland (SSEN)" .
+<uk/licence-areas/spd>    a dct:Location ; skos:notation "SPD" ;    skos:prefLabel "South and Central Scotland (SPEN)" .
+<uk/licence-areas/spn>    a dct:Location ; skos:notation "SPN" ;    skos:prefLabel "South East England (UKPN)" .
+<uk/licence-areas/sepd>   a dct:Location ; skos:notation "SEPD" ;   skos:prefLabel "Southern England (SSEN)" .
+<uk/licence-areas/swales> a dct:Location ; skos:notation "SWALES" ; skos:prefLabel "South Wales (NGED)" .
+<uk/licence-areas/swest>  a dct:Location ; skos:notation "SWEST" ;  skos:prefLabel "South West England (NGED)" .
+<uk/licence-areas/npgy>   a dct:Location ; skos:notation "NPgY" ;   skos:prefLabel "Yorkshire (NPG)" .
+
+# The DNO catalogues we observe (catalogue-history/ in the bucket).
+<uk/dno/enwl/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/enwl> .
+<uk/dno/nged/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/nged> .
+<uk/dno/npg/catalogue>  a dcat:Catalog ; dct:publisher <uk/dno/npg> .
+<uk/dno/spen/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/spen> .
+<uk/dno/ssen/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/ssen> .
+<uk/dno/ukpn/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/ukpn> .
+
+<archives/bucket> a def:Archive ; skos:prefLabel "Busbar bucket, archive/ prefix" .

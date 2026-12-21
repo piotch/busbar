@@ -1,0 +1,139 @@
+# Document layer, sample: publishers, series, editions and files.
+#
+# Illustrative data for the acceptance tests. Identifiers follow docs/model.md.
+# Real where marked "real"; everything else, including CIM checksums, is made up.
+
+@base <https://busbar.example/id/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix def:  <https://busbar.example/def#> .
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ── Publishers and licence areas ──────────────────────────────────
+
+<uk/dno/enwl> a org:Organization ; skos:prefLabel "Electricity North West" .
+<uk/dno/nged> a org:Organization ; skos:prefLabel "National Grid Electricity Distribution" .
+<uk/dno/enwl/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/enwl> .
+
+# Codes from LTDS Grid Modelling Annex 2 v7, section 5.2.
+<uk/licence-areas/spenw> a dct:Location ; skos:notation "SPENW" ; skos:prefLabel "North West England" .
+<uk/licence-areas/emids> a dct:Location ; skos:notation "EMIDS" ; skos:prefLabel "East Midlands" .
+
+# ── ENWL Embedded Capacity Register ───────────────────────────────
+
+<uk/dno/enwl/ecr> a dcat:DatasetSeries ;
+    dct:title "ENWL Embedded Capacity Register, 1 MW and above" ;
+    dct:publisher <uk/dno/enwl> ;
+    dct:spatial <uk/licence-areas/spenw> ;
+    # Real: the dataset in ENWL's catalogue, listed in observations.trig.
+    dct:source <https://electricitynorthwest.opendatasoft.com/explore/dataset/enwl-embedded-capacity-register-2-1mw-and-above> .
+
+# Real: listed in catalogue.ttl, but no checksum was ever recorded.
+<uk/dno/enwl/ecr/2026-07-13> a dcat:Dataset ;
+    dcat:inSeries <uk/dno/enwl/ecr> ;
+    dct:issued "2026-07-13"^^xsd:date ;
+    dcat:distribution <uk/dno/enwl/ecr/2026-07-13/csv> .
+<uk/dno/enwl/ecr/2026-07-13/csv> a dcat:Distribution ;
+    dct:conformsTo <uk/dno/enwl/schemas/ecr-v1> .
+
+# Real: editions/grid/uk/dno/enwl/ecr.ttl.
+<uk/dno/enwl/ecr/2026-10-20> a dcat:Dataset ;
+    dcat:inSeries <uk/dno/enwl/ecr> ;
+    dct:issued "2026-10-20"^^xsd:date ;
+    dcat:prev <uk/dno/enwl/ecr/2026-07-13> ;
+    dcat:distribution <uk/dno/enwl/ecr/2026-10-20/csv> .
+<uk/dno/enwl/ecr/2026-10-20/csv> a dcat:Distribution ;
+    dct:conformsTo <uk/dno/enwl/schemas/ecr-v1> ;
+    spdx:checksum [ spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+                    spdx:checksumValue "80c56d1b4c600095ea80ff735ee83abfb132e144713d11d0b89bfc9b34c12e97" ] .
+
+# ── NGED East Midlands LTDS CIM, equipment only (2025), replaced ──
+# Made up for the tests: its EQ declares 8.0 so that, were the series not replaced,
+# its file would show in Q3 and Q4. The replacement is in replacements.ttl.
+
+<uk/dno/nged/ltds-cim/emids/equipment> a dcat:DatasetSeries ;
+    dct:title "NGED East Midlands LTDS CIM, equipment only" ;
+    dct:publisher <uk/dno/nged> ;
+    dct:spatial <uk/licence-areas/emids> .
+
+<uk/dno/nged/ltds-cim/emids/equipment/2025-02-v1> a dcat:Dataset ;
+    dcat:inSeries <uk/dno/nged/ltds-cim/emids/equipment> ;
+    def:ltdsCycle "2025-02" ; def:ltdsVersion 1 ;
+    dct:issued "2025-12-03"^^xsd:date ;
+    dcat:distribution <uk/dno/nged/ltds-cim/emids/equipment/2025-02-v1/eq> .
+<uk/dno/nged/ltds-cim/emids/equipment/2025-02-v1/eq> a dcat:Distribution ;
+    dct:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> .
+
+# ── NGED East Midlands LTDS CIM, Existing Fault Level case ────────
+# One series per licence area and case; edition key = LTDS cycle and version.
+
+<uk/dno/nged/ltds-cim/emids/fault-level-existing> a dcat:DatasetSeries ;
+    dct:title "NGED East Midlands LTDS CIM, Existing Fault Level" ;
+    dct:publisher <uk/dno/nged> ;
+    dct:spatial <uk/licence-areas/emids> .
+
+<uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-01-v1> a dcat:Dataset ;
+    dcat:inSeries <uk/dno/nged/ltds-cim/emids/fault-level-existing> ;
+    def:ltdsCycle "2026-01" ; def:ltdsVersion 1 ;
+    dct:issued "2026-05-28"^^xsd:date ;
+    dcat:distribution <uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-01-v1/eq> .
+<uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-01-v1/eq> a dcat:Distribution ;
+    dct:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> .
+
+# Made up: a correction within the May 2026 cycle.
+<uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-01-v2> a dcat:Dataset ;
+    dcat:inSeries <uk/dno/nged/ltds-cim/emids/fault-level-existing> ;
+    def:ltdsCycle "2026-01" ; def:ltdsVersion 2 ;
+    dct:issued "2026-06-15"^^xsd:date ;
+    dcat:prev <uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-01-v1> ;
+    dcat:distribution <uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-01-v2/eq> ,
+                      <uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-01-v2/sc> ,
+                      <uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-01-v2/scr> .
+<uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-01-v2/eq> a dcat:Distribution ;
+    dct:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> .
+<uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-01-v2/sc> a dcat:Distribution ;
+    dct:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuit/4.0> .
+<uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-01-v2/scr> a dcat:Distribution ;
+    dct:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/ShortCircuitResult/4.0> .
+
+<uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-02-v1> a dcat:Dataset ;
+    dcat:inSeries <uk/dno/nged/ltds-cim/emids/fault-level-existing> ;
+    def:ltdsCycle "2026-02" ; def:ltdsVersion 1 ;
+    dct:issued "2026-11-30"^^xsd:date ;
+    dcat:prev <uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-01-v2> ;
+    dcat:distribution <uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-02-v1/eq> .
+<uk/dno/nged/ltds-cim/emids/fault-level-existing/2026-02-v1/eq> a dcat:Distribution ;
+    dct:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> .
+
+# ── NGED East Midlands LTDS CIM, Existing System Capacity case ────
+
+<uk/dno/nged/ltds-cim/emids/system-capacity-existing> a dcat:DatasetSeries ;
+    dct:title "NGED East Midlands LTDS CIM, Existing System Capacity" ;
+    dct:publisher <uk/dno/nged> ;
+    dct:spatial <uk/licence-areas/emids> .
+
+<uk/dno/nged/ltds-cim/emids/system-capacity-existing/2026-01-v1> a dcat:Dataset ;
+    dcat:inSeries <uk/dno/nged/ltds-cim/emids/system-capacity-existing> ;
+    def:ltdsCycle "2026-01" ; def:ltdsVersion 1 ;
+    dct:issued "2026-05-28"^^xsd:date ;
+    dcat:distribution <uk/dno/nged/ltds-cim/emids/system-capacity-existing/2026-01-v1/eq> ,
+                      <uk/dno/nged/ltds-cim/emids/system-capacity-existing/2026-01-v1/syscap> .
+<uk/dno/nged/ltds-cim/emids/system-capacity-existing/2026-01-v1/eq> a dcat:Distribution ;
+    dct:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> .
+<uk/dno/nged/ltds-cim/emids/system-capacity-existing/2026-01-v1/syscap> a dcat:Distribution ;
+    dct:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0> .
+
+<uk/dno/nged/ltds-cim/emids/system-capacity-existing/2026-02-v1> a dcat:Dataset ;
+    dcat:inSeries <uk/dno/nged/ltds-cim/emids/system-capacity-existing> ;
+    def:ltdsCycle "2026-02" ; def:ltdsVersion 1 ;
+    dct:issued "2026-11-30"^^xsd:date ;
+    dcat:prev <uk/dno/nged/ltds-cim/emids/system-capacity-existing/2026-01-v1> ;
+    dcat:distribution <uk/dno/nged/ltds-cim/emids/system-capacity-existing/2026-02-v1/eq> ,
+                      <uk/dno/nged/ltds-cim/emids/system-capacity-existing/2026-02-v1/syscap> .
+<uk/dno/nged/ltds-cim/emids/system-capacity-existing/2026-02-v1/eq> a dcat:Distribution ;
+    dct:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/Equipment/8.0> .
+<uk/dno/nged/ltds-cim/emids/system-capacity-existing/2026-02-v1/syscap> a dcat:Distribution ;
+    dct:conformsTo <http://ofgem.gov.uk/ns/CIM/LTDS/SYSCAP/6.0> .

@@ -1,0 +1,12 @@
+# Decision 3: identifiers form one hierarchy.
+# An edition's IRI starts with its series' IRI, a file's with its edition's.
+# Returns violations; the expected answer is none.
+
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+
+SELECT ?thing ?parent WHERE {
+  { ?thing dcat:inSeries ?parent }
+  UNION
+  { ?parent a dcat:Dataset ; dcat:distribution ?thing }
+  FILTER (!STRSTARTS(STR(?thing), CONCAT(STR(?parent), "/")))
+}

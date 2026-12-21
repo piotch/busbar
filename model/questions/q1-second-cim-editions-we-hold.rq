@@ -1,0 +1,25 @@
+# Which second editions of CIM files do we hold?
+#
+# "Second edition" = the edition whose previous edition has no previous edition.
+# "CIM file"       = a file declaring an LTDS profile.
+# "We hold"        = a verified copy of the file, or of a zip containing it.
+
+BASE <https://busbar.example/id/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX def:  <https://busbar.example/def#>
+
+SELECT DISTINCT ?series ?edition ?file WHERE {
+  ?edition dcat:inSeries ?series ;
+           dcat:prev ?first ;
+           dcat:distribution ?file .
+  FILTER NOT EXISTS { ?first dcat:prev ?earlier }
+
+  ?file dct:conformsTo ?profile .
+  FILTER (STRSTARTS(STR(?profile), "http://ofgem.gov.uk/ns/CIM/LTDS/"))
+
+  ?file dct:isPartOf* ?container .
+  ?copy def:of ?container ;
+        def:verifiedAt ?when .
+}
+ORDER BY ?series ?edition ?file

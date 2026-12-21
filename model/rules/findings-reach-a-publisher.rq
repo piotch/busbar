@@ -1,0 +1,15 @@
+# Every finding reaches a publisher, so it appears in docs/producer-findings.md.
+# The path is Q5's: from the target, out of a package, out of an edition, into the series.
+# Returns violations; the expected answer is none.
+
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX dqv:  <http://www.w3.org/ns/dqv#>
+PREFIX oa:   <http://www.w3.org/ns/oa#>
+
+SELECT ?finding ?target WHERE {
+  ?finding a dqv:QualityAnnotation ; oa:hasTarget ?target .
+  FILTER NOT EXISTS {
+    ?target (^dct:isPartOf)* / (^dcat:distribution)? / dcat:inSeries? / dct:publisher ?publisher .
+  }
+}

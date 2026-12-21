@@ -1,0 +1,121 @@
+# The ECR columns whose meaning we know. Read by model/build.py, which adds these
+# statements to every column of the same name in an ECR schema (matched on letters and
+# digits only, so "customer_name" and "Customer Name " are one column). Hand-written.
+
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix def:  <https://busbar.example/def#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+[] a csvw:Column ;
+    csvw:name "change to maximum export capacity (mva)" ;
+    dct:subject def:AcceptedExportCapacity ;
+    csvw:datatype xsd:decimal ;
+    qudt:hasUnit unit:MegaV-A .
+
+[] a csvw:Column ;
+    csvw:name "change to maximum import capacity (mva)" ;
+    dct:subject def:AcceptedImportCapacity ;
+    csvw:datatype xsd:decimal ;
+    qudt:hasUnit unit:MegaV-A .
+
+[] a csvw:Column ;
+    csvw:name "address line 1" ;
+    dct:subject def:AddressLine1 ;
+    csvw:datatype xsd:string .
+
+[] a csvw:Column ;
+    csvw:name "address line 2" ;
+    dct:subject def:AddressLine2 ;
+    csvw:datatype xsd:string .
+
+[] a csvw:Column ;
+    csvw:name "town/ city" ;
+    dct:subject def:City ;
+    csvw:datatype xsd:string .
+
+[] a csvw:Column ;
+    csvw:name "maximum export capacity (mva)" ;
+    dct:subject def:ConnectedExportCapacity ;
+    csvw:datatype xsd:decimal ;
+    qudt:hasUnit unit:MegaV-A .
+
+[] a csvw:Column ;
+    csvw:name "connection status" ;
+    dct:subject def:ConnectionStatus ;
+    csvw:datatype xsd:string .
+
+[] a csvw:Column ;
+    csvw:name "point of connection (poc) voltage (kv)" ;
+    dct:subject def:ConnectionVoltage ;
+    csvw:datatype xsd:decimal ;
+    qudt:hasUnit unit:KiloV .
+
+[] a csvw:Column ;
+    csvw:name "county" ;
+    dct:subject def:County ;
+    csvw:datatype xsd:string .
+
+[] a csvw:Column ;
+    csvw:name "customer name" ;
+    dct:subject def:CustomerName ;
+    csvw:datatype xsd:string .
+
+[] a csvw:Column ;
+    csvw:name "customer site" ;
+    dct:subject def:CustomerSite ;
+    csvw:datatype xsd:string .
+
+[] a csvw:Column ;
+    csvw:name "date accepted" ;
+    dct:subject def:DateAccepted ;
+    csvw:datatype xsd:date .
+
+[] a csvw:Column ;
+    csvw:name "date connected" ;
+    dct:subject def:DateConnected ;
+    csvw:datatype xsd:date .
+
+[] a csvw:Column ;
+    csvw:name "location (x-coordinate): eastings (where data is held)" ;
+    dct:subject def:Easting ;
+    csvw:datatype xsd:decimal ;
+    qudt:hasUnit unit:M .
+
+[] a csvw:Column ;
+    csvw:name "energy source 1" ;
+    dct:subject def:EnergySource ;
+    csvw:datatype xsd:string .
+
+[] a csvw:Column ;
+    csvw:name "licence area" ;
+    dct:subject def:LicenceArea ;
+    csvw:datatype xsd:string .
+
+[] a csvw:Column ;
+    csvw:name "location (y-coordinate): northings (where data is held)" ;
+    dct:subject def:Northing ;
+    csvw:datatype xsd:decimal ;
+    qudt:hasUnit unit:M .
+
+[] a csvw:Column ;
+    csvw:name "postcode" ;
+    dct:subject def:Postcode ;
+    csvw:datatype xsd:string .
+
+[] a csvw:Column ;
+    csvw:name "bulk supply point" ;
+    dct:subject def:UpstreamBulkSupplyPoint ;
+    csvw:datatype xsd:string .
+
+[] a csvw:Column ;
+    csvw:name "grid supply point" ;
+    dct:subject def:UpstreamGridSupplyPoint ;
+    csvw:datatype xsd:string .
+
+[] a csvw:Column ;
+    csvw:name "primary" ;
+    dct:subject def:UpstreamPrimarySubstation ;
+    csvw:datatype xsd:string .

@@ -1,0 +1,132 @@
+# Findings about publishers' data: what we found, checked against the files we hold.
+#
+# Hand-written. One finding per problem, targeting the series, editions or files concerned.
+# Each was checked on the bytes in our archive on the date given in dct:created.
+# docs/producer-findings.md is generated from this file (model/findings.py).
+
+@base <https://busbar.example/id/> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix def:  <https://busbar.example/def#> .
+@prefix dqv:  <http://www.w3.org/ns/dqv#> .
+@prefix oa:   <http://www.w3.org/ns/oa#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ── Northern Powergrid ────────────────────────────────────────────
+
+<findings/npg-2026-05-tynemouth-eq-is-syscap> a dqv:QualityAnnotation ;
+    oa:motivatedBy dqv:qualityAssessment ;
+    dct:title "A file named EQ.xml is a SYSCAP model" ;
+    oa:bodyValue "In the May 2026 Northeast package, Tynemouth's Existing Fault Level Case.zip holds EQ.xml, but the file declares the SYSCAP 6.0 profile. The equipment model for that case is missing, and a SYSCAP model sits where the fault level case expects none." ;
+    oa:hasTarget <uk/dno/npg/ltds-cim/npgn/fault-level-existing/2026-05-28/tynemouth/syscap> ;
+    dqv:inDimension def:correctness ;
+    dct:created "2026-12-19"^^xsd:date ;
+    def:status def:open .
+
+<findings/npg-2026-05-south-humber-fault-level-has-syscap> a dqv:QualityAnnotation ;
+    oa:motivatedBy dqv:qualityAssessment ;
+    dct:title "A fault level case contains a SYSCAP file" ;
+    oa:bodyValue "In the May 2026 Yorkshire package, South Humber's Existing Fault Level Case.zip contains SYSCAP.xml (SYSCAP 6.0). SYSCAP belongs to the system capacity cases." ;
+    oa:hasTarget <uk/dno/npg/ltds-cim/npgy/fault-level-existing/2026-05-28/south-humber/syscap> ;
+    dqv:inDimension def:correctness ;
+    dct:created "2026-12-19"^^xsd:date ;
+    def:status def:open .
+
+<findings/npg-portal-date-predates-packages> a dqv:QualityAnnotation ;
+    oa:motivatedBy dqv:qualityAssessment ;
+    dct:title "The portal gives the same 2023 date to two different packages" ;
+    oa:bodyValue "NPG's portal gave 2023-11-08 as the date of both the December 2025 and the May 2026 CIM packages, for both licence areas. The packages differ, and the date predates both. We use the date we first saw each package instead (def:wrongIssued in model/series.ttl)." ;
+    oa:hasTarget <uk/dno/npg/ltds-cim/npgn/packages/2026-05-27/northeast-cim-files-dec-25-zip>,
+        <uk/dno/npg/ltds-cim/npgy/packages/2026-05-27/yorkshire-cim-files-dec-25-zip>,
+        <uk/dno/npg/ltds-cim/npgn/packages/2026-05-28/ltds-cim-northeast-may26-zip>,
+        <uk/dno/npg/ltds-cim/npgy/packages/2026-05-28/ltds-cim-yorkshire-may-26-zip> ;
+    dqv:inDimension def:dating ;
+    dct:created "2026-12-19"^^xsd:date ;
+    def:status def:open .
+
+<findings/npg-2026-11-every-file-twice> a dqv:QualityAnnotation ;
+    oa:motivatedBy dqv:qualityAssessment ;
+    dct:title "Every CIM file is shipped twice" ;
+    oa:bodyValue "The November 2026 packages hold each XML file twice: once loose and once inside a per-case zip (Northeast 117 and 117, Yorkshire 90 and 90). A user cannot tell which copy is meant without comparing checksums." ;
+    oa:hasTarget <uk/dno/npg/ltds-cim/npgn/packages/2026-11-30/northern-powergrid-northeast-november-2026-cim0-zip>,
+        <uk/dno/npg/ltds-cim/npgy/packages/2026-11-30/northern-powergrid-yorkshire-november-2026-cim0-zip> ;
+    dqv:inDimension def:consistency ;
+    dct:created "2026-12-19"^^xsd:date ;
+    def:status def:open .
+
+<findings/npg-2026-11-no-future-year-case> a dqv:QualityAnnotation ;
+    oa:motivatedBy dqv:qualityAssessment ;
+    dct:title "No future-year system capacity case in November 2026" ;
+    oa:bodyValue "The November 2026 packages (published 2026-11-30) contain no future-year system capacity case for either licence area. The May 2026 packages had one. A Northeast package we first saw on 2026-12-15 has one; we hold no Yorkshire equivalent." ;
+    oa:hasTarget <uk/dno/npg/ltds-cim/npgn/packages/2026-11-30/northern-powergrid-northeast-november-2026-cim0-zip>,
+        <uk/dno/npg/ltds-cim/npgy/packages/2026-11-30/northern-powergrid-yorkshire-november-2026-cim0-zip> ;
+    dqv:inDimension def:completeness ;
+    dct:created "2026-12-19"^^xsd:date ;
+    def:status def:open .
+
+<findings/npg-file-names-ignore-ltds-rule> a dqv:QualityAnnotation ;
+    oa:motivatedBy dqv:qualityAssessment ;
+    dct:title "CIM file names do not follow the LTDS naming rule" ;
+    oa:bodyValue "LTDS Grid Modelling Annex 2 (v7, section 5.2) names case zips LTDS_<area>_<year>-<period>_<case>_v<version>.zip. NPG uses free names that change between releases (\"Existing Fault Level Case.zip\", \"NPgN_ Knaresborough Future System Capacity Case.zip\"). Cycle and version cannot be read from the name, so we identify NPG editions by date." ;
+    oa:hasTarget <uk/dno/npg/ltds-cim/npgn/packages/2026-05-27/northeast-cim-files-dec-25-zip>,
+        <uk/dno/npg/ltds-cim/npgy/packages/2026-05-27/yorkshire-cim-files-dec-25-zip>,
+        <uk/dno/npg/ltds-cim/npgn/packages/2026-05-28/ltds-cim-northeast-may26-zip>,
+        <uk/dno/npg/ltds-cim/npgy/packages/2026-05-28/ltds-cim-yorkshire-may-26-zip>,
+        <uk/dno/npg/ltds-cim/npgn/packages/2026-11-30/northern-powergrid-northeast-november-2026-cim0-zip>,
+        <uk/dno/npg/ltds-cim/npgy/packages/2026-11-30/northern-powergrid-yorkshire-november-2026-cim0-zip>,
+        <uk/dno/npg/ltds-cim/npgn/packages/2026-12-15/northern-powergrid-northeast-cim-zip> ;
+    dqv:inDimension def:consistency ;
+    dct:created "2026-12-19"^^xsd:date ;
+    def:status def:open .
+
+# ── National Grid Electricity Distribution ────────────────────────
+
+<findings/nged-2026-11-older-profiles> a dqv:QualityAnnotation ;
+    oa:motivatedBy dqv:qualityAssessment ;
+    dct:title "November 2026 files declare older profile versions than May 2026" ;
+    oa:bodyValue "Files of the 2026-02 cycle (November 2026) declare Equipment 7.0, ShortCircuit 3.0, ShortCircuitResult 3.0 and SYSCAP 5.0. Files of the 2026-01 cycle (May 2026) declared Equipment 8.0, ShortCircuit 4.0, ShortCircuitResult 4.0 and SYSCAP 6.0. Either the declarations are wrong or the release went back to older profiles; either way, users need to know which." ;
+    oa:hasTarget <uk/dno/nged/ltds-cim/emids/packages/2026-11-30/emids-zip>,
+        <uk/dno/nged/ltds-cim/swales/packages/2026-11-30/swales-zip>,
+        <uk/dno/nged/ltds-cim/swest/packages/2026-11-30/swest-zip>,
+        <uk/dno/nged/ltds-cim/wmids/packages/2026-11-30/wmids-zip> ;
+    dqv:inDimension def:correctness ;
+    dct:created "2026-12-19"^^xsd:date ;
+    def:status def:open .
+
+<findings/nged-version-written-v1-0> a dqv:QualityAnnotation ;
+    oa:motivatedBy dqv:qualityAssessment ;
+    dct:title "Case zip versions written v1.0 instead of v1" ;
+    oa:bodyValue "The LTDS naming rule ends case zip names with _v<version>, a whole number counting corrections. NGED writes _v1.0 in May and November 2026 (for example LTDS_EMIDS_2026-02_FaultLevel_Existing_v1.0.zip). Minor, but a strict parser rejects it." ;
+    oa:hasTarget <uk/dno/nged/ltds-cim/emids/packages/2026-11-30/emids-zip>,
+        <uk/dno/nged/ltds-cim/swales/packages/2026-11-30/swales-zip>,
+        <uk/dno/nged/ltds-cim/swest/packages/2026-11-30/swest-zip>,
+        <uk/dno/nged/ltds-cim/wmids/packages/2026-11-30/wmids-zip>,
+        <uk/dno/nged/ltds-cim/emids/packages/2026-05-28/emids-zip>,
+        <uk/dno/nged/ltds-cim/swales/packages/2026-05-28/swales-zip>,
+        <uk/dno/nged/ltds-cim/swest/packages/2026-05-28/swest-zip>,
+        <uk/dno/nged/ltds-cim/wmids/packages/2026-05-28/wmids-zip> ;
+    dqv:inDimension def:consistency ;
+    dct:created "2026-12-19"^^xsd:date ;
+    def:status def:open .
+
+# ── UK Power Networks ─────────────────────────────────────────────
+
+<findings/ukpn-2026-11-30-table-3a-two-versions> a dqv:QualityAnnotation ;
+    oa:motivatedBy dqv:qualityAssessment ;
+    dct:title "Two different files with the same name and date" ;
+    oa:bodyValue "We downloaded ukpn-ltds-table-3a-load-data-observed.csv twice on 2026-12-09 and got two different files. The publisher dated them 2026-11-30 at 17:29 and 17:16 UTC; the file we downloaded later carries the earlier time. Nothing in the name or the catalogue says which is current, or what changed." ;
+    oa:hasTarget <uk/dno/ukpn/ltds-table-3a-load-data-observed/2026-11-30T1716/csv>,
+        <uk/dno/ukpn/ltds-table-3a-load-data-observed/2026-11-30T1729/csv> ;
+    dqv:inDimension def:dating ;
+    dct:created "2026-12-19"^^xsd:date ;
+    def:status def:open .
+
+# ── SSEN ──────────────────────────────────────────────────────────
+
+<findings/ssen-2026-11-ecr-voltage-levels-not-kv> a dqv:QualityAnnotation ;
+    oa:motivatedBy dqv:qualityAssessment ;
+    dct:title "Connection voltage given as a level, not in kV" ;
+    oa:bodyValue "In the ECR of 13 November 2026 (Part 1, 1 MW and above), the column \"Point of Connection (POC) Voltage (kV)\" holds a voltage level instead of a number in 11 of 1,318 rows: \"HV\" (7 rows) and \"EHV\" (4 rows). Those rows cannot be filtered or compared by voltage." ;
+    oa:hasTarget <uk/dno/ssen/ecr/2026-11-13/csv> ;
+    dqv:inDimension def:correctness ;
+    dct:created "2026-12-20"^^xsd:date ;
+    def:status def:open .

@@ -146,7 +146,7 @@ matches the first run of 1 December 2026.
 
 ## Recorded cross-DNO pilot
 
-The [Northern Powergrid Blyth pilot](../../docs/npg-blyth-ltds-conformance.md)
+The [Northern Powergrid Blyth pilot](npg-blyth.md)
 uses two checksum-verified cases from the November 2026 Northeast edition.
 [`recorded.py`](recorded.py) checks that each required profile file is present
 exactly once, with its pinned hash and declared version, before SHACL, so the
