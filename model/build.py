@@ -125,10 +125,10 @@ class Held:
     published: Literal = None            # the publisher's date, if any
     url: str = None
 
-    def read(self, s3, bucket):
-        """The file's bytes: from the local cache, else from the bucket. Always checked."""
+    def read(self, s3, bucket, fresh=False):
+        """The file's bytes: from the local cache, else (or when fresh) from the bucket. Always checked."""
         cached = CACHE / f"{self.sha}.{self.ext}"
-        if cached.is_file():
+        if cached.is_file() and not fresh:
             data = cached.read_bytes()
             if hashlib.sha256(data).hexdigest() == self.sha:
                 return data
@@ -150,6 +150,9 @@ def collect(series, files):
         path = path_of(s)
         if series.value(s, DEF.kind) is None:
             warn(f"files.ttl lists files under {path}, which series.ttl does not describe")
+            continue
+        if files.value(f, DEF.firstSeen) is None:
+            warn(f"{files.value(f, DCT.identifier)} ({path}): no def:firstSeen in files.ttl; left out")
             continue
         issued = files.value(f, DCT.issued)
         h = Held(checksum_of(files, f), EXT[str(files.value(f, DCAT.mediaType))], str(files.value(f, DCT.identifier)),
@@ -539,12 +542,20 @@ def build_cim(b, items, s3, bucket):
 
 # ── Files we know of but do not hold ───────────────────────────
 
-def known_not_held(b, files):
+def known_not_held(b, files, series_graph):
     """Files listed with def:knownFile in model/files.ttl: known by checksum and header, never archived."""
     for s, f in files.subject_objects(DEF.knownFile):
         series = path_of(s)
+        issued = files.value(f, DCT.issued)
+        published = parse_date(str(issued)) if issued is not None else None
+        if published is None:
+            warn(f"files.ttl lists a known file under {series} without a readable dct:issued; left out")
+            continue
+        if series_graph.value(s, DEF.kind) is None:
+            warn(f"files.ttl lists a known file under {series}, which series.ttl does not describe; left out")
+            continue
+        b.series(series, str(series_graph.value(s, DCT.title)), KIND[series_graph.value(s, DEF.kind)])
         ext = EXT[str(files.value(f, DCAT.mediaType))]
-        published = parse_date(str(files.value(f, DCT.issued)))
         key = day(published)
         edition = b.by_key.get((series, key)) or b.edition(series, key, key, published, None)
         header = [str(h) for h in Collection(files, files.value(f, DEF.header))]
@@ -593,7 +604,19 @@ def listing(s3, bucket, r):
     listed = set(snapshot.subject_objects(DCAT.dataset))
     if not listed:
         listed = {(URIRef(r["source_url"]), URIRef(iri)) for iri in r.get("dataset_iris", [])}
-    return listed, snapshot
+    valid = {(c, d) for c, d in listed if writable(c) and writable(d)}
+    if len(valid) < len(listed):
+        warn(f"{r['catalog']} capture {r['observed_at']}: {len(listed) - len(valid)} malformed dataset IRIs left out")
+    return valid, snapshot
+
+
+def writable(term):
+    """Whether rdflib can write the term: it refuses IRIs with spaces, braces and the like."""
+    try:
+        term.n3()
+        return True
+    except Exception:
+        return False
 
 
 def build_observations(by_catalogue, s3, bucket, since):
@@ -706,8 +729,11 @@ def archive(held, file_of, private, s3, bucket):
             warn(f"{h.name} is listed in files.ttl but not in the bucket ({key})")
             continue
         try:
-            data = h.read(s3, bucket)
-            md5_ok = "-" in etag or hashlib.md5(data).hexdigest() == etag
+            # A plain ETag is the bucket's MD5 of its bytes, so comparing it checks the bucket copy
+            # even when we read the cache. A multipart ETag is not: then read the bucket's bytes.
+            multipart = "-" in etag
+            data = h.read(s3, bucket, fresh=multipart)
+            md5_ok = multipart or hashlib.md5(data).hexdigest() == etag
             verified = md5_ok and hashlib.sha256(data).hexdigest() == sha
         except Exception as e:  # e.g. the bucket's bytes do not match the checksum: a copy, not verified
             warn(f"{h.name}: bucket object {key} not read ({type(e).__name__}: {e})")
@@ -742,7 +768,7 @@ def main():
         file_of[h.sha] = path
     for h, path in build_cim(b, [h for h in held.values() if h.kind == "ltds-cim"], s3, bucket):
         file_of[h.sha] = path
-    known_not_held(b, files)
+    known_not_held(b, files, series)
     sources(b, series)
     b.chain()
 
