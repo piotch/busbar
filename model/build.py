@@ -203,7 +203,8 @@ class Builder:
             self.schemas.bind(prefix, ns)
         self.schema_ids = {}
         self.taken = set()
-        self.editions = {}   # series path -> [(date, iri text, iri)]
+        self.editions = {}   # series path -> [(date, natural key, iri)]
+        self.by_key = {}     # (series path, key) -> edition, across packages and file lists
         self.profiles = set()
 
     def unique(self, path):
@@ -236,7 +237,8 @@ class Builder:
             self.g.add((iri, DCT.issued, published))
         else:
             self.g.add((iri, DEF.firstSeen, Literal(first_seen, datatype=XSD.date)))
-        self.editions.setdefault(series_path, []).append((date, str(iri), iri))
+        self.editions.setdefault(series_path, []).append((date, natural(str(iri)), iri))
+        self.by_key[(series_path, key)] = iri
         return iri
 
     def file(self, iri, size, sha, ext, edition=None, part_of=None, conforms=None, url=None, name=None):
@@ -288,6 +290,11 @@ class Builder:
             items.sort()
             for (_, _, earlier), (_, _, later) in zip(items, items[1:]):
                 self.g.add((later, DCAT.prev, earlier))
+
+
+def natural(text):
+    """A sort key that orders numbers by value: "...-v2" before "...-v10"."""
+    return [(0, int(t), "") if t.isdigit() else (1, 0, t) for t in re.split(r"(\d+)", text) if t]
 
 
 def publishers():
@@ -432,8 +439,8 @@ def site_of(path):
 
 def profile_of(xml):
     found = {(a or b).decode() for a, b in PROFILE.findall(xml[:20000])}
-    found = [p for p in found if p.startswith(LTDS_PROFILE)]
-    return found[0] if len(found) == 1 else None
+    known = sorted(p for p in found if p.startswith(LTDS_PROFILE) and p[len(LTDS_PROFILE):].split("/")[0] in PART)
+    return known[0] if len({p[len(LTDS_PROFILE):].split("/")[0] for p in known}) == 1 else None
 
 
 def build_cim(b, items, s3, bucket):
@@ -469,7 +476,7 @@ def build_cim(b, items, s3, bucket):
                 best[slot] = (score, path, inner, container)
         cased = {sha for sha, case in best if case is not None}
         best = {slot: v for slot, v in best.items() if slot[1] is not None or slot[0] not in cased}
-        unclassified, editions, placed = 0, {}, []
+        unclassified, placed = 0, []
         for (sha, _), (_, path, inner, container) in sorted(best.items(), key=lambda x: x[1][1]):
             profile = profile_of(inner)
             part = PART.get(profile[len(LTDS_PROFILE):].split("/")[0]) if profile else None
@@ -482,7 +489,7 @@ def build_cim(b, items, s3, bucket):
             b.series(series_path, f"{h.title}, {case.replace('-', ' ')}", "ltds-cim")
             name = LTDS_NAME.search(path)
             key = f"{name[1]}-{name[2]}-v{int(name[3])}" if name else date
-            if (series_path, key) not in editions:
+            if (series_path, key) not in b.by_key:
                 edition = b.edition(series_path, key, date, h.published, h.first_seen)
                 if name:
                     b.g.add((edition, DEF.ltdsCycle, Literal(f"{name[1]}-{name[2]}")))
@@ -490,8 +497,7 @@ def build_cim(b, items, s3, bucket):
                 fy = re.search(r"FY ?(\d{4}) ?to ?(\d{4})", path, re.I)
                 if fy:
                     b.g.add((edition, DCT.temporal, Literal(f"{fy[1]}-04-01/{fy[2]}-03-31")))
-                editions[(series_path, key)] = edition
-            edition = editions[(series_path, key)]
+            edition = b.by_key[(series_path, key)]
             site = site_of(path) if npg else None
             if npg and site is None:
                 warn(f"{path}: no GSP group found in the path")
@@ -536,7 +542,7 @@ def known_not_held(b, files):
         ext = EXT[str(files.value(f, DCAT.mediaType))]
         published = parse_date(str(files.value(f, DCT.issued)))
         key = day(published)
-        edition = b.edition(series, key, key, published, None)
+        edition = b.by_key.get((series, key)) or b.edition(series, key, key, published, None)
         header = [str(h) for h in Collection(files, files.value(f, DEF.header))]
         conforms = b.schema(series, header) if ext == "csv" else None
         b.file(b.unique(f"{path_of(edition)}/{ext}"), int(files.value(f, DCAT.byteSize)), checksum_of(files, f), ext,
@@ -598,8 +604,13 @@ def build_observations(by_catalogue, s3, bucket, since):
             except Exception as e:  # one unreadable snapshot must not stop the build
                 warn(f"{slug} observation {r['observed_at']}: snapshot not read ({type(e).__name__}: {e}); left out")
                 continue
-            stamp = datetime.fromisoformat(r["observed_at"]).strftime("%Y%m%dT%H%M%SZ")
+            moment = datetime.fromisoformat(r["observed_at"])
+            moment = (moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)).astimezone(timezone.utc)
+            stamp = moment.strftime("%Y%m%dT%H%M%S") + (f".{moment.microsecond:06d}" if moment.microsecond else "") + "Z"
             obs = ID[f"{slug}/observations/{stamp}"]
+            if (obs, RDF.type, DEF.CatalogueObservation) in data:
+                warn(f"{slug} observation {r['observed_at']}: another capture has the same time; left out")
+                continue
             data.add((obs, RDF.type, DEF.CatalogueObservation))
             data.add((obs, DEF.ofCatalogue, ID[slug]))
             data.add((obs, PROV.generatedAtTime, parse_date(r["observed_at"])))
@@ -653,7 +664,8 @@ def bucket_client():
 
 
 def archive(held, file_of, private, s3, bucket):
-    """Record each file's bucket copy; verified when the bucket's MD5 ETag and our SHA-256 both match."""
+    """Record each file's bucket copy; verified when our SHA-256 matches, and the bucket's ETag
+    too when it is a plain MD5 (a multipart upload's ETag, "<md5>-N", is not)."""
     from botocore.exceptions import ClientError
     stamp = Literal(NOW.isoformat().replace("+00:00", "Z"), datatype=XSD.dateTime)
     for sha, h in held.items():
@@ -665,7 +677,8 @@ def archive(held, file_of, private, s3, bucket):
             continue
         try:
             data = h.read(s3, bucket)
-            verified = hashlib.md5(data).hexdigest() == etag and hashlib.sha256(data).hexdigest() == sha
+            md5_ok = "-" in etag or hashlib.md5(data).hexdigest() == etag
+            verified = md5_ok and hashlib.sha256(data).hexdigest() == sha
         except Exception as e:  # e.g. the bucket's bytes do not match the checksum: a copy, not verified
             warn(f"{h.name}: bucket object {key} not read ({type(e).__name__}: {e})")
             verified = False
