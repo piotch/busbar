@@ -29,8 +29,12 @@ records = {}
 for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix="catalogue-history/observations/"):
     for o in sorted(page.get("Contents", []), key=lambda o: o["Key"]):
         r = json.loads(s3.get_object(Bucket=bucket, Key=o["Key"])["Body"].read())
-        if r.get("status") == "success":
+        if r.get("status") != "success":
+            continue
+        try:
             records.setdefault(path_of(r["catalog"]), []).append(r)
+        except ValueError:  # not a Busbar catalogue: build.py leaves it out too
+            print(f"{o['Key']}: catalogue {r['catalog']} is not a Busbar identifier; left out", file=sys.stderr)
 
 
 def state(r):
