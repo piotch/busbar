@@ -18,11 +18,11 @@ class PackageTests(unittest.TestCase):
         graph, hashes = busbar.load_declarations()
         self.assertGreater(len(graph), 0)
         content = resources.catalogues_file().read_bytes()
-        self.assertEqual(hashes, {"catalogues.ttl": hashlib.sha256(content).hexdigest()})
+        self.assertEqual(hashes, {"reference.ttl": hashlib.sha256(content).hexdigest()})
 
     def test_custom_declaration_file(self):
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "catalogues.ttl"
+            path = Path(directory) / "reference.ttl"
             path.write_bytes(resources.catalogues_file().read_bytes())
             self.assertEqual(busbar.load_declarations()[1], busbar.load_declarations(path)[1])
             with self.assertRaises(FileNotFoundError):

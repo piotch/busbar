@@ -146,10 +146,10 @@ local captures, establish AWS credentials first, then:
 ```bash
 AWS_PROFILE=busbar BUSBAR_SSEN_RELAY_FUNCTION='<RelayFunctionArn>' \
   uv run --extra s3 busbar capture \
-  --spec https://busbar.example/id/grid/uk/dno/ssen/catalogue/captures/dcat
+  --spec https://busbar.example/id/uk/dno/ssen/catalogue/captures/dcat
 AWS_PROFILE=busbar BUSBAR_NGED_RELAY_FUNCTION='<RelayFunctionArn>' \
   uv run --extra s3 busbar capture \
-  --spec https://busbar.example/id/grid/uk/dno/nged/catalogue/captures/dcat
+  --spec https://busbar.example/id/uk/dno/nged/catalogue/captures/dcat
 ```
 
 On the VM, put the source opt-in variable(s) in `/etc/busbar/catalogues.env` along

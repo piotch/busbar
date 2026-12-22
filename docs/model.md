@@ -132,7 +132,7 @@ These questions are the model's acceptance tests.
 
 3. **Identifiers** (December 2026): LTDS CIM has one series per licence area and case. Edition keys are the publisher's label where one exists, otherwise the release date or, failing that, the date we first saw the release. See [Identifiers](#identifiers).
 
-4. **Namespaces** (December 2026): terms of the model live under `<base>/def#` and things under `<base>/id/`, replacing today's `busbar:`, `grid:`, `pub:` and `id:`. The base will be `https://w3id.org/busbar/`, registered before the first public release (availability of the name not yet checked). Until then the rebuild uses the placeholder `https://busbar.example/`.
+4. **Namespaces** (December 2026): terms of the model live under `<base>/def#` and things under `<base>/id/`, replacing today's `busbar:`, `grid:`, `pub:` and `id:`. The base will be `https://w3id.org/busbar/`, registered before the first public release (availability of the name not yet checked). Until then the rebuild uses the placeholder `https://busbar.example/`. The catalogue collector used `<base>/id/grid/` until 22 December 2026; observations stored before then keep it, and `src/busbar/identifiers.py` maps it to `<base>/id/` when they are read. When the base moves, the old one joins that list.
 
 5. **Public and private** (December 2026):
    - public: the model, catalogue metadata (editions, checksums, publisher URLs), whether we hold a file (yes/no), DNO catalogue observations (licence to be checked), data-quality results;

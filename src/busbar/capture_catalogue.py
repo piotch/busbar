@@ -19,10 +19,12 @@ from rdflib import Graph, Namespace, RDF, URIRef
 from .artifact_store import storage_reference
 from .ssen_relay import relay_for, fetch as fetch_via_relay
 
+from .identifiers import ID, current
 from .resources import catalogues_file, source_root
-PUB = Namespace("https://busbar.example/publishing#")
+DEF = Namespace("https://busbar.example/def#")
 DCAT = Namespace("http://www.w3.org/ns/dcat#")
-DEFAULT_SPEC = "https://busbar.example/id/grid/uk/dno/ukpn/catalogue/captures/dcat"
+MEDIA_TYPES = "https://www.iana.org/assignments/media-types/"
+DEFAULT_SPEC = ID + "uk/dno/ukpn/catalogue/captures/dcat"
 MAX_BYTES = 50 * 1024 * 1024
 MAX_PAGES = 1000
 HYDRA = Namespace("http://www.w3.org/ns/hydra/core#")
@@ -49,29 +51,30 @@ def next_catalogue_page(graph, endpoint):
 
 
 def load_declarations(path=None):
-    """Load the declared catalogues (catalogues.ttl) and check every capture specification."""
+    """Load the declared catalogues (model/data/reference.ttl) and check every capture specification."""
     resource = catalogues_file() if path is None else Path(path)
     content = resource.read_bytes()
     graph = Graph().parse(data=content, format="turtle")
-    specifications = list(graph.subjects(RDF.type, PUB.CaptureSpecification))
+    specifications = list(graph.subjects(RDF.type, DEF.CaptureSpecification))
     if not specifications:
         raise ValueError("No capture specification declared")
     for spec in specifications:
         capture_parameters(graph, str(spec))
-        catalog = graph.value(spec, PUB.catalog)
+        catalog = graph.value(spec, DEF.ofCatalogue)
         if (catalog, RDF.type, DCAT.Catalog) not in graph:
             raise ValueError(f"{spec}: its catalogue is not declared as a dcat:Catalog")
-    return graph, {"catalogues.ttl": hashlib.sha256(content).hexdigest()}
+    return graph, {resource.name: hashlib.sha256(content).hexdigest()}
 
 
 def capture_parameters(graph, spec):
     node = URIRef(spec)
-    if (node, RDF.type, PUB.CaptureSpecification) not in graph:
+    if (node, RDF.type, DEF.CaptureSpecification) not in graph:
         raise ValueError(f"Unknown capture specification: {spec}")
-    values = [graph.value(node, term) for term in (PUB.catalog, PUB.endpoint, PUB.mediaType)]
+    values = [graph.value(node, term) for term in (DEF.ofCatalogue, DCAT.endpointURL, DCAT.mediaType)]
     if None in values:
-        raise ValueError(f"{spec}: needs pub:catalog, pub:endpoint and pub:mediaType")
+        raise ValueError(f"{spec}: needs def:ofCatalogue, dcat:endpointURL and dcat:mediaType")
     catalog, endpoint, media_type = map(str, values)
+    media_type = media_type.removeprefix(MEDIA_TYPES)
     if not endpoint.startswith("https://") or media_type != "application/rdf+xml":
         raise ValueError("Only HTTPS RDF/XML catalogue exports are supported")
     return catalog, endpoint, media_type
@@ -120,7 +123,8 @@ def previous_success(output, spec):
     candidates = []
     for path in output.joinpath("observations").glob("*.json"):
         record = json.loads(path.read_text())
-        if record.get("specification") == spec and record.get("status") == "success":
+        # Observations made under a former base are the same specification.
+        if current(record.get("specification", "")) == spec and record.get("status") == "success":
             candidates.append(record)
     return max(candidates, key=lambda row: row["observed_at"], default=None)
 
@@ -261,7 +265,7 @@ def main(argv=None):
     graph, hashes = load_declarations()
     capture_parameters(graph, args.spec)
     if args.validate_only:
-        print(f"Validated {len(set(graph.subjects(RDF.type, PUB.CaptureSpecification)))} catalogue declarations")
+        print(f"Validated {len(set(graph.subjects(RDF.type, DEF.CaptureSpecification)))} catalogue declarations")
         return 0
     record, destination = capture(graph, hashes, args.spec, args.output, args.storage_uri)
     print(json.dumps({"observation": str(destination), **record}, indent=2))

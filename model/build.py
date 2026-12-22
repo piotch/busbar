@@ -28,6 +28,8 @@ from rdflib import BNode, Dataset, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
 from rdflib.namespace import DCTERMS as DCT, PROV, RDF, XSD
 
+from busbar import identifiers  # catalogue IRIs, including those observations recorded under a former base
+
 logging.getLogger("rdflib").setLevel(logging.ERROR)  # publishers' DCAT holds malformed IRIs we do not keep
 
 REPO = Path(__file__).resolve().parent.parent
@@ -588,8 +590,14 @@ def capture_records(s3, bucket):
     by_catalogue = {}
     for key in sorted(keys):
         record = json.loads(s3.get_object(Bucket=bucket, Key=key)["Body"].read())
-        if record.get("status") == "success":
-            by_catalogue.setdefault(record["catalog"].split("/id/grid/")[-1], []).append(record)
+        if record.get("status") != "success":
+            continue
+        try:
+            path = identifiers.path_of(record["catalog"])
+        except ValueError:
+            warn(f"{key}: catalogue {record['catalog']} is not a Busbar identifier; capture left out")
+            continue
+        by_catalogue.setdefault(path, []).append(record)
     for records in by_catalogue.values():
         records.sort(key=lambda r: r["observed_at"])  # by time, whatever the key order
     return by_catalogue

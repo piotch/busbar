@@ -26,7 +26,7 @@ wrong in this publisher's latest release?*
 | [`model/`](model/README.md) | The model: vocabulary, the graph built from our archive, the questions and rules that test it |
 | [`docs/`](docs/) | [The model on one page](docs/model.md), [what we found in publishers' data](docs/producer-findings.md), and [reference notes](docs/reference/) on CIM/LTDS |
 | [`conformance/ltds/`](conformance/ltds/README.md) | LTDS CIM files checked against the official SHACL constraints |
-| `src/busbar/` | The collector: observes six DNO catalogues every day and archives what they list ([declarations](src/busbar/catalogues.ttl)) |
+| `src/busbar/` | The collector: observes six DNO catalogues every day and archives what they list (declared in [model/data/reference.ttl](model/data/reference.ttl)) |
 | [`ops/`](ops/vm-acquisition.md) | Running the collector on our VM, the SSEN/NGED relay and the GitHub workflow |
 | `tests/` | The model's checks ([`test_model.py`](tests/test_model.py)), the collector's and the conformance runner's |
 

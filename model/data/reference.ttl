@@ -1,9 +1,11 @@
 # Publishers, their catalogues, licence areas and archives. Hand-written.
+# Also read by the collector, for the catalogues it observes.
 
 @base <https://busbar.example/id/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 @prefix def:  <https://busbar.example/def#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix org:  <http://www.w3.org/ns/org#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
@@ -33,12 +35,52 @@
 <uk/licence-areas/swest>  a dct:Location ; skos:notation "SWEST" ;  skos:prefLabel "South West England (NGED)" .
 <uk/licence-areas/npgy>   a dct:Location ; skos:notation "NPgY" ;   skos:prefLabel "Yorkshire (NPG)" .
 
-# The DNO catalogues we observe (catalogue-history/ in the bucket).
-<uk/dno/enwl/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/enwl> .
-<uk/dno/nged/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/nged> .
-<uk/dno/npg/catalogue>  a dcat:Catalog ; dct:publisher <uk/dno/npg> .
-<uk/dno/spen/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/spen> .
-<uk/dno/ssen/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/ssen> .
-<uk/dno/ukpn/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/ukpn> .
+# The DNO catalogues we observe, and how the collector reads each one (busbar capture-all,
+# src/busbar/capture_catalogue.py). Every observation in the bucket (catalogue-history/)
+# records its specification and catalogue IRIs, and each run compares with the last
+# successful one of the same specification: do not rename them. Observations made before
+# 22 December 2026 record them under the former base .../id/grid/ (src/busbar/identifiers.py).
+
+<uk/dno/enwl/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/enwl> ;
+    dct:title "Electricity North West Open Data Catalogue"@en ;
+    foaf:homepage <https://electricitynorthwest.opendatasoft.com/explore/> .
+<uk/dno/enwl/catalogue/captures/dcat> a def:CaptureSpecification ; def:ofCatalogue <uk/dno/enwl/catalogue> ;
+    dcat:endpointURL <https://electricitynorthwest.opendatasoft.com/api/explore/v2.1/catalog/exports/dcat> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/rdf+xml> .
+
+<uk/dno/nged/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/nged> ;
+    dct:title "National Grid Electricity Distribution Open Data Catalogue"@en ;
+    foaf:homepage <https://connecteddata.nationalgrid.co.uk/dataset/> .
+<uk/dno/nged/catalogue/captures/dcat> a def:CaptureSpecification ; def:ofCatalogue <uk/dno/nged/catalogue> ;
+    dcat:endpointURL <https://connecteddata.nationalgrid.co.uk/catalog.rdf> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/rdf+xml> .
+
+<uk/dno/npg/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/npg> ;
+    dct:title "Northern Powergrid Open Data Catalogue"@en ;
+    foaf:homepage <https://northernpowergrid.opendatasoft.com/explore/> .
+<uk/dno/npg/catalogue/captures/dcat> a def:CaptureSpecification ; def:ofCatalogue <uk/dno/npg/catalogue> ;
+    dcat:endpointURL <https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/exports/dcat> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/rdf+xml> .
+
+<uk/dno/spen/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/spen> ;
+    dct:title "SP Energy Networks Open Data Catalogue"@en ;
+    foaf:homepage <https://spenergynetworks.opendatasoft.com/explore/> .
+<uk/dno/spen/catalogue/captures/dcat> a def:CaptureSpecification ; def:ofCatalogue <uk/dno/spen/catalogue> ;
+    dcat:endpointURL <https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/exports/dcat> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/rdf+xml> .
+
+<uk/dno/ssen/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/ssen> ;
+    dct:title "Scottish and Southern Electricity Networks Open Data Catalogue"@en ;
+    foaf:homepage <https://data.ssen.co.uk/> .
+<uk/dno/ssen/catalogue/captures/dcat> a def:CaptureSpecification ; def:ofCatalogue <uk/dno/ssen/catalogue> ;
+    dcat:endpointURL <https://data-api.ssen.co.uk/catalog.rdf> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/rdf+xml> .
+
+<uk/dno/ukpn/catalogue> a dcat:Catalog ; dct:publisher <uk/dno/ukpn> ;
+    dct:title "UKPN Open Data Catalogue"@en ;
+    foaf:homepage <https://ukpowernetworks.opendatasoft.com/explore/> .
+<uk/dno/ukpn/catalogue/captures/dcat> a def:CaptureSpecification ; def:ofCatalogue <uk/dno/ukpn/catalogue> ;
+    dcat:endpointURL <https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/exports/dcat> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/rdf+xml> .
 
 <archives/bucket> a def:Archive ; skos:prefLabel "Busbar bucket, archive/ prefix" .

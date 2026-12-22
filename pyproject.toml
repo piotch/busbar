@@ -27,5 +27,9 @@ busbar = "busbar.cli:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/busbar"]
 
+# The collector reads its catalogue declarations from the model's reference.ttl.
+[tool.hatch.build.targets.wheel.force-include]
+"model/data/reference.ttl" = "busbar/reference.ttl"
+
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/pyproject.toml", "/uv.lock", "/README.md", "/LICENSE"]
+include = ["/src", "/tests", "/model/data/reference.ttl", "/pyproject.toml", "/uv.lock", "/README.md", "/LICENSE"]

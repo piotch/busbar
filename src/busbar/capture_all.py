@@ -7,13 +7,13 @@ from pathlib import Path
 
 from rdflib import RDF
 
-from .capture_catalogue import PUB, capture, load_declarations
+from .capture_catalogue import DEF, capture, load_declarations
 
 
 def run(output, summary_path, storage_uri=None):
     graph, hashes = load_declarations()
     results = []
-    for specification in sorted(map(str, graph.subjects(RDF.type, PUB.CaptureSpecification))):
+    for specification in sorted(map(str, graph.subjects(RDF.type, DEF.CaptureSpecification))):
         try:
             record, path = capture(graph, hashes, specification, output, storage_uri)
             comparison = record.get("comparison", {})

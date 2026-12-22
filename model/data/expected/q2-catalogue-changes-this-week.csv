@@ -98,6 +98,7 @@ uk/dno/npg/catalogue,https://northernpowergrid.opendatasoft.com/explore/dataset/
 uk/dno/npg/catalogue,https://northernpowergrid.opendatasoft.com/explore/dataset/portal-downloads-by-month/,modified
 uk/dno/npg/catalogue,https://northernpowergrid.opendatasoft.com/explore/dataset/primacy-risk-of-conflict-report/,modified
 uk/dno/npg/catalogue,https://northernpowergrid.opendatasoft.com/explore/dataset/small-scale-generation/,modified
+uk/dno/npg/catalogue,https://northernpowergrid.opendatasoft.com/explore/dataset/smartmap/,modified
 uk/dno/spen/catalogue,https://spenergynetworks.opendatasoft.com/explore/dataset/all-hv-faults-spd-spm/,modified
 uk/dno/spen/catalogue,https://spenergynetworks.opendatasoft.com/explore/dataset/all-lv-faults-spd-spm/,modified
 uk/dno/spen/catalogue,https://spenergynetworks.opendatasoft.com/explore/dataset/distribution-network-live-outages/,modified
@@ -108,10 +109,17 @@ uk/dno/spen/catalogue,https://spenergynetworks.opendatasoft.com/explore/dataset/
 uk/dno/spen/catalogue,https://spenergynetworks.opendatasoft.com/explore/dataset/network-dataset-embedded-generation-by-type/,modified
 uk/dno/spen/catalogue,https://spenergynetworks.opendatasoft.com/explore/dataset/network-flow-dataset-power-current-and-embedded-generation/,modified
 uk/dno/spen/catalogue,https://spenergynetworks.opendatasoft.com/explore/dataset/spm-ltds-appendix-3-system-loads-table-3-hv-forecast/,modified
+uk/dno/spen/catalogue,https://spenergynetworks.opendatasoft.com/explore/dataset/spm-ltds-appendix-4-fault-levels-table-4-132kv-1ph/,modified
+uk/dno/spen/catalogue,https://spenergynetworks.opendatasoft.com/explore/dataset/spm-ltds-appendix-4-fault-levels-table-4-hv-1ph/,modified
+uk/dno/spen/catalogue,https://spenergynetworks.opendatasoft.com/explore/dataset/spm-ltds-appendix-4-fault-levels-table-4-hv-3ph/,modified
 uk/dno/spen/catalogue,https://spenergynetworks.opendatasoft.com/explore/dataset/voltage/,modified
 uk/dno/ssen/catalogue,https://data.ssen.co.uk/dataset/446661ad-ddbb-42d4-b0b5-d025dde192fe,added
+uk/dno/ssen/catalogue,https://data.ssen.co.uk/dataset/655eb750-7b3f-4c55-93b6-9bc4c26a57ab,modified
+uk/dno/ssen/catalogue,https://data.ssen.co.uk/dataset/6d810670-b52c-4734-a902-3a75d1af42b9,modified
+uk/dno/ssen/catalogue,https://data.ssen.co.uk/dataset/7a64f2e7-142e-42ad-ba06-030cab9ea679,modified
 uk/dno/ssen/catalogue,https://data.ssen.co.uk/dataset/7f67adc3-f979-4a09-b285-2e1858cbf0aa,modified
 uk/dno/ssen/catalogue,https://data.ssen.co.uk/dataset/acc2bb8a-1ba6-4852-a565-ef0a5386b5ba,modified
+uk/dno/ssen/catalogue,https://data.ssen.co.uk/dataset/b9f6b420-ff0f-43fa-bf88-1ab9b1af48c6,modified
 uk/dno/ssen/catalogue,https://data.ssen.co.uk/dataset/fabf3bd6-5347-430b-9c29-9aa84ab2af5b,modified
 uk/dno/ukpn/catalogue,https://ukpowernetworks.opendatasoft.com/explore/dataset/low-carbon-technologies/,modified
 uk/dno/ukpn/catalogue,https://ukpowernetworks.opendatasoft.com/explore/dataset/ukpn-carbon-intensity/,modified

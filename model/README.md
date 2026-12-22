@@ -9,7 +9,7 @@ The rebuilt model described in [docs/model.md](../docs/model.md).
 | `files.ttl` | Every file we hold, under its series: name, media type, size, checksum, dates, source URL; and files we know by checksum only. Read by the build |
 | `ecr-columns.ttl` | The ECR columns whose meaning we know: concept, datatype and unit (matched on letters and digits only). Read by the build |
 | `build.py` | Builds `data/` from `series.ttl`, `files.ttl`, `ecr-columns.ttl` and the bucket |
-| `data/` | The real graph. `reference.ttl`, `bridge.ttl`, `grid.ttl`, `findings.ttl` and `replacements.ttl` are hand-written; the rest is generated, with a `build-report.json` |
+| `data/` | The real graph. `reference.ttl` (publishers, licence areas, and the catalogues the collector observes, with how it reads each), `bridge.ttl`, `grid.ttl`, `findings.ttl` and `replacements.ttl` are hand-written; the rest is generated, with a `build-report.json` |
 | `findings.py` | Writes [docs/producer-findings.md](../docs/producer-findings.md) from `data/findings.ttl` |
 | `data/private/` | Where files are held, and a local cache of their bytes. Generated, git-ignored, never published |
 | `sample/` | A small hand-written graph used to explain and test the model |

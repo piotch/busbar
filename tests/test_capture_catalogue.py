@@ -53,15 +53,17 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(media_type, "application/rdf+xml")
 
     def test_six_catalogues_are_declared(self):
-        specs = set(self.graph.subjects(capture.RDF.type, capture.PUB.CaptureSpecification))
+        specs = set(self.graph.subjects(capture.RDF.type, capture.DEF.CaptureSpecification))
         self.assertEqual(len(specs), 6)
         self.assertIn(capture.URIRef(capture.DEFAULT_SPEC), specs)
 
     def test_incomplete_declaration_fails_validation(self):
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "catalogues.ttl"
+            path = Path(directory) / "reference.ttl"
             text = capture.catalogues_file().read_text()
-            path.write_text(text.replace('pub:mediaType "application/rdf+xml" .', ".", 1).replace(" ;\n    .", " ."))
+            media = "dcat:mediaType <https://www.iana.org/assignments/media-types/application/rdf+xml> ."
+            self.assertIn(media, text)
+            path.write_text(text.replace(" ;\n    " + media, " .", 1))
             with self.assertRaises(ValueError):
                 capture.load_declarations(path)
 
@@ -170,6 +172,22 @@ class CaptureTests(unittest.TestCase):
                 second, _ = self.run_capture(output)
             self.assertEqual(second["comparison"]["no_longer_listed"],
                              ["https://source.example/datasets/one"])
+
+    def test_a_capture_under_the_former_base_is_the_previous_one(self):
+        # Observations made before the move from .../id/grid/ keep their recorded IRIs.
+        former = capture.DEFAULT_SPEC.replace("/id/", "/id/grid/")
+        with tempfile.TemporaryDirectory() as output:
+            with patch.object(capture, "urlopen", return_value=Response()):
+                first, path = self.run_capture(output)
+            stored = json.loads(path.read_text())
+            stored["specification"] = former
+            stored["catalog"] = stored["catalog"].replace("/id/", "/id/grid/")
+            path.write_text(json.dumps(stored))
+            with patch.object(capture, "urlopen", return_value=Response()):
+                second, _ = self.run_capture(output)
+            self.assertEqual(second["specification"], capture.DEFAULT_SPEC)
+            self.assertEqual(second["comparison"]["previous_observation_id"], first["observation_id"])
+            self.assertEqual(second["comparison"]["newly_listed"], [])
 
     def test_rdf_without_catalog_is_rejected(self):
         content = RDF.replace(
