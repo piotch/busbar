@@ -46,7 +46,12 @@ def:CatalogueObservation a rdfs:Class ;
     rdfs:comment "What a publisher's catalogue listed when we looked. The publisher's own statements sit in a named graph with the observation's IRI."@en .
 
 def:ofCatalogue a rdf:Property ;
-    rdfs:label "of catalogue"@en .
+    rdfs:label "of catalogue"@en ;
+    rdfs:comment "The catalogue an observation, or a capture specification, is about."@en .
+
+def:CaptureSpecification a rdfs:Class ;
+    rdfs:label "Capture specification"@en ;
+    rdfs:comment "How the collector reads one catalogue: the export it fetches (dcat:endpointURL) and in which media type (dcat:mediaType). Each observation records the specification it followed."@en .
 
 def:ltdsCycle a rdf:Property ;
     rdfs:label "LTDS publication cycle"@en ;

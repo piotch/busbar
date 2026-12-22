@@ -14,6 +14,8 @@ from pathlib import Path
 
 from rdflib import Graph, URIRef
 
+from busbar.identifiers import path_of  # observations may record a former base
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from build import bucket_client  # noqa: E402  (only the bucket connection is shared)
 
@@ -28,7 +30,7 @@ for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix="
     for o in sorted(page.get("Contents", []), key=lambda o: o["Key"]):
         r = json.loads(s3.get_object(Bucket=bucket, Key=o["Key"])["Body"].read())
         if r.get("status") == "success":
-            records.setdefault(r["catalog"].split("/id/grid/")[-1], []).append(r)
+            records.setdefault(path_of(r["catalog"]), []).append(r)
 
 
 def state(r):
