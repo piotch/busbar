@@ -108,7 +108,7 @@ def inspect(pins, package, document=None, release=None, native_output=None):
     report["engine"] = engine
     release_entries = list(run.RELEASE.values())
     for profile in entries:
-        release_entries.extend(run.PROFILES[profile][key] for key in ("shapes", "rdfs"))
+        release_entries.append(run.PROFILES[profile]["shapes"])
     report["rules_files"] = {name: sha for name, sha in sorted(release_entries)}
     report["runner_sha256"] = run.sha256(Path(run.__file__))
     report["outcome"] = "pass" if all(run.profile_passes(r) for r in results) else "fail"

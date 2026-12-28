@@ -24,7 +24,6 @@ from busbar.cim_header import declared_profiles
 
 HERE = Path(__file__).resolve().parent
 SHACL = "Grid Modelling Appendix 6 - Constraints in SHACL"
-RDFS = "Grid Modelling Appendix 3 - Profiles in RDFS"
 LTDS = "http://ofgem.gov.uk/ns/CIM/LTDS/"
 
 # Release v2-1-1 files that govern the May 2026 publication cycle
@@ -32,37 +31,27 @@ LTDS = "http://ofgem.gov.uk/ns/CIM/LTDS/"
 RELEASE = {
     "datatypes": (f"{SHACL}/CompleteDatatypeMap.properties",
                   "a2a70b99eb3f66afb927d6293ee10cbffae625315874c9aff271fa8474f26092"),
-    "header-rdfs": (f"{RDFS}/LTDS_Header_RDFSv2020_v2.rdf",
-                    "88764572bae27d2f4142191f2b222c359308ce829417ff026d486cb53b37e0d8"),
 }
 PROFILES = {
     "EQ": {
         "iri": LTDS + "Equipment/8.0",
         "shapes": (f"{SHACL}/LTDS_Complete_EQ_SHACL_v8.ttl",
                    "63872e3043cf20c6c446d2510e31748c3c06dfa4d8f43100fde842ce28c564e4"),
-        "rdfs": (f"{RDFS}/LTDS_Merged_EQ_RDFSv2020_v8-0-0.rdf",
-                 "3086384e299493ce55e31020d4dfd268e00ca8b340451ca7e21ae39ec93440b5"),
     },
     "SC": {
         "iri": LTDS + "ShortCircuit/4.0",
         "shapes": (f"{SHACL}/LTDS_Complete_SC_SHACL_v4.ttl",
                    "293b26cf4551958c41ce6241f548b520182a35a5f8bf62d566962d8590df6332"),
-        "rdfs": (f"{RDFS}/LTDS_Merged_SC_RDFSv2020_v4-0-0.rdf",
-                 "e6387f412e70c2442dd5266163c4c9820a903c7706b42ea8ee02cf8e0229c549"),
     },
     "SCR": {
         "iri": LTDS + "ShortCircuitResult/4.0",
         "shapes": (f"{SHACL}/LTDS_Complete_SCR_SHACL_v4.ttl",
                    "2f00be2715ff77b7c1c08bb02b05a8f8a33ccf0d17424d8a343a6441c4dad877"),
-        "rdfs": (f"{RDFS}/LTDS_SCR_RDFSv2020_v4-0-0.rdf",
-                 "d888156226798b6228e0f6af768ab0afd1b8c8110bebbcead60bf23604028b28"),
     },
     "SYSCAP": {
         "iri": LTDS + "SYSCAP/6.0",
         "shapes": (f"{SHACL}/LTDS_Complete_SysCap_SHACL_v6.ttl",
                    "c336e92227e787db531939aeeea5b9e3cc5a8f325277055956b3070a05f474d1"),
-        "rdfs": (f"{RDFS}/LTDS_SYSCAP_RDFSv2020_v6-0-0.rdf",
-                 "1f13cb2c6db7e999e10eb6e963c9a6753818f3e78963b3249531f22b17b1cd5f"),
     },
 }
 
@@ -172,16 +161,19 @@ def case_files(case, workdir, member_directory=None):
 
 
 def validate(profile, declaration, files, release, mapping, workdir, output):
-    """Build the data graph for one profile, validate it, and keep the findings."""
+    """Build the data graph for one profile, validate it, and keep the findings.
+
+    The data graph holds the delivered files only. Do not add the RDFS profiles:
+    the constraints name every class they apply to, and SHACL would extend them
+    to subclasses that the release excludes (README.md, "How the validation is
+    set up").
+    """
     data_sources = [files[profile]]
-    rdfs_sources = [release_file(release, RELEASE["header-rdfs"]),
-                    release_file(release, PROFILES[profile]["rdfs"])]
     if profile != "EQ":  # other profiles reference equipment defined in EQ
         data_sources.append(files["EQ"])
-        rdfs_sources.append(release_file(release, PROFILES["EQ"]["rdfs"]))
 
     merged = workdir / f"{profile}-data.nt"
-    raw = jena("riot", f"--base={BASE}", "--output=nt", *map(str, data_sources + rdfs_sources),
+    raw = jena("riot", f"--base={BASE}", "--output=nt", *map(str, data_sources),
                stdout=subprocess.PIPE).stdout
     merged.write_text("".join(type_literals(raw.splitlines(keepends=True), mapping)), encoding="utf-8")
 
@@ -330,7 +322,7 @@ def local(term):
 
 
 def assessment_graph(case, case_sha, results, release_files, engine, started, ended, commit=None):
-    """Describe the run in EARL, DQV and PROV-O, using only standard terms.
+    """Describe the run in EARL, DQV and PROV-O, plus legacy declaredProfile.
 
     Each profile file gets one EARL assertion: the test is the profile IRI the
     pinned shapes expect, and the outcome is passed, failed, or untested when
@@ -357,7 +349,7 @@ def assessment_graph(case, case_sha, results, release_files, engine, started, en
         node = URIRef(f"urn:sha256:{sha}")
         graph.add((node, RDF.type, PROV.Entity))
         graph.add((node, DCTERMS.title, Literal(title)))
-        # Same checksum form as the catalogue's pub:FileArtifact, so a SPARQL
+        # Same checksum form as the catalogue's dcat:Distribution, so a SPARQL
         # join on spdx:checksumValue reaches every recorded occurrence of these bytes.
         if (node, spdx.checksum, None) not in graph:
             checksum = BNode()
@@ -393,6 +385,9 @@ def assessment_graph(case, case_sha, results, release_files, engine, started, en
         data = entity(result["sha256"], result["file"])
         if case_node:
             graph.add((data, DCTERMS.isPartOf, case_node))
+        # Preserve the assessment-only declaration predicate for compatibility.
+        # The catalogue uses dct:conformsTo for headers, not validated outcomes;
+        # here conformsTo remains reserved for a measured pass (see README).
         for declaration in result["declared"]:
             graph.add((data, pub.declaredProfile, URIRef(declaration)))
         expected = URIRef(result["expected"])
@@ -442,6 +437,10 @@ def write_assessment(output, case_name, case_sha, results, engine, started, rele
     ended = ended or datetime.now(timezone.utc).isoformat(timespec="seconds")
     commit = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short", "HEAD"],
                             capture_output=True, text=True).stdout.strip() or None
+    # Name the exact bytes when the committed runner is not the one that ran.
+    if commit and subprocess.run(["git", "-C", str(HERE), "status", "--porcelain", "--", "run.py"],
+                                 capture_output=True, text=True).stdout.strip():
+        commit += f" with uncommitted changes (SHA-256 {sha256(__file__)})"
     graph = assessment_graph(case_name, case_sha, results, release_files, engine, started, ended, commit)
     output.mkdir(parents=True, exist_ok=True)
     graph.serialize(output / "assessment.ttl", format="turtle")
@@ -460,8 +459,6 @@ def invoke(case_name, case_sha, files, checks, release, workdir, output):
     probe = jena("riot", "--version", stdout=subprocess.PIPE)
     engine = (probe.stdout + probe.stderr).strip().splitlines()[0].replace(" RIOT", "")
     release_files = [(path.split("/")[-1], sha) for path, sha in RELEASE.values()]
-    release_files += [(PROFILES[r["profile"]]["rdfs"][0].split("/")[-1], PROFILES[r["profile"]]["rdfs"][1])
-                      for r in results]
     write_assessment(output, case_name, case_sha, results, engine, started, release_files, ended)
     return engine, results
 

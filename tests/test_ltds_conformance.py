@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 RUN = Path(__file__).resolve().parents[1] / "conformance" / "ltds" / "run.py"
@@ -155,6 +156,36 @@ class CanonicalFindingsTest(unittest.TestCase):
         duplicate = self.REPORT.replace("<urn:b>", "<urn:a>")
         with self.assertRaises(SystemExit):
             run.canonical_findings(duplicate)
+
+
+class InheritanceTest(unittest.TestCase):
+    """The LTDS constraints name each class they apply to. Loading the RDFS class
+    hierarchy would extend them to subclasses the release excludes (#59)."""
+
+    def test_data_graph_holds_only_the_delivered_files(self):
+        calls = []
+
+        def jena(*args, stdout=None):
+            calls.append(args)
+            return SimpleNamespace(stdout="")
+
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch.object(run, "jena", jena), \
+                patch.object(run, "release_file", lambda release, entry: root / entry[0].split("/")[-1]), \
+                patch.object(run, "fix_shapes", lambda text, profile: text), \
+                patch.object(run, "canonical_findings", lambda text: text):
+            root = Path(tmp)
+            files = {}
+            for profile in ("EQ", "SC"):
+                files[profile] = root / f"{profile}.xml"
+                files[profile].write_text("")
+                (root / run.PROFILES[profile]["shapes"][0].split("/")[-1]).write_text("")
+            for profile, expected in (("EQ", ["EQ"]), ("SC", ["SC", "EQ"])):
+                calls.clear()
+                run.validate(profile, "", files, root, {}, root, root)
+                sources = [a for a in calls[0][1:] if not a.startswith("--")]
+                self.assertEqual(calls[0][0], "riot")
+                self.assertEqual(sources, [str(files[p]) for p in expected])
 
 
 class CaseFilesTest(unittest.TestCase):

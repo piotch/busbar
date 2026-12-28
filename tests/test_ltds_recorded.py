@@ -1,10 +1,13 @@
+from contextlib import redirect_stdout
+import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 import warnings
 from zipfile import ZipFile
-from io import BytesIO
+from io import BytesIO, StringIO
 import sys
 
 # The runner lives in the repository, not the package: import it from the checkout.
@@ -113,6 +116,30 @@ class RecordedTests(unittest.TestCase):
         self.package.write_bytes(b"different package")
         with self.assertRaisesRegex(ValueError, "Package SHA-256"):
             recorded.inspect(pins, self.package, self.document, self.release)
+
+    def test_supported_module_entry_point_help(self):
+        result = subprocess.run([sys.executable, "-m", "conformance.ltds.recorded", "--help"],
+                                cwd=Path(__file__).resolve().parents[1],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for option in ("--package", "--document", "--release", "--native-output"):
+            self.assertIn(option, result.stdout)
+        self.assertNotIn("--write-edition", result.stdout)
+
+    def test_cli_preflight_json_and_exit_status_without_jena(self):
+        pins = self.pins([self.eq, self.syscap])
+        manifest = self.package.parent / "case.json"
+        manifest.write_text(json.dumps(pins))
+        args = ["recorded", str(manifest), "--package", str(self.package),
+                "--document", str(self.document)]
+        output = StringIO()
+        with patch.object(sys, "argv", args), patch.object(run, "invoke") as engine, redirect_stdout(output):
+            self.assertEqual(recorded.main(), 2)
+        engine.assert_not_called()
+        report = json.loads(output.getvalue())
+        self.assertEqual((report["presence"], report["outcome"]), ("pass", "not-validated"))
+        self.assertIn("Local rules not supplied", report["reason"])
+        self.assertFalse((self.package.parent / "assessment.ttl").exists())
 
     def test_inventory_reads_profile_sets_from_nested_case(self):
         content = archive([("nested.zip", archive([self.eq, self.syscap])), self.eq])
