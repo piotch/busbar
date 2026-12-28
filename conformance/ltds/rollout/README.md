@@ -1,6 +1,15 @@
 # LTDS rollout: six DNO groups, 14 licence areas
 
-Snapshot checked **15 December 2026**. [Tour coverage TSV](tour-coverage.tsv) (made with a script since removed: [tour_coverage.py](https://github.com/piotch/busbar/blob/31a05e71cb242d121835ae3037e0eeb14f5782da/conformance/ltds/tour_coverage.py)) records the latest selected original in Tour's local inventory for each area. All 14 original ZIPs were present and matched the SHA-256 in Tour. This is evidence of local availability, **not** that the ZIP is the publisher's latest or that the entire edition is covered. The observed XML header sets are not a case count: in particular, some NPG archives contain both nested ZIPs and loose copies.
+Historical snapshot checked **15 December 2026**, not current coverage.
+The active model was rebuilt on **22 December 2026**: use `model/files.ttl`
+and `model/data/documents.ttl` for the current held inventory and identities.
+The table below retains the observations and next actions as of the snapshot;
+"current Tour" means current then, not now. Pinned GitHub links to retired
+`definitions/references/` and edition records are historical documentary
+provenance, not active model records. Later selected validations are recorded
+separately below.
+
+[Tour coverage TSV](tour-coverage.tsv) (made with a script since removed: [tour_coverage.py](https://github.com/piotch/busbar/blob/31a05e71cb242d121835ae3037e0eeb14f5782da/conformance/ltds/tour_coverage.py)) records the latest selected original in Tour's local inventory for each area. All 14 original ZIPs were present and matched the SHA-256 in Tour. This is evidence of local availability, **not** that the ZIP is the publisher's latest or that the entire edition is covered. The observed XML header sets are not a case count: in particular, some NPG archives contain both nested ZIPs and loose copies.
 
 | DNO group | Licence areas and original evidence | Documentary evidence and next action |
 | --- | --- | --- |
@@ -13,20 +22,20 @@ Snapshot checked **15 December 2026**. [Tour coverage TSV](tour-coverage.tsv) (m
 
 ## Recorded checks and reproduction
 
-The [Blyth pilot](../npg-blyth.md) is the worked RDF edition, with a linked report for each of its two cases. The reusable runner takes a manifest and local originals, writes a compact JSON report and optionally keeps native reports locally. Each manifest pins the exact package, case, required XML members, and documentary basis for the rule bundle.
+The [Blyth pilot](../npg-blyth.md) explains two of the cases in detail. The reusable runner takes a manifest and local originals, writes a compact JSON report and optionally keeps native reports locally. Each manifest pins the exact package, case, required XML members, and documentary basis for the rule bundle. Saved JSON `edition` labels and documentary `reference` IRIs are historical metadata, not current catalogue keys. All six package hashes occur in `model/files.ttl`; join to current `dcat:Distribution` occurrences by SHA-256 as described in the [integration decisions](../README.md#integration-decisions-and-evidence-roles). Results are raw validation evidence, not automatic additions to `model/data/findings.ttl`.
 
 | Recorded case | File presence | SHACL result |
 | --- | --- | --- |
-| [NPG Northeast, Blyth Existing Fault Level](results/npg-blyth-faultlevel.json) | Pass | EQ **fail** (6 violating shapes, 350); SC and SCR **pass** |
-| [NPG Northeast, Blyth Existing System Capacity](results/npg-blyth-capacity.json) | Pass | EQ **fail** (6 violating shapes, 350); SYSCAP **pass** |
-| [SSEN SHEPD, May Existing System Capacity](results/ssen-shepd-capacity.json) † | Pass | EQ **fail** (4 violating shapes, 2,055); SYSCAP **pass** |
-| [NGED East Midlands, November, all three cases](../README.md#result-nged-east-midlands-november-2026) | Pass | **Not validated** (version mismatch; Jena not run). Recorded once, in EARL, against the edition; not duplicated here. |
+| [NPG Northeast, Blyth Existing Fault Level](results/npg-blyth-faultlevel.json) | Pass | EQ **fail** (2 violating shapes, 6); SC and SCR **pass** |
+| [NPG Northeast, Blyth Existing System Capacity](results/npg-blyth-capacity.json) | Pass | EQ **fail** (2 violating shapes, 6); SYSCAP **pass** |
+| [SSEN SHEPD, May Existing System Capacity](results/ssen-shepd-capacity.json) † | Pass | EQ **fail** (1 violating shape, 142); SYSCAP **pass** |
+| [NGED East Midlands, November, all three cases](../README.md#result-nged-east-midlands-november-2026) | Pass | **Not validated** (version mismatch; Jena not run). Recorded once, in EARL, against the profile bytes; not duplicated here. |
 
 † The rule bundle for SHEPD rests on the BSI Stage 2 Publication Notes, not on SSEN's own May statement, which was not retrieved. Treat this result as weaker evidence than the NPG and SEPD cases until that statement is pinned.
 
 The two Blyth cases share one `EQ.xml` (same SHA-256), so their EQ results are the same measurement of the same bytes, not two findings.
 
-Numbers are sums of distinct focus nodes **per shape**, not counts of unique objects across rules. All three NPG and SHEPD results retain the shipped `RegulatingControl-RegulatingEquipment` shape, which lacks the documented tap changer exemption. Their EQ verdicts are still failures if that shape is set aside; results from that shape should be reviewed before attributing them to the producer. The SHEPD run took about two minutes with Jena 6.3.0.
+Numbers are sums of distinct focus nodes **per shape**, not counts of unique objects across rules. All six cases were rerun on 28 December 2026 without the class hierarchy, which had caused most of the earlier failures ([explanation](../README.md#class-hierarchy-why-results-changed)). All 142 SHEPD Violations are `PowerElectronicsWindUnit.windGenUnitType` values in the `gb:` namespace instead of `cim:`, the known problem described in the SEPD follow-up below.
 
 **Find originals in our archive by checksum**, not in `data/intermediate/`: every original we hold is in the bucket at `archive/sha256/<sha256>.<ext>`, and `model/files.ttl` lists it with its name, dates and source URL. Use the manifest's pinned hash to fetch the exact bytes. Use the manifest's publisher URL as a fallback when authorised; downloads on rolling links still have to match the recorded bytes. Don't substitute a newer download or a derived Parquet.
 
@@ -48,8 +57,8 @@ The [publisher statement](https://github.com/piotch/busbar/blob/31a05e71cb242d12
 
 | November case | EQ | SC | SCR | SYSCAP |
 | --- | --- | --- | --- | --- |
-| [Existing Fault Level](results/ssen-sepd-faultlevel.json) | **Fail** (4 shapes; 9,412) | Pass | Pass | — |
-| [Existing System Capacity](results/ssen-sepd-capacity-existing.json) | **Fail** (4 shapes; 9,412) | — | — | Pass |
-| [Future Year 1 System Capacity](results/ssen-sepd-capacity-future.json) | **Fail** (4 shapes; 9,607) | — | — | Pass |
+| [Existing Fault Level](results/ssen-sepd-faultlevel.json) | **Fail** (1 shape; 1) | Pass | Pass | — |
+| [Existing System Capacity](results/ssen-sepd-capacity-existing.json) | **Fail** (1 shape; 1) | — | — | Pass |
+| [Future Year 1 System Capacity](results/ssen-sepd-capacity-future.json) | **Fail** (1 shape; 1) | — | — | Pass |
 
-Numbers sum the distinct focus nodes per shape, not unique objects across shapes. The aggregate attribute rules still report Violations in each EQ, independently of the publisher-noted exceptions and the separate tap changer scope problem.
+Numbers sum the distinct focus nodes per shape, not unique objects across shapes. The one Violation in each EQ is `PowerElectronicsWindUnit.windGenUnitType-datatype`: the value is `gb:WindGenUnitKind.onshore`, and the profile defines `cim:WindGenUnitKind.onshore`. The statement attributes this to PowerFactory exports, says it will be addressed in Stage 3, and says it should not be considered an error in this publication cycle. With that exception applied, all three SEPD cases have no other Violation.
